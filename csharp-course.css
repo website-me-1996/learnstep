@@ -40,34 +40,34 @@
 .cs-engine-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:13px}
 .cs-engine-controls select{max-width:100%;min-height:40px;background:#14201a;color:var(--ink);border:1px solid #79649e;border-radius:8px;padding:6px 10px;font:inherit}
 .cs-engine-controls span{color:var(--muted);font-size:12px}
-.cs-stdin{width:100%;box-sizing:border-box;min-height:86px;margin:10px 0;padding:10px;background:#0d1712;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:14px/1.8 Consolas,monospace;resize:vertical}
+.cs-stdin{width:100%;box-sizing:border-box;min-height:86px;margin:10px 0;padding:10px;background:#0d1712;color:var(--ink);border:1px solid var(--line);border-radius:8px;font:14px/1.8 var(--font-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,"Cascadia Code","Segoe UI Mono",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);resize:vertical}
 .cs-diagnostics{padding-inline-start:20px;max-height:240px;overflow:auto;color:#ffb4a8;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
 .cs-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .cs-workspace:has(#csharpEditorWrap[hidden]){grid-template-columns:minmax(0,1fr)}
 .cs-editor{border-inline-end:1px solid var(--line);padding:16px;min-width:0}
 .cs-editor label{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px;margin-bottom:10px}
 .cs-editor b{color:var(--ink)}
-.cs-editor textarea{display:block;resize:vertical;width:100%;box-sizing:border-box;min-height:310px;padding:14px;border:1px solid #33433c;border-radius:8px;background:#101a16;color:#e6f2eb;font:14px/1.85 Consolas,monospace;tab-size:2;text-align:left;white-space:pre;overflow:auto}
+.cs-editor textarea{display:block;resize:vertical;width:100%;box-sizing:border-box;min-height:310px;padding:14px;border:1px solid #33433c;border-radius:8px;background:#101a16;color:#e6f2eb;font:14px/1.85 var(--font-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,"Cascadia Code","Segoe UI Mono",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);tab-size:2;text-align:left;white-space:pre;overflow:auto}
 .cs-tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.cs-tools button{font-size:12px;padding:7px 10px}
 .cs-hint{padding:12px;background:#23252e;border-radius:8px;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.9 inherit}
 .cs-trace{padding:16px;min-width:0}
 .cs-trace-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .cs-trace h4{margin:12px 0 8px;font-size:14px}.cs-trace-heading h4{margin-top:0}
 .cs-trace-heading span{font-size:12px;color:var(--muted)}
-.cs-trace-lines{padding:12px 12px 12px 42px;background:#0d1712;color:#b9c9bf;border-radius:8px;overflow:auto;max-height:290px;font:13px/2 Consolas,monospace;text-align:left;white-space:pre}
+.cs-trace-lines{padding:12px 12px 12px 42px;background:#0d1712;color:#b9c9bf;border-radius:8px;overflow:auto;max-height:290px;font:13px/2 var(--font-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,"Cascadia Code","Segoe UI Mono",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);text-align:left;white-space:pre}
 .cs-trace-lines li{padding-inline:6px;border-inline-start:3px solid transparent}
 .cs-trace-lines .cs-current-line{background:#39314d;color:#eee5ff;border-inline-start-color:var(--cs-accent)}
 .cs-trace-lines .cs-next-line{border-inline-start-color:#79bca2}
 .cs-loop-step{color:#b4decf;font-size:13px;line-height:1.65;margin:10px 0}
 .cs-index-step{margin:10px 0;font-size:13px;line-height:1.65;overflow:auto}
 .cs-index-step p{margin:0 0 6px;color:#b4decf}
-.cs-index-step table{border-collapse:collapse;font:13px/1.6 Consolas,monospace;direction:ltr}
+.cs-index-step table{border-collapse:collapse;font:13px/1.6 var(--font-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,"Cascadia Code","Segoe UI Mono",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);direction:ltr}
 .cs-index-step th,.cs-index-step td{padding:4px 8px;border:1px solid var(--line);text-align:center;white-space:nowrap}
 .cs-index-step th{color:var(--muted);font-weight:400}
 .cs-index-step td[aria-current]{color:#eee5ff;background:#39314d;box-shadow:inset 0 0 0 1px var(--cs-accent)}
 .cs-object-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:8px}
 .cs-object-card{padding:10px;border:1px solid var(--line);border-radius:8px;background:#17231d;overflow:auto;min-width:0}
-.cs-object-card bdi{font:13px/1.6 Consolas,monospace}
+.cs-object-card bdi{font:13px/1.6 var(--font-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,"Cascadia Code","Segoe UI Mono",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace)}
 .cs-object-card dl{margin:6px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;font-size:13px}
 .cs-object-card dd{margin:0}
 .cs-object-card .cs-object-focus{color:#eee5ff;background:#39314d}
@@ -76,7 +76,7 @@
 .cs-values th,.cs-values td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:start}
 .cs-values th{color:var(--muted);font-weight:500}.cs-values .cs-changed-value{color:#e2d5ff;background:#30283e}
 .cs-trace .cs-muted{font-size:12px}
-.cs-output{background:#080e0b;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:70px;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#bbf268;font:15px/1.8 Consolas,monospace}
+.cs-output{background:#080e0b;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:70px;max-height:260px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;color:#bbf268;font:15px/1.8 var(--font-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,"Cascadia Code","Segoe UI Mono",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace)}
 .cs-workbench-footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);padding:12px 16px;font-size:12px;color:var(--muted)}
 .cs-workbench-footer button{font-size:12px}.cs-notice{padding:16px;border:1px solid #79649e;border-radius:12px}
 body:has(#csharpCoursePanel:not([hidden])) .mobile-tools{display:none!important}
@@ -89,7 +89,7 @@ body:has(#csharpCoursePanel:not([hidden])) .mobile-tools{display:none!important}
 .cs-scene>div{display:grid;gap:10px;padding:15px;border:1px solid #66557d;border-radius:10px;background:#25212f;text-align:center;line-height:1.8}
 .cs-scene small{color:var(--muted)}.cs-scene strong{font-size:16px;font-weight:650}
 .cs-comparison{direction:ltr;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;border:1px solid #66557d;border-radius:9px;margin-top:10px}
-.cs-comparison>div{display:grid;gap:5px;text-align:center;min-width:0}.cs-comparison small{font-size:10px;color:var(--muted)}.cs-comparison b{font:14px/1.6 Consolas,monospace;overflow-wrap:anywhere;color:#e3d9fc}
+.cs-comparison>div{display:grid;gap:5px;text-align:center;min-width:0}.cs-comparison small{font-size:10px;color:var(--muted)}.cs-comparison b{font:14px/1.6 var(--font-mono,"JetBrains Mono",ui-monospace,SFMono-Regular,"Cascadia Code","Segoe UI Mono",Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace);overflow-wrap:anywhere;color:#e3d9fc}
 .cs-scene[hidden],.cs-comparison[hidden]{display:none}
 .cs-logic{margin-block:10px;display:grid;gap:8px}
 .cs-logic[hidden]{display:none}

@@ -1570,7 +1570,7 @@
     if (!snap || !snap.code) return "";
     if (typeof data !== "undefined" && data[snap.course]) return data[snap.course].build(snap.code);
     if (snap.course === "angular" && /^\s*<!doctype|^\s*<html/i.test(snap.code)) return snap.code;
-    return "<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><style>body{margin:0;padding:10px;background:#0f1b15;color:#e6f2eb;font:12px/1.55 Consolas,monospace}pre{margin:0;white-space:pre-wrap;direction:ltr;text-align:left;color:#bbf268}p{margin:6px 0 0;font-family:Arial,sans-serif;color:#a9c4b4}</style></head><body><pre>" + escapeHtml(snap.code.slice(0, 900)) + "</pre>" + (snap.note ? "<p>" + escapeHtml(snap.note) + "</p>" : "") + "</body></html>";
+    return "<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><style>body{margin:0;padding:10px;background:#0f1b15;color:#e6f2eb;font:12px/1.55 ui-monospace,SFMono-Regular,\"Cascadia Code\",Menlo,Monaco,Consolas,\"Liberation Mono\",monospace}pre{margin:0;white-space:pre-wrap;direction:ltr;text-align:left;color:#bbf268}p{margin:6px 0 0;font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"Noto Sans Arabic\",Tahoma,Arial,sans-serif;color:#a9c4b4}</style></head><body><pre>" + escapeHtml(snap.code.slice(0, 900)) + "</pre>" + (snap.note ? "<p>" + escapeHtml(snap.note) + "</p>" : "") + "</body></html>";
   }
 
   function renderCuriosityHub() {

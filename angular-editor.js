@@ -72,7 +72,7 @@ function loadEditorModules() {
       JSZip = modules[7].default;
       editorTheme = EditorView.theme({
         "&": { height: "100%", color: "#d9eadb", backgroundColor: "#14251f", fontSize: "14px" },
-        ".cm-scroller": { overflow: "auto", fontFamily: "Consolas, 'Cascadia Code', monospace", lineHeight: "1.6" },
+        ".cm-scroller": { overflow: "auto", fontFamily: "var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, 'Cascadia Code', 'Segoe UI Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace)", lineHeight: "1.6" },
         ".cm-content": { padding: "14px 12px", caretColor: "#dcf0ae" },
         ".cm-gutters": { backgroundColor: "#14251f", color: "#7f9989", border: "0" },
         ".cm-activeLine": { backgroundColor: "#20382e" },
@@ -1207,25 +1207,25 @@ function renderTypeScriptPreviewDoc(code, filePath) {
   }
 
   const tsThemeCss = `
-    body { margin: 0; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Consolas, monospace; background: #0c1813; color: #e2ede6; direction: rtl; }
+    body { margin: 0; padding: 16px; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Roboto, Tahoma, Arial, sans-serif; background: #0c1813; color: #e2ede6; direction: rtl; }
     .ts-container { max-width: 620px; margin: 0 auto; }
     .ts-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; background: #13271f; border-radius: 10px; border: 1px solid #234435; margin-bottom: 14px; }
     .ts-header-title { display: flex; align-items: center; gap: 10px; font-weight: bold; color: #6ee7b7; font-size: 15px; }
-    .ts-badge-file { background: #1f3b2f; color: #a7f3d0; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-family: Consolas, monospace; direction: ltr; }
+    .ts-badge-file { background: #1f3b2f; color: #a7f3d0; padding: 3px 8px; border-radius: 6px; font-size: 12px; font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Monaco, Consolas, "Liberation Mono", monospace; direction: ltr; }
     .ts-card { background: #12231b; border: 1px solid #1f3a2d; border-radius: 10px; padding: 14px; margin-bottom: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
     .ts-card h3 { margin: 0 0 10px; font-size: 14px; color: #93c5fd; display: flex; align-items: center; gap: 8px; }
     .ts-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .ts-table th { text-align: right; color: #9ca3af; padding: 6px 8px; border-bottom: 1px solid #234335; }
     .ts-table td { padding: 8px; border-bottom: 1px solid #1a3327; }
-    .ts-pill-type { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; font-family: Consolas, monospace; background: #1e3a5f; color: #93c5fd; direction: ltr; }
-    .ts-pill-var { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; font-family: Consolas, monospace; background: #1b4332; color: #a7f3d0; direction: ltr; }
-    .ts-pill-val { color: #fde047; font-family: Consolas, monospace; direction: ltr; }
+    .ts-pill-type { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Monaco, Consolas, "Liberation Mono", monospace; background: #1e3a5f; color: #93c5fd; direction: ltr; }
+    .ts-pill-var { display: inline-block; padding: 2px 8px; border-radius: 5px; font-size: 11px; font-weight: bold; font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Monaco, Consolas, "Liberation Mono", monospace; background: #1b4332; color: #a7f3d0; direction: ltr; }
+    .ts-pill-val { color: #fde047; font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Monaco, Consolas, "Liberation Mono", monospace; direction: ltr; }
     .ts-console-box { background: #070e0b; border: 1px solid #1f3b2d; border-radius: 8px; overflow: hidden; margin-top: 6px; }
     .ts-console-top { background: #10211a; padding: 6px 12px; font-size: 12px; color: #8fa99b; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #1c3629; }
     .ts-dots { display: flex; gap: 5px; }
     .ts-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
     .ts-dot.r { background: #ef4444; } .ts-dot.y { background: #eab308; } .ts-dot.g { background: #22c55e; }
-    .ts-console-content { padding: 12px; font-family: Consolas, monospace; font-size: 13px; line-height: 1.6; min-height: 60px; direction: ltr; text-align: left; }
+    .ts-console-content { padding: 12px; font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size: 13px; line-height: 1.6; min-height: 60px; direction: ltr; text-align: left; }
     .ts-log-line { color: #a7f3d0; margin-bottom: 4px; display: flex; gap: 8px; }
     .ts-log-prompt { color: #3b82f6; user-select: none; }
     .ts-empty-hint { color: #6b7280; font-size: 12px; font-style: italic; direction: rtl; text-align: right; }
@@ -1573,7 +1573,7 @@ function updateAngularSimulatedPreview() {
   }
 
   const defaultThemeCss = `
-    body { margin: 0; padding: 14px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: #0f1c16; color: #e4ece7; direction: rtl; }
+    body { margin: 0; padding: 14px; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Roboto, Tahoma, Arial, sans-serif; background: #0f1c16; color: #e4ece7; direction: rtl; }
     .cinema-shell { max-width: 580px; margin: 0 auto; background: #162720; border-radius: 12px; padding: 16px; border: 1px solid #233e31; box-shadow: 0 4px 16px rgba(0,0,0,0.3); }
     .cinema-heading { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
     .cinema-mark { width: 38px; height: 38px; border-radius: 9px; background: #357a53; color: #fff; font-weight: bold; font-size: 20px; display: grid; place-items: center; }
@@ -1662,7 +1662,7 @@ function createEditor(path) {
     textarea.className = "angular-fallback-textarea";
     textarea.value = currentFiles[path] || "";
     textarea.spellcheck = false;
-    textarea.style.cssText = "width:100%;height:100%;min-height:360px;border:0;background:#14251f;color:#d9eadb;font:14px/1.6 Consolas,monospace;padding:14px 12px;box-sizing:border-box;resize:none;outline:none;";
+    textarea.style.cssText = "width:100%;height:100%;min-height:360px;border:0;background:#14251f;color:#d9eadb;font:14px/1.6 var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace);padding:14px 12px;box-sizing:border-box;resize:none;outline:none;";
     textarea.oninput = () => {
       currentFiles[activePath] = textarea.value;
       if (mode === "project") record.workspaces.project = cloneFiles(currentFiles);
