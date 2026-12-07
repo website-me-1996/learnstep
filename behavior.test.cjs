@@ -1363,7 +1363,7 @@ test("dashboard counts the main project once and shows the latest saved result",
     classList: { toggle() {} }, querySelector() { return { textContent: "" }; }
   }));
   const context = {
-    window: {},
+    window: {}, s: {},
     growth: { daily: {}, completed: ["html:0"], projectParts: [
       { label: "عنوان" }, { label: "مهمة" }, { label: "رسالة", note: "أضيف معرض الصور" }
     ] },

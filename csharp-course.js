@@ -23,6 +23,7 @@ function csharpAgentContext(lesson, step) {
     track: "csharp", lessonId: lesson.id, stepId: step.id,
     concept: step.title, publicConcept: lesson.title, task: step.question || step.instruction,
     activity: step.type || step.id,
+    verified: record().verified[step.id] === true,
     completedLessons: Object.values(progress.lessons).filter(item => item.completed).length,
     retry: () => (step.type === "quiz" ? $("csharpQuiz").querySelector("button") : practical() ? code : $("csharpStepRun"))?.focus()
   };
@@ -509,6 +510,7 @@ function renderRoadmap() {
 function render() {
   stopReal(false);
   const lesson = activeLesson(), r = record(), step = activeStep();
+  window.updateLearningResume?.("csharp", lesson.title, step.title);
   hintLevel = 0;
   $("csharpHint").hidden = true;
   $("csharpHintButton").disabled = false;
@@ -659,12 +661,12 @@ function run(all = true) {
       const checked = checkChallenge(code.value, step.challenge, baseline, stdin.value);
       r.verified[step.id] = checked.passed; save(); $("csharpNext").disabled = !checked.passed;
       const csDiag = !checked.passed && window.SmartCodeCoach?.evaluate({
-          language: "csharp",
-          userCode: code.value,
-          beforeCode: step.starterCode || "",
-          targetCode: step.solution || "",
-          step,
-          tier: Math.max(1, hintLevel || 1)
+        language: "csharp",
+        userCode: code.value,
+        beforeCode: step.starterCode || "",
+        targetCode: step.solution || "",
+        step,
+        tier: 1
       });
       const coaching = reportCsharpAgent(lesson, step, checked.passed, csDiag?.kind || checked.error?.code || "output", csDiag?.lineNumber || checked.error?.line);
       feedback(checked.passed ? checked.message + " " + step.benefit
@@ -696,7 +698,6 @@ async function enter() {
   window.dispatchEvent(new CustomEvent("steplearn:coursechange", { detail: { course: "csharp" } }));
   panel.hidden = false;
   document.querySelector("#lesson > .grid").hidden = true;
-  $("courseRoadmap").hidden = true;
   document.querySelectorAll("#courses .course").forEach(b => b.classList.toggle("active", b.hasAttribute("data-csharp-open")));
   document.querySelector("#lesson > .sectionhead h2").textContent = "تأسيس C#";
   document.querySelector("#lesson > .sectionhead p").textContent = "فكرة واحدة، أمر واحد، وأثر تراه.";
@@ -713,8 +714,6 @@ async function enter() {
       progress = loadProgress(storage, learnerId(), course.lessons);
     }
     render(); save(); $("csharpCourseContent").hidden = false;
-    history.replaceState(null, "", "#csharp");
-    $("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch {
     $("csharpLoadError").hidden = false;
   } finally { $("csharpLoading").hidden = true; loading = false; }
@@ -725,15 +724,12 @@ function leave() {
   stopReal(false); dotnetRunner?.dispose(); dotnetRunner = null;
   panel.hidden = true;
   document.querySelector("#lesson > .grid").hidden = false;
-  $("courseRoadmap").hidden = false;
   $("csharpCourseCard").closest("button").classList.remove("active");
-  document.querySelector("#lesson > .sectionhead h2").textContent = "جلسة اليوم";
-  document.querySelector("#lesson > .sectionhead p").textContent = "هدف صغير، تجربة سريعة، ونقطة نهاية واضحة.";
-  if (location.hash === "#csharp") history.replaceState(null, "", "#lesson");
+  document.querySelector("#lesson > .sectionhead h2").textContent = "الدروس";
+  document.querySelector("#lesson > .sectionhead p").textContent = "فكرة واحدة وتطبيق في كل خطوة.";
 }
 
 $("csharpRuntimeLabel").textContent = RUNTIME_LABEL;
-document.querySelectorAll("[data-csharp-open]").forEach(b => b.addEventListener("click", () => void enter()));
 $("csharpRetry").addEventListener("click", () => void enter());
 window.addEventListener("steplearn:coursechange", e => { if (e.detail?.course !== "csharp") leave(); });
 let csharpLivePredictTimer = null;
@@ -741,6 +737,7 @@ code.addEventListener("input", () => {
   stopReal(false);
   if (csharpTinkerMode) { clearTrace(); return; }
   const step = activeStep(), r = record(); r.drafts[step.id] = code.value; r.verified[step.id] = false;
+  window.StepLearnAgents?.invalidateResult("csharp");
   $("csharpNext").disabled = true; feedback(""); clearTrace(); save();
   if (csharpLivePredictTimer) clearTimeout(csharpLivePredictTimer);
   csharpLivePredictTimer = setTimeout(() => {
@@ -760,6 +757,7 @@ $("csharpDotnetStop").addEventListener("click", () => stopReal());
 stdin.addEventListener("input", () => {
   stopReal(false); clearTrace();
   const step = activeStep(), r = record();
+  window.StepLearnAgents?.invalidateResult("csharp");
   if (step.stdin === undefined) r.stdin = stdin.value;
   else {
     r.stdinDrafts ||= {};
@@ -855,6 +853,7 @@ $("csharpDownload").addEventListener("click", () => {
   link.href = url; link.download = "Program.cs"; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 window.CsharpCourse = {
+  enter,
   openCuriosityTarget: async (target = {}) => {
     await enter();
     if (course && Number.isInteger(target.index) && target.index >= 0 && target.index < course.lessons.length) {
@@ -868,4 +867,3 @@ window.CsharpCourse = {
   }
 };
 window.addEventListener("pagehide", () => { stopReal(false); dotnetRunner?.dispose(); dotnetRunner=null; if (progress) save(); });
-if (location.hash === "#csharp") void enter();
