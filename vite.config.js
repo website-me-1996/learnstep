@@ -11,8 +11,24 @@ const isolationHeaders = {
   "X-Robots-Tag": "noai, noimageai"
 };
 
+const discoveryPaths = new Set(["/agent-manifest.json", "/learnstep.network.json", "/links.json"]);
+function addDiscoveryHeaders(server) {
+  server.middlewares.use((request, response, next) => {
+    if (discoveryPaths.has(request.url?.split("?")[0])) {
+      response.setHeader("Access-Control-Allow-Origin", "*");
+      response.setHeader("Cache-Control", "public, max-age=300, must-revalidate");
+    }
+    next();
+  });
+}
+
 export default defineConfig({
   plugins: [
+    {
+      name: "learnstep-agent-discovery-headers",
+      configureServer: addDiscoveryHeaders,
+      configurePreviewServer: addDiscoveryHeaders
+    },
     {
       name: "khotwa-classic-script-assets",
       apply: "build",
