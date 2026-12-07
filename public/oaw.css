@@ -1,0 +1,142 @@
+#oaw-open {
+  min-height: 44px;
+  width: 100%;
+  margin-block-start: 8px;
+  text-align: start;
+}
+.oaw-dialog {
+  width: min(570px, calc(100vw - 28px));
+  max-height: calc(100dvh - 28px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(15px, 4vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 20px 70px #0009;
+}
+.oaw-dialog::backdrop {
+  background: #07120dc9;
+}
+.oaw-dialog header,
+.oaw-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.oaw-dialog header {
+  justify-content: space-between;
+  margin-block-end: 15px;
+}
+.oaw-dialog h2,
+.oaw-dialog h3,
+.oaw-dialog p {
+  margin: 0;
+}
+.oaw-dialog h2 {
+  font-size: clamp(18px, 4vw, 23px);
+}
+.oaw-dialog h3,
+.oaw-dialog summary {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 800;
+}
+.oaw-dialog p {
+  color: var(--muted);
+}
+.oaw-settings {
+  margin-block: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.oaw-settings summary {
+  cursor: pointer;
+}
+.oaw-settings p,
+.oaw-settings form {
+  margin-block-start: 8px;
+}
+.oaw-dialog label {
+  display: grid;
+  gap: 3px;
+  margin-block: 8px;
+  color: var(--ink);
+  font-weight: 700;
+}
+.oaw-dialog label.oaw-check {
+  display: flex;
+  align-items: center;
+}
+.oaw-dialog input:not([type="checkbox"]),
+.oaw-dialog textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 40px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+}
+.oaw-dialog button {
+  min-height: 42px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--ink);
+  font-weight: 750;
+}
+.oaw-dialog .oaw-primary {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: #101a11;
+}
+.oaw-dialog button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+.oaw-dialog :is(button, input, textarea, summary, a):focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.oaw-status,
+.oaw-dialog output,
+.oaw-dialog ul,
+.oaw-consent pre,
+#oaw-consent-origin {
+  overflow-wrap: anywhere;
+}
+.oaw-dialog .oaw-error {
+  color: #ffc0ba;
+}
+.oaw-dialog output:not([hidden]) {
+  display: block;
+  margin-block-start: 9px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.oaw-dialog #oaw-peer-trace {
+  margin-block-start: 10px;
+}
+.oaw-manifest {
+  color: var(--lime);
+}
+.oaw-consent {
+  width: min(430px, calc(100vw - 28px));
+}
+.oaw-consent > * + * {
+  margin-block-start: 10px;
+}
+.oaw-consent pre {
+  max-height: 28vh;
+  overflow: auto;
+  white-space: pre-wrap;
+}

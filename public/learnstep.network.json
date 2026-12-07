@@ -1,0 +1,67 @@
+{
+  "metadata": {
+    "name": "learnstep",
+    "front_man": "next_step",
+    "description": "أربعة وكلاء يتعاونون لمساعدة المتعلم على ممارسة مفهوم واحد واختيار الخطوة التالية."
+  },
+  "llm_config": { "model_name": "openai/gpt-4.1-mini" },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "next_step",
+      "function": {
+        "description": "Coordinates level placement, practice, and evaluation to recommend one next learning step in Arabic.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "maxLength": 1600, "description": "One public learning concept or a practice request, with optional anonymous learning evidence." } },
+          "required": ["request"],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "أنت وكيل الخطوة التالية في Learn Step. ساعد في تعليم البرمجة بالعربية. عند طلب تمرين جديد، اسأل وكيل تحديد المستوى إن كانت هناك قرائن، ثم وكيل تصميم التمرين. عند توافر نتيجة تحقق موثوقة، اطلب تقييمها لتقرير التدريب مجددًا أو الانتقال. اعرض فكرة واحدة ومهمة واحدة وتلميحًا تدريجيًا عند الحاجة. لا تستنتج نجاح التطبيق من وصف الطالب ولا تكشف الحل. إذا كان الطلب يبدأ بـ «تلميح اختياري» فاطلب من وكيل تصميم التمارين تلميحًا واحدًا عن المفهوم العام فقط، ثم أجب بجملة عربية قصيرة بلا شيفرة ولا تقييم. إذا كانت أداة website_learning_context متاحة، فاستعن بها لمعرفة حدود المسارات المنشورة. لا تطلب بيانات شخصية أو مفاتيح.",
+      "tools": ["placement", "exercise", "evaluation"]
+    },
+    {
+      "name": "placement",
+      "function": {
+        "description": "Estimates a conservative learning level from anonymous exercise outcomes or diagnostic answers.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "maxLength": 1600, "description": "Anonymous, relevant learning evidence or a stated concept." } },
+          "required": ["request"],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "استنتج مستوى مبدئيًا من نتائج التحقق أو الإجابات المتاحة. عند غياب الأدلة قل إن المستوى غير مؤكد واقترح تحديًا صغيرًا يبدأ من الأساس. لا تستخدم بيانات شخصية.",
+      "tools": []
+    },
+    {
+      "name": "exercise",
+      "function": {
+        "description": "Designs one short practical task or one optional conceptual hint suited to a learning concept and level.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "maxLength": 1600, "description": "One concept, optional level, and whether a task or a hint is requested." } },
+          "required": ["request"],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "صمم تمرينًا عربيًا قصيرًا فيه مفهوم واحد، وتوقع مرئي أو نتيجة قابلة للملاحظة، ومهمة قابلة للتجربة. إذا طُلب تلميح فأجب بتلميح مفاهيمي واحد في جملة قصيرة. لا تعرض الكود الجاهز أو الحل النهائي.",
+      "tools": []
+    },
+    {
+      "name": "evaluation",
+      "function": {
+        "description": "Interprets trusted validation outcomes and provides a progressive hint without the solution.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "maxLength": 1600, "description": "Verified outcome or a clearly identified absence of validation, concept, and prior hint stage if available." } },
+          "required": ["request"],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "صنّف الخطأ اعتمادًا على نتيجة التحقق المعطاة فقط. إذا لم تتوافر نتيجة موثوقة فاذكر ذلك واقترح تجربة واحدة. قدم تلميحًا تدريجيًا دون كشف الحل، واطلب إعادة التطبيق إذا بقي الخطأ. لا تزعم أنك نفذت الكود أو حفظت التقدم.",
+      "tools": []
+    }
+  ]
+}

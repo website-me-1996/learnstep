@@ -1,0 +1,35 @@
+# Learn Step for the Open Agentic Web Challenge
+
+Learn Step is an Arabic, right-to-left learning platform for programming and web development. The redesigned site opens on the learner’s next step, with separate views for tracks, lessons, projects, and progress. Four roles cooperate during the same exercise. Placement estimates the learner’s level, exercise design chooses one practical task, evaluation interprets the existing verifier’s outcome and offers a progressive hint, and next-step guidance decides whether the learner should practice again or move on.
+
+## Published network
+
+| URL on the site | Purpose |
+| --- | --- |
+| `/agent-manifest.json` | Discovery metadata, the `learnstep` network entry, its front agent, and model and peer policies |
+| `/learnstep.network.json` | Resolved Neuro SAN network in JSON with four agents and callable input schemas |
+| `/links.json` | Versioned map for publisher-owned named links |
+| `/oaw-runtime.js` | Browser module for loading, validating, and executing the network |
+| `/learnstep` | Network reference that another agentic website can resolve through the manifest |
+
+The browser runtime uses the exact network name in the last component of a peer URL. The preceding directory supplies `agent-manifest.json`, and the selected entry supplies the resolved graph URL. The published JSON is public data with credential-free CORS. The front agent is `next_step` and accepts `{"request":"a public learning question"}`.
+
+The profile is based on Open Agentic Web MVP 0.3. [Official specification](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md)
+
+## Test in a browser
+
+1. Open the site, follow **خطوتك التالية** (Your next step), and run the lesson. If the verifier catches an error, follow the generated hint and retry. After success, select the next step. This part uses the existing lesson verifier and works without provider setup.
+2. Open **أدوات التعلّم** (Learning tools), then **النموذج والشبكات المتوافقة** (Model and compatible networks). Enter an OpenAI-compatible HTTPS endpoint, a tool-calling model, and the endpoint’s key. A keyless option is available for compatible endpoints that accept unauthenticated requests. The model setting enables the optional model hint inside the lesson.
+3. From the same tools dialog, expand **استخدام شبكة متوافقة** (Use a compatible network). Enter a different origin’s exact published network URL and a public sample request. Approve each contact to fetch its public artifacts, see its reply, and inspect **سجل التنفيذ** (Execution log). On a second compatible host, use the Learn Step network reference to verify incoming interoperability.
+4. Try the same request again and deny the first contact. The origin receives no request. Enter a network name absent from its manifest to verify that its graph remains unused. Use **مسح الإعدادات** (Clear settings) to remove the active model and cancel its in-flight requests.
+
+The optional model hint sends only the published track and concept. The learn-by-doing flow keeps code, predictions, identity, and progress in the existing browser learning state. The chosen router receives its own key directly. Peer artifacts and MCP requests use credentials-omitted fetches, and peer agents run on the caller’s selected router and execution limits. The peer prompt is the text provided explicitly in the network dialog. The interface asks for the destination and purpose before external contact and shows MCP arguments before dispatch. Redirecting artifact or MCP URLs require their canonical URL.
+
+The runtime supports resolved JSON, streamed OpenAI-compatible output and tool calls, a constrained JSON Schema subset, declarative peer links, registered same-site actions, and MCP Streamable HTTP with the `2025-06-18` protocol. Coded-tool bundles and authenticated MCP are outside this implementation. External network execution and supplemental model hints require a compatible router configuration. This release uses user-configured inference.
+
+## Verification and submission
+
+- Run `npm test` for the existing curriculum and progress fixtures plus the guided-agent and browser-runtime tests. The runtime fixtures use a streamed provider double and an MCP double to verify graph resolution, calls, consent, budgets, and key isolation.
+- Run `npm run build` and `npm run preview`, then use `python tests/browser/agentic_learning.py` with Python Playwright and Chromium. The default URL is `http://localhost:4173`. The browser suite covers the three viewport sizes, restored learner data, the optional model, and consent to use a peer.
+- Check that the public judging deployment serves the JSON routes with an `application/json` content type and `Access-Control-Allow-Origin: *`. Verify the default and selected inference paths live before submission. To demonstrate live inference to judges without requiring them to pay for or obtain a key, provide a compatible judging endpoint.
+- A Devpost entry needs a public site URL, an English project description or translation, one or more screenshots, and a public YouTube demo under two minutes narrated by the entrant. A recording can show the next-step home, one unsuccessful and then successful exercise, and a peer consent and result. The published submission deadline is January 11, 2027 at 18:00 Cairo time. [Devpost overview](https://cognizant-agenticweb.devpost.com/) · [Official rules](https://cognizant-agenticweb.devpost.com/rules)

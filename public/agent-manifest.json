@@ -1,0 +1,33 @@
+{
+  "brand": "Learn Step",
+  "networks": [
+    {
+      "name": "learnstep",
+      "front_man": "next_step",
+      "hocon": "./learnstep.network.json",
+      "description": "Arabic learning guidance built around one concept and one short practice task.",
+      "tags": ["education", "arabic", "coding"]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "model": "openai/gpt-4.1-mini",
+    "publisher_funded": false
+  },
+  "peer_policy": {
+    "mode": "open",
+    "deny_origins": [],
+    "consent": "every-contact"
+  },
+  "linking": {
+    "protocol": "learnstep-link/v1",
+    "exports": [{ "network": "learnstep", "front_man": "next_step", "url": "learnstep" }]
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "runtime": "./oaw-runtime.js",
+    "direct_byok": true
+  }
+}
