@@ -1,0 +1,46 @@
+.learning-agent-slot {
+  margin-block: .75rem;
+  min-inline-size: 0;
+}
+
+.learning-agent-slot > details {
+  font-size: .875rem;
+  color: var(--muted, #465d52);
+}
+
+.learning-agent-slot summary {
+  cursor: pointer;
+  color: var(--ink, #19372e);
+  width: fit-content;
+  padding-block: .35rem;
+}
+
+.learning-agent-slot p {
+  margin-block: .3rem;
+  overflow-wrap: anywhere;
+}
+
+.learning-agent-slot [data-agent-feedback]:not([hidden]) {
+  background: #edf4eb;
+  color: #234b3e;
+  border-inline-start: 3px solid #38735d;
+  padding: .65rem .75rem;
+  border-radius: .4rem;
+  font-size: .9rem;
+}
+
+.learning-agent-slot button {
+  margin-block: .2rem .35rem;
+  padding: .45rem .75rem;
+  min-height: 2.75rem;
+  border: 1px solid #b5cabd;
+  border-radius: .45rem;
+  background: #f7fbf7;
+  color: #234b3e;
+  cursor: pointer;
+}
+
+.learning-agent-slot :is(button, summary):focus-visible {
+  outline: 2px solid #216650;
+  outline-offset: 3px;
+}

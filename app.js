@@ -1352,6 +1352,7 @@
         model = typeof growthLessonModel === "function" ? growthLessonModel() : null,
         activeCourse = model ? model.key : course;
     tinkerMode = true;
+    if (typeof window !== "undefined") window.StepLearnAgents?.hide("web");
     activeTinkerIdeaId = ideaId || null;
     tinkerDraft = typeof customCode === "string" ? customCode : (codeArea && codeArea.value) || (model && model.code) || "";
     if (codeArea) {
@@ -1448,6 +1449,7 @@
       }
       var isMatch = choiceIndex === challenge.correct,
           fb = host.querySelector(".predict-hook-feedback");
+      if (typeof window !== "undefined") window.StepLearnAgents?.predict("web", webAgentContext(model, steps[state.current]), isMatch);
       host.querySelectorAll("[data-predict-choice]").forEach(function(btn, idx) {
         btn.disabled = true;
         btn.classList.toggle("selected", idx === choiceIndex);
@@ -4308,6 +4310,30 @@
     }
   }
 
+  function webAgentContext(model, step) {
+    return {
+      track: model.key,
+      lessonId: model.id,
+      stepId: step.id,
+      concept: step.title,
+      publicConcept: model.topic,
+      task: step.task,
+      activity: step.build ? "build" : step.type,
+      completedLessons: growth.completed.filter(function(id) { return id.startsWith(model.key + ":"); }).length,
+      retry: function() {
+        var firstAnswer = document.querySelector("#guideActions [data-flow-answer]");
+        if (firstAnswer) {
+          firstAnswer.focus();
+          return;
+        }
+        if (typeof setMobileLessonView === "function") setMobileLessonView("editor");
+        var editor = document.getElementById("code");
+        editor.focus();
+        editor.scrollIntoView({ block: "center" });
+      }
+    };
+  }
+
   function renderDynamicGrowthLesson() {
     var model = growthLessonModel(),
         steps = growthLessonSteps(model),
@@ -4384,6 +4410,7 @@
     };
 
     if (completed) {
+      if (typeof window !== "undefined") window.StepLearnAgents?.hide("web");
       title.textContent = "أنهيت خطوات الدرس";
       setLessonCopy(copy, "كل خطوة اتجربت واتحفظت. تقدر تراجع الكود، أو تكسر القواعد في المعمل الحر، أو تستكشف لغز الدرس التالي.");
       visual.innerHTML = '<div class="guide-finish"><b>✓ اكتمل ' + escapeHtml(model.topic) + '</b><span>المثال الكامل ما زال في المحرر.</span></div>';
@@ -4399,6 +4426,7 @@
       return;
     }
 
+    if (typeof window !== "undefined" && (typeof tinkerMode === "undefined" || !tinkerMode)) window.StepLearnAgents?.show("web", webAgentContext(model, step));
     setLessonCopy(title, step.title);
     setLessonCopy(copy, step.type === "repair" && model.bugExplanation ? model.bugExplanation : step.explanation);
     if (step.type === "edit") {
@@ -4429,9 +4457,11 @@
       actions.querySelectorAll("[data-flow-answer]").forEach(function(button) {
         button.onclick = function() {
           if (+button.dataset.flowAnswer !== step.correct) {
-            actions.querySelector(".guide-feedback").textContent = "راجع المثال المعروض في هذه الخطوة، وبعدها جرّب اختيارًا آخر.";
+            var coaching = reportWebAgent(model, step, false, "concept");
+            actions.querySelector(".guide-feedback").textContent = coaching ? "استعن بالتلميح ثم اختر من جديد." : "راجع المثال المعروض في هذه الخطوة، وبعدها جرّب اختيارًا آخر.";
             return;
           }
+          reportWebAgent(model, step, true);
           growth.answers[answerKey] = true;
           if (step.type === "diagnose") {
             growth.stages[model.id] = 5;
@@ -4545,6 +4575,7 @@
       return;
     }
     if (!String(code || "").trim()) {
+      reportWebAgent(model, step, false, "empty");
       hint.textContent = step.build ? "المحرر فاضي. اكتب الجزء الظاهر في بطاقة الخطوة ثم شغّل." : "المحرر فاضي. ابدأ من المثال الظاهر ثم نفّذ خطوة اليوم.";
       return;
     }
@@ -4571,9 +4602,9 @@
           tier: Math.min(4, jsAttempts),
           runtimeError: error
         }) : null;
-        hint.textContent = (jsDiag && jsDiag.detected && jsDiag.message)
-          ? jsDiag.message
-          : "توقف التنفيذ عند خطأ صياغة (" + String(error && error.message || "") + ") — راجع الأقواس وعلامات التنصيص ثم جرّب تاني.";
+        var coaching = reportWebAgent(model, step, false, jsDiag?.kind || "syntax", jsDiag?.lineNumber);
+        hint.textContent = coaching ? "توقف التنفيذ. راجع تلميح الخطوة." :
+          (jsDiag && jsDiag.detected && jsDiag.message) || "توقف التنفيذ عند خطأ صياغة — راجع الأقواس وعلامات التنصيص ثم جرّب تاني.";
       }
     }
     if (!isRunnable) return;
@@ -4585,7 +4616,7 @@
         if (!revVal.valid) {
           clearStepBenefit();
           growthPreview(code, previewCourse);
-          hint.textContent = revVal.message;
+          hint.textContent = reportWebAgent(model, step, false, "output") ? "راجع تلميح الخطوة." : revVal.message;
           document.getElementById("code").focus();
           return;
         }
@@ -4600,7 +4631,15 @@
       if (!validation.valid) {
         clearStepBenefit();
         growthPreview(code, previewCourse);
-        hint.textContent = validation.message;
+        var coach = typeof window !== "undefined" && window.SmartCodeCoach;
+        var diagnostic = coach && coach.evaluate({
+          language: previewCourse, userCode: code, beforeCode: step.before || model.code,
+          targetCode: step.after || step.build?.line || step.to || model.fixedCode,
+          step: step, model: model, tier: 1
+        });
+        var errorType = diagnostic?.detected ? diagnostic.kind : step.build ? "missing" : "output";
+        hint.textContent = reportWebAgent(model, step, false, errorType, diagnostic?.lineNumber)
+          ? "راجع تلميح الخطوة." : validation.message;
         document.getElementById("code").focus();
         return;
       }
@@ -4632,6 +4671,8 @@
         return;
       }
     }
+    var observed = step.id === "idea" || step.type === "observe";
+    if (!observed) reportWebAgent(model, step, true);
     growthPreview(code, previewCourse);
     growth.drafts[model.id] = code;
     s[model.key + "Code"] = code;
@@ -4673,6 +4714,11 @@
     renderGrowthLesson(); render();
     showStepBenefit(step.benefit);
     celebrateGrowth(step.type === "edit" ? "نجحت تجربتك وعملت كما ينبغي." : step.type === "experiment" ? "هذه لمستك الخاصة." : step.type === "repair" ? "أصبح الخطأ تجربة مفيدة." : step.build ? "كتبت هذا الجزء بيدك بنجاح." : "تتبعت المثال خطوة بخطوة.", "#lesson");
+  }
+
+  function reportWebAgent(model, step, passed, errorType, line) {
+    if (typeof window === "undefined") return;
+    return window.StepLearnAgents?.report("web", webAgentContext(model, step), { passed: passed, errorType: errorType, line: line });
   }
 
   function runGrowthLesson() {
@@ -6719,6 +6765,12 @@
   initializeMiniProjects();
   initializeLearnerProfiles();
   render();
+  if (typeof window.addEventListener === "function") window.addEventListener("steplearn:agents-ready", function() {
+    var model = growthLessonModel(), steps = growthLessonSteps(model);
+    var current = growthLessonFlowState(model, steps).current;
+    if (!tinkerMode && !growthLessonDone(model.id)) window.StepLearnAgents.show("web", webAgentContext(model, steps[current]));
+  });
+
   select(course);
   showTime();
   if (clock > 0 && clock < timerDuration) {
