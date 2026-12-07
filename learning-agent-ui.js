@@ -1,7 +1,7 @@
 import { createLearningAgents } from "./learning-agents.js";
 import "./learning-agent-ui.css";
 
-const agents = createLearningAgents({ profileId: window.LearnerProfiles?.active().id });
+const agents = createLearningAgents();
 const sessions = new Map();
 const runtimeUrl = "/oaw-runtime.js";
 let modelRuntime;
@@ -58,7 +58,7 @@ function currentStep(kind, context) {
   return session;
 }
 
-function paint(session, plan) {
+function paint(session, plan, verified = session?.context.verified) {
   if (!session) return;
   const { levelLabel, exercise, evaluation, next } = plan;
   session.level.textContent = levelLabel;
@@ -66,7 +66,7 @@ function paint(session, plan) {
   session.visual.textContent = exercise.visual;
   session.feedback.textContent = evaluation && !evaluation.passed
     ? `${evaluation.category}. ${evaluation.hint}`
-    : evaluation?.passed ? next.label : "";
+    : evaluation?.passed && verified !== false ? next.label : "";
   session.feedback.hidden = !session.feedback.textContent;
   session.followup.hidden = !session.context.retry || !evaluation || evaluation.passed;
   session.followup.textContent = next.label;
@@ -74,20 +74,30 @@ function paint(session, plan) {
 
 window.StepLearnAgents = {
   show(kind, context) {
+    agents.setProfile(window.LearnerProfiles?.active().id);
     paint(currentStep(kind, context), agents.plan(context));
   },
   hide(kind) {
     const session = sessions.get(kind);
     if (session) session.host.hidden = true;
   },
+  invalidateResult(kind) {
+    const session = sessions.get(kind);
+    if (session && session.followup.hidden) {
+      session.feedback.hidden = true;
+      session.feedback.textContent = "";
+    }
+  },
   report(kind, context, result) {
+    agents.setProfile(window.LearnerProfiles?.active().id);
     const plan = agents.assess(context, result);
     if (sessions.get(kind)?.key === JSON.stringify([context.track, context.lessonId, context.stepId])) {
-      paint(currentStep(kind, context), plan);
+      paint(currentStep(kind, context), plan, result.passed);
     }
     return plan.evaluation?.hint;
   },
   predict(kind, context, correct) {
+    agents.setProfile(window.LearnerProfiles?.active().id);
     const plan = agents.answerPrediction(context, correct);
     if (sessions.get(kind)?.key === JSON.stringify([context.track, context.lessonId, context.stepId])) {
       paint(currentStep(kind, context), plan);
