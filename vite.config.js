@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { readFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { transform } from "esbuild";
 
@@ -22,6 +23,34 @@ function addDiscoveryHeaders(server) {
   });
 }
 
+function versionClassicScripts() {
+  const assets = new Map();
+  return {
+    name: "learnstep-versioned-classic-scripts",
+    apply: "build",
+    async buildStart() {
+      assets.clear();
+      await Promise.all(classicScripts.map(async name => {
+        const raw = await readFile(resolve(name), "utf8");
+        const { code } = await transform(raw, { minify: true, charset: "utf8", legalComments: "none" });
+        const hash = createHash("sha256").update(code).digest("hex").slice(0, 16);
+        const fileName = `assets/${name.slice(0, -3)}-${hash}.js`;
+        this.emitFile({ type: "asset", fileName, source: code });
+        assets.set(name, fileName);
+      }));
+    },
+    transformIndexHtml: {
+      order: "pre",
+      handler(html) {
+        for (const [name, asset] of assets) {
+          html = html.replace(`src="${name}"`, `vite-ignore src="/${asset}"`);
+        }
+        return html;
+      }
+    }
+  };
+}
+
 export default defineConfig({
   plugins: [
     {
@@ -29,42 +58,9 @@ export default defineConfig({
       configureServer: addDiscoveryHeaders,
       configurePreviewServer: addDiscoveryHeaders
     },
-    {
-      name: "khotwa-classic-script-assets",
-      apply: "build",
-      async generateBundle() {
-        for (const fileName of classicScripts) {
-          const raw = await readFile(resolve(fileName), "utf8");
-          const minified = await transform(raw, { minify: true, charset: "utf8", legalComments: "none" });
-          this.emitFile({ type: "asset", fileName, source: minified.code });
-        }
-      }
-    },
-    {
-      name: "khotwa-deferred-css-and-preload",
-      apply: "build",
-      transformIndexHtml: {
-        order: "post",
-        handler(html) {
-          let modified = html;
-          if (!modified.includes('rel="preload" href="/app.js"')) {
-            modified = modified.replace(
-              '<link rel="dns-prefetch" href="https://learn-step.dev">',
-              '<link rel="dns-prefetch" href="https://learn-step.dev">\n<link rel="preload" href="/app.js" as="script">'
-            );
-          }
-          // Cleanly remove any pre-existing or empty noscript stylesheet tags from Vite's bundling pass
-          modified = modified.replace(/<noscript>\s*(<link rel="stylesheet"[^>]*?>)?\s*<\/noscript>/gi, "");
-          modified = modified.replace(/<link rel="stylesheet"([^>]*?)href="([^"]+?)"([^>]*?)>/g, (match, before, href, after) => {
-            const cleanBefore = before.replace(/\s*(media="[^"]*"|onload="[^"]*")/g, "");
-            const cleanAfter = after.replace(/\s*(media="[^"]*"|onload="[^"]*")/g, "");
-            return `<link rel="preload" href="${href}" as="style">\n  <link rel="stylesheet"${cleanBefore}href="${href}"${cleanAfter} media="print" onload="this.media='all'">\n  <noscript><link rel="stylesheet"${cleanBefore}href="${href}"${cleanAfter}></noscript>`;
-          });
-          return modified;
-        }
-      }
-    }
+    versionClassicScripts()
   ],
+  worker: { format: "es" },
   build: {
     rollupOptions: {
       output: {

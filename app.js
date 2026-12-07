@@ -1144,7 +1144,7 @@
       question = "ماذا يتغير في النتيجة لو بدّلت «" + shortSnippet(firstStep.from, 34) + "» إلى «" + shortSnippet(firstStep.to, 34) + "»؟";
       sparks.push({
         label: "جرّب تبديل القيمة الأولى",
-        text: "أجرب تبديل «" + shortSnippet(firstStep.from, 28) + "» بـ «" + shortSnippet(firstStep.to, 28) + "» في " + topic,
+        text: "استبدل «" + shortSnippet(firstStep.from, 36) + "» بقيمة جديدة، ثم قارن النتيجة.",
         course: key,
         topicIndex: idx,
         starterCode: firstStep.before || codeSample
@@ -1371,7 +1371,8 @@
     if (predictCard) predictCard.hidden = true;
     if (typeof growthPreview === "function") growthPreview(tinkerDraft, activeCourse);
     var hint = document.getElementById("hint");
-    if (hint) hint.textContent = hintMessage || "🧪 أنت في المعمل الحر: غيّر أي شيء واضغط تشغيل لترى الأثر فورًا.";
+    if (hint && hintMessage && typeof lessonMixedMarkup === "function") hint.innerHTML = lessonMixedMarkup(hintMessage);
+    else if (hint) hint.textContent = hintMessage || "عدّل الكود وشغّله لترى أثر التغيير.";
   }
 
   function exitTinkerMode(skipRender) {
@@ -1541,7 +1542,7 @@
     preserveTinkerOnSelect = false;
     var model = typeof growthLessonModel === "function" ? growthLessonModel() : null,
         codeToLoad = idea.starterCode || (model && model.code) || (data[idea.course] && data[idea.course].code) || "";
-    enterTinkerMode(codeToLoad, "⚡ فكرتك المفتوحة: «" + idea.text + "» — عدّل وشغّل لتشاهد النتيجة!", idea.id);
+    enterTinkerMode(codeToLoad, "فكرتك المحفوظة\n" + idea.text, idea.id);
     var lessonSection = document.getElementById("lesson");
     if (typeof window !== "undefined" && window.navigateLearningView) window.navigateLearningView("lesson");
     else if (lessonSection && typeof lessonSection.scrollIntoView === "function") {
@@ -1592,7 +1593,11 @@
         pillsHost = document.getElementById("heroSparkPills");
 
     if (badge) badge.textContent = activeSpark ? "📌 فكرتك المفتوحة بانتظارك" : "⚡ شرارة فضول الآن";
-    if (textEl) textEl.textContent = activeSpark ? "«" + activeSpark.text + "»" : teaser.question;
+    if (textEl) {
+      var sparkText = activeSpark ? activeSpark.text : teaser.question;
+      if (typeof lessonMixedMarkup === "function") textEl.innerHTML = lessonMixedMarkup(sparkText);
+      else textEl.textContent = sparkText;
+    }
     if (runBtn) {
       runBtn.textContent = activeSpark ? "افتح فكرتك وشوف النتيجة ←" : "جرّب هذا اللغز في المحرر ←";
       runBtn.dataset.sparkMode = activeSpark ? "idea" : "teaser";
@@ -1621,7 +1626,7 @@
       } else {
         ideaList.innerHTML = growth.ideaQueue.slice().reverse().map(function(item) {
           return '<li class="idea-queue-item' + (item.tried ? ' tried' : '') + '">' +
-            '<div class="idea-queue-copy"><b>' + escapeHtml(item.text) + '</b><small>' + escapeHtml(courseLabel(item.course)) + (item.tried ? " · جُرّبت ✓" : " · بانتظار التجربة") + '</small></div>' +
+            '<div class="idea-queue-copy"><b>' + (typeof lessonMixedMarkup === "function" ? lessonMixedMarkup(item.text) : escapeHtml(item.text)) + '</b><small>' + escapeHtml(courseLabel(item.course)) + (item.tried ? " · جُرّبت ✓" : " · بانتظار التجربة") + '</small></div>' +
             '<div class="idea-queue-actions">' +
               '<button type="button" data-open-idea="' + escapeHtml(item.id) + '">' + (item.tried ? "أعد التجربة ←" : "جرّب الآن ←") + '</button>' +
               '<button type="button" class="idea-remove-btn" data-remove-idea="' + escapeHtml(item.id) + '" aria-label="احذف الفكرة">×</button>' +
@@ -4461,7 +4466,7 @@
       actions.querySelectorAll("[data-flow-answer]").forEach(function(button) {
         button.onclick = function() {
           if (+button.dataset.flowAnswer !== step.correct) {
-            var coaching = reportWebAgent(model, step, false, "concept");
+            var coaching = reportWebAgent(model, step, false, "concept", undefined, options[+button.dataset.flowAnswer]);
             actions.querySelector(".guide-feedback").textContent = coaching ? "استعن بالتلميح ثم اختر من جديد." : "راجع المثال المعروض في هذه الخطوة، وبعدها جرّب اختيارًا آخر.";
             return;
           }
@@ -4606,7 +4611,7 @@
           tier: Math.min(4, jsAttempts),
           runtimeError: error
         }) : null;
-        var coaching = reportWebAgent(model, step, false, jsDiag?.kind || "syntax", jsDiag?.lineNumber);
+        var coaching = reportWebAgent(model, step, false, jsDiag?.kind || "syntax", jsDiag?.lineNumber, code);
         hint.textContent = coaching ? "توقف التنفيذ. راجع تلميح الخطوة." :
           (jsDiag && jsDiag.detected && jsDiag.message) || "توقف التنفيذ عند خطأ صياغة — راجع الأقواس وعلامات التنصيص ثم جرّب تاني.";
       }
@@ -4620,7 +4625,7 @@
         if (!revVal.valid) {
           clearStepBenefit();
           growthPreview(code, previewCourse);
-          hint.textContent = reportWebAgent(model, step, false, "output") ? "راجع تلميح الخطوة." : revVal.message;
+          hint.textContent = reportWebAgent(model, step, false, "output", undefined, code) ? "راجع تلميح الخطوة." : revVal.message;
           document.getElementById("code").focus();
           return;
         }
@@ -4642,7 +4647,7 @@
           step: step, model: model, tier: 1
         });
         var errorType = diagnostic?.detected ? diagnostic.kind : step.build ? "missing" : "output";
-        hint.textContent = reportWebAgent(model, step, false, errorType, diagnostic?.lineNumber)
+        hint.textContent = reportWebAgent(model, step, false, errorType, diagnostic?.lineNumber, code)
           ? "راجع تلميح الخطوة." : validation.message;
         document.getElementById("code").focus();
         return;
@@ -4720,9 +4725,9 @@
     celebrateGrowth(step.type === "edit" ? "نجحت تجربتك وعملت كما ينبغي." : step.type === "experiment" ? "هذه لمستك الخاصة." : step.type === "repair" ? "أصبح الخطأ تجربة مفيدة." : step.build ? "كتبت هذا الجزء بيدك بنجاح." : "تتبعت المثال خطوة بخطوة.", "#lesson");
   }
 
-  function reportWebAgent(model, step, passed, errorType, line) {
+  function reportWebAgent(model, step, passed, errorType, line, submission) {
     if (typeof window === "undefined") return;
-    return window.StepLearnAgents?.report("web", webAgentContext(model, step), { passed: passed, errorType: errorType, line: line });
+    return window.StepLearnAgents?.report("web", webAgentContext(model, step), { passed: passed, errorType: errorType, line: line, submission: submission });
   }
 
   function runGrowthLesson() {
@@ -7255,6 +7260,7 @@
   function scheduleLiveCoachHint(code) {
     if (liveCoachTimer) clearTimeout(liveCoachTimer);
     liveCoachTimer = setTimeout(function() {
+      if (window.StepLearnAgents?.localTutorEnabled?.()) return;
       var coach = typeof SmartCodeCoach !== "undefined" ? SmartCodeCoach : (typeof window !== "undefined" ? window.SmartCodeCoach : null);
       if (!coach || typeof growthLessonModel !== "function" || typeof growthLessonSteps !== "function") return;
       var model = growthLessonModel();
@@ -7286,6 +7292,7 @@
       return;
     }
     ran = false;
+    window.StepLearnAgents?.invalidateResult("web");
     if (course === "html") s.htmlCode = this.value;
     else if (course === "css" || course === "js" || course === "database") s[course + "Code"] = this.value;
     growth.drafts[currentGrowthKey()] = this.value;

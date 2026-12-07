@@ -273,6 +273,84 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         expect(progress).to_have_attribute("aria-valuenow", "2")
         expect(feedback).to_have_text(default_feedback)
 
+    def test_local_model_replaces_the_failed_attempt_hint_without_advancing(self):
+        page = self.open_page()
+        worker_requests = []
+        external_requests = []
+        page.on("request", lambda request: external_requests.append(request.url)
+                if not request.url.startswith(BASE_URL) and not request.url.startswith(("data:", "blob:"))
+                else None)
+
+        def serve_worker(route):
+            worker_requests.append(route.request.url)
+            route.fulfill(
+                content_type="text/javascript",
+                headers={"Cross-Origin-Embedder-Policy": "credentialless"},
+                body="""
+                    self.onmessage = ({ data }) => {
+                        const { id, assessment } = data;
+                        if (!assessment) return self.postMessage({ id, choice: null });
+                        const receivedDraft = assessment.excerpt.includes('draft-held-on-device');
+                        self.postMessage(receivedDraft ? { id, choice: 1 } : { id, failed: true });
+                    };
+                """,
+            )
+
+        page.context.route(re.compile(r"/local-tutor-worker(?:-[\w-]+)?\.js(?:\?.*)?$"), serve_worker)
+        page.locator("#continue").click()
+        run = page.locator("#run")
+        code = page.locator("#code")
+        progress = page.locator("#lessonDots")
+        agent = page.locator('[data-learning-agent="web"]')
+        feedback = agent.locator("[data-agent-feedback]")
+
+        run.click()
+        expect(progress).to_have_attribute("aria-valuenow", "2")
+        code.fill("<body>draft-held-on-device</body>")
+        run.click()
+        expect(feedback).to_be_visible()
+        expect(feedback).not_to_contain_text("تلميح النموذج المحلي")
+        self.assertEqual(worker_requests, [])
+
+        utilities = page.locator("#learningUtilities > summary")
+        utilities.click()
+        toggle = page.locator("#localTutorToggle")
+        toggle.click()
+        expect(page.locator("#localTutorStatus")).to_contain_text("جاهز")
+        utilities.click()
+        run.click()
+        expect(feedback).to_contain_text("تلميح النموذج المحلي")
+        expect(progress).to_have_attribute("aria-valuenow", "2")
+        self.assertEqual(len(worker_requests), 1)
+        self.assertEqual(external_requests, [])
+
+        utilities.click()
+        toggle.click()
+        utilities.click()
+        expect(feedback).not_to_contain_text("تلميح النموذج المحلي")
+        code.fill("<!DOCTYPE html>")
+        run.click()
+        expect(progress).to_have_attribute("aria-valuenow", "3")
+
+    def test_arabic_idea_guidance_isolates_latin_and_keeps_code_ltr(self):
+        page = self.open_page(viewport=(390, 844), path="/#lesson")
+        page.locator(".lesson-tools > summary").click()
+        page.locator("#tinkerModeBtn").click()
+        field = page.locator("#tinkerIdeaInput")
+        expect(field).to_have_attribute("dir", "auto")
+        field.fill("جرّب JavaScript ثم شغّل المثال")
+        page.locator("#tinkerIdeaForm button").click()
+        self.nav(page, "project").click()
+        item = page.locator("#projectIdeaList .idea-queue-item").filter(has_text="JavaScript")
+        details = item.locator("xpath=ancestor::details").first
+        if details.count() and not details.evaluate("(node) => node.open"):
+            details.locator("summary").first.click()
+        expect(item.locator('bdi[dir="ltr"]')).to_have_text("JavaScript")
+        item.locator("[data-open-idea]").click()
+        expect(page.locator("#hint bdi[dir=ltr]")).to_have_text("JavaScript")
+        expect(page.locator("#code")).to_have_attribute("dir", "ltr")
+        self.assert_no_page_overflow(page)
+
     def test_csharp_trace_keeps_its_native_completion_gate(self):
         page = self.open_page(path="/#csharp")
         self.assert_view(page, "lesson", "csharp")

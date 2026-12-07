@@ -29,9 +29,9 @@ function csharpAgentContext(lesson, step) {
   };
 }
 
-function reportCsharpAgent(lesson, step, passed, errorType, line) {
+function reportCsharpAgent(lesson, step, passed, errorType, line, submission = code.value) {
   if (csharpTinkerMode) return;
-  return window.StepLearnAgents?.report("csharp", csharpAgentContext(lesson, step), { passed, errorType, line });
+  return window.StepLearnAgents?.report("csharp", csharpAgentContext(lesson, step), { passed, errorType, line, submission: passed ? undefined : submission });
 }
 
 function save() {
@@ -563,7 +563,7 @@ function render() {
       const button = document.createElement("button"); button.type = "button"; button.textContent = option;
       button.addEventListener("click", () => {
         const passed = index === step.correctOptionIndex;
-        const coaching = reportCsharpAgent(lesson, step, passed, "concept");
+        const coaching = reportCsharpAgent(lesson, step, passed, "concept", undefined, option);
         if (!passed) { feedback(coaching ? "راجع تلميح الخطوة." : "قارن السطر بالمطلوب، ثم جرّب إجابة أخرى.", true); return; }
         r.verified[step.id] = true; save(); $("csharpNext").disabled = false; feedback(lesson.bugRepair.explanation);
       });
@@ -741,7 +741,7 @@ code.addEventListener("input", () => {
   $("csharpNext").disabled = true; feedback(""); clearTrace(); save();
   if (csharpLivePredictTimer) clearTimeout(csharpLivePredictTimer);
   csharpLivePredictTimer = setTimeout(() => {
-    if (!practical() || !window.SmartCodeCoach) return;
+    if (!practical() || !window.SmartCodeCoach || window.StepLearnAgents?.localTutorEnabled?.()) return;
     const pred = window.SmartCodeCoach.livePredict({
       language: "csharp",
       userCode: code.value,

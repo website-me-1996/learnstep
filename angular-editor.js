@@ -1693,6 +1693,7 @@ let angularLiveCoachTimer = 0;
 function scheduleAngularLiveCoach() {
   window.clearTimeout(angularLiveCoachTimer);
   angularLiveCoachTimer = window.setTimeout(() => {
+    if (window.StepLearnAgents?.localTutorEnabled?.()) return;
     if (!window.SmartCodeCoach || typeof angularTinkerMode !== "undefined" && angularTinkerMode) return;
     const lesson = activeLesson();
     if (!lesson || completedSet().has(lesson.id)) return;
@@ -2753,7 +2754,7 @@ function renderLesson() {
         btn.addEventListener("click", () => {
           currentQuizSelected = optIdx;
           const isCorrect = optIdx === currentStep.correct;
-          window.StepLearnAgents?.report("angular", angularAgentContext(lesson, currentStep), { passed: isCorrect, errorType: "concept" });
+          window.StepLearnAgents?.report("angular", angularAgentContext(lesson, currentStep), { passed: isCorrect, errorType: "concept", submission: option });
           $("angularLessonFeedback").innerHTML = isCorrect 
             ? "إجابة صحيحة! " + lessonMixedMarkup(currentStep.benefit || "أتقنت الفكرة بنجاح.") 
             : "حاول مرة أخرى! راجع الفكرة الأساسية أو جرب إجابة أخرى.";
@@ -2944,7 +2945,8 @@ async function runLesson() {
   const editVersion = angularEditVersion;
   const report = (passed, errorType, line) => {
     if (currentStepIndex === startedAtStep && angularEditVersion === editVersion) {
-      window.StepLearnAgents?.report("angular", agentContext, { passed, errorType, line });
+      const submission = passed ? undefined : currentFiles[step?.file || lesson.file || activePath];
+      window.StepLearnAgents?.report("angular", agentContext, { passed, errorType, line, submission });
     }
   };
   try {
