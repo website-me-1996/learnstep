@@ -1741,3 +1741,22 @@ article.card.tinker-active .editor{border:1px solid rgba(187,242,104,.45)}
   .project-curiosity-grid{grid-template-columns:1fr}
 }
 
+
+/* Read guidance in Arabic while keeping snippets, filenames and code in their own direction. */
+#hint, .idea-queue-copy, .hero-curiosity-text {
+  direction: rtl;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+#hint bdi[dir="ltr"], .idea-queue-copy bdi[dir="ltr"], .hero-curiosity-text bdi[dir="ltr"] {
+  unicode-bidi: isolate;
+}
+
+.tinker-toolbar input[dir="auto"] {
+  text-align: start;
+}
+
+.tinker-active .editorfoot #hint {
+  flex-basis: 100%;
+}

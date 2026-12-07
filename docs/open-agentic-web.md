@@ -25,7 +25,15 @@ The profile is based on Open Agentic Web MVP 0.3. [Official specification](https
 
 The optional model hint sends only the published track and concept. The learn-by-doing flow keeps code, predictions, identity, and progress in the existing browser learning state. The chosen router receives its own key directly. Peer artifacts and MCP requests use credentials-omitted fetches, and peer agents run on the caller’s selected router and execution limits. The peer prompt is the text provided explicitly in the network dialog. The interface asks for the destination and purpose before external contact and shows MCP arguments before dispatch. Redirecting artifact or MCP URLs require their canonical URL.
 
-The runtime supports resolved JSON, streamed OpenAI-compatible output and tool calls, a constrained JSON Schema subset, declarative peer links, registered same-site actions, and MCP Streamable HTTP with the `2025-06-18` protocol. Coded-tool bundles and authenticated MCP are outside this implementation. External network execution and supplemental model hints require a compatible router configuration. This release uses user-configured inference.
+The runtime supports resolved JSON, streamed OpenAI-compatible output and tool calls, a constrained JSON Schema subset, declarative peer links, registered same-site actions, and MCP Streamable HTTP with the `2025-06-18` protocol. Coded-tool bundles and authenticated MCP are outside this implementation. Peer execution and optional model analogies use a visitor-configured router.
+
+## On-device exercise feedback
+
+In **أدوات التعلّم** (Learning tools), select **فعّل النموذج المحلي** (Enable the local model). The browser downloads about 160 MB on first activation. The model runs in a WebAssembly worker, uses CPU, and requires no API key. Once ready, run an exercise with an incorrect answer to see the local hint.
+
+The model receives the verifier’s error category, public concept, and a short excerpt of the attempt inside the browser. It ranks three approved tutoring actions. The visible Arabic hint comes from the selected action and cannot contain raw model-generated code. The native verifier still determines correctness and progression. Standard hints remain available when the model is disabled or cannot load. Inference and student data stay on the device. The pinned model files are downloaded from Hugging Face and cached by the browser. [Model and license](https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX)
+
+For a clean install on a CPU-only build machine, use `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci` to skip unused native CUDA binaries.
 
 ## Verification and submission
 

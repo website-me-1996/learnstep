@@ -9,6 +9,7 @@
 
 [build.environment]
   NODE_VERSION = "20"
+  ONNXRUNTIME_NODE_INSTALL_CUDA = "skip"
   NPM_FLAGS = "--no-audit --prefer-offline"
 
 # -----------------------------------------------------------------------------
@@ -32,7 +33,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self' 'unsafe-inline' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss: blob: data:; frame-src 'self' blob: data: https://*.webcontainer.io; object-src 'none'; base-uri 'self';"
+    Content-Security-Policy = "default-src 'self' 'unsafe-inline' blob: data:; script-src 'self' 'unsafe-inline' 'unsafe-eval' blob:; script-src-elem 'self' 'unsafe-inline' blob: https://static.cloudflareinsights.com/beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https: wss: blob: data:; frame-src 'self' blob: data: https://*.webcontainer.io; object-src 'none'; base-uri 'self';"
 
 # -----------------------------------------------------------------------------
 # MIME-Type & Cache for robots.txt

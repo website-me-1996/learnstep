@@ -212,6 +212,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <summary>أدوات التعلّم</summary>
         <div class="utility-panel">
           <div class="utility-heading"><span class="date" id="date"></span><button class="quiet" id="tip" type="button">فكرة صغيرة اليوم</button></div>
+          <section class="local-tutor-settings" aria-labelledby="localTutorTitle">
+            <h2 id="localTutorTitle">التقييم بالنموذج المحلي</h2>
+            <p id="localTutorStatus" role="status"></p>
+            <button id="localTutorToggle" class="quiet" type="button" aria-pressed="false">فعّل النموذج المحلي</button>
+          </section>
           <div id="open-agentic-web"></div>
           <div class="utility-cards" id="rightRail">
             <section class="railcard daily">
@@ -464,7 +469,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           <div class="editor">
             <div class="editorhead">
               <span>● ● ●</span>
-                <span id="filename">script.js</span>
+                <bdi dir="ltr" id="filename">script.js</bdi>
             </div>
             <div class="tinker-toolbar" id="tinkerToolbar" hidden>
               <div class="tinker-toolbar-head">
@@ -477,13 +482,13 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
               </div>
               <form class="tinker-idea-inline" id="tinkerIdeaForm">
                 <label class="sr" for="tinkerIdeaInput">فكرة للمرة الجاية</label>
-                <input id="tinkerIdeaInput" type="text" maxlength="160" placeholder="خطرت لك فكرة تعديل جديدة؟ ثبّتها هنا لتفتح عليها المرة الجاية…">
-                <button type="submit">📌 ثبّت للمرة الجاية</button>
+                <input id="tinkerIdeaInput" type="text" maxlength="160" placeholder="اكتب فكرة للتجربة…" dir="auto">
+                <button type="submit">احفظ الفكرة</button>
               </form>
             </div>
             <textarea id="code" dir="ltr" aria-label="محرر الكود" spellcheck="false"></textarea>
             <div class="editorfoot">
-              <span id="hint">عدّل سطرًا واحدًا وشغّله</span>
+              <span id="hint" dir="rtl">عدّل سطرًا واحدًا وشغّله</span>
               <div class="editor-actions">
                 <button class="run" id="run">▶ شغّل الكود</button>
               </div>
@@ -559,8 +564,8 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
               </div>
               <form class="tinker-idea-inline" id="csharpTinkerIdeaForm">
                 <label class="sr" for="csharpTinkerIdeaInput">فكرة C# للمرة الجاية</label>
-                <input id="csharpTinkerIdeaInput" type="text" maxlength="160" placeholder="خطرت لك فكرة تجربة في C#؟ ثبّتها هنا لتفتح عليها المرة الجاية…">
-                <button type="submit">📌 ثبّت للمرة الجاية</button>
+                <input id="csharpTinkerIdeaInput" type="text" maxlength="160" placeholder="اكتب فكرة للتجربة…" dir="auto">
+                <button type="submit">احفظ الفكرة</button>
               </form>
             </div>
             <div class="cs-runtime"><b id="csharpRuntimeLabel"></b><p id="csharpRuntimeNote">التتبّع التعليمي يشرح القيم والحساب والمقارنات والشروط خطوة خطوة.</p>
@@ -708,8 +713,8 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
               </div>
               <form class="tinker-idea-inline" id="angularTinkerIdeaForm">
                 <label class="sr" for="angularTinkerIdeaInput">فكرة Angular للمرة الجاية</label>
-                <input id="angularTinkerIdeaInput" type="text" maxlength="160" placeholder="خطرت لك فكرة في Angular؟ ثبّتها هنا لتفتح عليها المرة الجاية…">
-                <button type="submit">📌 ثبّت للمرة الجاية</button>
+                <input id="angularTinkerIdeaInput" type="text" maxlength="160" placeholder="اكتب فكرة للتجربة…" dir="auto">
+                <button type="submit">احفظ الفكرة</button>
               </form>
             </div>
 
