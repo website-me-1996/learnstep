@@ -2,7 +2,6 @@ let COURSE = null;
 const $ = (id) => document.getElementById(id);
 const panel = $("angularCoursePanel");
 const mainLessonGrid = document.querySelector("#lesson > .grid");
-const courseRoadmap = $("courseRoadmap");
 const DB_NAME = "khotwa-angular-workspaces-v1";
 const DB_STORE = "profiles";
 const FALLBACK_PREFIX = "khotwa-angular-workspace-v1:";
@@ -31,6 +30,7 @@ let serverReadyWaiter = null;
 let saveTimer = 0;
 let isEntering = false;
 let runBusy = false;
+let angularEditVersion = 0;
 let editorModulesPromise = null;
 let WebContainer;
 let basicSetup;
@@ -1645,6 +1645,8 @@ function createEditor(path) {
           EditorView.updateListener.of((update) => {
             if (!update.docChanged) return;
             currentFiles[activePath] = update.state.doc.toString();
+            angularEditVersion++;
+            window.StepLearnAgents?.invalidateResult("angular");
             if (mode === "project") record.workspaces.project = cloneFiles(currentFiles);
             else record.workspaces.playground[activeLesson().id] = cloneFiles(currentFiles);
             scheduleSave();
@@ -1665,6 +1667,8 @@ function createEditor(path) {
     textarea.style.cssText = "width:100%;height:100%;min-height:360px;border:0;background:#14251f;color:#d9eadb;font:14px/1.6 var(--font-mono, 'JetBrains Mono', ui-monospace, SFMono-Regular, 'Cascadia Code', Menlo, Monaco, Consolas, monospace);padding:14px 12px;box-sizing:border-box;resize:none;outline:none;";
     textarea.oninput = () => {
       currentFiles[activePath] = textarea.value;
+      angularEditVersion++;
+      window.StepLearnAgents?.invalidateResult("angular");
       if (mode === "project") record.workspaces.project = cloneFiles(currentFiles);
       else record.workspaces.playground[activeLesson().id] = cloneFiles(currentFiles);
       scheduleSave();
@@ -1676,6 +1680,7 @@ function createEditor(path) {
     mount.appendChild(textarea);
     editorView = {
       destroy: () => {},
+      focus: () => textarea.focus(),
       state: { doc: { toString: () => textarea.value } }
     };
   }
@@ -2477,6 +2482,7 @@ function renderAngularPredictHook(lesson) {
       return;
     }
     const isMatch = choiceIndex === challenge.correct;
+    window.StepLearnAgents?.predict("angular", angularAgentContext(lesson, lesson.steps?.[0]), isMatch);
     const fb = typeof host.querySelector === "function" ? host.querySelector(".predict-hook-feedback") : null;
     if (typeof host.querySelectorAll === "function") {
       host.querySelectorAll("[data-ng-predict-choice]").forEach((btn, idx) => {
@@ -2510,6 +2516,7 @@ function enterAngularTinkerMode(customCode, hintMessage, ideaId) {
     angularGuidedFilesBackup = cloneFiles(currentFiles);
   }
   angularTinkerMode = true;
+  window.StepLearnAgents?.hide("angular");
   angularActiveIdeaId = ideaId || null;
   if (typeof customCode === "string" && customCode.trim()) {
     const targetPath = (lesson && lesson.file && currentFiles[lesson.file] !== undefined) ? lesson.file : activePath;
@@ -2648,6 +2655,22 @@ function renderAngularCompletionSpark(lesson) {
   }
 }
 
+function angularAgentContext(lesson, step) {
+  return {
+    track: "angular", lessonId: lesson.id, stepId: step?.id || "practice",
+    concept: step?.title || lesson.title, publicConcept: lesson.title,
+    task: step?.question || step?.task || lesson.task,
+    activity: step?.type, verified: !!step && isStepCompleted(step, lesson, currentFiles), completedLessons: completedSet().size,
+    retry: () => {
+      if (step?.type === "quiz") $("angularStepActions").querySelector("button")?.focus();
+      else if (editorView) {
+        setMobilePane("code");
+        editorView.focus();
+      } else $("angularRun").focus();
+    }
+  };
+}
+
 function renderLesson() {
   const lesson = activeLesson();
   if (!lesson) return;
@@ -2660,6 +2683,8 @@ function renderLesson() {
   if (currentStepIndex >= steps.length) currentStepIndex = steps.length - 1;
   if (currentStepIndex < 0) currentStepIndex = 0;
   const currentStep = steps[currentStepIndex];
+  if (typeof window !== "undefined") window.updateLearningResume?.("angular", lesson.title, currentStep.title);
+  if (!angularTinkerMode) window.StepLearnAgents?.show("angular", angularAgentContext(lesson, currentStep));
 
   $("angularCourseTitle").textContent = COURSE.title;
   $("angularCourseSubtitle").textContent = COURSE.subtitle;
@@ -2728,6 +2753,7 @@ function renderLesson() {
         btn.addEventListener("click", () => {
           currentQuizSelected = optIdx;
           const isCorrect = optIdx === currentStep.correct;
+          window.StepLearnAgents?.report("angular", angularAgentContext(lesson, currentStep), { passed: isCorrect, errorType: "concept" });
           $("angularLessonFeedback").innerHTML = isCorrect 
             ? "إجابة صحيحة! " + lessonMixedMarkup(currentStep.benefit || "أتقنت الفكرة بنجاح.") 
             : "حاول مرة أخرى! راجع الفكرة الأساسية أو جرب إجابة أخرى.";
@@ -2911,8 +2937,18 @@ async function runLesson() {
   button.disabled = true;
   button.textContent = "جارٍ الفحص…";
   saveCurrentWorkspace();
+  const lesson = activeLesson();
+  const step = lesson?.steps?.[currentStepIndex];
+  const agentContext = lesson && angularAgentContext(lesson, step);
+  const startedAtStep = currentStepIndex;
+  const editVersion = angularEditVersion;
+  const report = (passed, errorType, line) => {
+    if (currentStepIndex === startedAtStep && angularEditVersion === editVersion) {
+      window.StepLearnAgents?.report("angular", agentContext, { passed, errorType, line });
+    }
+  };
   try {
-    const lesson = activeLesson();
+    if (!lesson) return;
     if (angularTinkerMode) {
       updateAngularSimulatedPreview();
       if (angularActiveIdeaId && typeof window !== "undefined" && window.StepLearnCuriosity && typeof window.StepLearnCuriosity.markTried === "function") {
@@ -2937,94 +2973,67 @@ async function runLesson() {
       if (lesson.command) {
         if (lesson.command === "npm start") {
           await startDevServer();
+          if (activeLesson()?.id !== lesson.id) return;
+          report(true);
           await markComplete("بدأ خادم Angular وظهرت معاينته. جرّب تغييرًا صغيرًا قبل الانتقال.");
           return;
         }
         const result = await executeCommand(lesson.command);
+        if (activeLesson()?.id !== lesson.id) return;
         await snapshotRuntime();
         if (result.exitCode !== 0) throw new Error("لم يكتمل الأمر. راجع المخرجات وحاول مرة أخرى.");
         if (lesson.expected && !result.output.includes(lesson.expected)) throw new Error("الأمر لم يعرض النتيجة المتوقعة. تأكد من تثبيت Angular CLI.");
         if (["npm run build", "npm test"].includes(lesson.command)) {
           if (lesson.command === "npm run build") await startDevServer();
         }
+        if (activeLesson()?.id !== lesson.id) return;
+        report(true);
         await markComplete("نجح الأمر داخل الترمينال. يمكنك مراجعة النتيجة ثم الانتقال.");
         return;
       }
-      if (!supportedTask(lesson)) {
-        const files = lesson.edits && lesson.edits.length ? [...new Set(lesson.edits.map((edit) => edit.file))] : [lesson.file];
-        record.progress.stepAttempts = record.progress.stepAttempts || {};
-        const attemptKey = lesson.id;
-        record.progress.stepAttempts[attemptKey] = (record.progress.stepAttempts[attemptKey] || 0) + 1;
-        const attempts = record.progress.stepAttempts[attemptKey];
-        const tier = Math.min(4, attempts);
-        const targetFile = lesson.file || files[0] || activePath;
-        const ngDiag = window.SmartCodeCoach ? window.SmartCodeCoach.evaluate({
-          language: /\.html?$/i.test(targetFile) ? "html" : /\.css$/i.test(targetFile) ? "css" : "angular",
-          userCode: currentFiles[targetFile] || "",
-          beforeCode: (playgroundBaseline && playgroundBaseline[targetFile]) || "",
-          targetCode: lesson.expected || lesson.code || "",
-          tier
-        }) : null;
-        let feedback = "";
-        if (ngDiag && ngDiag.detected && ngDiag.message && tier < 4) {
-          feedback = "[" + targetFile + "] " + ngDiag.message;
-        } else if (tier === 1) {
-          feedback = "في ملف " + files.join("، ") + " لم يكتمل الأثر المطلوب بعد — دقّق في السطر الذي كتبته وشغّل من جديد.";
-        } else if (tier === 2) {
-          feedback = "لماذا لم يطابق الفحص؟ " + (lesson.task || "تأكد من موضع الكود وصياغته في Angular") + " — هل راجعت الأقواس والأنواع؟";
-        } else if (tier === 3) {
-          feedback = "مساعدة محددة لملف " + files.join("، ") + ": تأكد من وجود `" + (lesson.expected || "التعديلات المطلوبة") + "`.";
-        } else {
-          feedback = "كشف الحل في " + targetFile + ":\n" + (lesson.expected || "");
-        }
-        $("angularLessonFeedback").textContent = feedback;
-        await saveRecord();
-        return;
+    }
+    if (activeLesson()?.id !== lesson.id) return;
+    if (!supportedTask(lesson)) {
+      const targetFile = step?.file || lesson.file || activePath;
+      const diagnostic = window.SmartCodeCoach?.evaluate({
+        language: /\.html?$/i.test(targetFile) ? "html" : /\.css$/i.test(targetFile) ? "css" : "angular",
+        userCode: currentFiles[targetFile] || "",
+        beforeCode: playgroundBaseline?.[targetFile] || "",
+        targetCode: step?.expected || step?.code || lesson.expected || lesson.code || "",
+        tier: 1
+      });
+      const stepPassed = step && step.type !== "observe" && step.type !== "quiz" && isStepCompleted(step, lesson, currentFiles);
+      if (stepPassed) report(true);
+      else if (step?.type !== "quiz" && step?.type !== "observe") {
+        report(false, diagnostic?.kind || "incomplete", diagnostic?.lineNumber);
       }
+      $("angularLessonFeedback").textContent = stepPassed
+        ? "تحقق المطلوب في هذه الخطوة. تابع خطوات الدرس لإكمال التطبيق."
+        : step?.type === "quiz" || step?.type === "observe"
+          ? "أكمل خطوات الفكرة قبل فحص التطبيق."
+          : "لم يكتمل التطبيق. راجع تلميح الخطوة قبل المحاولة.";
+      await saveRecord();
+      return;
+    }
+    if (runtimeActive) {
       setRuntimeStatus("Angular يبني المشروع ويتحقق من القوالب…", "working");
       await runBuild();
-      await markComplete("البناء نجح، والجزء المطلوب موجود. أضفت اللبنة إلى مشروع السينما.");
     } else {
-      if (!supportedTask(lesson)) {
-        const files = lesson.edits && lesson.edits.length ? [...new Set(lesson.edits.map((edit) => edit.file))] : [lesson.file];
-        record.progress.stepAttempts = record.progress.stepAttempts || {};
-        const attemptKey = lesson.id;
-        record.progress.stepAttempts[attemptKey] = (record.progress.stepAttempts[attemptKey] || 0) + 1;
-        const attempts = record.progress.stepAttempts[attemptKey];
-        const tier = Math.min(4, attempts);
-        const targetFile = lesson.file || files[0] || activePath;
-        const ngDiag = window.SmartCodeCoach ? window.SmartCodeCoach.evaluate({
-          language: /\.html?$/i.test(targetFile) ? "html" : /\.css$/i.test(targetFile) ? "css" : "angular",
-          userCode: currentFiles[targetFile] || "",
-          beforeCode: (playgroundBaseline && playgroundBaseline[targetFile]) || "",
-          targetCode: lesson.expected || lesson.code || "",
-          tier
-        }) : null;
-        let feedback = "";
-        if (ngDiag && ngDiag.detected && ngDiag.message && tier < 4) {
-          feedback = "[" + targetFile + "] " + ngDiag.message;
-        } else if (tier === 1) {
-          feedback = "في ملف " + files.join("، ") + " لم يكتمل الأثر المطلوب بعد — دقّق في السطر الذي كتبته وشغّل من جديد.";
-        } else if (tier === 2) {
-          feedback = "لماذا لم يطابق الفحص؟ " + (lesson.task || "تأكد من موضع الكود وصياغته في Angular") + " — هل راجعت الأقواس والأنواع؟";
-        } else if (tier === 3) {
-          feedback = "مساعدة محددة لملف " + files.join("، ") + ": تأكد من تضمين `" + (lesson.expected || "التعديل المعروض") + "`.";
-        } else {
-          feedback = "كشف الحل في " + targetFile + ":\n" + (lesson.expected || "");
-        }
-        $("angularLessonFeedback").textContent = feedback;
-        await saveRecord();
-        return;
-      }
       updateAngularSimulatedPreview();
-      await markComplete("أحسنت! فحص الكود نجح وظهر أثره في المعاينة الحية. أضفت اللبنة إلى مشروع السينما.");
     }
+    if (activeLesson()?.id !== lesson.id) return;
+    if (step && step.type !== "observe" && step.type !== "quiz") {
+      report(isStepCompleted(step, lesson, currentFiles), "incomplete");
+    }
+    await markComplete(runtimeActive ? "البناء نجح، والجزء المطلوب موجود. أضفت اللبنة إلى مشروع السينما."
+      : "أحسنت! فحص الكود نجح وظهر أثره في المعاينة الحية. أضفت اللبنة إلى مشروع السينما.");
   } catch (error) {
     const message = error && error.message ? error.message : String(error);
+    if (activeLesson()?.id !== lesson.id) return;
     if (!runtime || !window.crossOriginIsolated || !window.isSecureContext) showFallback(error);
     else {
       setRuntimeStatus("ظهر خطأ أثناء التشغيل.", "error");
-      const lesson = activeLesson();
+      report(false, lesson.command ? "output" : "compile");
       const files = lesson.edits && lesson.edits.length ? [...new Set(lesson.edits.map((edit) => edit.file))] : lesson.file ? [lesson.file] : [];
       const fileHint = files.length ? " الملفات المرتبطة بهذه الخطوة: " + files.join("، ") + "." : "";
       $("angularLessonFeedback").textContent = message + fileHint;
@@ -3186,10 +3195,10 @@ function setMobilePane(name) {
 async function enterCourse() {
   if (isEntering) return;
   isEntering = true;
+  window.navigateLearningView?.("angular", { openCourse: false });
   if (typeof window.dispatchEvent === "function" && typeof CustomEvent === "function") window.dispatchEvent(new CustomEvent("steplearn:coursechange", { detail: { course: "angular" } }));
   panel.hidden = false;
   mainLessonGrid.hidden = true;
-  courseRoadmap.hidden = true;
   document.querySelectorAll("#courses [data-course]").forEach((button) => button.classList.remove("active"));
   $("angularCourseCard").closest("button").classList.add("active");
   document.querySelector("#lesson > .sectionhead h2").textContent = "مسار Angular";
@@ -3205,7 +3214,6 @@ async function enterCourse() {
       await loadCurrentWorkspace();
     }
     setMobilePane("code");
-    document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (error) {
     showFallback(error);
   } finally {
@@ -3220,9 +3228,8 @@ function leaveCourse() {
   void saveRecord();
   panel.hidden = true;
   mainLessonGrid.hidden = false;
-  courseRoadmap.hidden = false;
-  document.querySelector("#lesson > .sectionhead h2").textContent = "جلسة اليوم";
-  document.querySelector("#lesson > .sectionhead p").textContent = "هدف صغير، تجربة سريعة، ونقطة نهاية واضحة.";
+  document.querySelector("#lesson > .sectionhead h2").textContent = "الدروس";
+  document.querySelector("#lesson > .sectionhead p").textContent = "فكرة واحدة وتطبيق في كل خطوة.";
 }
 
 if (typeof window.addEventListener === "function") window.addEventListener("steplearn:coursechange", (event) => {
@@ -3231,7 +3238,6 @@ if (typeof window.addEventListener === "function") window.addEventListener("step
 
 function bindInterface() {
   document.querySelectorAll("[data-angular-mode]").forEach((button) => button.addEventListener("click", () => void switchMode(button.dataset.angularMode)));
-  document.querySelectorAll("#courses [data-course]").forEach((button) => button.addEventListener("click", leaveCourse));
   $("angularLessonSearch").addEventListener("input", renderRoadmap);
   $("angularRun").addEventListener("click", () => void runLesson());
   $("angularReset").addEventListener("click", () => void resetPlayground());

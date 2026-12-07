@@ -368,7 +368,9 @@
     growth.drafts[lessonId(key, index)] = part.code;
     saveGrowth(); save();
     select(key);
-    document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (typeof window !== "undefined" && window.navigateLearningView) window.navigateLearningView("lesson");
+    else document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (typeof setMobileLessonView === "function") setMobileLessonView("editor");
     document.getElementById("code").focus();
     var toast = document.getElementById("toast");
     toast.textContent = "رجعنا للمثال المحفوظ؛ تقدر تشغّله أو تكمل تعديله.";
@@ -1352,6 +1354,7 @@
         model = typeof growthLessonModel === "function" ? growthLessonModel() : null,
         activeCourse = model ? model.key : course;
     tinkerMode = true;
+    if (typeof window !== "undefined") window.StepLearnAgents?.hide("web");
     activeTinkerIdeaId = ideaId || null;
     tinkerDraft = typeof customCode === "string" ? customCode : (codeArea && codeArea.value) || (model && model.code) || "";
     if (codeArea) {
@@ -1448,6 +1451,7 @@
       }
       var isMatch = choiceIndex === challenge.correct,
           fb = host.querySelector(".predict-hook-feedback");
+      if (typeof window !== "undefined") window.StepLearnAgents?.predict("web", webAgentContext(model, steps[state.current]), isMatch);
       host.querySelectorAll("[data-predict-choice]").forEach(function(btn, idx) {
         btn.disabled = true;
         btn.classList.toggle("selected", idx === choiceIndex);
@@ -1539,7 +1543,8 @@
         codeToLoad = idea.starterCode || (model && model.code) || (data[idea.course] && data[idea.course].code) || "";
     enterTinkerMode(codeToLoad, "⚡ فكرتك المفتوحة: «" + idea.text + "» — عدّل وشغّل لتشاهد النتيجة!", idea.id);
     var lessonSection = document.getElementById("lesson");
-    if (lessonSection && typeof lessonSection.scrollIntoView === "function") {
+    if (typeof window !== "undefined" && window.navigateLearningView) window.navigateLearningView("lesson");
+    else if (lessonSection && typeof lessonSection.scrollIntoView === "function") {
       lessonSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
@@ -1561,7 +1566,8 @@
     preserveTinkerOnSelect = false;
     enterTinkerMode(snap.code, "🧪 أعدنا فتح تجربتك «" + snap.title + "» — أكمل التعديل وشغّل!");
     var lessonSection = document.getElementById("lesson");
-    if (lessonSection && typeof lessonSection.scrollIntoView === "function") {
+    if (typeof window !== "undefined" && window.navigateLearningView) window.navigateLearningView("lesson");
+    else if (lessonSection && typeof lessonSection.scrollIntoView === "function") {
       lessonSection.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
@@ -4308,6 +4314,30 @@
     }
   }
 
+  function webAgentContext(model, step) {
+    return {
+      track: model.key,
+      lessonId: model.id,
+      stepId: step.id,
+      concept: step.title,
+      publicConcept: model.topic,
+      task: step.task,
+      activity: step.build ? "build" : step.type,
+      completedLessons: growth.completed.filter(function(id) { return id.startsWith(model.key + ":"); }).length,
+      retry: function() {
+        var firstAnswer = document.querySelector("#guideActions [data-flow-answer]");
+        if (firstAnswer) {
+          firstAnswer.focus();
+          return;
+        }
+        if (typeof setMobileLessonView === "function") setMobileLessonView("editor");
+        var editor = document.getElementById("code");
+        editor.focus();
+        editor.scrollIntoView({ block: "center" });
+      }
+    };
+  }
+
   function renderDynamicGrowthLesson() {
     var model = growthLessonModel(),
         steps = growthLessonSteps(model),
@@ -4384,6 +4414,7 @@
     };
 
     if (completed) {
+      if (typeof window !== "undefined") window.StepLearnAgents?.hide("web");
       title.textContent = "أنهيت خطوات الدرس";
       setLessonCopy(copy, "كل خطوة اتجربت واتحفظت. تقدر تراجع الكود، أو تكسر القواعد في المعمل الحر، أو تستكشف لغز الدرس التالي.");
       visual.innerHTML = '<div class="guide-finish"><b>✓ اكتمل ' + escapeHtml(model.topic) + '</b><span>المثال الكامل ما زال في المحرر.</span></div>';
@@ -4399,6 +4430,7 @@
       return;
     }
 
+    if (typeof window !== "undefined" && (typeof tinkerMode === "undefined" || !tinkerMode)) window.StepLearnAgents?.show("web", webAgentContext(model, step));
     setLessonCopy(title, step.title);
     setLessonCopy(copy, step.type === "repair" && model.bugExplanation ? model.bugExplanation : step.explanation);
     if (step.type === "edit") {
@@ -4429,9 +4461,11 @@
       actions.querySelectorAll("[data-flow-answer]").forEach(function(button) {
         button.onclick = function() {
           if (+button.dataset.flowAnswer !== step.correct) {
-            actions.querySelector(".guide-feedback").textContent = "راجع المثال المعروض في هذه الخطوة، وبعدها جرّب اختيارًا آخر.";
+            var coaching = reportWebAgent(model, step, false, "concept");
+            actions.querySelector(".guide-feedback").textContent = coaching ? "استعن بالتلميح ثم اختر من جديد." : "راجع المثال المعروض في هذه الخطوة، وبعدها جرّب اختيارًا آخر.";
             return;
           }
+          reportWebAgent(model, step, true);
           growth.answers[answerKey] = true;
           if (step.type === "diagnose") {
             growth.stages[model.id] = 5;
@@ -4545,6 +4579,7 @@
       return;
     }
     if (!String(code || "").trim()) {
+      reportWebAgent(model, step, false, "empty");
       hint.textContent = step.build ? "المحرر فاضي. اكتب الجزء الظاهر في بطاقة الخطوة ثم شغّل." : "المحرر فاضي. ابدأ من المثال الظاهر ثم نفّذ خطوة اليوم.";
       return;
     }
@@ -4571,9 +4606,9 @@
           tier: Math.min(4, jsAttempts),
           runtimeError: error
         }) : null;
-        hint.textContent = (jsDiag && jsDiag.detected && jsDiag.message)
-          ? jsDiag.message
-          : "توقف التنفيذ عند خطأ صياغة (" + String(error && error.message || "") + ") — راجع الأقواس وعلامات التنصيص ثم جرّب تاني.";
+        var coaching = reportWebAgent(model, step, false, jsDiag?.kind || "syntax", jsDiag?.lineNumber);
+        hint.textContent = coaching ? "توقف التنفيذ. راجع تلميح الخطوة." :
+          (jsDiag && jsDiag.detected && jsDiag.message) || "توقف التنفيذ عند خطأ صياغة — راجع الأقواس وعلامات التنصيص ثم جرّب تاني.";
       }
     }
     if (!isRunnable) return;
@@ -4585,7 +4620,7 @@
         if (!revVal.valid) {
           clearStepBenefit();
           growthPreview(code, previewCourse);
-          hint.textContent = revVal.message;
+          hint.textContent = reportWebAgent(model, step, false, "output") ? "راجع تلميح الخطوة." : revVal.message;
           document.getElementById("code").focus();
           return;
         }
@@ -4600,7 +4635,15 @@
       if (!validation.valid) {
         clearStepBenefit();
         growthPreview(code, previewCourse);
-        hint.textContent = validation.message;
+        var coach = typeof window !== "undefined" && window.SmartCodeCoach;
+        var diagnostic = coach && coach.evaluate({
+          language: previewCourse, userCode: code, beforeCode: step.before || model.code,
+          targetCode: step.after || step.build?.line || step.to || model.fixedCode,
+          step: step, model: model, tier: 1
+        });
+        var errorType = diagnostic?.detected ? diagnostic.kind : step.build ? "missing" : "output";
+        hint.textContent = reportWebAgent(model, step, false, errorType, diagnostic?.lineNumber)
+          ? "راجع تلميح الخطوة." : validation.message;
         document.getElementById("code").focus();
         return;
       }
@@ -4632,6 +4675,8 @@
         return;
       }
     }
+    var observed = step.id === "idea" || step.type === "observe";
+    if (!observed) reportWebAgent(model, step, true);
     growthPreview(code, previewCourse);
     growth.drafts[model.id] = code;
     s[model.key + "Code"] = code;
@@ -4673,6 +4718,11 @@
     renderGrowthLesson(); render();
     showStepBenefit(step.benefit);
     celebrateGrowth(step.type === "edit" ? "نجحت تجربتك وعملت كما ينبغي." : step.type === "experiment" ? "هذه لمستك الخاصة." : step.type === "repair" ? "أصبح الخطأ تجربة مفيدة." : step.build ? "كتبت هذا الجزء بيدك بنجاح." : "تتبعت المثال خطوة بخطوة.", "#lesson");
+  }
+
+  function reportWebAgent(model, step, passed, errorType, line) {
+    if (typeof window === "undefined") return;
+    return window.StepLearnAgents?.report("web", webAgentContext(model, step), { passed: passed, errorType: errorType, line: line });
   }
 
   function runGrowthLesson() {
@@ -4727,7 +4777,8 @@
         else s[model.key + "Lesson"] = model.index + 1;
         s[model.key + "Code"] = "";
         save(); select(model.key); cheer();
-      } else document.getElementById("courseRoadmap").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (window.navigateLearningView) window.navigateLearningView("courses");
+      else document.getElementById("courseRoadmap").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
     if (state.current < state.unlocked) {
@@ -4964,16 +5015,25 @@
     document.getElementById("skillMilestonesList").innerHTML = skills.length
       ? skills.map(function(skill) { return "<li>✓ " + escapeHtml(skill.title) + " · " + courseLabels[skill.course] + "</li>"; }).join("")
       : "<li>كل مجموعة مكتملة ستظهر هنا.</li>";
-    var teaser = typeof curiosityTeaserForLesson === "function" ? curiosityTeaserForLesson(current) : null,
-        pendingIdeas = Array.isArray(growth.ideaQueue) ? growth.ideaQueue.filter(function(item) { return !item.tried; }) : [],
-        activeIdea = pendingIdeas[pendingIdeas.length - 1] || null;
+    var pendingIdeas = Array.isArray(growth.ideaQueue) ? growth.ideaQueue.filter(function(item) { return !item.tried; }) : [],
+        activeIdea = pendingIdeas[pendingIdeas.length - 1] || null,
+        specialTrack = s.resumeTrack === "angular" ? "Angular" : s.resumeTrack === "csharp" ? "C#" : "",
+        specialLesson = specialTrack && s.resumeSpecial && s.resumeSpecial.track === s.resumeTrack ? s.resumeSpecial : null,
+        finished = growthLessonDone(current.id),
+        upcomingTopic = finished ? courseTopics(current.key)[current.index + 1] : current.topic;
     document.getElementById("heroProjectLabel").textContent = "مشروعك الحالي · " + (profileCard.name.trim() ? "بطاقة " + profileCard.name.trim() : "بطاقة تعرّف بيك");
-    document.getElementById("heroNextTitle").textContent = growthLessonDone(current.id) ? "أُضيفت اللبنة بنجاح. لننتقل إلى الخطوة التالية." : "خطوتك القادمة: " + current.topic;
-    document.getElementById("heroNextCopy").textContent = teaser ? teaser.question : "ماذا يتغير في النتيجة عند تجربة هذه الخطوة؟";
+    document.getElementById("heroNextTitle").textContent = specialTrack ? (specialLesson && specialLesson.title) || "تابع مسار " + specialTrack : upcomingTopic || "اكتمل المسار";
+    var currentStepTitle = document.getElementById("guideTitle").textContent,
+        resumeCopy = specialTrack ? (specialLesson && specialLesson.step) || "ارجع إلى آخر خطوة محفوظة في درسك." : finished
+          ? (upcomingTopic ? "افتح الدرس التالي وجرّب فكرة جديدة." : "استكشف درسًا أو مسارًا آخر.")
+          : currentStepTitle && currentStepTitle !== "الفكرة الأساسية" ? currentStepTitle : "شغّل المثال وشاهد النتيجة في المعاينة.";
+    document.getElementById("heroNextCopy").textContent = resumeCopy;
     document.getElementById("heroProjectMeta").textContent = "لبنات أُضيفت للمشروع · " + ar(growth.projectParts.length);
     document.getElementById("heroUnlockMeta").textContent = "القدرة التالية · " + (next ? next.title : "كل القدرات الحالية اتفتحت");
     document.getElementById("heroAbilityMeta").textContent = "قدرات مكتسبة · " + ar(unlocked.length);
-    document.getElementById("continue").textContent = growthLessonDone(current.id) ? "لننتقل إلى الخطوة التالية ←" : awayDays >= 2 ? "نكمل من آخر خطوة وصلنا إليها ←" : "افتح وشوف النتيجة ←";
+    document.getElementById("continue").textContent = specialTrack || !finished
+      ? (awayDays >= 2 ? "نكمل من آخر خطوة ←" : "افتح الدرس ←")
+      : upcomingTopic ? "ابدأ الدرس التالي ←" : "استكشف المسارات ←";
     document.getElementById("openDailyChallenge").textContent = completedToday ? "تحدي اليوم اكتمل ✓" : "تحدي اليوم · ١–٥ دقائق";
     document.getElementById("openDailyChallengeRail").textContent = completedToday ? "شوف إنجاز اليوم ✓" : "اكتشف الخطوة الصغيرة ←";
     document.getElementById("daily").textContent = completedToday ? "خطوتك اليومية اتحسبت. نكمل من آخر مكانك وقت ما تحب." : "تجربة عملية صغيرة من الدرس الحالي — من دقيقة إلى خمس دقائق.";
@@ -5234,7 +5294,8 @@
     }
     save();
     select(key);
-    document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
+    if (typeof window !== "undefined" && window.navigateLearningView) window.navigateLearningView("lesson");
+    else document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   var phaseCutoffs = null;
@@ -6428,7 +6489,8 @@
       s[course + "QuizCorrect"] = false;
       save(); renderGuide(); cheer();
     } else if (step === doneStep) {
-      document.getElementById("courseRoadmap").scrollIntoView({ behavior: "smooth", block: "center" });
+      if (window.navigateLearningView) window.navigateLearningView("courses");
+      else document.getElementById("courseRoadmap").scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
@@ -6719,7 +6781,31 @@
   initializeMiniProjects();
   initializeLearnerProfiles();
   render();
+  if (typeof window.addEventListener === "function") window.addEventListener("steplearn:agents-ready", function() {
+    var model = growthLessonModel(), steps = growthLessonSteps(model);
+    var current = growthLessonFlowState(model, steps).current;
+    if (!tinkerMode && !growthLessonDone(model.id)) window.StepLearnAgents.show("web", webAgentContext(model, steps[current]));
+  });
+
   select(course);
+  window.getLearningResumeTrack = function() { return s.resumeTrack || course; };
+  window.updateLearningResume = function(track, title, step) {
+    var previous = s.resumeSpecial;
+    if (s.resumeTrack !== track || (previous && previous.track === track && previous.title === title && previous.step === step)) return;
+    s.resumeSpecial = { track: track, title: title, step: step };
+    save();
+  };
+  window.addEventListener("steplearn:coursechange", function(event) {
+    var track = event.detail && event.detail.course;
+    if (track !== "angular" && track !== "csharp" && !data[track]) return;
+    s.resumeTrack = track;
+    save();
+    if (track === "angular" || track === "csharp") renderGrowthDashboard();
+  });
+  window.addEventListener("steplearn:web-lesson-route", function() {
+    var grid = document.querySelector("#lesson > .grid");
+    if (grid && grid.hidden) select(course);
+  });
   showTime();
   if (clock > 0 && clock < timerDuration) {
     document.getElementById("focusBtn").textContent = "كمّل المؤقت";
@@ -6736,8 +6822,18 @@
   document.getElementById("guidePrevious").onclick = reviewPreviousGrowthStep;
   document.getElementById("tip").onclick = function() { greeting(); cheer(); };
   document.getElementById("continue").onclick = function() {
-    select(s.course || "js");
-    document.getElementById("lesson").scrollIntoView({ behavior: "smooth" });
+    var track = s.resumeTrack,
+        current = growthLessonModel();
+    if (window.navigateLearningView && (track === "angular" || track === "csharp")) {
+      window.navigateLearningView(track);
+      return;
+    }
+    if (growthLessonDone(current.id)) {
+      advanceDynamicGrowthLesson();
+      if (current.index + 1 >= courseTopics(current.key).length) return;
+    }
+    if (window.navigateLearningView) window.navigateLearningView("lesson");
+    else document.getElementById("lesson").scrollIntoView({ behavior: "smooth" });
   };
 
   (function wireCuriosityControls() {
@@ -6791,7 +6887,8 @@
         var current = growthLessonModel();
         select(current.key);
         enterTinkerMode(current.code, "⚡ المعمل مفتوح على «" + current.topic + "» — عدّل وشوف النتيجة فورًا!");
-        document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
+        if (window.navigateLearningView) window.navigateLearningView("lesson");
+        else document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
       };
     }
     if (tinkerModeBtn) {
@@ -6873,10 +6970,6 @@
     }
   })();
   document.getElementById("journey").onclick = cheer;
-  document.getElementById("allCourses").onclick = function() {
-    setActiveNav("courses");
-    document.getElementById("courses").scrollIntoView({ behavior: "smooth" });
-  };
   function setMobileLessonView(view) {
     var card = document.querySelector("#lesson article.card");
     if (!card) return;
@@ -7040,6 +7133,7 @@
     button.onclick = function() {
       var target = document.getElementById(button.dataset.mobileJump);
       if (!target) return;
+      setMobileLessonView(button.dataset.mobileJump === "code" ? "editor" : "preview");
       target.scrollIntoView({ behavior: "smooth", block: "center" });
       if (button.dataset.mobileJump === "code") target.focus();
     };
@@ -7047,7 +7141,7 @@
   function updateMobileLessonTools() {
     var lesson = document.getElementById("lesson"),
         bounds = lesson && lesson.getBoundingClientRect(),
-        visible = !!(bounds && bounds.top < window.innerHeight && bounds.bottom > 0);
+        visible = !!(lesson && !lesson.hidden && bounds && bounds.top < window.innerHeight && bounds.bottom > 0);
     document.body.classList.toggle("lesson-workspace-visible", visible);
   }
   window.addEventListener("scroll", updateMobileLessonTools, { passive: true });
@@ -7132,72 +7226,10 @@
     else if (s.volume > 0 && source) document.getElementById("soundStatus").textContent = "الصوت يعمل بهدوء · محفوظ على جهازك";
   };
 
-  function setActiveNav(id) {
-    var target = id === "lesson" || id === "home" ? "#home" : id === "courseRoadmap" ? "#courses" : "#" + id;
-    document.querySelectorAll(".nav a").forEach(function(link) {
-      link.classList.toggle("active", link.getAttribute("href") === target);
-    });
-  }
-  document.querySelectorAll(".nav a").forEach(function(a) {
-    a.onclick = function() { setActiveNav(a.getAttribute("href").slice(1)); };
+  window.addEventListener("steplearn:viewchange", function(event) {
+    updateMobileLessonTools();
+    if (event.detail && event.detail.view === "home") renderGrowthDashboard();
   });
-  var observedSections = ["home", "progress", "lesson", "project", "courses", "courseRoadmap"].map(function(id) {
-    return document.getElementById(id);
-  }).filter(Boolean);
-  function updateActiveSection() {
-    var marker = window.innerHeight * 0.25;
-    var sectionBoxes = observedSections.map(function(section) {
-      return { section: section, box: section.getBoundingClientRect() };
-    });
-    var candidates = sectionBoxes.filter(function(item) {
-      return item.box.top <= marker && item.box.bottom >= marker;
-    });
-    if (candidates.length) {
-      candidates.sort(function(a, b) {
-        return a.box.height - b.box.height;
-      });
-    } else {
-      candidates = sectionBoxes.slice().sort(function(a, b) {
-        var aDistance = Math.max(a.box.top - marker, marker - a.box.bottom, 0),
-            bDistance = Math.max(b.box.top - marker, marker - b.box.bottom, 0);
-        return aDistance - bDistance;
-      });
-    }
-    setActiveNav(candidates.length ? candidates[0].section.id : "home");
-  }
-  if ("IntersectionObserver" in window) {
-    var sectionObserver = new IntersectionObserver(updateActiveSection, {
-      rootMargin: "-20% 0px -70% 0px",
-      threshold: 0
-    });
-    observedSections.forEach(function(section) { sectionObserver.observe(section); });
-  }
-  var scrollThrottled = false;
-  function throttledUpdateActiveSection() {
-    if (!scrollThrottled) {
-      if (typeof window.requestAnimationFrame === "function") {
-        window.requestAnimationFrame(function() {
-          updateActiveSection();
-          scrollThrottled = false;
-        });
-      } else {
-        setTimeout(function() {
-          updateActiveSection();
-          scrollThrottled = false;
-        }, 16);
-      }
-      scrollThrottled = true;
-    }
-  }
-  window.addEventListener("scroll", throttledUpdateActiveSection, { passive: true });
-  window.addEventListener("resize", throttledUpdateActiveSection);
-  if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
-    window.requestAnimationFrame(updateActiveSection);
-  } else if (typeof setTimeout === "function") {
-    setTimeout(updateActiveSection, 0);
-  } else {
-    updateActiveSection();
-  }
 
   var livePreviewTimer = null;
   var saveGrowthTimer = null;

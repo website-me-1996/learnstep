@@ -1,0 +1,395 @@
+"""Run against a running Vite dev or preview server with Python Playwright.
+
+    LEARNSTEP_URL=http://localhost:4173 python tests/browser/agentic_learning.py
+
+Use CHROMIUM_PATH to select a system Chromium and LEARNSTEP_SCREENSHOTS
+to save screenshots of the verified layouts.
+"""
+
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import unittest
+
+from playwright.sync_api import expect, sync_playwright
+
+
+BASE_URL = os.environ.get("LEARNSTEP_URL", "http://localhost:4173").rstrip("/")
+SCREENSHOTS = os.environ.get("LEARNSTEP_SCREENSHOTS")
+TRACKS = {"html": "HTML", "css": "CSS", "js": "JavaScript", "database": "SQL"}
+VIEWS = ("home", "courses", "lesson", "project", "progress")
+
+
+class AgenticLearningBrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.playwright = sync_playwright().start()
+        cls.addClassCleanup(cls.playwright.stop)
+        browser_path = os.environ.get("CHROMIUM_PATH") or shutil.which("chromium")
+        cls.browser = cls.playwright.chromium.launch(executable_path=browser_path)
+        cls.addClassCleanup(cls.browser.close)
+
+    def open_page(self, viewport=(1440, 900), path="/", storage=None):
+        width, height = viewport
+        context = self.browser.new_context(
+            viewport={"width": width, "height": height},
+            is_mobile=width < 600,
+            has_touch=width < 600,
+        )
+        self.addCleanup(context.close)
+        if storage:
+            context.add_init_script(
+                "if (window.top === window && !sessionStorage.getItem('browser-test-seeded')) {"
+                f"for (const [key, value] of Object.entries({json.dumps(storage)})) "
+                "localStorage.setItem(key, JSON.stringify(value));"
+                "sessionStorage.setItem('browser-test-seeded', '1');}"
+            )
+        page = context.new_page()
+        page.set_default_timeout(7000)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(str(error)))
+        self.addCleanup(lambda: self.assertEqual(errors, []))
+        response = page.goto(BASE_URL + path)
+        self.assertEqual(response.status, 200)
+        return page
+
+    def nav(self, page, view):
+        return page.locator(f'nav a[data-nav-view="{view}"]')
+
+    def assert_view(self, page, selected, route=None):
+        if route:
+            expect(page).to_have_url(re.compile(f"#{route}$"))
+        for view in VIEWS:
+            panel = page.locator(f"#{view}[data-learning-view]")
+            if view == selected:
+                expect(panel).to_be_visible()
+            else:
+                expect(panel).to_be_hidden()
+
+    def assert_no_page_overflow(self, page):
+        # Local editor and roadmap controls may scroll within their panels.
+        page.evaluate("document.fonts.ready")
+        viewport, document_width = page.evaluate(
+            "[document.documentElement.clientWidth, document.documentElement.scrollWidth]"
+        )
+        self.assertLessEqual(document_width, viewport + 1)
+
+    def screenshot(self, page, name):
+        if SCREENSHOTS:
+            folder = Path(SCREENSHOTS)
+            folder.mkdir(parents=True, exist_ok=True)
+            page.screenshot(path=folder / f"{name}.png", animations="disabled")
+
+    def test_responsive_views_keyboard_and_history(self):
+        for viewport in [(1440, 900), (390, 844), (320, 700)]:
+            with self.subTest(viewport=viewport):
+                page = self.open_page(viewport)
+                self.assert_view(page, "home")
+                self.assert_no_page_overflow(page)
+                expect(page.locator("html")).to_have_attribute("dir", "rtl")
+                continue_button = page.locator("#continue")
+                expect(continue_button).to_be_in_viewport()
+                self.screenshot(page, f"home-{viewport[0]}")
+
+                utilities = page.locator("#learningUtilities")
+                summary = utilities.locator("summary").first
+                expect(utilities).to_have_js_property("open", False)
+                summary.press("Enter")
+                expect(utilities).to_have_js_property("open", True)
+                expect(page.locator("#focusBtn")).to_be_visible()
+                summary.press("Enter")
+                expect(utilities).to_have_js_property("open", False)
+                expect(page.locator("#focusBtn")).to_be_hidden()
+
+                continue_button.press("Enter")
+                self.assert_view(page, "lesson", "lesson")
+                expect(self.nav(page, "lesson")).to_have_attribute("aria-current", "page")
+                self.assert_no_page_overflow(page)
+                self.screenshot(page, f"lesson-{viewport[0]}")
+
+                self.nav(page, "courses").press("Enter")
+                self.assert_view(page, "courses", "courses")
+                self.assert_no_page_overflow(page)
+                self.nav(page, "project").click()
+                self.assert_view(page, "project", "project")
+                self.assert_no_page_overflow(page)
+                self.nav(page, "progress").click()
+                self.assert_view(page, "progress", "progress")
+                self.assert_no_page_overflow(page)
+
+                page.go_back()
+                self.assert_view(page, "project", "project")
+                page.go_forward()
+                self.assert_view(page, "progress", "progress")
+                page.reload()
+                self.assert_view(page, "progress", "progress")
+
+    def test_all_six_tracks_open_and_specialized_routes_reload(self):
+        page = self.open_page((390, 844), "/#courses")
+
+        search = page.locator("#roadSearch")
+        search.fill("Flexbox")
+        expect(page.locator('#roadList [data-road-course="css"]').first).to_be_visible()
+        page.locator("#clearRoadSearch").click()
+        expect(search).to_have_value("")
+        for track, name in TRACKS.items():
+            page.locator(f'#courses button[data-course="{track}"]').click()
+            page.locator(f'#roadList [data-road-course="{track}"]').first.click()
+            self.assert_view(page, "lesson", "lesson")
+            expect(page.locator("#level")).to_contain_text(name)
+            expect(page.locator("#guideTitle")).not_to_be_empty()
+            self.assert_no_page_overflow(page)
+            self.nav(page, "courses").click()
+
+        for track in ("angular", "csharp"):
+            page.locator(f'#courses button[data-{track}-open]').click()
+            self.assert_view(page, "lesson", track)
+            panel = page.locator(f"#{track}CoursePanel")
+            expect(panel).to_be_visible()
+            expect(page.locator(f"#{track}LessonTitle")).not_to_be_empty()
+            self.assert_no_page_overflow(page)
+            page.go_back(wait_until="commit")
+            self.assert_view(page, "courses", "courses")
+            page.go_forward(wait_until="commit")
+            self.assert_view(page, "lesson", track)
+            page.reload()
+            self.assert_view(page, "lesson", track)
+            expect(panel).to_be_visible()
+            expect(page.locator(f"#{track}LessonTitle")).not_to_be_empty()
+            self.nav(page, "courses").click()
+            self.assert_view(page, "courses", "courses")
+
+    def test_legacy_project_and_lesson_progress_survive_reload(self):
+        current_lesson = "html:1"
+        stored_code = "<!DOCTYPE html>\n<html lang=\"ar\"><body>مسودة قديمة</body></html>"
+        curriculum = json.loads((Path(__file__).resolve().parents[2] / "html-lessons.json").read_text())
+        base_code = curriculum["lessons"][1]["code"]
+        page = self.open_page(
+            storage={
+                "khotwa-v1": {
+                    "course": "html",
+                    "htmlLesson": 1,
+                    "htmlStepVersion": 2,
+                    "lessons": 7,
+                    "examples": 29,
+                    "statsVersion": 2,
+                },
+                "khotwa-growth-v1": {
+                    "completed": ["html-1"],
+                    "baseCodes": {current_lesson: base_code},
+                    "drafts": {current_lesson: stored_code},
+                    "lessonFlow": {current_lesson: {"current": 2, "unlocked": 2}},
+                    "projectParts": [{"id": "legacy-part", "label": "لبنة محفوظة", "course": "html"}],
+                },
+            }
+        )
+        page.locator("#continue").click()
+        expect(page.locator("#lessonDots")).to_have_attribute("aria-valuenow", "3")
+        expect(page.locator("#code")).to_have_value(stored_code)
+        page.reload()
+        self.assert_view(page, "lesson", "lesson")
+        expect(page.locator("#code")).to_have_value(stored_code)
+
+        self.nav(page, "project").click()
+        expect(page.locator("#projectParts")).to_contain_text("لبنة محفوظة")
+        self.nav(page, "progress").click()
+        expect(page.locator("#lessons")).to_have_text("٧")
+        expect(page.locator("#examples")).to_have_text("٢٩")
+        self.nav(page, "courses").click()
+        expect(page.locator('#roadList [data-road-course="html"][data-road-index="0"]')).to_contain_text("مهارة مكتملة")
+
+    def test_editor_layout_control_preserves_choice(self):
+        page = self.open_page(path="/#lesson")
+        tool_menu = page.locator("details").filter(has=page.locator("#layoutToggleBtn"))
+        button = page.locator("#layoutToggleBtn")
+        expect(button).to_be_hidden()
+        tool_menu.locator("summary").click()
+        button.click()
+        expect(page.locator(".editor-preview-split")).to_have_attribute("data-layout-orientation", "stacked")
+        page.reload()
+        self.assert_view(page, "lesson", "lesson")
+        expect(page.locator(".editor-preview-split")).to_have_attribute("data-layout-orientation", "stacked")
+
+    def test_native_answer_check_and_agent_guided_retry(self):
+        page = self.open_page()
+        page.locator("#continue").click()
+        agent = page.locator('[data-learning-agent="web"]')
+        expect(agent.locator("[data-agent-approach]")).not_to_be_empty()
+
+        run = page.locator("#run")
+        code = page.locator("#code")
+        progress = page.locator("#lessonDots")
+        run.click()
+        expect(progress).to_have_attribute("aria-valuenow", "2")
+
+        code.fill("<body>محاولة</body>")
+        run.click()
+        expect(progress).to_have_attribute("aria-valuenow", "2")
+        feedback = agent.locator("[data-agent-feedback]")
+        expect(feedback).to_be_visible()
+        expect(feedback).not_to_be_empty()
+        expect(feedback).not_to_contain_text("<!DOCTYPE html>")
+
+        code.fill("<!DOCTYPE html>")
+        run.click()
+        expect(progress).to_have_attribute("aria-valuenow", "3")
+        page.reload()
+        expect(progress).to_have_attribute("aria-valuenow", "3")
+
+    def test_learner_profiles_keep_coaching_and_progress_separate(self):
+        page = self.open_page(path="/#lesson")
+        progress = page.locator("#lessonDots")
+        profile = page.locator("#learnerProfileButton")
+        agent = page.locator('[data-learning-agent="web"]')
+        feedback = agent.locator("[data-agent-feedback]")
+        run = page.locator("#run")
+        code = page.locator("#code")
+
+        run.click()
+        expect(progress).to_have_attribute("aria-valuenow", "2")
+        code.fill("<body>محاولة المتعلم الأول</body>")
+        run.click()
+        expect(feedback).to_be_visible()
+        default_feedback = feedback.text_content()
+
+        profile.click()
+        page.locator("#learnerNameInput").fill("متعلم إضافي")
+        page.locator('#learnerCreateForm button[type="submit"]').click()
+        expect(profile).to_contain_text("متعلم إضافي")
+        expect(progress).to_have_attribute("aria-valuenow", "1")
+        run.click()
+        expect(progress).to_have_attribute("aria-valuenow", "2")
+        expect(feedback).to_be_hidden()
+        code.fill("")
+        run.click()
+        expect(feedback).to_be_visible()
+        expect(feedback).not_to_have_text(default_feedback)
+
+        profile.click()
+        page.locator(".learner-profile-row").filter(has_text="المتعلم الحالي").locator("button").click()
+        expect(profile).to_contain_text("المتعلم الحالي")
+        expect(progress).to_have_attribute("aria-valuenow", "2")
+        expect(feedback).to_have_text(default_feedback)
+
+    def test_csharp_trace_keeps_its_native_completion_gate(self):
+        page = self.open_page(path="/#csharp")
+        self.assert_view(page, "lesson", "csharp")
+        step_count = page.locator("#csharpStepCount")
+        next_step = page.locator("#csharpNext")
+        expect(next_step).to_be_enabled()
+        next_step.click()
+        expect(next_step).to_be_disabled()
+        page.locator("#csharpStepRun").click()
+        expect(next_step).to_be_enabled()
+        next_step.click()
+        expect(step_count).to_contain_text("خطوة ٣")
+
+        agent = page.locator('[data-learning-agent="csharp"]')
+        expect(agent.locator("[data-agent-approach]")).not_to_be_empty()
+        code = page.locator("#csharpCode")
+        run = page.locator("#csharpRun")
+        code.fill('Console.WriteLine("محاولة");')
+        run.click()
+        expect(agent.locator("[data-agent-feedback]")).to_be_visible()
+        expect(next_step).to_be_disabled()
+        code.fill('Console.WriteLine("بدأت");')
+        run.click()
+        expect(next_step).to_be_enabled()
+        expect(page.locator("#csharpOutput")).to_contain_text("بدأت")
+        next_step.click()
+        expect(step_count).to_contain_text("خطوة ٤")
+        page.reload()
+        expect(step_count).to_contain_text("خطوة ٤")
+
+    def test_model_and_peer_requests_require_explicit_actions(self):
+        page = self.open_page(path="/#lesson")
+        model_calls = []
+        peer_calls = []
+        model_key = "model-test-key"
+        private_draft = "LearnerDraftForThisBrowserOnly"
+        reply = "راقب أثر التعديل الصغير قبل تغيير سطر آخر."
+        headers = {"Access-Control-Allow-Origin": "*"}
+
+        def model_response(route):
+            model_calls.append(route.request)
+            route.fulfill(
+                json={"choices": [{"message": {"content": reply}}]}, headers=headers
+            )
+
+        manifest = {"networks": [{"name": "guide", "front_man": "guide", "hocon": "guide.json"}]}
+        graph = {"tools": [{
+            "name": "guide",
+            "instructions": "Answer in Arabic.",
+            "function": {"description": "Explain one concept."},
+            "tools": [],
+        }]}
+
+        def peer_response(route):
+            peer_calls.append(route.request)
+            result = manifest if route.request.url.endswith("/agent-manifest.json") else graph
+            route.fulfill(json=result, headers=headers)
+
+        page.route("https://provider.example/v1/chat/completions", model_response)
+        page.route("https://peer.example/**", peer_response)
+        agent = page.locator('[data-learning-agent="web"]')
+        page.locator("#code").fill(f"<h1>{private_draft}</h1>")
+        agent.locator("[data-agent-support] > summary").click()
+        action = agent.locator("[data-agent-model]")
+        expect(action).to_be_hidden()
+
+        page.locator("#learningUtilities > summary").click()
+        page.locator("#oaw-open").click()
+        expect(page.locator("#oaw-dialog")).to_be_visible()
+        page.locator("#oaw-model-router").fill("https://provider.example/v1")
+        page.locator("#oaw-model-name").fill("test-model")
+        page.locator("#oaw-model-key").fill(model_key)
+        page.locator("#oaw-model-save").click()
+        expect(page.locator("#oaw-model-status")).to_contain_text("test-model")
+        expect(page.locator("#oaw-model-key")).to_have_value("")
+        self.assertNotIn(model_key, page.evaluate("JSON.stringify(localStorage) + JSON.stringify(sessionStorage)"))
+        self.assertEqual(model_calls, [])
+
+        page.locator("#oaw-peer-settings > summary").click()
+        page.locator("#oaw-peer-url").fill("https://peer.example/guide")
+        page.locator("#oaw-peer-request").fill("اشرح دور عنوان الصفحة")
+        peer_run = page.locator("#oaw-peer-run")
+        peer_run.click()
+        consent = page.locator("#oaw-consent")
+        expect(consent).to_be_visible()
+        expect(page.locator("#oaw-consent-origin")).to_have_text("https://peer.example")
+        self.assertEqual(peer_calls, [])
+        page.locator("#oaw-consent-deny").click()
+        expect(peer_run).to_be_enabled()
+        self.assertEqual(peer_calls, [])
+        self.assertEqual(model_calls, [])
+
+        peer_run.click()
+        expect(page.locator("#oaw-consent-purpose")).to_contain_text("دليل الوكلاء")
+        page.locator("#oaw-consent-allow").click()
+        expect(page.locator("#oaw-consent-purpose")).to_contain_text("تعريف شبكة الوكلاء")
+        self.assertEqual(len(peer_calls), 1)
+        page.locator("#oaw-consent-allow").click()
+        expect(page.locator("#oaw-peer-result")).to_have_text(reply)
+        self.assertEqual(len(peer_calls), 2)
+        for request in peer_calls:
+            self.assertIsNone(request.header_value("authorization"))
+            self.assertIsNone(request.post_data)
+
+        page.locator("#oaw-close").click()
+        expect(action).to_be_visible()
+        action.click()
+        expect(agent.locator("[data-agent-model-output]")).to_have_text(reply)
+        self.assertEqual(len(model_calls), 2)
+        for request in model_calls:
+            self.assertEqual(request.header_value("authorization"), f"Bearer {model_key}")
+            self.assertNotIn(private_draft, request.post_data)
+            self.assertNotIn(model_key, request.post_data)
+
+        page.reload()
+        expect(action).to_be_hidden()
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

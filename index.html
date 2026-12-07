@@ -121,8 +121,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 @media(max-width:899px){.shell{grid-template-columns:76px 1fr!important}.sidebar-toggle-btn{display:none!important}.side{padding:12px 6px;display:flex;flex-direction:column;align-items:center}.side .brand b,.side .brand small,.side .nav-label,.side .side-tip,.side .brand-text{display:none}.side .brand{justify-content:center;padding:6px 0}.side .nav{display:flex;flex-direction:column;gap:8px;width:100%}.side .nav a{padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;gap:4px}.side .nav .nav-svg{width:20px;height:20px}.rail{display:none}main{padding:16px 20px}.welcome-landing .landing-hero{grid-template-columns:minmax(0,1fr);gap:22px}.landing-copy{max-width:720px}.landing-copy h1{max-width:650px}.landing-description{max-width:680px}.landing-demo{max-width:700px;transform:none}.landing-demo-workspace{min-height:210px}}
 @media(max-width:767px){.shell{display:block;padding-bottom:calc(112px + env(safe-area-inset-bottom))}.sidebar-toggle-btn{display:none!important}.side{position:fixed;z-index:5;inset:auto 0 0;height:calc(56px + env(safe-area-inset-bottom));padding:3px 3px env(safe-area-inset-bottom);background:var(--surface)!important;display:block;border:0;border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,0.4)}.brand,.nav-label,.side-tip{display:none}.mobile-brand-tag{display:flex;align-items:center;gap:6px;font-weight:800;color:var(--lime)}.nav{height:100%;display:flex;justify-content:space-around}.nav a{min-width:50px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:700;line-height:1.15;color:var(--muted)}.nav .nav-svg{width:20px;height:20px;display:block;margin-bottom:2px}main{padding:15px 12px 25px}.top{margin-bottom:12px}.top-actions{gap:5px}.learner-switch{max-width:190px;padding:5px 7px;font-size:14px}.welcome-landing{gap:9px;margin:10px 0 22px}.welcome-landing .landing-hero{gap:18px;padding:18px 15px;border-radius:16px}.landing-eyebrow{font-size:11px}.landing-copy h1{margin:12px 0 8px;font-size:31px;letter-spacing:-.35px}.landing-description{font-size:14px;line-height:1.7}.landing-actions{gap:7px;margin-top:15px}.landing-primary,.landing-secondary{min-height:44px;padding:8px 11px;font-size:12px}.landing-track-list{gap:5px;margin-top:13px}.landing-track-list span{padding:4px 7px;font-size:10px}.landing-feature-points{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;color:#b8cabc;font-size:10px}.landing-feature-points span{padding:3px 7px;border:1px solid rgba(184,209,190,.18);border-radius:999px;background:rgba(10,20,15,.2)}.landing-demo{padding:8px;border-radius:12px}.landing-demo-workspace{min-height:185px;gap:6px}.landing-code-pane{padding:8px}.landing-preview-pane{padding:6px}.landing-preview-paper{min-height:145px;padding:12px 9px}.landing-preview-paper h2{margin-top:14px}.landing-preview-button{margin-top:12px}.landing-features{display:none}}
 </style>
-<link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="styles.css"></noscript>
+<link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -190,137 +189,162 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
   </div>
   <div class="side-nav-wrap">
     <p class="nav-label">مساحة التعلّم</p>
-    <nav class="nav">
-      <a class="active" href="#home" title="الرئيسية"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-text">الرئيسية</span></a>
-      <a href="#courses" title="مسارات التعلّم"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0-5H20"/><path d="M6 6h10M6 10h10"/></svg><span class="nav-text">مسارات التعلّم</span></a>
-      <a href="#project" title="مشاريعي"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="nav-text">مشاريعي</span></a>
-      <a href="#progress" title="التقدّم"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg><span class="nav-text">التقدّم</span></a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a class="active" href="#home" data-nav-view="home" aria-current="page" title="الرئيسية"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-text">الرئيسية</span></a>
+      <a href="#courses" data-nav-view="courses" title="مسارات التعلّم"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0-5H20"/><path d="M6 6h10M6 10h10"/></svg><span class="nav-text">المسارات</span></a>
+      <a href="#lesson" data-nav-view="lesson" title="الدروس"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3"/></svg><span class="nav-text">الدروس</span></a>
+      <a href="#project" data-nav-view="project" title="مشاريعي"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="nav-text">مشاريعي</span></a>
+      <a href="#progress" data-nav-view="progress" title="التقدّم"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg><span class="nav-text">التقدّم</span></a>
     </nav>
-  </div>
-  <div class="side-tip">
-    <b> خطوة واحدة كفاية</b>
-    <p>مش لازم الصورة كلها تبقى واضحة قبل أول تجربة.</p>
-    <button id="tip">فكرة صغيرة اليوم ←</button>
   </div>
 </aside>
 
-<main id="home">
+<main id="learningMain">
   <header class="top">
     <div class="mobile-brand-tag" aria-label="steplearn">
       <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="18" height="18" fill="none"><rect x="4" y="18" width="6" height="10" rx="2" fill="currentColor" opacity="0.6"/><rect x="13" y="12" width="6" height="16" rx="2" fill="currentColor" opacity="0.85"/><rect x="22" y="6" width="6" height="22" rx="2" fill="currentColor"/><path d="M19 4L27 10L19 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <b>steplearn</b>
     </div>
-    <span class="crumb">مساحة التعلّم / الرئيسية</span>
+    <span class="crumb" id="viewBreadcrumb">الرئيسية</span>
     <div class="top-actions">
       <button class="learner-switch" id="learnerProfileButton" type="button" aria-haspopup="dialog">ملف التعلّم · المتعلم الحالي</button>
-      <span class="date" id="date"></span>
+      <details class="utility-menu" id="learningUtilities">
+        <summary>أدوات التعلّم</summary>
+        <div class="utility-panel">
+          <div class="utility-heading"><span class="date" id="date"></span><button class="quiet" id="tip" type="button">فكرة صغيرة اليوم</button></div>
+          <div id="open-agentic-web"></div>
+          <div class="utility-cards" id="rightRail">
+            <section class="railcard daily">
+              <div class="sectionhead"><h3>تحدي اليوم</h3><small>١–٥ دقائق</small></div>
+              <p id="daily">تجربة عملية صغيرة من الدرس الحالي — من دقيقة إلى خمس دقائق.</p>
+              <button class="daily-open" id="openDailyChallengeRail" type="button">اكتشف الخطوة الصغيرة ←</button>
+              <div class="meter"><span id="meter"></span></div>
+              <div class="meterlabel"><span>قدرات اكتسبتها</span><b id="progressLabel">٠</b></div>
+            </section>
+
+            <section class="railcard">
+              <div class="soundhead"><h3>أصوات تساعدك تركّز</h3><span>♫</span></div>
+              <p class="soundcopy">اختار خلفية واضبطها زي ما تحب.</p>
+              <div class="sounds">
+                <button class="sound active" data-sound="white" aria-pressed="true">أبيض</button>
+                <button class="sound" data-sound="brown" aria-pressed="false">بني</button>
+                <button class="sound" data-sound="rain" aria-pressed="false">مطر</button>
+                <button class="sound" data-sound="forest" aria-pressed="false">غابة</button>
+                <button class="sound" data-sound="cafe" aria-pressed="false">مقهى</button>
+              </div>
+              <div class="soundbottom">
+                <button class="play" id="play" aria-label="تشغيل الصوت" aria-pressed="false">▶</button>
+                <label class="volume"><span class="sr">مستوى الصوت</span><input id="volume" type="range" min="0" max="100" value="24"></label>
+              </div>
+              <div class="soundstatus" id="soundStatus">الصوت متوقف · اختيارك محفوظ على جهازك</div>
+            </section>
+
+            <section class="railcard focus">
+              <div class="focushead"><h3>مساحة تركيز</h3><small>على مهلك</small></div>
+              <div class="orb" id="orb"><span class="timer" id="timer" role="timer" aria-live="off">٠٥:٠٠</span></div>
+              <div class="focus-durations" id="focusDurations" role="group" aria-label="اختار مدة التركيز">
+                <button type="button" data-focus-duration="300" aria-pressed="true">٥ دقائق</button>
+                <button type="button" data-focus-duration="720" aria-pressed="false">١٢ دقيقة</button>
+              </div>
+              <p id="focusCaption">٥ دقائق تكفي لخطوة واحدة؛ تقدر توقف وتكمل وقت ما تحب.</p>
+              <button id="focusBtn">ابدأ مؤقتًا هادئًا</button>
+            </section>
+          </div>
+        </div>
+      </details>
     </div>
   </header>
-  <section class="welcome-landing" id="landingSection" aria-labelledby="landingTitle">
-    <div class="landing-hero">
-      <div class="landing-copy">
-        <span class="landing-eyebrow">منصة عملية لتعلّم تطوير الويب</span>
-        <h1 id="landingTitle">اكتب الكود، وشاهد فكرتك تتحول إلى صفحة تعمل.</h1>
-        <p class="landing-description">تعلّم HTML وCSS وJavaScript وقواعد البيانات (SQL) وC# وAngular بخطوات قصيرة. عدّل الكود في المحرر، وشاهد أثره مباشرة في المعاينة.</p>
-        <div class="landing-actions">
-          <a class="landing-primary" href="#courses">استكشف مسارات التعلّم <span aria-hidden="true">←</span></a>
-          <a class="landing-secondary" href="#lesson">جرّب درسًا الآن</a>
+  <section id="home" class="learning-home" data-learning-view aria-labelledby="homeViewTitle">
+    <section class="hero next-lesson-hero" aria-labelledby="heroNextTitle">
+      <div class="hero-info">
+        <h1 id="homeViewTitle" tabindex="-1">خطوتك التالية</h1>
+        <h2 id="heroNextTitle">أول صفحة HTML لي</h2>
+        <p id="heroNextCopy">أضف عنوانًا وشاهد ظهوره في المعاينة.</p>
+        <div class="hero-actions"><button class="cta" id="continue" type="button">ابدأ الدرس ←</button></div>
+      </div>
+      <div class="step-diagram" aria-hidden="true">
+        <div class="step-diagram-card"><span></span><span></span><b>&lt;/&gt;</b></div>
+      </div>
+    </section>
+
+    <details class="learning-disclosure home-disclosure">
+      <summary>تحدي اليوم وأفكار للتجربة</summary>
+      <div class="home-discovery">
+        <div class="welcome">
+          <p id="greeting">لنر ما الخطوة التالية اليوم.</p>
+          <button class="quiet" id="newGreeting" type="button">رسالة جديدة ↻</button>
         </div>
-        <div class="landing-track-list" aria-label="المسارات المتاحة">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span class="track-badge" data-course="database">قواعد البيانات (SQL)</span><span>C#</span><span>Angular</span>
+        <button class="hero-challenge" id="openDailyChallenge" type="button">تحدي اليوم · ١–٥ دقائق</button>
+        <div class="hero-curiosity-box" id="heroCuriosityBox">
+          <div class="hero-curiosity-head">
+            <span class="hero-curiosity-badge" id="heroCuriosityBadge">⚡ شرارة فضول مفتوحة</span>
+            <button type="button" class="hero-pin-toggle" id="heroPinToggle" aria-expanded="false">+ سجّل فكرة لتجربتها</button>
+          </div>
+          <p class="hero-curiosity-text" id="heroCuriosityText">ماذا يتغير في الصفحة لو عدّلت سطرًا واحدًا وشاهدت النتيجة فورًا؟</p>
+          <div class="hero-curiosity-actions">
+            <button type="button" class="hero-spark-run" id="heroSparkRun">جرّب الفكرة وشوف النتيجة ←</button>
+            <div class="hero-spark-pills" id="heroSparkPills" aria-label="أفكار سريعة للتجربة"></div>
+          </div>
+          <form class="hero-idea-form" id="heroIdeaForm" hidden>
+            <label class="sr" for="heroIdeaInput">اكتب فكرة تعديل تحب رؤية نتيجتها</label>
+            <input id="heroIdeaInput" type="text" maxlength="160" placeholder="خطرت لك فكرة؟ اكتبها هنا لتستقبلك عند العودة (مثال: أجرّب تغيير لون البطاقة)">
+            <button type="submit">ثبّت الفكرة</button>
+          </form>
         </div>
-        <div class="landing-feature-points" aria-label="مميزات التعلّم">
-          <span>خطوات قصيرة</span><span>معاينة مباشرة</span><span>تقدّم محفوظ</span>
+        <div class="home-project-meta">
+          <small id="heroProjectLabel">مشروعك الحالي · بطاقة تعرّف بيك</small>
+          <div class="meta growth-meta"><span id="heroProjectMeta">لبنات أُضيفت للمشروع · ٠</span><span id="heroUnlockMeta">القدرة التالية · صفحة شخصية</span><span id="heroAbilityMeta">قدراتك · ٠</span></div>
         </div>
       </div>
-      <div class="landing-demo" aria-label="مثال بصري للمحرر والمعاينة المباشرة">
-        <div class="landing-demo-header">
-          <span class="landing-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="landing-demo-title">تجربة داخل المحرر</span>
-          <span class="landing-live-label"><i aria-hidden="true"></i> معاينة مباشرة</span>
-        </div>
-        <div class="landing-demo-workspace">
-          <div class="landing-code-pane">
-            <span class="landing-pane-label">الكود</span>
-            <pre dir="ltr"><code><span class="landing-code-tag">&lt;h1&gt;</span>فكرتك تبدأ هنا<span class="landing-code-tag">&lt;/h1&gt;</span>
+    </details>
+    <details class="learning-disclosure home-disclosure">
+      <summary>عن المنصة</summary>
+      <section class="welcome-landing" id="landingSection" aria-labelledby="landingTitle">
+        <div class="landing-hero">
+          <div class="landing-copy">
+            <h2 id="landingTitle">تعلّم البرمجة بالتجربة</h2>
+            <p class="landing-description">تعلّم HTML وCSS وJavaScript وقواعد البيانات (SQL) وC# وAngular بخطوات قصيرة. عدّل الكود في المحرر، وشاهد أثره مباشرة في المعاينة.</p>
+            <div class="landing-actions">
+              <a class="landing-primary" href="#courses">استكشف مسارات التعلّم <span aria-hidden="true">←</span></a>
+              <a class="landing-secondary" href="#lesson">جرّب درسًا الآن</a>
+            </div>
+            <div class="landing-track-list" aria-label="المسارات المتاحة">
+              <span>HTML</span><span>CSS</span><span>JavaScript</span><span class="track-badge" data-course="database">قواعد البيانات (SQL)</span><span>C#</span><span>Angular</span>
+            </div>
+          </div>
+          <div class="landing-demo" aria-label="مثال بصري للمحرر والمعاينة المباشرة">
+            <div class="landing-demo-header">
+              <span class="landing-window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="landing-demo-title">تجربة داخل المحرر</span>
+              <span class="landing-live-label"><i aria-hidden="true"></i> معاينة مباشرة</span>
+            </div>
+            <div class="landing-demo-workspace">
+              <div class="landing-code-pane">
+                <span class="landing-pane-label">الكود</span>
+                <pre dir="ltr"><code><span class="landing-code-tag">&lt;h1&gt;</span>فكرتك تبدأ هنا<span class="landing-code-tag">&lt;/h1&gt;</span>
 <span class="landing-code-tag">&lt;p&gt;</span>خطوة واحدة في كل مرة<span class="landing-code-tag">&lt;/p&gt;</span></code></pre>
-          </div>
-          <div class="landing-preview-pane">
-            <div class="landing-browser-bar"><span>صفحة تجريبية</span><span class="landing-browser-mark">HTML</span></div>
-            <article class="landing-preview-paper" dir="rtl">
-              <span>النتيجة</span>
-              <h2>فكرتك تبدأ هنا</h2>
-              <p>خطوة واحدة في كل مرة</p>
-              <div class="landing-preview-button">صفحتك الأولى</div>
-            </article>
+              </div>
+              <div class="landing-preview-pane">
+                <div class="landing-browser-bar"><span>صفحة تجريبية</span><span class="landing-browser-mark">HTML</span></div>
+                <article class="landing-preview-paper" dir="rtl">
+                  <span>النتيجة</span>
+                  <h2>فكرتك تبدأ هنا</h2>
+                  <p>خطوة واحدة في كل مرة</p>
+                  <div class="landing-preview-button">صفحتك الأولى</div>
+                </article>
+              </div>
+            </div>
+            <div class="landing-demo-footer"><span>تعديل صغير</span><span aria-hidden="true">←</span><span>نتيجة واضحة</span></div>
           </div>
         </div>
-        <div class="landing-demo-footer"><span>تعديل صغير</span><span aria-hidden="true">←</span><span>نتيجة واضحة</span></div>
-      </div>
-    </div>
-    <div class="landing-features" aria-label="مميزات التعلّم">
-      <article class="landing-feature">
-        <span class="landing-feature-index">01</span>
-        <div><h2>مسارات مرتبة</h2><p>ابدأ من أساسيات الويب، ثم تعمّق في قواعد البيانات، C#، وAngular.</p></div>
-      </article>
-      <article class="landing-feature">
-        <span class="landing-feature-index">02</span>
-        <div><h2>تطبيق داخل الدرس</h2><p>اكتب وعدّل في محرر مدمج مع معاينة حقيقية.</p></div>
-      </article>
-      <article class="landing-feature">
-        <span class="landing-feature-index">03</span>
-        <div><h2>تقدّم خطوة بخطوة</h2><p>أنجز تدريبًا قصيرًا، وتابع ما تعلّمته.</p></div>
-      </article>
-    </div>
-  </section>
-  <section class="welcome">
-    <div>
-      <div class="eyebrow">مساحة هادئة للتجربة والنمو</div>
-      <h1>أهلًا بك </h1>
-      <p id="greeting">لنر ما الخطوة التالية اليوم.</p>
-    </div>
-    <button class="quiet" id="newGreeting">رسالة جديدة ↻</button>
+      </section>
+    </details>
   </section>
 
-  <section class="hero">
-    <div class="hero-info">
-      <small id="heroProjectLabel">مشروعك الحالي · بطاقة تعرّف بيك</small>
-      <h2 id="heroNextTitle">لننتقل إلى الخطوة التالية.</h2>
-      <p id="heroNextCopy">تجربة قصيرة تضيف جزءًا حقيقيًا لمشروعك.</p>
-      <div class="meta growth-meta"><span id="heroProjectMeta">لبنات أُضيفت للمشروع · ٠</span><span id="heroUnlockMeta">القدرة التالية · صفحة شخصية</span><span id="heroAbilityMeta">قدراتك · ٠</span></div>
-      <div class="hero-actions"><button class="cta" id="continue">كمّل من آخر خطوة ←</button><button class="hero-challenge" id="openDailyChallenge">تحدي اليوم · ١–٥ دقائق</button></div>
-      <div class="hero-curiosity-box" id="heroCuriosityBox">
-        <div class="hero-curiosity-head">
-          <span class="hero-curiosity-badge" id="heroCuriosityBadge">⚡ شرارة فضول مفتوحة</span>
-          <button type="button" class="hero-pin-toggle" id="heroPinToggle" aria-expanded="false">+ سجّل فكرة لتجربتها</button>
-        </div>
-        <p class="hero-curiosity-text" id="heroCuriosityText">ماذا يتغير في الصفحة لو عدّلت سطرًا واحدًا وشاهدت النتيجة فورًا؟</p>
-        <div class="hero-curiosity-actions">
-          <button type="button" class="hero-spark-run" id="heroSparkRun">جرّب الفكرة وشوف النتيجة ←</button>
-          <div class="hero-spark-pills" id="heroSparkPills" aria-label="أفكار سريعة للتجربة"></div>
-        </div>
-        <form class="hero-idea-form" id="heroIdeaForm" hidden>
-          <label class="sr" for="heroIdeaInput">اكتب فكرة تعديل تحب رؤية نتيجتها</label>
-          <input id="heroIdeaInput" type="text" maxlength="160" placeholder="خطرت لك فكرة؟ اكتبها هنا لتستقبلك عند العودة (مثال: أجرّب تغيير لون البطاقة)">
-          <button type="submit">ثبّت الفكرة</button>
-        </form>
-      </div>
-    </div>
-    <div class="book" aria-hidden="true">
-      <div class="paper">
-        <div class="line"></div>
-        <div class="line short"></div>
-        <div class="line"></div>
-        <div class="line short"></div>
-        <b>&lt;/&gt;</b>
-      </div>
-    </div>
-  </section>
-
-  <section id="progress">
+  <section id="progress" data-learning-view aria-labelledby="progressViewTitle" hidden>
     <div class="sectionhead">
       <div>
-        <h2>تقدّمك بيتكوّن من خطوات</h2>
+        <h2 id="progressViewTitle" tabindex="-1">تقدّمك</h2>
         <p>كل تجربة محسوبة، حتى لو احتاجت تعديل.</p>
       </div>
       <button class="textlink" id="journey">رحلتك كاملة ←</button>
@@ -361,14 +385,13 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </div>
   </section>
 
-  <section id="lesson">
+  <section id="lesson" data-learning-view aria-labelledby="lessonViewTitle" hidden>
     <div class="sectionhead">
       <div>
-        <h2>جلسة اليوم</h2>
-        <p>هدف صغير، تجربة سريعة، ونقطة نهاية واضحة.</p>
+        <h2 id="lessonViewTitle" tabindex="-1">الدروس</h2>
+        <p>فكرة واحدة وتطبيق في كل خطوة.</p>
       </div>
-        <span class="badge">جلسة مرنة · ٥ دقائق تكفي</span>
-    </div>
+      </div>
     <div class="grid">
       <article class="card" data-mobile-view="editor">
         <div class="cardhead">
@@ -387,36 +410,33 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           <div class="guide-track"><span id="guideMeter"></span></div>
           <h4 id="guideTitle"></h4>
           <p class="guide-copy" id="guideCopy"></p>
-          <a class="lesson-reference" id="lessonReference" target="_blank" rel="noopener noreferrer" hidden>افتح شرح W3Schools الكامل ↗</a>
           <div class="predict-hook-card" id="predictHookCard" hidden></div>
           <div class="guide-visual" id="guideVisual"></div>
           <div class="slot-builder-container" id="slotBuilder" hidden></div>
           <div class="gentle-tree-container" id="gentleTreeGuide" hidden></div>
+          <section class="learning-agent-slot" data-learning-agent="web"></section>
           <div class="guide-actions" id="guideActions"></div>
           <button class="guide-previous" id="guidePrevious" type="button" disabled>← راجع الخطوة السابقة</button>
           <button class="guide-next" id="guideNext" type="button" aria-label="الخطوة التالية داخل الدرس">الخطوة التالية ←</button>
+          <details class="lesson-reference-menu"><summary>مرجع الدرس</summary>
+          <a class="lesson-reference" id="lessonReference" target="_blank" rel="noopener noreferrer" hidden>افتح شرح W3Schools الكامل ↗</a>
+          </details>
         </div>
         <div class="prompt">
           <b>✳ جرّب تجربة بسيطة</b><br>
           <span id="prompt">غيّر الجملة داخل علامات التنصيص، وبعدها شغّل الكود.</span>
         </div>
-        <div class="mobile-editor-tabs" role="tablist" aria-label="التبديل بين الكود والمعاينة">
-          <button type="button" class="mobile-tab-btn active" role="tab" aria-selected="true" data-tab="editor" data-tab-target="editor">الكود ⌨️</button>
-          <button type="button" class="mobile-tab-btn" role="tab" aria-selected="false" data-tab="preview" data-tab-target="preview">المعاينة 👁</button>
-        </div>
-        <div class="editor-preview-split" data-layout-orientation="side">
-          <div class="editor">
-            <div class="editorhead">
-              <span>● ● ●</span>
+        <details class="learning-disclosure lesson-tools">
+          <summary>أدوات المحرر وتبديل المسار</summary>
+          <div class="lesson-tools-content">
               <div class="tabs">
                 <button class="tab active" data-course="html">HTML</button>
                 <button class="tab" data-course="css">CSS</button>
                 <button class="tab" data-course="js">JavaScript</button>
                 <button class="tab" data-course="database">Databases</button>
               </div>
-              <div class="editor-head-meta">
+              <div class="lesson-tool-buttons">
                 <span class="hand-craft-badge" id="handCraftMeter" title="نسبة الكود المكتوب بيدك دون الاعتماد على القوالب الجاهزة">🔨 كتابتك بيدك: ٠٪</span>
-                <span id="filename">script.js</span>
                 <button type="button" class="tinker-mode-btn" id="tinkerModeBtn" aria-pressed="false" title="تبديل بين الخطوة الموجهة والمعمل الحر لتجربة أفكارك بدون قيود">🧪 تجربة حرة</button>
                 <button type="button" class="layout-toggle-btn" id="layoutToggleBtn" aria-label="تبديل مظهر المحرر إلى عرض عمودي" title="تبديل إلى العرض العمودي (أسفل المحرر)" aria-pressed="false" data-layout="side">
                   <svg class="layout-icon layout-icon-side" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style="display:none">
@@ -430,6 +450,21 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
                   <span class="layout-toggle-text">عمودي</span>
                 </button>
               </div>
+            <div class="lesson-tool-buttons">
+                <button class="editor-pin-idea" id="pinIdeaFromLesson" type="button" title="ثبّت فكرة أو تجربة لتعود إليها لاحقًا">📌 ثبّت فكرة</button>
+                <button class="editor-download" id="downloadLessonFile" type="button" title="نزّل كود الدرس الحالي كملف على جهازك">تنزيل الكود ⭳</button>
+            </div>
+          </div>
+        </details>
+        <div class="mobile-editor-tabs" role="tablist" aria-label="التبديل بين الكود والمعاينة">
+          <button type="button" class="mobile-tab-btn active" role="tab" aria-selected="true" data-tab="editor" data-tab-target="editor">الكود ⌨️</button>
+          <button type="button" class="mobile-tab-btn" role="tab" aria-selected="false" data-tab="preview" data-tab-target="preview">المعاينة 👁</button>
+        </div>
+        <div class="editor-preview-split" data-layout-orientation="side">
+          <div class="editor">
+            <div class="editorhead">
+              <span>● ● ●</span>
+                <span id="filename">script.js</span>
             </div>
             <div class="tinker-toolbar" id="tinkerToolbar" hidden>
               <div class="tinker-toolbar-head">
@@ -450,8 +485,6 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
             <div class="editorfoot">
               <span id="hint">عدّل سطرًا واحدًا وشغّله</span>
               <div class="editor-actions">
-                <button class="editor-pin-idea" id="pinIdeaFromLesson" type="button" title="ثبّت فكرة أو تجربة لتعود إليها لاحقًا">📌 ثبّت فكرة</button>
-                <button class="editor-download" id="downloadLessonFile" type="button" title="نزّل كود الدرس الحالي كملف على جهازك">تنزيل الكود ⭳</button>
                 <button class="run" id="run">▶ شغّل الكود</button>
               </div>
             </div>
@@ -485,19 +518,19 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </div>
 
     <section class="cs-course" id="csharpCoursePanel" hidden aria-label="مسار تأسيس C#" dir="rtl">
-      <header class="cs-heading">
-        <div><span class="eyebrow">C# · أساسيات وهياكل بيانات وخوارزميات</span><h2>من الأمر إلى أثره</h2><p>شاهد خطوة واحدة، اكتبها، ثم جرّبها بنفسك.</p></div>
-        <span class="cs-count" id="csharpCourseCount"></span>
-      </header>
       <p id="csharpLoading" role="status">نحمّل دروس مسار C#…</p>
       <div id="csharpLoadError" class="cs-notice" hidden role="alert"><p>تعذّر تحميل الدروس. تقدمك المحفوظ لم يتغير.</p><button id="csharpRetry" type="button">حاول تحميل الدروس مرة أخرى</button></div>
       <div id="csharpCourseContent" class="cs-shell" hidden>
-        <aside class="cs-roadmap card" aria-label="دروس مسار C#">
-          <h3>خريطة المسار</h3>
+        <details class="cs-roadmap card course-disclosure" id="csharpLessonMap">
+          <summary>خريطة دروس C#</summary>
+            <header class="cs-heading">
+              <div><span class="eyebrow">C# · أساسيات وهياكل بيانات وخوارزميات</span><h2>من الأمر إلى أثره</h2><p>شاهد خطوة واحدة، اكتبها، ثم جرّبها بنفسك.</p></div>
+              <span class="cs-count" id="csharpCourseCount"></span>
+            </header>
           <nav id="csharpLessonList" class="cs-lesson-list" aria-label="اختيار درس C#"></nav>
           <p class="cs-road-note">خطوتك وكودك محفوظان لكل درس. تقدر ترجع من المكان الذي وصلت له.</p>
           <details><summary>المشروع الختامي</summary><p>افتح وحدة «اعبر الرسم البياني واختبر الطريق» لتبني دليل المحطات وتختبر المسار عند غياب الطريق أو تغيّر نقطة الوصول.</p></details>
-        </aside>
+        </details>
         <div class="cs-main">
           <article class="card cs-guide">
             <div class="cs-guide-meta"><span id="csharpUnitLabel">فكرة واحدة · تجربة واحدة</span><div class="cs-guide-tools"><button id="csharpTinkerModeBtn" class="tinker-mode-btn" type="button" aria-pressed="false" title="جرّب كود C# بحرية وشاهد التتبّع والمخرجات فورًا">🧪 تجربة حرة</button><button id="csharpPinIdeaBtn" class="editor-pin-idea" type="button" title="ثبّت فكرة أو تجربة لتعود إليها لاحقًا">📌 ثبّت فكرة</button><span id="csharpStepCount"></span></div></div>
@@ -508,6 +541,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
             <details id="csharpDetails" hidden><summary>تفكيك أجزاء المثال عند الحاجة</summary><ul id="csharpBreakdown"></ul></details>
             <div id="csharpExpectedWrap" class="cs-expected" hidden><b>الناتج المطلوب</b><pre id="csharpExpected" dir="auto"></pre></div>
             <div id="csharpQuiz" class="cs-quiz" hidden></div>
+            <section class="learning-agent-slot" data-learning-agent="csharp"></section>
             <p id="csharpFeedback" class="cs-feedback" role="status" aria-live="polite"></p>
             <div id="csharpNextSparkBox" class="next-spark-box" hidden></div>
             <a id="csharpReference" class="cs-reference" href="https://learn.microsoft.com/en-us/training/modules/csharp-write-first/" target="_blank" rel="noopener noreferrer">مرجع الفكرة من Microsoft Learn ↗</a>
@@ -576,25 +610,26 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </section>
 
     <section class="angular-course-panel" id="angularCoursePanel" hidden aria-label="مسار Angular">
-      <header class="angular-course-heading">
-        <div>
-          <span class="eyebrow">Angular 22 · تطبيق عملي داخل steplearn</span>
-          <h2 id="angularCourseTitle">ابدأ رحلتك مع Angular</h2>
-          <p id="angularCourseSubtitle">فكرة واحدة، تعديل صغير، ونتيجة تعمل أمامك.</p>
-        </div>
-        <div class="angular-course-count" id="angularCourseCount">٠ من ٤٦ درسًا</div>
-      </header>
 
       <div class="angular-course-layout">
-        <aside class="angular-roadmap card" aria-label="خريطة دروس Angular">
+        <details class="angular-roadmap card course-disclosure" id="angularLessonMap">
+          <summary>خريطة دروس Angular</summary>
+            <header class="angular-course-heading">
+              <div>
+                <span class="eyebrow">Angular 22 · تطبيق عملي داخل steplearn</span>
+                <h2 id="angularCourseTitle">ابدأ رحلتك مع Angular</h2>
+                <p id="angularCourseSubtitle">فكرة واحدة، تعديل صغير، ونتيجة تعمل أمامك.</p>
+              </div>
+              <div class="angular-course-count" id="angularCourseCount">٠ من ٤٦ درسًا</div>
+            </header>
           <div class="angular-roadmap-head">
-            <b>خريطة الرحلة</b>
+            <b>التقدّم في المسار</b>
             <span id="angularRoadProgress">٠٪</span>
           </div>
           <label class="sr" for="angularLessonSearch">ابحث في دروس Angular</label>
           <input id="angularLessonSearch" class="angular-lesson-search" type="search" placeholder="ابحث عن Signals أو النماذج">
           <div id="angularLessonList" class="angular-lesson-list"></div>
-        </aside>
+        </details>
 
         <div class="angular-course-main">
           <article class="angular-lesson-card card" id="angularLessonCard">
@@ -617,6 +652,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
             <div id="angularLessonTask" class="angular-lesson-task"></div>
             <div class="slot-builder-container" id="angularSlotBuilder" hidden></div>
             <div class="gentle-tree-container" id="angularGentleTreeGuide" hidden></div>
+            <section class="learning-agent-slot" data-learning-agent="angular"></section>
             <div id="angularStepActions" class="guide-actions"></div>
             <div id="angularNextSparkBox" class="next-spark-box" hidden></div>
 
@@ -647,13 +683,18 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
               </div>
               <div class="angular-workbench-actions">
                 <button id="angularRun" class="run" type="button">▶ شغّل وافحص</button>
-                <button id="angularTinkerModeBtn" class="tinker-mode-btn" type="button" aria-pressed="false" title="جرّب تعديل ملفات Angular بحرية وشاهد المعاينة بدون قيود الخطوة">🧪 تجربة حرة</button>
-                <button id="angularPinIdeaBtn" class="editor-pin-idea" type="button" title="ثبّت فكرة أو تجربة لتعود إليها لاحقًا">📌 ثبّت فكرة</button>
-                <button id="angularNewFile" class="angular-tool-button" type="button">＋ ملف</button>
-                <button id="angularReset" class="angular-tool-button" type="button">إعادة تجربة الدرس</button>
-                <button id="angularExport" class="angular-tool-button" type="button">نزّل ZIP</button>
-                <label class="angular-tool-button angular-import-label" for="angularImport">استورد ZIP</label>
-                <input id="angularImport" type="file" accept=".zip,application/zip" hidden>
+                <details class="course-disclosure angular-tool-disclosure">
+                  <summary>أدوات المحرر</summary>
+                  <div class="lesson-tools-content">
+                    <button id="angularTinkerModeBtn" class="tinker-mode-btn" type="button" aria-pressed="false" title="جرّب تعديل ملفات Angular بحرية وشاهد المعاينة بدون قيود الخطوة">🧪 تجربة حرة</button>
+                    <button id="angularPinIdeaBtn" class="editor-pin-idea" type="button" title="ثبّت فكرة أو تجربة لتعود إليها لاحقًا">📌 ثبّت فكرة</button>
+                    <button id="angularNewFile" class="angular-tool-button" type="button">＋ ملف</button>
+                    <button id="angularReset" class="angular-tool-button" type="button">إعادة تجربة الدرس</button>
+                    <button id="angularExport" class="angular-tool-button" type="button">نزّل ZIP</button>
+                    <label class="angular-tool-button angular-import-label" for="angularImport">استورد ZIP</label>
+                    <input id="angularImport" type="file" accept=".zip,application/zip" hidden>
+                  </div>
+                </details>
               </div>
             </div>
             <div id="angularTinkerToolbar" class="tinker-toolbar" hidden>
@@ -719,11 +760,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </section>
   </section>
 
-  <section class="project-workspace card" id="project">
+  <section class="project-workspace card" id="project" data-learning-view aria-labelledby="projectViewTitle" hidden>
     <header class="project-heading">
       <div>
         <span class="eyebrow">مشروعك الصغير · تطبيق عملي</span>
-        <h2>ابنِ بطاقة تعرّف بيك</h2>
+        <h2 id="projectViewTitle" tabindex="-1">ابنِ بطاقة تعرّف بيك</h2>
         <p>املأ خانة واحدة كل مرة، وشاهد البطاقة تتغير مباشرة.</p>
       </div>
       <div class="project-completion">
@@ -872,13 +913,13 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </section>
   </section>
 
-  <section id="courses">
+  <section id="courses" data-learning-view aria-labelledby="coursesViewTitle" hidden>
     <div class="sectionhead">
       <div>
-        <h2>مساراتك</h2>
+        <h2 id="coursesViewTitle" tabindex="-1">مسارات التعلّم</h2>
         <p>اختار اللي حابب تستكشفه دلوقتي.</p>
       </div>
-      <button class="textlink" id="allCourses">كل المسارات ←</button>
+
     </div>
     <div class="courses">
       <button class="course active" data-course="html"><i></i><span id="htmlCourseCount">HTML</span></button>
@@ -888,78 +929,37 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       <button class="course angular-course-button" data-angular-open type="button"><i></i><span id="angularCourseCard">Angular · من الصفر</span></button>
       <button class="course" data-csharp-open type="button"><i></i><span id="csharpCourseCard">C# · الأساسيات</span></button>
     </div>
+
+    <div class="roadmap" id="courseRoadmap">
+      <div class="roadhead">
+        <div><b id="roadTitle">خريطة HTML</b><small id="roadSubtitle">ترتيب الدروس حسب W3Schools</small></div>
+        <div class="road-head-actions"><span id="roadProgress"></span><a class="textlink" href="#lesson">افتح الدرس الحالي ←</a></div>
+      </div>
+      <div class="road-search">
+        <label class="sr" for="roadSearch">ابحث في موضوعات المسار</label>
+        <input id="roadSearch" type="search" placeholder="ابحث عن Flexbox أو Forms أو Async أو النماذج" autocomplete="off" aria-describedby="roadSearchStatus">
+        <button id="clearRoadSearch" type="button" aria-label="مسح البحث" hidden>×</button>
+        <label class="sr" for="roadCourseFilter">فلترة نتائج البحث حسب المسار</label>
+        <select id="roadCourseFilter" class="road-search-filter" hidden>
+          <option value="all">كل المسارات</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="js">JavaScript</option>
+          <option value="database">قواعد البيانات (SQL)</option>
+        </select>
+      </div>
+      <p class="road-search-status" id="roadSearchStatus" role="status" aria-live="polite"></p>
+      <div class="roadlist" id="roadList"></div>
+      <details id="roadmap">
+        <summary id="roadMoreTitle">عرض بقية ترتيب المسار</summary>
+        <div class="roadlist" id="roadMore"></div>
+      </details>
+    </div>
+
   </section>
-
-  <div class="roadmap" id="courseRoadmap">
-    <div class="roadhead">
-      <div><b id="roadTitle">خريطة HTML</b><small id="roadSubtitle">ترتيب الدروس حسب W3Schools</small></div>
-      <span id="roadProgress"></span>
-    </div>
-    <div class="road-search">
-      <label class="sr" for="roadSearch">ابحث في موضوعات المسار</label>
-      <input id="roadSearch" type="search" placeholder="ابحث عن Flexbox أو Forms أو Async أو النماذج" autocomplete="off" aria-describedby="roadSearchStatus">
-      <button id="clearRoadSearch" type="button" aria-label="مسح البحث" hidden>×</button>
-      <label class="sr" for="roadCourseFilter">فلترة نتائج البحث حسب المسار</label>
-      <select id="roadCourseFilter" class="road-search-filter" hidden>
-        <option value="all">كل المسارات</option>
-        <option value="html">HTML</option>
-        <option value="css">CSS</option>
-        <option value="js">JavaScript</option>
-        <option value="database">قواعد البيانات (SQL)</option>
-      </select>
-    </div>
-    <p class="road-search-status" id="roadSearchStatus" role="status" aria-live="polite"></p>
-    <div class="roadlist" id="roadList"></div>
-    <details id="roadmap">
-      <summary id="roadMoreTitle">عرض بقية ترتيب المسار</summary>
-      <div class="roadlist" id="roadMore"></div>
-    </details>
-  </div>
-
-  <div class="note"><b>💡 فضولك هو الخطة.</b> اختار سؤالًا صغيرًا وسيب باقي الصورة تتضح بالتجربة.</div>
 </main>
 
-<aside class="rail" id="rightRail" hidden style="display:none!important">
-  <section class="railcard daily">
-    <div class="sectionhead" style="margin:0"><h3>تحدي اليوم</h3><small>١–٥ دقائق</small></div>
-    <p id="daily">تجربة عملية صغيرة من الدرس الحالي — من دقيقة إلى خمس دقائق.</p>
-    <button class="daily-open" id="openDailyChallengeRail" type="button">اكتشف الخطوة الصغيرة ←</button>
-    <div class="meter"><span id="meter"></span></div>
-    <div class="meterlabel"><span>قدرات اكتسبتها</span><b id="progressLabel">٠</b></div>
-  </section>
 
-  <section class="railcard">
-    <div class="soundhead"><h3>أصوات تساعدك تركّز</h3><span>♫</span></div>
-    <p class="soundcopy">اختار خلفية واضبطها زي ما تحب.</p>
-    <div class="sounds">
-      <button class="sound active" data-sound="white" aria-pressed="true">أبيض</button>
-      <button class="sound" data-sound="brown" aria-pressed="false">بني</button>
-      <button class="sound" data-sound="rain" aria-pressed="false">مطر</button>
-      <button class="sound" data-sound="forest" aria-pressed="false">غابة</button>
-      <button class="sound" data-sound="cafe" aria-pressed="false">مقهى</button>
-    </div>
-    <div class="soundbottom">
-      <button class="play" id="play" aria-label="تشغيل الصوت" aria-pressed="false">▶</button>
-      <label class="volume"><span class="sr">مستوى الصوت</span><input id="volume" type="range" min="0" max="100" value="24"></label>
-    </div>
-    <div class="soundstatus" id="soundStatus">الصوت متوقف · اختيارك محفوظ على جهازك</div>
-  </section>
-
-  <section class="railcard focus">
-    <div class="focushead"><h3>مساحة تركيز</h3><small>على مهلك</small></div>
-    <div class="orb" id="orb"><span class="timer" id="timer" role="timer" aria-live="off">٠٥:٠٠</span></div>
-    <div class="focus-durations" id="focusDurations" role="group" aria-label="اختار مدة التركيز">
-      <button type="button" data-focus-duration="300" aria-pressed="true">٥ دقائق</button>
-      <button type="button" data-focus-duration="720" aria-pressed="false">١٢ دقيقة</button>
-    </div>
-    <p id="focusCaption">٥ دقائق تكفي لخطوة واحدة؛ تقدر توقف وتكمل وقت ما تحب.</p>
-    <button id="focusBtn">ابدأ مؤقتًا هادئًا</button>
-  </section>
-
-  <section class="railcard tip">
-    <b>🪴 معلومة سريعة</b><br>HTML يبني هيكل الصفحة، وCSS يهتم بشكلها. كل واحد له وظيفة.
-  </section>
-</aside>
 </div>
 
 <div class="mobile-tools" role="group" aria-label="تنقل سريع بين المحرر والمعاينة">
@@ -1004,39 +1004,8 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <script src="smart-code-coach.js" defer></script>
 <script src="app.js" defer></script>
 <script type="module" src="/angular-editor.js"></script>
-<script type="module">
-  let csharpPromise = null;
-  function loadCsharp() {
-    if (!csharpPromise) {
-      csharpPromise = import("/csharp-course.js");
-    }
-    return csharpPromise;
-  }
-  if (location.hash === "#csharp") {
-    loadCsharp();
-  }
-  window.addEventListener("hashchange", () => {
-    if (location.hash === "#csharp") {
-      loadCsharp().then(() => {
-        const btn = document.querySelector("[data-csharp-open]");
-        if (btn) btn.click();
-      });
-    }
-  });
-  window.addEventListener("steplearn:open-csharp-curiosity", (event) => {
-    loadCsharp().then(() => {
-      if (window.CsharpCourse && typeof window.CsharpCourse.openCuriosityTarget === "function") {
-        window.CsharpCourse.openCuriosityTarget(event.detail || {});
-      }
-    });
-  });
-  document.querySelectorAll("[data-csharp-open]").forEach(btn => {
-    btn.addEventListener("click", () => {
-      loadCsharp().then(() => {
-        btn.click();
-      });
-    }, { once: true });
-  });
-</script>
+<script type="module" src="/learning-shell.js"></script>
+<script type="module" src="/learning-agent-ui.js"></script>
+<script type="module" src="/oaw-ui.js"></script>
 </body>
 </html>
