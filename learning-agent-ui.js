@@ -3,7 +3,6 @@ import "./learning-agent-ui.css";
 
 const agents = createLearningAgents();
 const sessions = new Map();
-const runtimeUrl = "/oaw-runtime.js";
 let modelRuntime;
 
 function make(tag, attribute, value) {
@@ -105,8 +104,8 @@ window.StepLearnAgents = {
   }
 };
 
-window.addEventListener("learnstep:model-change", async () => {
-  modelRuntime ||= await import(/* @vite-ignore */ runtimeUrl);
+window.addEventListener("learnstep:model-change", (event) => {
+  modelRuntime = event.detail;
   for (const { extra, context } of sessions.values()) {
     extra.hidden = !context.publicConcept || !modelRuntime.modelConfigured();
   }
