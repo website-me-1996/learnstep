@@ -615,15 +615,9 @@ describe('Tier 1: Feature Coverage', () => {
       assert.ok(indexHtmlContent.includes('data-track="angular"') || indexHtmlContent.includes('data-track=\'angular\'') || indexHtmlContent.includes('Angular'), 'Must showcase Angular track');
     });
 
-    test('[T1-R3-03] Track start/resume action buttons', () => {
-      // Landing page provides direct action buttons into tracks
-      const landingBlock = sourceBetween(indexHtmlContent, 'id="landingSection"', '</section>');
-      const landingHtml = landingBlock || indexHtmlContent;
-      const hasActionButtons = landingHtml.includes('class="track-start-btn"') ||
-        landingHtml.includes('class="cta"') ||
-        landingHtml.includes('start') ||
-        landingHtml.includes('ابدأ');
-      assert.ok(hasActionButtons, 'Expected track cards to contain start/resume action buttons');
+    test('[T1-R3-03] Home offers a primary action to start or resume the next lesson', () => {
+      const nextLesson = sourceBetween(indexHtmlContent, 'id="home"', '</section>');
+      assert.match(nextLesson, /<button\b[^>]*\bid="continue"[^>]*>/, 'Expected a start/resume button in the home view');
     });
 
     test('[T1-R3-04] Forward navigation from landing to lesson view', () => {
@@ -1079,6 +1073,7 @@ describe('Tier 2: Boundary & Corner Cases', () => {
         },
         course: 'html',
         s: { course: 'html', step: 2, htmlCode: '' },
+        window: sandbox.window,
         document: sandbox.document,
         save() {},
         ar(x) { return String(x); },
