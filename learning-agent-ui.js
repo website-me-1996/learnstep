@@ -1,6 +1,8 @@
 import { createLearningAgents } from "./learning-agents.js";
 import "./learning-agent-ui.css";
 import { localTutor } from "./local-tutor.js";
+import { hintOptions, teachingFact } from "./tutor-content.js";
+import { activeLearner, weeklyJournal, renderWeekly, showBenefit, clearBenefit } from "./local-teaching-ui.js";
 
 const agents = createLearningAgents();
 const sessions = new Map();
@@ -47,6 +49,11 @@ function paintFeedback(session) {
 }
 
 function clearLocalFeedback(session) {
+  if (session.pendingHintTarget) {
+    session.pendingHintTarget.textContent = session.pendingHintFallback;
+    session.pendingHintTarget = undefined;
+    session.pendingHintFallback = undefined;
+  }
   session.request = undefined;
   session.localStatus = undefined;
   paintFeedback(session);
@@ -67,13 +74,15 @@ function requestLocalFeedback(session, evaluation, submission, line) {
   const start = Number.isInteger(line) ? Math.max(0, line - 3) : 0;
   const nearby = lines.slice(start, start + 5).join("\n") || source;
   void localTutor.assess({
+    purpose: "hint",
     track,
     concept: String(publicConcept || concept || "").slice(0, 130),
     diagnostic: kind,
     stage: evaluation.hintStage,
     excerpt: nearby.slice(0, 440),
-    options: candidates.map(([description]) => description)
-  }).then(choice => {
+    options: candidates.map(([description]) => description),
+    lesson: teachingFact(session.context, source).english
+  }, { current: () => session.request === request }).then(choice => {
     if (session.request !== request) return;
     if (choice === null) {
       clearLocalFeedback(session);
@@ -84,6 +93,63 @@ function requestLocalFeedback(session, evaluation, submission, line) {
     const hint = candidates[choice][1];
     session.localStatus = `تلميح النموذج المحلي. ${evaluation.category}. ${location}${hint}`;
     paintFeedback(session);
+  });
+}
+
+function record(kind, context, data) {
+  weeklyJournal.record(activeLearner(), context, kind, data);
+  renderWeekly();
+}
+
+function requestExplicitHint(kind, context, { target, hintText, stage, submission, diagnostic, reveal = false } = {}) {
+  const session = sessions.get(kind);
+  if (!session || session.key !== JSON.stringify([context.track, context.lessonId, context.stepId])) return;
+  const profile = activeLearner();
+  const tier = stage || Math.min(3, (session.hintStage || 0) + 1);
+  session.hintStage = tier;
+  record("hint", context, { stage: tier });
+  const source = typeof submission === "string" ? submission : context.getSubmission?.() || "";
+  const error = diagnostic || session.evaluation?.errorType;
+  const specific = hintOptions(context, source, tier, error);
+  const candidates = error && error !== "concept" && focusOptions[categoryFocus[error] || error]
+    ? [specific[0], ...focusOptions[categoryFocus[error] || error].slice(0, 2)] : specific;
+  const fallback = hintText || candidates[Math.min(2, tier - 1)][1];
+  clearLocalFeedback(session);
+  const request = {};
+  session.request = request;
+  const current = () => sessions.get(kind) === session && session.request === request && activeLearner() === profile;
+  function display(value, local = false) {
+    if (!current()) return;
+    if (target) {
+      target.textContent = value;
+      target.hidden = false;
+    } else {
+      session.baseFeedback = fallback;
+      session.localStatus = local ? value : undefined;
+      paintFeedback(session);
+    }
+  }
+  display(fallback);
+  // Revealing the official solution remains a deliberate native action.
+  if (reveal || !localTutor.enabled || localTutor.state === "failed") return;
+  if (target) {
+    session.pendingHintTarget = target;
+    session.pendingHintFallback = fallback;
+    target.textContent = fallback + "\nجارٍ تحسين التلميح محليًا…";
+  }
+  else {
+    session.localStatus = fallback + " · جارٍ تحسين التلميح محليًا…";
+    paintFeedback(session);
+  }
+  void localTutor.assess({ purpose: "hint", track: context.track,
+    concept: String(context.publicConcept || context.concept || "").slice(0, 130),
+    diagnostic: error || "requested help", stage: tier, excerpt: String(source).slice(0, 440),
+    lesson: teachingFact(context, source).english, options: candidates.map(([description]) => description)
+  }, { current }).then(choice => {
+    if (!current()) return;
+    session.pendingHintTarget = undefined;
+    session.pendingHintFallback = undefined;
+    display(choice === null ? fallback : `تلميح النموذج المحلي. ${candidates[choice][1]}`, choice !== null);
   });
 }
 
@@ -105,6 +171,11 @@ function currentStep(kind, context) {
   const key = JSON.stringify([context.track, context.lessonId, context.stepId]);
   let session = sessions.get(kind);
   if (session?.key !== key) {
+    if (session) {
+      session.request = undefined;
+      session.pendingHintTarget = undefined;
+      clearBenefit(kind);
+    }
     const details = make("details", "data-agent-support", "");
     const summary = document.createElement("summary");
     summary.textContent = "مساعدة في هذه الخطوة";
@@ -134,7 +205,16 @@ function currentStep(kind, context) {
       }
     };
     details.append(summary, level, approach, visual, extra, extraResult);
-    host.replaceChildren(feedback, followup, details);
+    if (kind === "csharp") host.replaceChildren(feedback, followup, details);
+    else {
+      const hint = make("button", "data-agent-hint", "اطلب تلميحًا");
+      hint.type = "button";
+      hint.onclick = () => {
+        const current = sessions.get(kind);
+        if (current) requestExplicitHint(kind, current.context);
+      };
+      host.replaceChildren(feedback, followup, hint, details);
+    }
     session = { key, context, host, level, approach, visual, feedback, followup, extra };
     sessions.set(kind, session);
   }
@@ -147,6 +227,7 @@ function currentStep(kind, context) {
 function paint(session, plan, verified = session?.context.verified) {
   if (!session) return;
   const { levelLabel, exercise, evaluation, next } = plan;
+  session.evaluation = evaluation;
   session.level.textContent = levelLabel;
   session.approach.textContent = exercise.approach;
   session.visual.textContent = exercise.visual;
@@ -164,6 +245,7 @@ window.StepLearnAgents = {
     paint(currentStep(kind, context), agents.plan(context));
   },
   hide(kind) {
+    clearBenefit(kind);
     const session = sessions.get(kind);
     if (session) {
       clearLocalFeedback(session);
@@ -174,14 +256,24 @@ window.StepLearnAgents = {
     return localTutor.enabled && localTutor.state !== "failed";
   },
   invalidateResult(kind) {
+    clearBenefit(kind);
     const session = sessions.get(kind);
     if (!session) return;
     if (session.followup.hidden) session.baseFeedback = "";
     clearLocalFeedback(session);
+    if (kind === "csharp") {
+      const hint = document.getElementById("csharpHint");
+      if (hint) { hint.hidden = true; hint.textContent = ""; }
+    }
   },
+  showBenefit,
+  clearBenefit,
+  requestHint: requestExplicitHint,
   report(kind, context, result) {
     agents.setProfile(window.LearnerProfiles?.active().id);
     const plan = agents.assess(context, result);
+    if (typeof result.passed === "boolean") record("attempt", context, { passed: result.passed, errorType: plan.evaluation?.errorType });
+    if (!result.passed) clearBenefit(kind);
     if (sessions.get(kind)?.key === JSON.stringify([context.track, context.lessonId, context.stepId])) {
       const session = currentStep(kind, context);
       clearLocalFeedback(session);
@@ -193,6 +285,7 @@ window.StepLearnAgents = {
   predict(kind, context, correct) {
     agents.setProfile(window.LearnerProfiles?.active().id);
     const plan = agents.answerPrediction(context, correct);
+    if (typeof correct === "boolean") record("prediction", context, { passed: correct });
     if (sessions.get(kind)?.key === JSON.stringify([context.track, context.lessonId, context.stepId])) {
       paint(currentStep(kind, context), plan);
     }

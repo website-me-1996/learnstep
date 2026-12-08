@@ -4051,15 +4051,21 @@
   }
 
   function clearStepBenefit() {
+    if (typeof window !== "undefined") window.StepLearnAgents?.clearBenefit("web");
     var box = document.getElementById("stepBenefit");
     if (!box) return;
     box.hidden = true;
     box.textContent = "";
   }
 
-  function showStepBenefit(text) {
+  function showStepBenefit(text, model, step, submission, observed) {
     var box = document.getElementById("stepBenefit");
-    if (!box || !text) return;
+    if (!box) return;
+    if (model && step && typeof window !== "undefined" && window.StepLearnAgents?.showBenefit) {
+      window.StepLearnAgents.showBenefit("web", box, webAgentContext(model, step), { submission: submission, observed: !!observed });
+      return;
+    }
+    if (!text) return;
     box.hidden = false;
     box.innerHTML = '<strong>✓ ما أنشأته وفائدته</strong><span dir="rtl">' + lessonMixedMarkup(text) + '</span>';
   }
@@ -4327,6 +4333,12 @@
       concept: step.title,
       publicConcept: model.topic,
       task: step.task,
+      lessonIndex: model.index,
+      explanation: step.explanation,
+      lessonFact: model.concept,
+      whyUse: model.objective,
+      benefit: step.benefit,
+      getSubmission: function() { return document.getElementById("code")?.value || ""; },
       activity: step.build ? "build" : step.type,
       completedLessons: growth.completed.filter(function(id) { return id.startsWith(model.key + ":"); }).length,
       retry: function() {
@@ -4583,6 +4595,7 @@
       document.getElementById("guideActions").scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
+    clearStepBenefit();
     if (!String(code || "").trim()) {
       reportWebAgent(model, step, false, "empty");
       hint.textContent = step.build ? "المحرر فاضي. اكتب الجزء الظاهر في بطاقة الخطوة ثم شغّل." : "المحرر فاضي. ابدأ من المثال الظاهر ثم نفّذ خطوة اليوم.";
@@ -4632,7 +4645,7 @@
       }
       growthPreview(code, previewCourse);
       hint.textContent = "هذه خطوة سبق إنجازها. هكذا ظهرت نتيجتها.";
-      showStepBenefit(step.benefit);
+      showStepBenefit(step.benefit, model, step, code, true);
       return;
     }
     if (typeof validateLessonAnswer === "function") {
@@ -4721,7 +4734,7 @@
     completeCurrentFlowStep(model, steps);
     saveGrowth(); save();
     renderGrowthLesson(); render();
-    showStepBenefit(step.benefit);
+    showStepBenefit(step.benefit, model, step, code, observed);
     celebrateGrowth(step.type === "edit" ? "نجحت تجربتك وعملت كما ينبغي." : step.type === "experiment" ? "هذه لمستك الخاصة." : step.type === "repair" ? "أصبح الخطأ تجربة مفيدة." : step.build ? "كتبت هذا الجزء بيدك بنجاح." : "تتبعت المثال خطوة بخطوة.", "#lesson");
   }
 
@@ -5302,6 +5315,12 @@
     if (typeof window !== "undefined" && window.navigateLearningView) window.navigateLearningView("lesson");
     else document.getElementById("lesson").scrollIntoView({ behavior: "smooth", block: "start" });
   }
+
+  if (typeof window !== "undefined") window.openLearningReviewTopic = function(key, index) {
+    if (["html", "css", "js", "database"].indexOf(key) < 0 || !Number.isInteger(index) || index < 0 || index >= courseTopics(key).length) return false;
+    openRoadTopic(key, index);
+    return true;
+  };
 
   var phaseCutoffs = null;
   function getPhaseCutoffs() {

@@ -29,9 +29,13 @@ The runtime supports resolved JSON, streamed OpenAI-compatible output and tool c
 
 ## On-device exercise feedback
 
-In **أدوات التعلّم** (Learning tools), select **فعّل النموذج المحلي** (Enable the local model). The browser downloads about 160 MB on first activation. The model runs in a WebAssembly worker, uses CPU, and requires no API key. Once ready, run an exercise with an incorrect answer to see the local hint.
+In **أدوات التعلّم** (Learning tools), select **فعّل النموذج المحلي** (Enable the local model). The browser downloads about 160 MB on first activation. The model runs in a WebAssembly worker, uses CPU, and requires no API key. Once ready, ask for a hint with **اطلب تلميحًا**, or run an exercise with an incorrect answer to see an adaptive hint. C# retains its explicit fourth-tier solution reveal.
 
 The model receives the verifier’s error category, public concept, and a short excerpt of the attempt inside the browser. It ranks three approved tutoring actions. The visible Arabic hint comes from the selected action and cannot contain raw model-generated code. The native verifier still determines correctness and progression. Standard hints remain available when the model is disabled or cannot load. Inference and student data stay on the device. The pinned model files are downloaded from Hugging Face and cached by the browser. [Model and license](https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX)
+
+After a successful check or observation, the benefit card shows an explanation tied to the executed step, with a separate worked example. **توضيح أكثر** requests an additional clarification and one experiment. The worker first ranks three teaching angles using the local model and then attempts a short, bounded Arabic narration. SmolLM2 is primarily English-oriented; if its Arabic is unsuitable, the UI explicitly identifies the model-selected Arabic explanation instead of claiming it is freely generated. Examples come from checked programming facts or clearly labeled illustrative experiments. Model output is displayed as text, never run as code.
+
+The **تقدّمك** view contains **تدريبك آخر ٧ أيام**. A separate timestamped journal per learner records native attempt outcomes, predictions and hint requests on this device, with bounded retention. It does not store code, prompts, or generated text. The report distinguishes repeated difficulties across different steps from isolated errors; when there is not enough evidence, it says so. The local model chooses one five-minute review exercise from evidence-derived candidates. Historical untimestamped progress is preserved but not reinterpreted as a recent week. Opening the recommended lesson preserves the learner's saved draft and progress.
 
 For a clean install on a CPU-only build machine, use `ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm ci` to skip unused native CUDA binaries.
 
