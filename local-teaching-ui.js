@@ -1,11 +1,12 @@
 import { localTutor } from "./local-tutor.js";
 import { buildBenefitOptions, usableArabicNarration } from "./tutor-content.js";
 import { createWeeklyJournal, weeklyPlanOptions } from "./weekly-coach.js";
+import { uiNumber, uiText } from "./site-preferences.js";
 
 export const weeklyJournal = createWeeklyJournal();
 export const activeLearner = () => window.LearnerProfiles?.active().id || "default";
 const benefits = new Map();
-const number = value => value.toLocaleString("ar-EG");
+const number = uiNumber;
 const available = () => localTutor.enabled && localTutor.state !== "failed";
 
 function node(tag, text = "", className = "") {
@@ -213,7 +214,7 @@ export function renderWeekly() {
   const caption = node("small", "البيانات والتقييم على هذا الجهاز، لكل متعلّم على حدة.", "local-teaching-source");
   host.replaceChildren(heading, insight);
   if (!summary.focus) { host.append(caption); return; }
-  const weakness = node("p", summary.weakness, "weekly-coach-insight");
+  const weakness = node("p", uiText(summary.weakness, summary.weaknessEnglish), "weekly-coach-insight");
   const plans = weeklyPlanOptions(summary);
   const recommendation = node("div", "", "weekly-coach-recommendation");
   const title = node("strong", "خطوتك القادمة · ٥ دقائق");
@@ -231,18 +232,21 @@ export function renderWeekly() {
     finally { review.disabled = false; }
   };
   function recommend(choice, label) {
-    mixedText(instruction, plans[choice].instruction);
+    mixedText(instruction, uiText(plans[choice].instruction, plans[choice].label + "."));
     source.textContent = label;
   }
   recommend(0, available() ? "جارٍ اختيار تدريب مناسب بالنموذج المحلي…" : "تدريب مقترح من نتائج المحاولات");
   recommendation.append(title, topic, instruction, review, source);
   const details = node("details", "", "weekly-coach-details");
-  details.append(node("summary", "تفاصيل التقييم الأسبوعي"), node("p", summary.strength),
+  details.append(node("summary", "تفاصيل التقييم الأسبوعي"), node("p", uiText(summary.strength, summary.strengthEnglish)),
     node("p", `نجاح من أول محاولة مسجّلة: ${number(summary.firstPass)} · عالجت خطأ ونجحت في ${number(summary.recovered)} خطوات.`),
     node("p", `طلبات التلميح: ${number(summary.hints)} · توقعات صحيحة: ${number(summary.correctPredictions)} من ${number(summary.predictions)}.`));
   if (summary.topErrors.length) {
     const breakdown = node("ul");
-    for (const issue of summary.topErrors) breakdown.append(node("li", `${issue.label}: ظهر في ${number(issue.count)} خطوات مختلفة`));
+    for (const issue of summary.topErrors) breakdown.append(node("li", uiText(
+      `${issue.label}: ظهر في ${number(issue.count)} خطوات مختلفة`,
+      `${issue.labelEnglish} · ${number(issue.count)} ${issue.count === 1 ? "step" : "steps"}`
+    )));
     details.append(breakdown);
   }
   host.append(weakness, recommendation, details, caption);

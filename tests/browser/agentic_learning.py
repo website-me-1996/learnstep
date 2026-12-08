@@ -19,7 +19,7 @@ from playwright.sync_api import expect, sync_playwright
 BASE_URL = os.environ.get("LEARNSTEP_URL", "http://localhost:4173").rstrip("/")
 SCREENSHOTS = os.environ.get("LEARNSTEP_SCREENSHOTS")
 TRACKS = {"html": "HTML", "css": "CSS", "js": "JavaScript", "database": "SQL"}
-VIEWS = ("home", "courses", "lesson", "project", "progress")
+VIEWS = ("home", "courses", "lesson", "project", "progress", "settings")
 
 
 class AgenticLearningBrowserTests(unittest.TestCase):
@@ -409,6 +409,101 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         self.assert_no_page_overflow(page)
         page.reload()
         expect(page.locator("#weeklyCoach")).to_contain_text("المحاولات ٢")
+
+    def test_appearance_and_language_settings_on_a_small_phone(self):
+        page = self.open_page((320, 740))
+        first = page.locator('nav a[data-nav-view]').first
+        expect(first).to_have_attribute("href", "#progress")
+        expect(first.locator("svg")).to_be_visible()
+        expect(page.locator("#home > .learner-status-link")).to_be_visible()
+        page.locator("#siteSettingsLink").click()
+        self.assert_view(page, "settings", "settings")
+        expect(page.locator("#settingsViewTitle")).to_have_text("إعدادات الموقع")
+        page.locator('[data-theme-option="emerald"]').click()
+        expect(page.locator("html")).to_have_attribute("data-theme", "emerald")
+        page.locator("#siteFont").select_option("noto")
+        page.locator("#siteFontSize").select_option("extra-large")
+        page.locator("#siteLineSpacing").select_option("roomy")
+        expect(page.locator("html")).to_have_attribute("data-site-spacing", "roomy")
+        self.assertIn("Noto Sans Arabic", page.locator("body").evaluate("el=>getComputedStyle(el).fontFamily"))
+        self.assertEqual(page.locator("html").evaluate("el=>getComputedStyle(el).fontSize"), "20px")
+        self.assert_no_page_overflow(page)
+        self.screenshot(page, "settings-emerald-mobile")
+        page.locator("#siteLanguage").select_option("en")
+        expect(page.locator("#settingsViewTitle")).to_have_text("Site settings")
+        expect(page.locator("html")).to_have_attribute("dir", "ltr")
+        expect(first).to_have_text("My progress")
+        expect(page.locator("html")).to_have_attribute("data-theme", "emerald")
+        expect(page.locator("#siteFontSize")).to_have_value("extra-large")
+        self.assert_no_page_overflow(page)
+        self.nav(page, "progress").click()
+        expect(page.locator("#progressViewTitle")).to_have_text("Learner status")
+        expect(page.locator("#learnerEvaluations #weeklyCoach")).to_contain_text("Your last 7 days of practice")
+        expect(page.locator("#project #weeklyCoach")).to_have_count(0)
+        self.nav(page, "lesson").click()
+        expect(page.locator("#lessonViewTitle")).to_have_text("Lessons")
+        expect(page.locator("#englishLessonNotice")).to_be_visible()
+        expect(page.locator("#run")).to_have_text("Run code")
+        expect(page.locator("#code")).to_have_attribute("dir", "ltr")
+        utilities = page.locator("#learningUtilities > summary")
+        utilities.click()
+        expect(page.locator("#localTutorToggle")).to_have_text("Enable on-device model")
+        self.assert_no_page_overflow(page)
+        utilities.click()
+        page.locator("#siteSettingsLink").click()
+        page.locator("#resetSitePreferences").click()
+        expect(page.locator("#settingsViewTitle")).to_have_text("إعدادات الموقع")
+        expect(page.locator("html")).to_have_attribute("dir", "rtl")
+        expect(page.locator("html")).to_have_attribute("data-theme", "classic")
+        expect(page.locator("#siteFontSize")).to_have_value("normal")
+
+    def test_correct_answer_earns_a_star_and_respects_success_sound(self):
+        page = self.open_page(path="/#lesson")
+        page.context.add_init_script("""
+          window.testNotes = [];
+          const Audio = window.AudioContext;
+          if (Audio) {
+            const original = Audio.prototype.createOscillator;
+            Audio.prototype.createOscillator = function() {
+              const oscillator = original.call(this);
+              const start = oscillator.start.bind(oscillator);
+              oscillator.start = (...args) => { window.testNotes.push(oscillator.frequency.value); start(...args); };
+              return oscillator;
+            };
+          }
+        """)
+        page.reload()
+        run, code = page.locator("#run"), page.locator("#code")
+        expect(run.locator("svg.site-icon")).to_be_visible()
+        dots = page.locator("#lessonDots")
+        run.click()
+        expect(dots).to_have_attribute("aria-valuenow", "2")
+        code.fill("<body>Try ⭐</body>")
+        expect(code).to_have_value("<body>Try ⭐</body>")
+        run.click()
+        expect(page.locator("#progress [data-star-count]")).to_have_text("٠")
+        expect(dots).to_have_attribute("aria-valuenow", "2")
+        code.fill("<!DOCTYPE html>")
+        run.click()
+        expect(page.locator("#rewardToast")).to_have_class("reward-toast is-visible")
+        expect(page.locator("#progress [data-star-count]")).to_have_text("١")
+        expect(dots).to_have_attribute("aria-valuenow", "3")
+        page.wait_for_function("[523,659,784].every(n=>testNotes.some(f=>Math.round(f)===n))")
+        page.locator("#siteSettingsLink").click()
+        page.locator("#siteSuccessSound").uncheck()
+        page.locator("#previewSuccessSound").click()
+        expect(page.locator("#sitePreferencesStatus")).to_contain_text("فعّل صوت التشجيع")
+        before = page.evaluate("testNotes.length")
+        self.nav(page, "lesson").click()
+        snippet = page.locator(".lesson-target pre.lesson-code").text_content()
+        code.fill("<!DOCTYPE html>\n" + snippet)
+        run.click()
+        expect(dots).to_have_attribute("aria-valuenow", "4")
+        expect(page.locator("#progress [data-star-count]")).to_have_text("٢")
+        self.assertEqual(page.evaluate("testNotes.length"), before)
+        self.nav(page, "progress").click()
+        page.reload()
+        expect(page.locator("#progress [data-star-count]")).to_have_text("٢")
 
     def test_csharp_trace_keeps_its_native_completion_gate(self):
         page = self.open_page(path="/#csharp")

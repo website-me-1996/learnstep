@@ -6,6 +6,7 @@ const views = new Map(
 const nav = Array.from(document.querySelectorAll("[data-nav-view]"));
 const lessonsLink = nav.find((link) => link.dataset.navView === "lesson");
 const utilities = document.getElementById("learningUtilities");
+const settingsLink = document.getElementById("siteSettingsLink");
 const breadcrumb = document.getElementById("viewBreadcrumb");
 const lessonTracks = new Set(["angular", "csharp"]);
 let activeFragment;
@@ -61,6 +62,10 @@ function showView(fragment, { focus = false, openCourse = true } = {}) {
   activeFragment = fragment;
   document.documentElement.dataset.learningView = section.id;
   for (const item of views.values()) item.hidden = item !== section;
+  if (section.id === "settings") {
+    settingsLink?.setAttribute("aria-current", "page");
+    breadcrumb.textContent = settingsLink?.title || "إعدادات الموقع";
+  } else settingsLink?.removeAttribute("aria-current");
   for (const link of nav) {
     const current = link.dataset.navView === section.id;
     link.classList.toggle("active", current);

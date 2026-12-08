@@ -15,6 +15,9 @@ const errors = Object.freeze({
   incomplete: "إكمال الجزء المطلوب", empty: "بدء التطبيق", limit: "حدود المشغّل", unsupported: "دعم المشغّل"
 });
 const nonSkillErrors = new Set(["empty", "limit", "unsupported"]);
+const englishErrorFamily = {
+  syntax: "statement syntax", scope: "names, scope, and types", output: "execution and output", concept: "understanding the concept"
+};
 const short = (value, max) => typeof value === "string" ? value.slice(0, max).trim() : "";
 const taskKey = event => JSON.stringify([event.track, event.lessonId, event.stepId]);
 const errorFamily = error => ["syntax", "delimiter"].includes(error) ? "syntax"
@@ -117,12 +120,18 @@ export function summarizeWeek(events, now = Date.now()) {
   const weakness = weakGroup ? `ظهر تحدٍّ متكرر في «${familyLabel}» عبر ${weakGroup.count.toLocaleString("ar-EG")} خطوات مختلفة${conceptGroup ? ` في درس «${priority.concept}»` : ""}.`
     : !enough ? "لسه البيانات غير كافية لتحديد نقطة ضعف ثابتة. أكمل ثلاث خطوات مختلفة على الأقل."
       : "لا توجد مشكلة متكررة عبر خطوات مختلفة بما يكفي لتحديد نقطة ضعف واضحة.";
-  const topErrors = rank(errorTasks).slice(0, 3).map(group => ({ label: group.key === "scope" ? "الأسماء والنطاق والأنواع" : group.key === "output" ? "التنفيذ والناتج" : errors[group.key], count: group.count }));
+  const strengthEnglish = recovered >= 2 ? `You corrected your attempt and passed ${recovered} different steps.`
+    : firstPass >= 2 ? `You passed ${firstPass} steps on their first recorded attempt this week.`
+      : "More attempts will help identify a consistent strength.";
+  const weaknessEnglish = weakGroup ? `A recurring difficulty with ${englishErrorFamily[family]} appeared across ${weakGroup.count} steps.`
+    : !enough ? "Complete at least three different steps to identify a recurring difficulty."
+      : "Your attempts show no clear recurring difficulty yet.";
+  const topErrors = rank(errorTasks).slice(0, 3).map(group => ({ label: group.key === "scope" ? "الأسماء والنطاق والأنواع" : group.key === "output" ? "التنفيذ والناتج" : errors[group.key], labelEnglish: englishErrorFamily[group.key], count: group.count }));
   return {
     attempts: attempts.length, tasks: tasks.size, firstPass, passedTasks, recovered,
     unresolved: unresolved.length, hints: hints.length,
     predictions: predictionTasks.size, correctPredictions: [...predictionTasks.values()].filter(event => event.passed).length,
-    enough, repeatedWeakness: Boolean(weakGroup), strength, weakness, topErrors,
+    enough, repeatedWeakness: Boolean(weakGroup), strength, weakness, strengthEnglish, weaknessEnglish, topErrors,
     focus: priority ? { track: priority.track, lessonId: priority.lessonId, lessonIndex: priority.lessonIndex, concept: priority.concept, family } : null,
     // This fingerprint includes the actual evidence, and is never sent over a network.
     fingerprint: JSON.stringify(week.map(event => [event.at, taskKey(event), event.kind, event.passed, event.error, event.stage]))

@@ -1490,7 +1490,7 @@ canvas {
 .preview-stage{position:relative}
 .preview-stage[data-curtain="masked"] .preview{filter:blur(7px);transition:filter .2s ease}
 .preview-stage[data-curtain="masked"]::after{
-  content:"🔮 اختر توقعك أولًا أو اضغط «اكشف المعاينة» لرؤية النتيجة";
+  content:"اختر توقعك أولًا أو اضغط «اكشف المعاينة» لرؤية النتيجة";
   position:absolute;
   inset:0;
   display:grid;
@@ -1507,7 +1507,7 @@ canvas {
 .angular-preview-pane{position:relative}
 .angular-preview-pane[data-curtain="masked"] iframe{filter:blur(7px);transition:filter .2s ease}
 .angular-preview-pane[data-curtain="masked"]::after{
-  content:"🔮 اختر توقعك أولًا أو اضغط «اكشف المعاينة» لرؤية تطبيق Angular";
+  content:"اختر توقعك أولًا أو اضغط «اكشف المعاينة» لرؤية تطبيق Angular";
   position:absolute;
   inset:32px 0 0;
   display:grid;
