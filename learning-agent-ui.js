@@ -3,6 +3,7 @@ import "./learning-agent-ui.css";
 import { localTutor } from "./local-tutor.js";
 import { hintOptions, teachingFact } from "./tutor-content.js";
 import { activeLearner, weeklyJournal, renderWeekly, showBenefit, clearBenefit } from "./local-teaching-ui.js";
+import { celebrateCorrect } from "./learner-rewards.js";
 
 const agents = createLearningAgents();
 const sessions = new Map();
@@ -273,6 +274,7 @@ window.StepLearnAgents = {
     agents.setProfile(window.LearnerProfiles?.active().id);
     const plan = agents.assess(context, result);
     if (typeof result.passed === "boolean") record("attempt", context, { passed: result.passed, errorType: plan.evaluation?.errorType });
+    if (result.passed === true) celebrateCorrect(context, "attempt");
     if (!result.passed) clearBenefit(kind);
     if (sessions.get(kind)?.key === JSON.stringify([context.track, context.lessonId, context.stepId])) {
       const session = currentStep(kind, context);
@@ -286,6 +288,7 @@ window.StepLearnAgents = {
     agents.setProfile(window.LearnerProfiles?.active().id);
     const plan = agents.answerPrediction(context, correct);
     if (typeof correct === "boolean") record("prediction", context, { passed: correct });
+    if (correct === true) celebrateCorrect(context, "prediction");
     if (sessions.get(kind)?.key === JSON.stringify([context.track, context.lessonId, context.stepId])) {
       paint(currentStep(kind, context), plan);
     }

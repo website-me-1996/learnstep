@@ -10,6 +10,21 @@
 <meta name="description" content="تعلّم HTML وCSS وJavaScript وقواعد البيانات (SQL) وC# وAngular بالتجربة، مع محرر كود ومعاينة مباشرة ودروس بخطوات قصيرة.">
 <title>steplearn — تعلّم البرمجة بالتجربة</title>
 <meta name="theme-color" content="#14201a">
+<script>
+try {
+  var appearance = JSON.parse(localStorage.getItem("learnstep-preferences-v1") || "null");
+  if (appearance && appearance.language === "en") {
+    document.documentElement.lang = "en";
+    document.documentElement.dir = "ltr";
+  }
+  if (appearance) {
+    if (["classic", "emerald", "ocean", "violet"].includes(appearance.theme)) document.documentElement.dataset.theme = appearance.theme;
+    if (["cairo", "noto", "system"].includes(appearance.font)) document.documentElement.dataset.siteFont = appearance.font;
+    if (["small", "normal", "large", "extra-large"].includes(appearance.size)) document.documentElement.dataset.siteSize = appearance.size;
+    if (appearance.spacing === "roomy") document.documentElement.dataset.siteSpacing = "roomy";
+  }
+} catch {}
+</script>
 <meta name="google-site-verification" content="d8154b805837a28c">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="manifest" href="/manifest.json">
@@ -182,7 +197,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <div class="shell">
 <aside class="side" id="sidebar">
   <div class="side-header">
-    <a class="brand" href="#home" title="steplearn — تعلّم البرمجة بالتجربة"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22" fill="none"><rect x="4" y="18" width="6" height="10" rx="2" fill="currentColor" opacity="0.6"/><rect x="13" y="12" width="6" height="16" rx="2" fill="currentColor" opacity="0.85"/><rect x="22" y="6" width="6" height="22" rx="2" fill="currentColor"/><path d="M19 4L27 10L19 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-text"><b>steplearn</b><small>تعلّم البرمجة بالتجربة</small></span></a>
+    <a class="brand" href="#home" title="steplearn — تعلّم البرمجة بالتجربة"><img class="logo brand-mark" src="/favicon.svg" alt="" width="32" height="32"><span class="brand-text"><b>steplearn</b><small>تعلّم البرمجة بالتجربة</small></span></a>
     <button class="sidebar-toggle-btn" id="sidebarToggle" type="button" onclick="toggleSidebar()" aria-label="طي القائمة الجانبية" title="طي القائمة الجانبية" aria-expanded="true">
       <svg class="toggle-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </button>
@@ -190,11 +205,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
   <div class="side-nav-wrap">
     <p class="nav-label">مساحة التعلّم</p>
     <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="#progress" data-nav-view="progress" title="حالة المتدرّب"><span class="nav-svg" data-site-icon="activity"></span><span class="nav-text">حالتي</span></a>
       <a class="active" href="#home" data-nav-view="home" aria-current="page" title="الرئيسية"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="nav-text">الرئيسية</span></a>
       <a href="#courses" data-nav-view="courses" title="مسارات التعلّم"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-0-5H20"/><path d="M6 6h10M6 10h10"/></svg><span class="nav-text">المسارات</span></a>
       <a href="#lesson" data-nav-view="lesson" title="الدروس"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m9 9-3 3 3 3m6-6 3 3-3 3"/></svg><span class="nav-text">الدروس</span></a>
       <a href="#project" data-nav-view="project" title="مشاريعي"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg><span class="nav-text">مشاريعي</span></a>
-      <a href="#progress" data-nav-view="progress" title="التقدّم"><svg class="nav-svg" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg><span class="nav-text">التقدّم</span></a>
     </nav>
   </div>
 </aside>
@@ -202,12 +217,12 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <main id="learningMain">
   <header class="top">
     <div class="mobile-brand-tag" aria-label="steplearn">
-      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="18" height="18" fill="none"><rect x="4" y="18" width="6" height="10" rx="2" fill="currentColor" opacity="0.6"/><rect x="13" y="12" width="6" height="16" rx="2" fill="currentColor" opacity="0.85"/><rect x="22" y="6" width="6" height="22" rx="2" fill="currentColor"/><path d="M19 4L27 10L19 16" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <img class="logo brand-mark" src="/favicon.svg" alt="" width="32" height="32">
       <b>steplearn</b>
     </div>
     <span class="crumb" id="viewBreadcrumb">الرئيسية</span>
     <div class="top-actions">
-      <button class="learner-switch" id="learnerProfileButton" type="button" aria-haspopup="dialog">ملف التعلّم · المتعلم الحالي</button>
+      <button class="learner-switch" id="learnerProfileButton" type="button" aria-haspopup="dialog" data-learner-text>ملف التعلّم · المتعلم الحالي</button>
       <details class="utility-menu" id="learningUtilities">
         <summary>أدوات التعلّم</summary>
         <div class="utility-panel">
@@ -257,9 +272,16 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           </div>
         </div>
       </details>
+      <a class="site-settings-link" id="siteSettingsLink" href="#settings" title="إعدادات الموقع" aria-label="إعدادات الموقع"><span data-site-icon="settings"></span></a>
     </div>
   </header>
   <section id="home" class="learning-home" data-learning-view aria-labelledby="homeViewTitle">
+    <a class="learner-status-link" href="#progress">
+      <span class="status-link-icon" data-site-icon="activity"></span>
+      <span class="status-link-copy"><strong>حالة المتدرّب</strong><small>تقدّمك وتقييماتك</small></span>
+      <span class="status-stars"><span data-site-icon="star"></span><b data-star-count>٠</b><span class="sr">نجمة مكتسبة</span></span>
+      <span class="site-forward" data-site-icon="arrow"></span>
+    </a>
     <section class="hero next-lesson-hero" aria-labelledby="heroNextTitle">
       <div class="hero-info">
         <h1 id="homeViewTitle" tabindex="-1">خطوتك التالية</h1>
@@ -349,10 +371,19 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
   <section id="progress" data-learning-view aria-labelledby="progressViewTitle" hidden>
     <div class="sectionhead">
       <div>
-        <h2 id="progressViewTitle" tabindex="-1">تقدّمك</h2>
-        <p>كل تجربة محسوبة، حتى لو احتاجت تعديل.</p>
+        <h2 id="progressViewTitle" tabindex="-1">حالة المتدرّب</h2>
+        <p>تقييماتك وخطوتك القادمة.</p>
       </div>
       <button class="textlink" id="journey">رحلتك كاملة ←</button>
+    </div>
+    <div class="learner-status-grid" id="learnerEvaluations">
+      <section class="learner-star-card card" aria-labelledby="learnerStarTitle">
+        <div class="learner-star-symbol" data-site-icon="star"></div>
+        <h3 id="learnerStarTitle">نجومك</h3>
+        <p class="learner-star-value" data-star-count>٠</p>
+        <p class="learner-star-caption">نجمة عند أول إجابة صحيحة في كل خطوة.</p>
+      </section>
+      <section class="weekly-coach card" id="weeklyCoach" aria-label="التقييم الأسبوعي الذكي"></section>
     </div>
     <div class="stats">
       <div class="stat"><label>دروس اكتملت</label><b id="lessons">٠</b><small>كل درس فكرة جديدة</small></div>
@@ -360,7 +391,6 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       <div class="stat"><label>أخطاء تم تصحيحها</label><b id="fixes">٠</b><small>كل خطأ تجربة مفيدة</small></div>
       <div class="stat"><label>دقايق تركيز</label><b id="minutes">٠</b><small>وقت هادئ على طريقتك</small></div>
     </div>
-    <section class="weekly-coach card" id="weeklyCoach" aria-label="التقييم الأسبوعي الذكي"></section>
     <div class="growth-dashboard" id="growthDashboard">
       <div class="growth-dashboard-head">
         <div><span class="eyebrow">إنجازك الحقيقي</span><h2>ماذا أستطيع أن أبني الآن؟</h2></div>
@@ -391,13 +421,71 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </div>
   </section>
 
+  <section id="settings" class="site-settings" data-learning-view aria-labelledby="settingsViewTitle" hidden>
+    <header class="settings-heading">
+      <span class="settings-heading-icon" data-site-icon="settings"></span>
+      <div><h2 id="settingsViewTitle" tabindex="-1">إعدادات الموقع</h2><p>اضبط شكل مساحة التعلّم على طريقتك.</p></div>
+    </header>
+    <form id="sitePreferencesForm" class="settings-grid">
+      <fieldset class="settings-panel theme-panel">
+        <legend><span data-site-icon="palette"></span> الثيم</legend>
+        <div class="theme-options">
+          <label class="theme-option" data-theme-option="classic">
+            <input type="radio" name="theme" value="classic" checked>
+            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>أخضر هادئ</span>
+          </label>
+          <label class="theme-option" data-theme-option="emerald">
+            <input type="radio" name="theme" value="emerald">
+            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>أخضر زجاجي</span>
+          </label>
+          <label class="theme-option" data-theme-option="ocean">
+            <input type="radio" name="theme" value="ocean">
+            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>أزرق ليلي</span>
+          </label>
+          <label class="theme-option" data-theme-option="violet">
+            <input type="radio" name="theme" value="violet">
+            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>بنفسجي هادئ</span>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset class="settings-panel">
+        <legend><span data-site-icon="type"></span> الخط والقراءة</legend>
+        <div class="settings-fields">
+          <label><span>نوع الخط</span><select id="siteFont" name="font"><option value="cairo">Cairo</option><option value="noto">Noto Sans Arabic</option><option value="system">خط الجهاز</option></select></label>
+          <label><span>حجم النص</span><select id="siteFontSize" name="size"><option value="small">صغير</option><option value="normal">عادي</option><option value="large">كبير</option><option value="extra-large">كبير جدًا</option></select></label>
+          <label><span>تباعد السطور</span><select id="siteLineSpacing" name="spacing"><option value="normal">عادي</option><option value="roomy">مريح</option></select></label>
+        </div>
+        <div class="settings-type-preview"><strong>معاينة الخط</strong><p>فكرة واحدة. جرّبها وشوف أثرها.</p></div>
+      </fieldset>
+      <fieldset class="settings-panel">
+        <legend><span data-site-icon="globe"></span> اللغة</legend>
+        <div class="settings-fields"><label><span>لغة الواجهة</span><select id="siteLanguage" name="language"><option lang="ar" value="ar">العربية</option><option lang="en" value="en">English</option></select></label></div>
+        <p class="settings-note">لغة الواجهة تشمل القوائم والأزرار. محتوى الدروس متاح بالعربية.</p>
+      </fieldset>
+      <fieldset class="settings-panel">
+        <legend><span data-site-icon="sound"></span> صوت التشجيع</legend>
+        <label class="settings-switch"><span>شغّل نغمة عند الإجابة الصحيحة</span><input id="siteSuccessSound" name="sound" type="checkbox" checked></label>
+        <button type="button" class="settings-secondary" id="previewSuccessSound"><span data-site-icon="play"></span> جرّب النغمة</button>
+      </fieldset>
+      <footer class="settings-footer">
+        <p id="sitePreferencesStatus" role="status">إعداداتك محفوظة على هذا الجهاز.</p>
+        <button type="button" class="settings-secondary" id="resetSitePreferences">استرجع الإعدادات الأصلية</button>
+      </footer>
+    </form>
+  </section>
+
   <section id="lesson" data-learning-view aria-labelledby="lessonViewTitle" hidden>
     <div class="sectionhead">
       <div>
         <h2 id="lessonViewTitle" tabindex="-1">الدروس</h2>
         <p>فكرة واحدة وتطبيق في كل خطوة.</p>
       </div>
-      </div>
+    </div>
+    <p id="englishLessonNotice" class="lesson-language-note" lang="en" hidden>Lesson explanations and exercises are authored in Arabic. English is available for the site interface.</p>
     <div class="grid">
       <article class="card" data-mobile-view="editor">
         <div class="cardhead">
@@ -522,8 +610,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       </article>
 
     </div>
-
-    <section class="cs-course" id="csharpCoursePanel" hidden aria-label="مسار تأسيس C#" dir="rtl">
+    <section class="cs-course" id="csharpCoursePanel" hidden aria-label="مسار تأسيس C#">
       <p id="csharpLoading" role="status">نحمّل دروس مسار C#…</p>
       <div id="csharpLoadError" class="cs-notice" hidden role="alert"><p>تعذّر تحميل الدروس. تقدمك المحفوظ لم يتغير.</p><button id="csharpRetry" type="button">حاول تحميل الدروس مرة أخرى</button></div>
       <div id="csharpCourseContent" class="cs-shell" hidden>
@@ -976,6 +1063,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="reward-toast" id="rewardToast" role="status" aria-live="polite" aria-atomic="true"><span data-site-icon="star"></span><span id="rewardToastCopy"></span></div>
 
 <dialog class="learner-dialog" id="learnerProfileDialog" aria-labelledby="learnerProfileTitle">
   <form method="dialog" class="learner-dialog-close"><button class="dialog-close" aria-label="إغلاق ملفات التعلّم">×</button></form>
@@ -1015,5 +1103,6 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <script type="module" src="/learning-shell.js"></script>
 <script type="module" src="/learning-agent-ui.js"></script>
 <script type="module" src="/oaw-ui.js"></script>
+<script type="module" src="/site-personalization.js"></script>
 </body>
 </html>

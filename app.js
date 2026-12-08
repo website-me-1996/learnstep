@@ -390,9 +390,9 @@
     preview.style.setProperty("--profile-accent", theme.accent);
     preview.style.setProperty("--profile-soft", theme.soft);
     preview.style.setProperty("--profile-ink", theme.ink);
-    document.getElementById("profileNamePreview").textContent = profileCard.name.trim() || "اسمك هيظهر هنا";
-    document.getElementById("profileRolePreview").textContent = profileCard.role.trim() || "مجال تتعلمه";
-    document.getElementById("profileAboutPreview").textContent = profileCard.about.trim() || "اكتب نبذة قصيرة، وشاهدها هنا.";
+    document.getElementById("profileNamePreview").textContent = profileCard.name.trim() || interfaceText("اسمك هيظهر هنا", "Your name appears here");
+    document.getElementById("profileRolePreview").textContent = profileCard.role.trim() || interfaceText("مجال تتعلمه", "What you are learning");
+    document.getElementById("profileAboutPreview").textContent = profileCard.about.trim() || interfaceText("اكتب نبذة قصيرة، وشاهدها هنا.", "Your bio appears here.");
     document.getElementById("profileInitials").textContent = profileInitials();
     if (profileCard.image) {
       photo.hidden = false;
@@ -593,7 +593,12 @@
     renderProfileCard();
   }
 
+  function interfaceText(arabic, english) {
+    return typeof document !== "undefined" && document.documentElement?.lang === "en" ? english : arabic;
+  }
+
   function ar(x) {
+    if (typeof document !== "undefined" && document.documentElement?.lang === "en") return String(x);
     return String(x).replace(/[0-9]/g, function(n) { return "٠١٢٣٤٥٦٧٨٩"[+n]; });
   }
 
@@ -605,9 +610,10 @@
 
   function renderLearnerProfiles() {
     var active = learnerManager.active(),
-        list = document.getElementById("learnerProfileList");
-    document.getElementById("learnerProfileButton").textContent = "ملف التعلّم · " + active.name;
-    document.getElementById("learnerActiveName").textContent = active.name;
+        list = document.getElementById("learnerProfileList"),
+        activeName = active.id === "default" ? interfaceText(active.name, "Current learner") : active.name;
+    document.getElementById("learnerProfileButton").textContent = interfaceText("ملف التعلّم · ", "Learner profile · ") + activeName;
+    document.getElementById("learnerActiveName").textContent = activeName;
     list.textContent = "";
     learnerManager.list().forEach(function(profile) {
       var row = document.createElement("div"),
@@ -616,7 +622,7 @@
           selected = profile.id === active.id;
       row.className = "learner-profile-row";
       row.setAttribute("aria-current", selected ? "true" : "false");
-      name.textContent = profile.name;
+      name.textContent = profile.id === "default" ? interfaceText(profile.name, "Current learner") : profile.name;
       button.type = "button";
       button.textContent = selected ? "مفتوح الآن" : "افتح هذا الملف";
       button.disabled = selected;
@@ -1594,6 +1600,7 @@
 
     if (badge) badge.textContent = activeSpark ? "📌 فكرتك المفتوحة بانتظارك" : "⚡ شرارة فضول الآن";
     if (textEl) {
+      textEl.toggleAttribute?.("data-learner-text", Boolean(activeSpark));
       var sparkText = activeSpark ? activeSpark.text : teaser.question;
       if (typeof lessonMixedMarkup === "function") textEl.innerHTML = lessonMixedMarkup(sparkText);
       else textEl.textContent = sparkText;
@@ -4995,6 +5002,7 @@
   }
 
   function playRewardTone() {
+    if (typeof window !== "undefined" && (window.LearnStepPreferences?.get().sound === false || window.LearnStepRewards?.recentlyCorrect())) return;
     if (s.volume === 0) return;
     var audio = getRewardToneAudioContext();
     if (!audio) return;
@@ -5068,7 +5076,9 @@
     if (next) {
       var progress = abilityProgress(next), remaining = progress.total - progress.done;
       document.getElementById("nextUnlockName").textContent = next.title;
-      document.getElementById("nextUnlockCopy").textContent = "هتفتح أداة «" + next.tool + "» ويضاف «" + next.project + "» إلى مشروعك.";
+      document.getElementById("nextUnlockCopy").textContent = document.documentElement?.lang === "en"
+        ? "Complete the remaining steps to unlock this skill and add a part to your project."
+        : "هتفتح أداة «" + next.tool + "» ويضاف «" + next.project + "» إلى مشروعك.";
       document.getElementById("nextUnlockProgress").textContent = ar(progress.percent) + "٪";
       var nextUnlockBar = document.getElementById("nextUnlockBar");
       if (nextUnlockBar) nextUnlockBar.style.transform = "scaleX(" + (Math.max(0, Math.min(100, progress.percent || 0)) / 100) + ")";
@@ -6774,7 +6784,7 @@
   });
 
   try {
-    document.getElementById("date").textContent = new Intl.DateTimeFormat("ar-EG", { weekday: "short", day: "numeric", month: "long" }).format(new Date());
+    document.getElementById("date").textContent = new Intl.DateTimeFormat(document.documentElement?.lang === "en" ? "en-US" : "ar-EG", { weekday: "short", day: "numeric", month: "long" }).format(new Date());
   } catch(e) {}
 
   awayDays = daysSince(growth.lastActiveDate);
