@@ -1,9 +1,11 @@
 import { uiNumber, uiText } from "./site-preferences.js";
 
 const preferenceKey = "learnstep-local-tutor";
+const downloadKey = "learnstep-local-tutor-downloaded-v1";
 const availability = new EventTarget();
 const requests = new Map();
 let enabled = false;
+let downloaded = false;
 let state = "off";
 let progress;
 let worker;
@@ -14,10 +16,21 @@ let generation = 0;
 const queue = [];
 let activeNarration;
 
-try { enabled = localStorage.getItem(preferenceKey) === "on"; } catch {}
+try {
+  enabled = localStorage.getItem(preferenceKey) === "on";
+  downloaded = localStorage.getItem(downloadKey) === "yes";
+} catch {}
 if (enabled) state = "standby";
 
 function publish(next, percentage) {
+  if (next === state && percentage === progress) return;
+  if (next === "ready" || next === "failed") {
+    downloaded = next === "ready";
+    try {
+      if (downloaded) localStorage.setItem(downloadKey, "yes");
+      else localStorage.removeItem(downloadKey);
+    } catch {}
+  }
   state = next;
   progress = percentage;
   availability.dispatchEvent(new Event("change"));
@@ -174,40 +187,64 @@ export const localTutor = {
   compose(assessment, options) { return enqueue(assessment, true, options); }
 };
 
-const button = document.getElementById("localTutorToggle");
-const status = document.getElementById("localTutorStatus");
-if (button && status) {
-  const label = document.getElementById("localTutorToggleLabel") || button;
-  const intro = document.getElementById("localTutorIntro");
+const trigger = document.getElementById("localTutorToggle");
+const dialog = document.getElementById("localTutorDialog");
+if (trigger && dialog) {
+  const status = document.getElementById("localTutorStatus");
+  const action = document.getElementById("localTutorAction");
+  const label = document.getElementById("localTutorActionLabel");
+  const deactivate = document.getElementById("localTutorDeactivate");
+  const ring = document.getElementById("localTutorRingText");
+  const percentage = document.getElementById("localTutorPercentage");
   const indicator = document.getElementById("localTutorDownload");
   const messages = {
-    off: ["التحميل الأول حوالي ١٦٠ ميجابايت. التدريب يعمل على جهازك.", "The first download is about 160 MB. The model runs on your device."],
-    standby: ["مفعّل. يُجهّز النموذج عند طلب مساعدة أو تقييم.", "Enabled. The model prepares when you request help or an assessment."],
+    off: ["التحميل الأول حوالي ١٦٠ ميجابايت.", "The first download is about 160 MB."],
+    standby: ["النموذج مفعّل. جهّزه الآن أو اطلب تلميحًا من الدرس.", "The model is enabled. Prepare it here or request a lesson hint."],
     loading: ["جارٍ تجهيز النموذج على جهازك…", "Preparing the model on your device…"],
     ready: ["جاهز للتلميحات وشرح النتائج وتحليل التقدّم.", "Ready to give hints, explain results, and review your progress."],
-    failed: ["تعذّر تشغيل النموذج. أعد المحاولة عند استقرار الاتصال.", "The model could not start. Try again on a stable connection."]
+    failed: ["تعذّر تشغيل النموذج. جرّب إعادة التحميل عند استقرار الاتصال.", "The model could not start. Try downloading it again on a stable connection."]
+  };
+  const captions = {
+    off: ["حمّل النموذج", "Download model"],
+    standby: ["المدرّب المحلي", "Local coach"],
+    loading: ["جارٍ التحميل", "Downloading"],
+    ready: ["النموذج جاهز", "Model ready"],
+    failed: ["أعد التحميل", "Retry download"]
   };
   function render() {
-    label.textContent = state === "failed" ? uiText("أعد تحميل النموذج", "Retry download")
-      : state === "loading" ? uiText("أوقف التحميل", "Cancel download")
-      : enabled ? uiText("أوقف النموذج المحلي", "Turn off the model") : uiText("حمّل النموذج المحلي", "Download the model");
-    button.setAttribute("aria-pressed", String(enabled && state !== "failed"));
-    if (intro) intro.textContent = state === "off"
-      ? uiText("ابدأ بتحميل النموذج علشان يشرح لك خطوات الكود ويقترح تلميحات أثناء التمرين.", "Download the model first to get code explanations and hints while you practice.")
-      : uiText("تلميحات وشروحات من نموذج يعمل داخل المتصفح.", "Hints and explanations from a model running in your browser.");
-    if (indicator) {
-      indicator.hidden = state !== "loading";
-      indicator.setAttribute("aria-label", uiText("تقدّم تحميل النموذج", "Model download progress"));
-      if (Number.isFinite(progress)) indicator.value = progress;
-      else indicator.removeAttribute("value");
-    }
-    status.textContent = state === "loading" && Number.isFinite(progress)
-      ? uiText(`جارٍ تنزيل النموذج… ${uiNumber(progress)}٪`, `Downloading the model… ${uiNumber(progress)}%`) : uiText(...messages[state]);
+    const loading = state === "loading";
+    const amount = loading && Number.isFinite(progress) ? Math.max(0, Math.min(100, Math.round(progress))) : null;
+    const caption = uiText(...captions[state]);
+    const ringCopy = `${caption} • ${caption} •`;
+    trigger.dataset.tutorState = state;
+    trigger.dataset.tutorReady = String(state === "ready" || (state === "standby" && downloaded));
+    trigger.dataset.hasProgress = String(amount !== null);
+    trigger.title = caption;
+    trigger.setAttribute("aria-label", amount === null ? caption : `${caption} ${uiNumber(amount)}%`);
+    if (ring.textContent !== ringCopy) ring.textContent = ringCopy;
+    percentage.hidden = amount === null;
+    percentage.textContent = amount === null ? "" : `${uiNumber(amount)}%`;
+    indicator.hidden = !loading;
+    if (amount === null) indicator.removeAttribute("value");
+    else indicator.value = amount;
+    deactivate.hidden = state !== "standby";
+    label.textContent = state === "standby" ? uiText("جهّز النموذج الآن", "Prepare the model")
+      : state === "failed" ? uiText("أعد تحميل النموذج", "Retry download")
+      : loading ? uiText("أوقف التحميل", "Cancel download")
+      : state === "ready" ? uiText("أوقف النموذج المحلي", "Turn off the model")
+      : uiText("حمّل النموذج المحلي", "Download the model");
+    status.textContent = amount === null ? uiText(...messages[state])
+      : uiText(`جارٍ تنزيل النموذج… ${uiNumber(amount)}٪`, `Downloading the model… ${uiNumber(amount)}%`);
   }
-  button.addEventListener("click", () => {
-    if (enabled && state !== "failed") localTutor.disable();
+  trigger.addEventListener("click", () => {
+    dialog.showModal();
+    document.getElementById("localTutorTitle").focus();
+  });
+  action.addEventListener("click", () => {
+    if (state === "loading" || state === "ready") localTutor.disable();
     else void localTutor.enable();
   });
+  deactivate.addEventListener("click", () => localTutor.disable());
   localTutor.subscribe(render);
   render();
 }

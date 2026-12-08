@@ -612,7 +612,10 @@
     var active = learnerManager.active(),
         list = document.getElementById("learnerProfileList"),
         activeName = active.id === "default" ? interfaceText(active.name, "Current learner") : active.name;
-    document.getElementById("learnerProfileButton").textContent = interfaceText("ملف التعلّم · ", "Learner profile · ") + activeName;
+    var profileButton = document.getElementById("learnerProfileButton"),
+        profileLabel = interfaceText("ملف التعلّم · ", "Learner profile · ") + activeName;
+    (document.getElementById("learnerProfileButtonLabel") || profileButton).textContent = profileLabel;
+    profileButton.setAttribute("aria-label", profileLabel);
     document.getElementById("learnerActiveName").textContent = activeName;
     list.textContent = "";
     learnerManager.list().forEach(function(profile) {
@@ -7277,6 +7280,7 @@
   function scheduleSaveGrowth() {
     if (saveGrowthTimer) clearTimeout(saveGrowthTimer);
     saveGrowthTimer = setTimeout(function() {
+      saveGrowthTimer = null;
       saveGrowth();
       save();
     }, 280);
@@ -7337,19 +7341,21 @@
     scheduleLiveCoachHint(this.value);
     scheduleSaveGrowth();
   };
-  document.getElementById("code").onblur = function() {
-    if (saveGrowthTimer) {
-      clearTimeout(saveGrowthTimer);
-      saveGrowth();
-      save();
-    }
-  };
-  window.addEventListener("beforeunload", function() {
-    if (saveGrowthTimer) {
-      clearTimeout(saveGrowthTimer);
-      saveGrowth();
-      save();
-    }
+  function flushPendingEditorSave() {
+    if (!saveGrowthTimer) return;
+    clearTimeout(saveGrowthTimer);
+    saveGrowthTimer = null;
+    saveGrowth();
+    save();
+  }
+  document.getElementById("code").onblur = flushPendingEditorSave;
+  window.addEventListener("beforeunload", flushPendingEditorSave);
+  window.addEventListener("steplearn:before-progress-import", flushPendingEditorSave);
+  window.addEventListener("steplearn:progress-imported", function() {
+    try {
+      Object.assign(s, JSON.parse(localStorage.getItem(key) || "{}"));
+      growth = loadGrowth();
+    } catch(e) {}
   });
   document.getElementById("code").onkeydown = function(e) {
     if (e.key === "Tab") {

@@ -222,12 +222,13 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </div>
     <span class="crumb" id="viewBreadcrumb">الرئيسية</span>
     <div class="top-actions">
-      <button class="learner-switch" id="learnerProfileButton" type="button" aria-haspopup="dialog" data-learner-text>ملف التعلّم · المتعلم الحالي</button>
+      <button class="learner-switch" id="learnerProfileButton" type="button" aria-haspopup="dialog" aria-label="ملف التعلّم">
+        <span class="learner-switch-icon" data-site-icon="person"></span><span id="learnerProfileButtonLabel" data-learner-text>ملف التعلّم · المتعلم الحالي</span>
+      </button>
       <details class="utility-menu" id="learningUtilities">
-        <summary>أدوات التعلّم</summary>
+        <summary aria-label="أدوات التعلّم"><span class="utility-label">أدوات التعلّم</span><span class="utility-label-short" aria-hidden="true">أدوات</span></summary>
         <div class="utility-panel">
           <div class="utility-heading"><span class="date" id="date"></span><button class="quiet" id="tip" type="button">فكرة صغيرة اليوم</button></div>
-          <a id="localTutorShortcut" class="coach-shortcut" href="#local-coach"><span data-site-icon="brain"></span> المدرّب المحلي</a>
           <div id="open-agentic-web"></div>
           <div class="utility-cards" id="rightRail">
             <section class="railcard daily">
@@ -268,6 +269,17 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           </div>
         </div>
       </details>
+      <button class="local-tutor-trigger" id="localTutorToggle" type="button" data-tutor-state="off" aria-haspopup="dialog" aria-controls="localTutorDialog" aria-label="حمّل النموذج المحلي" title="حمّل النموذج المحلي">
+        <svg class="local-tutor-ring" viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+          <path id="localTutorRingPath" d="M36 36m0-28a28 28 0 1 1 0 56a28 28 0 1 1 0-56" fill="none"></path>
+          <text><textPath id="localTutorRingText" href="#localTutorRingPath" startOffset="50%" text-anchor="middle" textLength="169" lengthAdjust="spacingAndGlyphs">حمّل النموذج • حمّل النموذج •</textPath></text>
+        </svg>
+        <span class="local-tutor-center" aria-hidden="true">
+          <span class="local-tutor-brain" data-site-icon="brain"></span>
+          <span class="local-tutor-check" data-site-icon="check"></span>
+          <span id="localTutorPercentage" class="local-tutor-percent" dir="ltr" hidden></span>
+        </span>
+      </button>
       <button class="site-settings-link site-language-link" id="siteLanguageToggle" type="button" title="Change to English" aria-label="Change to English"><span data-site-icon="globe"></span><b id="siteLanguageCode" lang="en">EN</b></button>
       <a class="site-settings-link" id="siteSettingsLink" href="#settings" title="إعدادات الموقع" aria-label="إعدادات الموقع"><span data-site-icon="settings"></span></a>
     </div>
@@ -279,16 +291,6 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       <span class="status-stars"><span data-site-icon="star"></span><b data-star-count>٠</b><span class="sr">نجمة مكتسبة</span></span>
       <span class="site-forward" data-site-icon="arrow"></span>
     </a>
-    <section class="local-coach-card card" id="local-coach" aria-labelledby="localTutorTitle">
-      <span class="local-coach-icon" data-site-icon="brain"></span>
-      <div class="local-coach-copy">
-        <h2 id="localTutorTitle">مدرّب التعلّم المحلي</h2>
-        <p id="localTutorIntro">ابدأ بتحميل النموذج علشان يشرح لك خطوات الكود ويقترح تلميحات أثناء التمرين.</p>
-        <p id="localTutorStatus" role="status">التحميل الأول حوالي ١٦٠ ميجابايت. التدريب يعمل على جهازك.</p>
-        <progress id="localTutorDownload" max="100" aria-label="تقدّم تحميل النموذج" hidden></progress>
-      </div>
-      <button id="localTutorToggle" class="local-coach-action" type="button" aria-pressed="false"><span data-site-icon="download"></span><span id="localTutorToggleLabel">حمّل النموذج المحلي</span></button>
-    </section>
     <section class="hero next-lesson-hero" aria-labelledby="heroNextTitle">
       <div class="hero-info">
         <h1 id="homeViewTitle" tabindex="-1">خطوتك التالية</h1>
@@ -461,6 +463,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <legend><span data-site-icon="sound"></span> صوت التشجيع</legend>
         <label class="settings-switch"><span>شغّل نغمة عند الإجابة الصحيحة</span><input id="siteSuccessSound" name="sound" type="checkbox" checked></label>
         <button type="button" class="settings-secondary" id="previewSuccessSound"><span data-site-icon="play"></span> جرّب النغمة</button>
+      </fieldset>
+      <fieldset class="settings-panel">
+        <legend><span data-site-icon="brain"></span> الذكاء الاصطناعي</legend>
+        <p class="settings-note">اضبط عنوان المزوّد واسم النموذج والمفتاح لتجربة شبكة الوكلاء.</p>
+        <button type="button" class="settings-secondary" id="siteModelSettings" aria-haspopup="dialog" aria-controls="oaw-dialog">إعداد المزوّد الخارجي</button>
       </fieldset>
       <footer class="settings-footer">
         <p id="sitePreferencesStatus" role="status">إعداداتك محفوظة على هذا الجهاز.</p>
@@ -1079,6 +1086,21 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="reward-toast" id="rewardToast" role="status" aria-live="polite" aria-atomic="true"><span data-site-icon="star"></span><span id="rewardToastCopy"></span></div>
 
+<dialog class="local-tutor-dialog" id="localTutorDialog" aria-labelledby="localTutorTitle" aria-describedby="localTutorIntro">
+  <header class="local-tutor-dialog-heading">
+    <span class="settings-heading-icon" data-site-icon="brain"></span>
+    <h2 id="localTutorTitle" tabindex="-1">مدرّب التعلّم المحلي</h2>
+    <form method="dialog"><button type="submit" class="settings-secondary" aria-label="إغلاق">×</button></form>
+  </header>
+  <p id="localTutorIntro">حمّل النموذج علشان يقترح تلميحات ويشرح نتائج الكود على جهازك.</p>
+  <p id="localTutorStatus" role="status">التحميل الأول حوالي ١٦٠ ميجابايت.</p>
+  <progress id="localTutorDownload" max="100" aria-label="تقدّم تحميل النموذج" hidden></progress>
+  <div class="local-tutor-dialog-actions">
+    <button id="localTutorAction" class="settings-secondary" type="button"><span data-site-icon="download"></span><span id="localTutorActionLabel">حمّل النموذج المحلي</span></button>
+    <button id="localTutorDeactivate" class="settings-secondary" type="button" hidden>أوقف النموذج المحلي</button>
+  </div>
+</dialog>
+
 <dialog class="learner-dialog" id="learnerProfileDialog" aria-labelledby="learnerProfileTitle">
   <form method="dialog" class="learner-dialog-close"><button class="dialog-close" aria-label="إغلاق ملفات التعلّم">×</button></form>
   <span class="eyebrow">تقدم منفصل لكل اسم</span>
@@ -1116,7 +1138,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <script type="module" src="/angular-editor.js"></script>
 <script type="module" src="/learning-shell.js"></script>
 <script type="module" src="/learning-agent-ui.js"></script>
-<script type="module" src="/oaw-ui.js"></script>
+<script type="module" src="/oaw-ui.js?v=2"></script>
 <script type="module" src="/site-personalization.js"></script>
 </body>
 </html>

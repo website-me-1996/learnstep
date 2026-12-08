@@ -459,7 +459,7 @@ export function createAgentRuntime({
   let busy = false;
 
   async function execute(url, request, { local = false, onText, signal } = {}) {
-    if (!activeProfile) throw new Error("أضف إعدادات النموذج من أدوات التعلم لبدء هذه التجربة.");
+    if (!activeProfile) throw new Error("اضبط المزوّد الخارجي من إعدادات الموقع لتشغيل الشبكة.");
     if (busy) throw new Error("هناك طلب جارٍ لهذه الشبكة.");
     const profile = activeProfile;
     const address = networkAddress(url, origin, origin);
@@ -552,11 +552,11 @@ export function createAgentRuntime({
 
   return {
     runPeer: (url, request, options = {}) => execute(url, request, { onText: options.onText, signal: options.signal }),
-    runLocal: (request) => execute("/learnstep", request, { local: true })
+    runLocal: (request, options = {}) => execute("/learnstep", request, { local: true, onText: options.onText, signal: options.signal })
   };
 }
 
-const coachActions = {
+export const learningSiteActions = {
   website_learning_context: {
     description: "Read the public Learn Step curriculum tracks and practice policy.",
     schema: { type: "object", properties: {}, additionalProperties: false },
@@ -573,7 +573,7 @@ export async function getLessonCoaching({ track, concept }) {
   if (typeof track !== "string" || typeof concept !== "string" || !track.trim() || !concept.trim()) {
     throw new Error("تعذّر تحديد المفهوم الحالي.");
   }
-  coachRuntime ??= createAgentRuntime({ actions: coachActions });
+  coachRuntime ??= createAgentRuntime({ actions: learningSiteActions });
   const topic = JSON.stringify({ track: track.trim().slice(0, 80), concept: concept.trim().slice(0, 220) });
   const result = await coachRuntime.runLocal(`تلميح اختياري عن المفهوم العام الآتي. اكتب جملة عربية قصيرة بلا شيفرة: ${topic}`);
   const hint = result.text.trim();

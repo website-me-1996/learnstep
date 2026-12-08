@@ -90,7 +90,11 @@ export function installProgressSync() {
       const latest = await store.snapshot();
       pendingApply = !sameProgress(mergeProgress(latest, progress), latest);
       if (pendingApply && ready() && currentProfile()) {
-        const updated = await store.apply(progress, () => ready() && currentProfile());
+        // Refresh the running page's caches before any exit handler can save old data.
+        window.dispatchEvent(new Event("steplearn:before-progress-import"));
+        const updated = await store.apply(progress, () => ready() && currentProfile(), () => {
+          window.dispatchEvent(new Event("steplearn:progress-imported"));
+        });
         if (updated) {
           window.location.reload();
           return;
