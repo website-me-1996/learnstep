@@ -4,6 +4,7 @@ import { localTutor } from "./local-tutor.js";
 import { hintOptions, teachingFact } from "./tutor-content.js";
 import { activeLearner, weeklyJournal, renderWeekly, showBenefit, clearBenefit } from "./local-teaching-ui.js";
 import { celebrateCorrect } from "./learner-rewards.js";
+import { uiText } from "./site-preferences.js";
 
 const agents = createLearningAgents();
 const sessions = new Map();
@@ -92,13 +93,15 @@ function requestLocalFeedback(session, evaluation, submission, line) {
     const location = evaluation.hintStage > 1 && Number.isInteger(line) && line > 0
       ? `راجع السطر ${line.toLocaleString("ar-EG")}. ` : "";
     const hint = candidates[choice][1];
-    session.localStatus = `تلميح النموذج المحلي. ${evaluation.category}. ${location}${hint}`;
+    const englishLocation = location ? `Check line ${line}. ` : "";
+    session.localStatus = uiText(`تلميح النموذج المحلي. ${evaluation.category}. ${location}${hint}`,
+      `On-device model hint. ${englishLocation}${candidates[choice][0]}.`);
     paintFeedback(session);
   });
 }
 
 function record(kind, context, data) {
-  weeklyJournal.record(activeLearner(), context, kind, data);
+  if (weeklyJournal.record(activeLearner(), context, kind, data)) window.dispatchEvent(new Event("steplearn:progress-saved"));
   renderWeekly();
 }
 
@@ -114,7 +117,10 @@ function requestExplicitHint(kind, context, { target, hintText, stage, submissio
   const specific = hintOptions(context, source, tier, error);
   const candidates = error && error !== "concept" && focusOptions[categoryFocus[error] || error]
     ? [specific[0], ...focusOptions[categoryFocus[error] || error].slice(0, 2)] : specific;
-  const fallback = hintText || candidates[Math.min(2, tier - 1)][1];
+  const selected = candidates[Math.min(2, tier - 1)];
+  const localizedHint = hintText && window.translateLearningText?.(hintText);
+  const fallback = uiText(hintText || selected[1],
+    reveal ? hintText || selected[0] : localizedHint && !/\p{Script=Arabic}/u.test(localizedHint) ? localizedHint : selected[0] + ".");
   clearLocalFeedback(session);
   const request = {};
   session.request = request;
@@ -136,10 +142,10 @@ function requestExplicitHint(kind, context, { target, hintText, stage, submissio
   if (target) {
     session.pendingHintTarget = target;
     session.pendingHintFallback = fallback;
-    target.textContent = fallback + "\nجارٍ تحسين التلميح محليًا…";
+    target.textContent = fallback + uiText("\nجارٍ تحسين التلميح محليًا…", "\nPreparing a hint on your device…");
   }
   else {
-    session.localStatus = fallback + " · جارٍ تحسين التلميح محليًا…";
+    session.localStatus = fallback + uiText(" · جارٍ تحسين التلميح محليًا…", " · Preparing a hint on your device…");
     paintFeedback(session);
   }
   void localTutor.assess({ purpose: "hint", track: context.track,
@@ -150,7 +156,8 @@ function requestExplicitHint(kind, context, { target, hintText, stage, submissio
     if (!current()) return;
     session.pendingHintTarget = undefined;
     session.pendingHintFallback = undefined;
-    display(choice === null ? fallback : `تلميح النموذج المحلي. ${candidates[choice][1]}`, choice !== null);
+    display(choice === null ? fallback : uiText(`تلميح النموذج المحلي. ${candidates[choice][1]}`,
+      `On-device model hint. ${candidates[choice][0]}.`), choice !== null);
   });
 }
 

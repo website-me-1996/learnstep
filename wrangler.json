@@ -1,9 +1,16 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "1",
+  "main": "sync-worker.js",
   "compatibility_date": "2024-11-01",
+  "durable_objects": {
+    "bindings": [{ "name": "LEARNER_PROGRESS", "class_name": "LearnerProgress" }]
+  },
+  "migrations": [{ "tag": "learner-progress-v1", "new_sqlite_classes": ["LearnerProgress"] }],
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/progress/*"],
     "html_handling": "none",
     "not_found_handling": "single-page-application"
   }

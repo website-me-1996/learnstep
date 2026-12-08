@@ -1,3 +1,5 @@
+import { uiNumber, uiText } from "./site-preferences.js";
+
 const preferenceKey = "learnstep-local-tutor";
 const availability = new EventTarget();
 const requests = new Map();
@@ -175,18 +177,32 @@ export const localTutor = {
 const button = document.getElementById("localTutorToggle");
 const status = document.getElementById("localTutorStatus");
 if (button && status) {
+  const label = document.getElementById("localTutorToggleLabel") || button;
+  const intro = document.getElementById("localTutorIntro");
+  const indicator = document.getElementById("localTutorDownload");
   const messages = {
-    off: "يحتاج إلى تنزيل نحو ١٦٠ ميجابايت أول مرة. يختار التلميحات ويشرح النتائج ويحلّل تقدّمك داخل هذا المتصفح.",
-    standby: "مفعّل. يُجهّز النموذج عند طلب مساعدة أو تقييم.",
-    loading: "جارٍ تجهيز النموذج على جهازك…",
-    ready: "جاهز للتلميحات وشرح النتائج وتحليل التقدّم داخل المتصفح.",
-    failed: "تعذّر تشغيل النموذج. يمكنك إعادة المحاولة ومتابعة الدرس بالتلميحات المتاحة."
+    off: ["التحميل الأول حوالي ١٦٠ ميجابايت. التدريب يعمل على جهازك.", "The first download is about 160 MB. The model runs on your device."],
+    standby: ["مفعّل. يُجهّز النموذج عند طلب مساعدة أو تقييم.", "Enabled. The model prepares when you request help or an assessment."],
+    loading: ["جارٍ تجهيز النموذج على جهازك…", "Preparing the model on your device…"],
+    ready: ["جاهز للتلميحات وشرح النتائج وتحليل التقدّم.", "Ready to give hints, explain results, and review your progress."],
+    failed: ["تعذّر تشغيل النموذج. أعد المحاولة عند استقرار الاتصال.", "The model could not start. Try again on a stable connection."]
   };
   function render() {
-    button.textContent = state === "failed" ? "أعد تحميل النموذج" : enabled ? "أوقف النموذج المحلي" : "فعّل النموذج المحلي";
+    label.textContent = state === "failed" ? uiText("أعد تحميل النموذج", "Retry download")
+      : state === "loading" ? uiText("أوقف التحميل", "Cancel download")
+      : enabled ? uiText("أوقف النموذج المحلي", "Turn off the model") : uiText("حمّل النموذج المحلي", "Download the model");
     button.setAttribute("aria-pressed", String(enabled && state !== "failed"));
+    if (intro) intro.textContent = state === "off"
+      ? uiText("ابدأ بتحميل النموذج علشان يشرح لك خطوات الكود ويقترح تلميحات أثناء التمرين.", "Download the model first to get code explanations and hints while you practice.")
+      : uiText("تلميحات وشروحات من نموذج يعمل داخل المتصفح.", "Hints and explanations from a model running in your browser.");
+    if (indicator) {
+      indicator.hidden = state !== "loading";
+      indicator.setAttribute("aria-label", uiText("تقدّم تحميل النموذج", "Model download progress"));
+      if (Number.isFinite(progress)) indicator.value = progress;
+      else indicator.removeAttribute("value");
+    }
     status.textContent = state === "loading" && Number.isFinite(progress)
-      ? `جارٍ تنزيل النموذج… ${progress.toLocaleString("ar-EG")}٪` : messages[state];
+      ? uiText(`جارٍ تنزيل النموذج… ${uiNumber(progress)}٪`, `Downloading the model… ${uiNumber(progress)}%`) : uiText(...messages[state]);
   }
   button.addEventListener("click", () => {
     if (enabled && state !== "failed") localTutor.disable();

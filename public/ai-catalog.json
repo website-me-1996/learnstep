@@ -1,7 +1,7 @@
 {
   "specVersion": "1.0",
   "host": {
-    "displayName": "LearnStep",
+    "displayName": "Learn Step",
     "identifier": "did:web:learn-step.dev",
     "documentationUrl": "https://learn-step.dev/llms.txt",
     "logoUrl": "https://learn-step.dev/favicon.svg"
@@ -9,31 +9,31 @@
   "entries": [
     {
       "identifier": "urn:air:learn-step.dev:application:web-app",
-      "displayName": "LearnStep Interactive Web Application",
+      "displayName": "Learn Step Interactive Web Application",
       "type": "text/html",
       "url": "https://learn-step.dev/",
       "description": "Interactive Arabic-first web-based educational platform for learning modern software development (HTML, CSS, JavaScript, SQL/Databases, C#, Angular) with real-time feedback and step-by-step memory trace visualizers.",
       "representativeQueries": [
         "Learn programming in Arabic interactively",
-        "LearnStep coding platform and exercises",
+        "Learn Step coding platform and exercises",
         "Interactive browser-based coding tutorials in Arabic"
       ]
     },
     {
       "identifier": "urn:air:learn-step.dev:manifest:llms-txt",
-      "displayName": "LearnStep LLM Context & Guide",
+      "displayName": "Learn Step LLM Context & Guide",
       "type": "text/plain",
       "url": "https://learn-step.dev/llms.txt",
       "description": "Summary of platform tracks, lesson counts, sandboxed execution architecture, and course structures for Large Language Models and automated agents.",
       "representativeQueries": [
-        "Overview of LearnStep courses and curriculum",
-        "Course list and lesson counts for LearnStep",
-        "How LearnStep executes code in the browser"
+        "Overview of Learn Step courses and curriculum",
+        "Course list and lesson counts for Learn Step",
+        "How Learn Step executes code in the browser"
       ]
     },
     {
       "identifier": "urn:air:learn-step.dev:curriculum:html",
-      "displayName": "LearnStep HTML Curriculum",
+      "displayName": "Learn Step HTML Curriculum",
       "type": "application/json",
       "url": "https://learn-step.dev/html-lessons.json",
       "description": "54 interactive HTML lessons covering semantic elements, page layouts, modern form controls, multimedia, and accessibility.",
@@ -45,7 +45,7 @@
     },
     {
       "identifier": "urn:air:learn-step.dev:curriculum:css",
-      "displayName": "LearnStep CSS Curriculum",
+      "displayName": "Learn Step CSS Curriculum",
       "type": "application/json",
       "url": "https://learn-step.dev/css-lessons.json",
       "description": "94 interactive CSS lessons covering CSS variables, Flexbox, CSS Grid layouts, keyframe animations, and mobile-first responsive design.",
@@ -57,7 +57,7 @@
     },
     {
       "identifier": "urn:air:learn-step.dev:curriculum:javascript",
-      "displayName": "LearnStep JavaScript Curriculum",
+      "displayName": "Learn Step JavaScript Curriculum",
       "type": "application/json",
       "url": "https://learn-step.dev/js-lessons.json",
       "description": "119 interactive JavaScript lessons covering ES6+ syntax, functions, DOM manipulation, asynchronous programming, Promises, and fetch API.",
@@ -69,7 +69,7 @@
     },
     {
       "identifier": "urn:air:learn-step.dev:curriculum:database",
-      "displayName": "LearnStep Database & SQL Curriculum",
+      "displayName": "Learn Step Database & SQL Curriculum",
       "type": "application/json",
       "url": "https://learn-step.dev/database-lessons.json",
       "description": "124 interactive database lessons covering relational database design, SQL querying, joins, aggregations, transactions, and indexing.",
@@ -81,7 +81,7 @@
     },
     {
       "identifier": "urn:air:learn-step.dev:curriculum:csharp",
-      "displayName": "LearnStep C# Curriculum",
+      "displayName": "Learn Step C# Curriculum",
       "type": "application/json",
       "url": "https://learn-step.dev/csharp-lessons.json",
       "description": "117 step-by-step C# lessons across 16 units, featuring an AST interpreter and sandboxed Roslyn WebAssembly runner with real-time memory traces.",
@@ -93,7 +93,7 @@
     },
     {
       "identifier": "urn:air:learn-step.dev:curriculum:angular",
-      "displayName": "LearnStep Angular Curriculum",
+      "displayName": "Learn Step Angular Curriculum",
       "type": "application/json",
       "url": "https://learn-step.dev/angular-lessons.json",
       "description": "106 interactive Angular lessons running with in-browser WebContainer technology, covering components, signals, reactive forms, DI, and routing.",

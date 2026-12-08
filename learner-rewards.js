@@ -81,9 +81,17 @@ export async function playSuccessSound() {
   } catch { return false; }
 }
 
+export function getEarnedStars() { return ledger.count(activeId()); }
+
+let previousCount;
 export function renderStars() {
-  const count = uiNumber(ledger.count(activeId()));
-  for (const element of document.querySelectorAll("[data-star-count]")) element.textContent = count;
+  const count = getEarnedStars();
+  const formatted = uiNumber(count);
+  for (const element of document.querySelectorAll("[data-star-count]")) element.textContent = formatted;
+  if (count !== previousCount) {
+    previousCount = count;
+    window.dispatchEvent(new CustomEvent("steplearn:stars-changed", { detail: { count } }));
+  }
 }
 
 export function celebrateCorrect(context, kind) {

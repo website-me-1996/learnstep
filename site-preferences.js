@@ -1,15 +1,16 @@
+import { appearanceOption, canUseAppearance, fonts, themes } from "./appearance-options.js";
+
 export const preferencesKey = "learnstep-preferences-v1";
 export const defaultPreferences = Object.freeze({
   language: "ar", theme: "classic", font: "cairo", size: "normal", spacing: "normal", sound: true
 });
 const allowed = {
   language: ["ar", "en"],
-  theme: ["classic", "emerald", "ocean", "violet"],
-  font: ["cairo", "noto", "system"],
+  theme: themes.map(option => option.id),
+  font: fonts.map(option => option.id),
   size: ["small", "normal", "large", "extra-large"],
   spacing: ["normal", "roomy"]
 };
-const themeColor = { classic: "#14201a", emerald: "#04160f", ocean: "#0b1422", violet: "#161121" };
 
 export function normalizePreferences(value) {
   const normalized = { ...defaultPreferences };
@@ -37,7 +38,16 @@ let storage;
 try { storage = globalThis.localStorage; } catch {}
 export const sitePreferences = createPreferences(storage);
 
-export function applySitePreferences(value) {
+export function effectiveAppearance(value, stars = 0) {
+  const normalized = normalizePreferences(value);
+  for (const kind of ["theme", "font"]) {
+    if (!canUseAppearance(kind, normalized[kind], stars)) normalized[kind] = defaultPreferences[kind];
+  }
+  return normalized;
+}
+
+export function applySitePreferences(preferences, stars = 0) {
+  const value = effectiveAppearance(preferences, stars);
   const root = document.documentElement;
   root.lang = value.language;
   root.dir = value.language === "en" ? "ltr" : "rtl";
@@ -45,7 +55,8 @@ export function applySitePreferences(value) {
   root.dataset.siteFont = value.font;
   root.dataset.siteSize = value.size;
   root.dataset.siteSpacing = value.spacing;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", themeColor[value.theme]);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", appearanceOption("theme", value.theme).color);
+  return value;
 }
 
 export function uiText(arabic, english) {

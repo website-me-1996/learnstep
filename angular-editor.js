@@ -194,6 +194,24 @@ function fallbackRead(id) {
   catch { return null; }
 }
 
+window.LearnStepAngularProgress = {
+  async read(id) {
+    return (await idbGet(id) || fallbackRead(id))?.progress;
+  },
+  async write(id, progress) {
+    const saved = await idbGet(id) || fallbackRead(id) || createRecord();
+    const updated = { ...saved, learnerId: id, progress: { ...saved.progress, ...progress } };
+    if (await idbPut(updated)) {
+      try { localStorage.removeItem(FALLBACK_PREFIX + id); } catch {}
+      return true;
+    }
+    try {
+      localStorage.setItem(FALLBACK_PREFIX + id, JSON.stringify(updated));
+      return true;
+    } catch { return false; }
+  }
+};
+
 async function loadRecord(id) {
   const stored = await idbGet(id) || fallbackRead(id);
   const clean = createRecord();
@@ -227,9 +245,13 @@ async function saveRecord() {
   value.learnerId = learnerId;
   if (await idbPut(value)) {
     try { localStorage.removeItem(FALLBACK_PREFIX + learnerId); } catch {}
+    window.dispatchEvent(new Event("steplearn:progress-saved"));
     return;
   }
-  try { localStorage.setItem(FALLBACK_PREFIX + learnerId, JSON.stringify(value)); }
+  try {
+    localStorage.setItem(FALLBACK_PREFIX + learnerId, JSON.stringify(value));
+    window.dispatchEvent(new Event("steplearn:progress-saved"));
+  }
   catch { setRuntimeStatus("مساحة التخزين ممتلئة. نزّل ZIP لحفظ نسخة من ملفاتك.", "error"); }
 }
 
@@ -2746,7 +2768,7 @@ function renderLesson() {
   if (actionsHost) actionsHost.textContent = "";
 
   if (currentStep.type === "quiz" && currentStep.options && currentStep.options.length) {
-    $("angularLessonTask").innerHTML = "<b>سؤال الخطوة:</b> " + lessonMixedMarkup(currentStep.question || currentStep.task);
+    $("angularLessonTask").innerHTML = "<b>سؤال الخطوة:</b> <span data-lesson-copy>" + lessonMixedMarkup(currentStep.question || currentStep.task) + "</span>";
     if (actionsHost) {
       currentStep.options.forEach((option, optIdx) => {
         const btn = document.createElement("button");
@@ -2776,7 +2798,7 @@ function renderLesson() {
     if (targetFile && targetCode) {
       sample = '<bdi dir="ltr"><b><code>' + escapeHtml(targetFile) + '</code></b><br><code>' + escapeHtml(targetCode) + '</code></bdi>';
     }
-    $("angularLessonTask").innerHTML = "<b>المطلوب منك:</b> " + lessonMixedMarkup(currentStep.task) + (sample ? "<div style='margin-top:8px;'>" + sample + "</div>" : "");
+    $("angularLessonTask").innerHTML = "<b>المطلوب منك:</b> <span data-lesson-copy>" + lessonMixedMarkup(currentStep.task) + "</span>" + (sample ? "<div style='margin-top:8px;'>" + sample + "</div>" : "");
   }
 
   $("angularLessonReference").href = lesson.reference;
