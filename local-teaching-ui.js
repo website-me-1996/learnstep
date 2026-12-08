@@ -209,7 +209,7 @@ export function renderWeekly() {
   const heading = node("h3", "تدريبك آخر ٧ أيام");
   const insight = node("p", !summary.tasks && !summary.predictions
     ? "ابدأ بمحاولة أو توقّع نتيجة في أحد الدروس. سنبني تقييمك الأسبوعي من محاولاتك الفعلية، دون اختلاق نتائج سابقة."
-    : `تدرّبت على ${number(summary.tasks)} خطوات · ${number(summary.attempts)} محاولة · نجحت في ${number(summary.passedTasks)} خطوات.`);
+    : `الخطوات المجرّبة ${number(summary.tasks)} · المحاولات ${number(summary.attempts)} · الخطوات الناجحة ${number(summary.passedTasks)}.`);
   const caption = node("small", "البيانات والتقييم على هذا الجهاز، لكل متعلّم على حدة.", "local-teaching-source");
   host.replaceChildren(heading, insight);
   if (!summary.focus) { host.append(caption); return; }

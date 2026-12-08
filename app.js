@@ -4693,7 +4693,7 @@
         return;
       }
     }
-    var observed = step.id === "idea" || step.type === "observe";
+    var observed = !step.build && (step.id === "idea" || step.type === "observe");
     if (!observed) reportWebAgent(model, step, true);
     growthPreview(code, previewCourse);
     growth.drafts[model.id] = code;
