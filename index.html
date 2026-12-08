@@ -213,7 +213,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <div class="utility-panel">
           <div class="utility-heading"><span class="date" id="date"></span><button class="quiet" id="tip" type="button">فكرة صغيرة اليوم</button></div>
           <section class="local-tutor-settings" aria-labelledby="localTutorTitle">
-            <h2 id="localTutorTitle">التقييم بالنموذج المحلي</h2>
+            <h2 id="localTutorTitle">مدرّب التعلم المحلي</h2>
             <p id="localTutorStatus" role="status"></p>
             <button id="localTutorToggle" class="quiet" type="button" aria-pressed="false">فعّل النموذج المحلي</button>
           </section>
@@ -360,6 +360,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       <div class="stat"><label>أخطاء تم تصحيحها</label><b id="fixes">٠</b><small>كل خطأ تجربة مفيدة</small></div>
       <div class="stat"><label>دقايق تركيز</label><b id="minutes">٠</b><small>وقت هادئ على طريقتك</small></div>
     </div>
+    <section class="weekly-coach card" id="weeklyCoach" aria-label="التقييم الأسبوعي الذكي"></section>
     <div class="growth-dashboard" id="growthDashboard">
       <div class="growth-dashboard-head">
         <div><span class="eyebrow">إنجازك الحقيقي</span><h2>ماذا أستطيع أن أبني الآن؟</h2></div>
@@ -509,7 +510,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
                   <button type="button" class="preview-tool-button" id="refreshPreview" aria-label="تحديث المعاينة" title="تحديث المعاينة">↻</button>
                 </div>
               </div>
-              <p class="step-benefit" id="stepBenefit" role="status" aria-live="polite" hidden></p>
+              <section class="step-benefit" id="stepBenefit" aria-label="شرح نتيجة التشغيل" hidden></section>
               <div class="preview-stage" id="previewStage" data-preview-size="wide">
                 <iframe class="preview" id="preview" title="معاينة مباشرة لنتيجة الكود" sandbox="allow-scripts allow-modals"></iframe>
               </div>
@@ -607,6 +608,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
                 <small class="cs-muted">مهلة التنفيذ ٦ ثوانٍ بعد جاهزية المترجم. حد المخرجات ١٦ ألف حرف.</small>
               </section>
             </div>
+            <section class="step-benefit" id="csharpStepBenefit" aria-label="شرح نتيجة التشغيل" hidden></section>
             <footer class="cs-workbench-footer"><span id="csharpSaveStatus" role="status"></span><button id="csharpDownload" type="button">نزّل Program.cs</button></footer>
           </div>
           <div class="cs-guide-actions cs-navigation"><button id="csharpPrevious" type="button">← الخطوة السابقة</button><button id="csharpNext" class="cs-primary" type="button">الخطوة التالية ←</button></div>
@@ -670,6 +672,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
               <a id="angularLessonReference" class="lesson-reference" href="https://angular.dev" target="_blank" rel="noopener noreferrer">افتح توثيق Angular الرسمي ↗</a>
               <span id="angularLessonFeedback" role="status" aria-live="polite"></span>
             </div>
+            <section class="step-benefit" id="angularStepBenefit" aria-label="شرح نتيجة التشغيل" hidden></section>
           </article>
 
           <div class="angular-modebar" role="group" aria-label="مساحة العمل">

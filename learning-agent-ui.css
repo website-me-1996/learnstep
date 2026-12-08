@@ -64,5 +64,74 @@
 }
 
 .local-tutor-settings button {
+  display: inline-flex;
+  align-items: center;
   min-height: 2.75rem;
 }
+
+.local-teaching-summary, .local-teaching-detail p, .weekly-coach p {
+  margin-block: .3rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.local-teaching-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  gap: .2rem;
+  margin-block: .35rem;
+}
+.local-teaching-example small, .local-teaching-source {
+  display: block;
+  color: var(--muted, #527162);
+  font-size: .78rem;
+  font-weight: normal;
+}
+.local-teaching-example pre {
+  margin: 0;
+  padding: .55rem .65rem;
+  background: var(--bg, #edf5ef);
+  color: var(--ink, #244337);
+  border: 1px solid var(--line, #b7c9bc);
+  border-radius: .5rem;
+  white-space: pre;
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: 7rem;
+  text-align: left;
+  font-size: .83rem;
+  unicode-bidi: isolate;
+}
+.local-teaching-example p, .local-teaching-actual { margin: 0; font-size: .84rem; white-space: pre-line; }
+.local-teaching-button {
+  align-self: start;
+  inline-size: fit-content;
+  min-height: 2.75rem;
+  padding: .45rem .75rem;
+  border: 1px solid var(--line, #b5cabd);
+  border-radius: .5rem;
+  background: var(--surface, #edf4eb);
+  color: var(--ink, #244337);
+  cursor: pointer;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.local-teaching-button:focus-visible { outline: 2px solid var(--green, #38735d); outline-offset: 3px; }
+.local-teaching-detail { border-top: 1px solid var(--line); padding-block-start: .35rem; }
+.local-teaching-action { font-weight: 600; }
+.weekly-coach { margin-block: 1rem; padding: 1rem; min-width: 0; }
+.weekly-coach h3 { margin: 0 0 .4rem; font-size: 1.12rem; }
+.weekly-coach-insight { color: var(--muted); font-size: .9rem; }
+.weekly-coach-recommendation {
+  margin-block: .65rem;
+  padding: .75rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid #38735d;
+  border-radius: .65rem;
+}
+.weekly-coach-topic { font-size: .86rem; color: var(--muted); }
+.weekly-coach-details { font-size: .86rem; margin-block: .5rem; }
+.weekly-coach-details summary { cursor: pointer; }
+.weekly-coach-details ul { padding-inline-start: 1.3rem; }
+.weekly-coach [hidden], .step-benefit [hidden] { display: none !important; }

@@ -22,11 +22,19 @@ function csharpAgentContext(lesson, step) {
   return {
     track: "csharp", lessonId: lesson.id, stepId: step.id,
     concept: step.title, publicConcept: lesson.title, task: step.question || step.instruction,
+    lessonIndex: course.lessons.indexOf(lesson), explanation: step.explanation, benefit: step.benefit,
+    lessonFact: lesson.concept || lesson.steps[0]?.explanation, whyUse: lesson.whyUse,
+    getSubmission: () => code.value,
     activity: step.type || step.id,
     verified: record().verified[step.id] === true,
     completedLessons: Object.values(progress.lessons).filter(item => item.completed).length,
     retry: () => (step.type === "quiz" ? $("csharpQuiz").querySelector("button") : practical() ? code : $("csharpStepRun"))?.focus()
   };
+}
+
+function showCsharpBenefit(lesson, step, submission, output, observed = false) {
+  if (!csharpTinkerMode) window.StepLearnAgents?.showBenefit("csharp", $("csharpStepBenefit"),
+    csharpAgentContext(lesson, step), { submission, output, observed });
 }
 
 function reportCsharpAgent(lesson, step, passed, errorType, line, submission = code.value) {
@@ -509,6 +517,7 @@ function renderRoadmap() {
 }
 function render() {
   stopReal(false);
+  window.StepLearnAgents?.invalidateResult("csharp");
   const lesson = activeLesson(), r = record(), step = activeStep();
   window.updateLearningResume?.("csharp", lesson.title, step.title);
   hintLevel = 0;
@@ -602,6 +611,7 @@ function stopReal(show = true) {
 }
 async function runReal() {
   if(realBusy) return;
+  window.StepLearnAgents?.clearBenefit("csharp");
   const source = code.value, input = stdin.value, step = activeStep(), r = record(), lesson = activeLesson();
   const version = ++runVersion;
   realBusy = true; $("csharpRun").disabled = true; $("csharpDotnetStop").hidden = false;
@@ -626,6 +636,7 @@ async function runReal() {
       r.verified[step.id] = matches; $("csharpNext").disabled = !matches; save();
       const coaching = reportCsharpAgent(lesson, step, matches, check.error?.code || "output", check.error?.line);
       feedback(matches ? "صحيح. نُفّذ الكود بواسطة .NET وحقق المطلوب." : coaching ? "راجع تلميح الخطوة." : check.message, !matches);
+      if (matches) showCsharpBenefit(lesson, step, source, result.output);
     } else if (!result.ok && step.challenge) {
       reportCsharpAgent(lesson, step, false, result.kind === "compile" ? "syntax" : "runtime", result.diagnostics?.[0]?.line);
     }
@@ -638,6 +649,8 @@ async function runReal() {
 
 function run(all = true) {
   const step = activeStep(), r = record(), lesson = activeLesson();
+  const previousCursor = cursor;
+  if (all || !trace) window.StepLearnAgents?.clearBenefit("csharp");
   try {
     if (!trace) trace = runProgram(code.value, {}, stdin.value);
     cursor = all ? trace.trace.length - 1 : Math.min(cursor + 1, trace.trace.length - 1);
@@ -655,6 +668,7 @@ function run(all = true) {
       if (cursor === trace.trace.length - 1) {
         r.verified[step.id] = true; save(); $("csharpNext").disabled = false;
         feedback("وصل السهم لنهاية المثال. شفت أثر كل أمر؛ دلوقتي نبنيه بإيدك.");
+        if (all || previousCursor !== cursor) showCsharpBenefit(lesson, step, code.value, trace.output, true);
       }
     } else if (practical() && cursor === trace.trace.length - 1) {
       const baseline = activeLesson().steps.find(s => s.id === "edit").challenge.output;
@@ -669,8 +683,9 @@ function run(all = true) {
         tier: 1
       });
       const coaching = reportCsharpAgent(lesson, step, checked.passed, csDiag?.kind || checked.error?.code || "output", csDiag?.lineNumber || checked.error?.line);
-      feedback(checked.passed ? checked.message + " " + step.benefit
+      feedback(checked.passed ? checked.message
         : coaching ? "راجع تلميح الخطوة." : csDiag?.message || checked.message, !checked.passed);
+      if (checked.passed && (all || previousCursor !== cursor)) showCsharpBenefit(lesson, step, code.value, trace.output);
     }
   } catch (error) {
     trace = null; cursor = -1; renderTrace();
@@ -773,6 +788,7 @@ $("csharpHintButton").addEventListener("click", () => {
   hintLevel = Math.min(hintLevel + 1, 4);
   const step = activeStep();
   let hintText = step.hints[hintLevel - 1];
+  let diagnostic;
   if (window.SmartCodeCoach && code.value.trim()) {
     const diag = window.SmartCodeCoach.evaluate({
       language: "csharp",
@@ -784,11 +800,15 @@ $("csharpHintButton").addEventListener("click", () => {
     });
     if (diag && diag.detected && diag.message && hintLevel < 4) {
       hintText = diag.message;
+      diagnostic = diag.kind;
     }
   }
   $("csharpHint").hidden = false; $("csharpHint").textContent = hintText;
   $("csharpHintButton").textContent = hintLevel === 3 ? "اكشف الحل" : "التلميح " + number(hintLevel + 1);
   $("csharpHintButton").disabled = hintLevel === 4;
+  window.StepLearnAgents?.requestHint("csharp", csharpAgentContext(activeLesson(), step), {
+    target: $("csharpHint"), hintText, stage: hintLevel, submission: code.value, diagnostic, reveal: hintLevel === 4
+  });
 });
 $("csharpReset").addEventListener("click", () => {
   const step = activeStep(), r = record();

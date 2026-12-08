@@ -2661,6 +2661,9 @@ function angularAgentContext(lesson, step) {
     track: "angular", lessonId: lesson.id, stepId: step?.id || "practice",
     concept: step?.title || lesson.title, publicConcept: lesson.title,
     task: step?.question || step?.task || lesson.task,
+    lessonIndex: currentLessonIndex, explanation: step?.explanation || lesson.concept, benefit: step?.benefit,
+    lessonFact: lesson.concept, whyUse: lesson.whyUse,
+    getSubmission: () => lesson.command || currentFiles[step?.file || lesson.file || activePath] || "",
     activity: step?.type, verified: !!step && isStepCompleted(step, lesson, currentFiles), completedLessons: completedSet().size,
     retry: () => {
       if (step?.type === "quiz") $("angularStepActions").querySelector("button")?.focus();
@@ -2933,6 +2936,7 @@ async function markComplete(message) {
 
 async function runLesson() {
   if (runBusy) return;
+  window.StepLearnAgents?.clearBenefit("angular");
   runBusy = true;
   const button = $("angularRun");
   button.disabled = true;
@@ -2943,10 +2947,16 @@ async function runLesson() {
   const agentContext = lesson && angularAgentContext(lesson, step);
   const startedAtStep = currentStepIndex;
   const editVersion = angularEditVersion;
+  const submission = lesson && (lesson.command || currentFiles[step?.file || lesson.file || activePath]);
   const report = (passed, errorType, line) => {
     if (currentStepIndex === startedAtStep && angularEditVersion === editVersion) {
       const submission = passed ? undefined : currentFiles[step?.file || lesson.file || activePath];
       window.StepLearnAgents?.report("angular", agentContext, { passed, errorType, line, submission });
+    }
+  };
+  const explain = (output, observed = false, checkOnly = false) => {
+    if (activeLesson()?.id === lesson?.id && currentStepIndex === startedAtStep && angularEditVersion === editVersion && !angularTinkerMode) {
+      window.StepLearnAgents?.showBenefit("angular", $("angularStepBenefit"), agentContext, { submission, output, observed, checkOnly });
     }
   };
   try {
@@ -2978,6 +2988,7 @@ async function runLesson() {
           if (activeLesson()?.id !== lesson.id) return;
           report(true);
           await markComplete("بدأ خادم Angular وظهرت معاينته. جرّب تغييرًا صغيرًا قبل الانتقال.");
+          explain();
           return;
         }
         const result = await executeCommand(lesson.command);
@@ -2991,6 +3002,7 @@ async function runLesson() {
         if (activeLesson()?.id !== lesson.id) return;
         report(true);
         await markComplete("نجح الأمر داخل الترمينال. يمكنك مراجعة النتيجة ثم الانتقال.");
+        explain(result.output);
         return;
       }
     }
@@ -3015,6 +3027,7 @@ async function runLesson() {
           ? "أكمل خطوات الفكرة قبل فحص التطبيق."
           : "لم يكتمل التطبيق. راجع تلميح الخطوة قبل المحاولة.";
       await saveRecord();
+      if (stepPassed) explain(undefined, false, true);
       return;
     }
     if (runtimeActive) {
@@ -3024,11 +3037,12 @@ async function runLesson() {
       updateAngularSimulatedPreview();
     }
     if (activeLesson()?.id !== lesson.id) return;
-    if (step && step.type !== "observe" && step.type !== "quiz") {
-      report(isStepCompleted(step, lesson, currentFiles), "incomplete");
-    }
+    const application = step && step.type !== "observe" && step.type !== "quiz";
+    const passed = application && isStepCompleted(step, lesson, currentFiles);
+    if (application) report(passed, "incomplete");
     await markComplete(runtimeActive ? "البناء نجح، والجزء المطلوب موجود. أضفت اللبنة إلى مشروع السينما."
       : "أحسنت! فحص الكود نجح وظهر أثره في المعاينة الحية. أضفت اللبنة إلى مشروع السينما.");
+    if (passed || step?.type === "observe") explain(undefined, !application, !runtimeActive);
   } catch (error) {
     const message = error && error.message ? error.message : String(error);
     if (activeLesson()?.id !== lesson.id) return;

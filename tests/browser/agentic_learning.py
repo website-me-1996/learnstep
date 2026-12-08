@@ -351,6 +351,65 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         expect(page.locator("#code")).to_have_attribute("dir", "ltr")
         self.assert_no_page_overflow(page)
 
+    def test_local_model_teaches_before_and_after_execution_and_reviews_actual_attempts(self):
+        page = self.open_page((390, 844), "/#courses")
+        page.context.route(re.compile(r"/local-tutor-worker(?:-[\w-]+)?\.js(?:\?.*)?$"), lambda route: route.fulfill(
+            content_type="text/javascript",
+            headers={"Cross-Origin-Embedder-Policy": "credentialless"},
+            body="""
+              self.onmessage = ({ data }) => {
+                if (data.cancel !== undefined) return;
+                const {id, assessment, compose} = data;
+                if (!assessment) return self.postMessage({id, choice: null});
+                if (compose) self.postMessage({id, choice: 1, partial: true});
+                self.postMessage({id, choice: 1, text: 'Not Arabic'});
+              };
+            """,
+        ))
+        page.locator('#courses button[data-course="js"]').click()
+        page.locator('#roadList [data-road-course="js"]').first.click()
+        utilities = page.locator("#learningUtilities > summary")
+        utilities.click()
+        page.locator("#localTutorToggle").click()
+        expect(page.locator("#localTutorStatus")).to_contain_text("جاهز")
+        utilities.click()
+        agent = page.locator('[data-learning-agent="web"]')
+        agent.locator("[data-agent-hint]").click()
+        expect(agent.locator("[data-agent-feedback]")).to_contain_text("تلميح النموذج المحلي")
+        page.locator("#run").click()
+        benefit = page.locator("#stepBenefit")
+        expect(benefit).to_be_visible()
+        expect(benefit.locator("pre code")).to_contain_text("console.log(price)")
+        expect(benefit).to_contain_text("شرح اختار أسلوبه النموذج المحلي")
+        benefit.get_by_role("button", name="توضيح أكثر").click()
+        expect(benefit.locator(".local-teaching-detail")).to_contain_text("جرّب الآن")
+        expect(benefit.locator(".local-teaching-detail")).to_contain_text("توضيح اختاره النموذج المحلي")
+
+        self.nav(page, "courses").click()
+        page.locator('#courses button[data-course="html"]').click()
+        page.locator('#roadList [data-road-course="html"]').first.click()
+        editor_tab = page.locator('.mobile-tab-btn[data-tab="editor"]')
+        editor_tab.click()
+        page.locator("#run").click()
+        editor_tab.click()
+        page.locator("#code").fill("<body>wrong</body>")
+        page.locator("#run").click()
+        editor_tab.click()
+        page.locator("#code").fill("<!DOCTYPE html>")
+        page.locator("#run").click()
+        expect(page.locator("#lessonDots")).to_have_attribute("aria-valuenow", "3")
+        self.nav(page, "progress").click()
+        weekly = page.locator("#weeklyCoach")
+        expect(weekly).to_contain_text("تدريبك آخر ٧ أيام")
+        expect(weekly).to_contain_text("المحاولات ٢")
+        expect(weekly).to_contain_text("الخطوات الناجحة ١")
+        expect(weekly).to_contain_text("النموذج المحلي اختار التدريب وفق سجلّك الفعلي")
+        expect(weekly).to_contain_text("غير كافية")
+        expect(weekly.get_by_role("button", name="افتح الدرس للمراجعة ←")).to_be_visible()
+        self.assert_no_page_overflow(page)
+        page.reload()
+        expect(page.locator("#weeklyCoach")).to_contain_text("المحاولات ٢")
+
     def test_csharp_trace_keeps_its_native_completion_gate(self):
         page = self.open_page(path="/#csharp")
         self.assert_view(page, "lesson", "csharp")
