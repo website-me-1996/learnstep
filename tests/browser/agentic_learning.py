@@ -312,20 +312,20 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         expect(feedback).not_to_contain_text("تلميح النموذج المحلي")
         self.assertEqual(worker_requests, [])
 
-        self.nav(page, "home").click()
         toggle = page.locator("#localTutorToggle")
         toggle.click()
+        page.locator("#localTutorAction").click()
         expect(page.locator("#localTutorStatus")).to_contain_text("جاهز")
-        self.nav(page, "lesson").click()
+        page.keyboard.press("Escape")
         run.click()
         expect(feedback).to_contain_text("تلميح النموذج المحلي")
         expect(progress).to_have_attribute("aria-valuenow", "2")
         self.assertEqual(len(worker_requests), 1)
         self.assertEqual(external_requests, [])
 
-        self.nav(page, "home").click()
         toggle.click()
-        self.nav(page, "lesson").click()
+        page.locator("#localTutorAction").click()
+        page.keyboard.press("Escape")
         expect(feedback).not_to_contain_text("تلميح النموذج المحلي")
         code.fill("<!DOCTYPE html>")
         run.click()
@@ -367,10 +367,10 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         ))
         page.locator('#courses button[data-course="js"]').click()
         page.locator('#roadList [data-road-course="js"]').first.click()
-        self.nav(page, "home").click()
         page.locator("#localTutorToggle").click()
+        page.locator("#localTutorAction").click()
         expect(page.locator("#localTutorStatus")).to_contain_text("جاهز")
-        self.nav(page, "lesson").click()
+        page.keyboard.press("Escape")
         agent = page.locator('[data-learning-agent="web"]')
         agent.locator("[data-agent-hint]").click()
         expect(agent.locator("[data-agent-feedback]")).to_contain_text("تلميح النموذج المحلي")
@@ -450,8 +450,8 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         expect(page.locator("#run")).to_have_text("Run code")
         expect(page.locator("#code")).to_have_attribute("dir", "ltr")
         self.nav(page, "home").click()
-        expect(page.locator("#localTutorToggle")).to_have_text("Download the model")
-        expect(page.locator("#local-coach svg")).to_have_count(2)
+        expect(page.locator("#localTutorToggle")).to_have_accessible_name("Download model")
+        expect(page.locator("#localTutorToggle + #siteLanguageToggle")).to_be_visible()
         self.assert_no_page_overflow(page)
         page.locator("#siteSettingsLink").click()
         page.locator("#resetSitePreferences").click()
@@ -459,6 +459,54 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         expect(page.locator("html")).to_have_attribute("dir", "rtl")
         expect(page.locator("html")).to_have_attribute("data-theme", "classic")
         expect(page.locator("#siteFontSize")).to_have_value("normal")
+
+    def test_local_coach_ring_moves_only_before_readiness(self):
+        page = self.open_page((320, 740), path="/#lesson")
+        requests = []
+
+        def serve_worker(route):
+            requests.append(route.request.url)
+            route.fulfill(
+                content_type="text/javascript",
+                headers={"Cross-Origin-Embedder-Policy": "credentialless"},
+                body="""
+                    self.onmessage = ({ data }) => {
+                      self.postMessage({ progress: 42 });
+                      setTimeout(() => self.postMessage({ id: data.id, choice: null }), 850);
+                    };
+                """,
+            )
+
+        page.context.route(re.compile(r"/local-tutor-worker(?:-[\w-]+)?\.js(?:\?.*)?$"), serve_worker)
+        trigger = page.locator("#localTutorToggle")
+        ring = trigger.locator(".local-tutor-ring")
+        dialog = page.locator("#localTutorDialog")
+        expect(trigger).to_have_attribute("data-tutor-state", "off")
+        expect(ring).to_have_css("animation-name", "local-tutor-ring-spin")
+        initial_color = trigger.evaluate("button => getComputedStyle(button).color")
+        page.emulate_media(reduced_motion="reduce")
+        expect(ring).to_have_css("animation-name", "none")
+        page.emulate_media(reduced_motion="no-preference")
+        trigger.click()
+        expect(dialog).to_be_visible()
+        expect(page.locator("#localTutorStatus")).to_contain_text("١٦٠")
+        self.assertEqual(requests, [])
+        page.locator("#localTutorAction").click()
+        expect(trigger).to_have_attribute("data-tutor-state", "loading")
+        expect(page.locator("#localTutorDownload")).to_have_attribute("value", "42")
+        expect(trigger).to_have_attribute("data-tutor-state", "ready")
+        expect(ring).to_have_css("animation-name", "none")
+        expect(trigger).to_have_attribute("data-tutor-ready", "true")
+        self.assertNotEqual(trigger.evaluate("button => getComputedStyle(button).color"), initial_color)
+        self.assertEqual(len(requests), 1)
+        page.keyboard.press("Escape")
+        self.assert_view(page, "lesson", "lesson")
+        self.assert_no_page_overflow(page)
+        self.screenshot(page, "local-coach-ready-small-mobile")
+        page.reload()
+        expect(trigger).to_have_attribute("data-tutor-state", "standby")
+        expect(trigger).to_have_attribute("data-tutor-ready", "true")
+        expect(ring).to_have_css("animation-name", "none")
 
     def test_correct_answer_earns_a_star_and_respects_success_sound(self):
         page = self.open_page(path="/#lesson")
@@ -574,8 +622,8 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         action = agent.locator("[data-agent-model]")
         expect(action).to_be_hidden()
 
-        page.locator("#learningUtilities > summary").click()
-        page.locator("#oaw-open").click()
+        page.locator("#siteSettingsLink").click()
+        page.locator("#siteModelSettings").click()
         expect(page.locator("#oaw-dialog")).to_be_visible()
         page.locator("#oaw-model-router").fill("https://provider.example/v1")
         page.locator("#oaw-model-name").fill("test-model")
@@ -613,6 +661,7 @@ class AgenticLearningBrowserTests(unittest.TestCase):
             self.assertIsNone(request.post_data)
 
         page.locator("#oaw-close").click()
+        self.nav(page, "lesson").click()
         expect(action).to_be_visible()
         action.click()
         expect(agent.locator("[data-agent-model-output]")).to_have_text(reply)
@@ -624,6 +673,47 @@ class AgenticLearningBrowserTests(unittest.TestCase):
 
         page.reload()
         expect(action).to_be_hidden()
+
+    def test_external_settings_can_run_the_site_network_and_a_grounded_action(self):
+        page = self.open_page((390, 844), "/#settings")
+        calls = []
+
+        def provider(route):
+            body = route.request.post_data_json
+            calls.append(body)
+            tools = [entry["function"]["name"] for entry in body.get("tools", [])]
+            if tools and not any(entry["role"] == "tool" for entry in body["messages"]):
+                self.assertIn("website_learning_context", tools)
+                self.assertIn("exercise", tools)
+                response = {"tool_calls": [
+                    {"id": "context", "type": "function",
+                     "function": {"name": "website_learning_context", "arguments": "{}"}},
+                    {"id": "exercise", "type": "function",
+                     "function": {"name": "exercise", "arguments": '{"request":"HTML practice"}'}}
+                ]}
+            elif any(entry["role"] == "tool" for entry in body["messages"]):
+                messages = [entry["content"] for entry in body["messages"] if entry["role"] == "tool"]
+                self.assertTrue(any("Angular" in result for result in messages))
+                response = {"content": "غيّر عنوانًا واحدًا وشاهد المعاينة."}
+            else:
+                response = {"content": "درّب المتعلّم على عنوان واحد."}
+            route.fulfill(json={"choices": [{"message": response}]}, headers={"Access-Control-Allow-Origin": "*"})
+
+        page.route("https://provider.example/v1/chat/completions", provider)
+        page.locator("#siteModelSettings").click()
+        page.locator("#oaw-local-run").click()
+        expect(page.locator("#oaw-local-status")).to_contain_text("فعّل النموذج")
+        self.assertEqual(calls, [])
+        page.locator("#oaw-model-router").fill("https://provider.example/v1")
+        page.locator("#oaw-model-name").fill("test-model")
+        page.locator("#oaw-model-keyless").check()
+        page.locator("#oaw-model-save").click()
+        page.locator("#oaw-local-run").click()
+        expect(page.locator("#oaw-local-result")).to_have_text("غيّر عنوانًا واحدًا وشاهد المعاينة.")
+        page.locator("#oaw-local-trace > summary").click()
+        expect(page.locator("#oaw-local-trace-list")).to_contain_text("website_learning_context")
+        expect(page.locator("#oaw-local-trace-list")).to_contain_text("exercise")
+        self.assertEqual(len(calls), 3)
 
 
 if __name__ == "__main__":

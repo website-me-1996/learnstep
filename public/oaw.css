@@ -123,7 +123,7 @@
   border-radius: 8px;
   white-space: pre-wrap;
 }
-.oaw-dialog #oaw-peer-trace {
+.oaw-dialog :is(#oaw-peer-trace, #oaw-local-trace, .oaw-test-buttons) {
   margin-block-start: 10px;
 }
 .oaw-manifest {

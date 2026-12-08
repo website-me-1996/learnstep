@@ -196,10 +196,19 @@ function fallbackRead(id) {
 
 window.LearnStepAngularProgress = {
   async read(id) {
+    if (initialized && id === learnerId) return deepCopy(record.progress);
     return (await idbGet(id) || fallbackRead(id))?.progress;
   },
   async write(id, progress) {
-    const saved = await idbGet(id) || fallbackRead(id) || createRecord();
+    let saved;
+    if (initialized && id === learnerId) {
+      window.clearTimeout(saveTimer);
+      saveCurrentWorkspace();
+      Object.assign(record.progress, progress);
+      saved = deepCopy(record);
+    } else {
+      saved = await idbGet(id) || fallbackRead(id) || createRecord();
+    }
     const updated = { ...saved, learnerId: id, progress: { ...saved.progress, ...progress } };
     if (await idbPut(updated)) {
       try { localStorage.removeItem(FALLBACK_PREFIX + id); } catch {}

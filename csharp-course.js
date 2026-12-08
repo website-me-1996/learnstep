@@ -887,4 +887,7 @@ window.CsharpCourse = {
     }
   }
 };
+window.addEventListener("steplearn:progress-imported", () => {
+  if (progress && course) progress = loadProgress(storage, learnerId(), course.lessons);
+});
 window.addEventListener("pagehide", () => { stopReal(false); dotnetRunner?.dispose(); dotnetRunner=null; if (progress) save(); });

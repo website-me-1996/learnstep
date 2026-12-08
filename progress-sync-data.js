@@ -140,9 +140,10 @@ export function createProgressStore({ storage, keys, profileId, angular }) {
   }
   return {
     snapshot,
-    async apply(incoming, canApply) {
-      const progress = mergeProgress(await snapshot(), incoming);
+    async apply(incoming, canApply, localApplied = () => {}) {
+      const current = await snapshot();
       if (!canApply()) return false;
+      const progress = mergeProgress(current, incoming);
       const state = object(read(keys.state));
       const growth = object(read(keys.growth));
       const cs = object(read(csKey));
@@ -157,6 +158,7 @@ export function createProgressStore({ storage, keys, profileId, angular }) {
       if (!sameProgress(previous.csharp, progress.csharp)) write(csKey, { ...cs, version: 1, lessons });
       write(starKey, progress.stars);
       write(weekKey, progress.assessments);
+      localApplied();
       if (angular && (progress.angular.completed.length || progress.angular.lessonIndex)) {
         if (!await angular.write(profileId, progress.angular)) throw new Error("device_storage");
       }

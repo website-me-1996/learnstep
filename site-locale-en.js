@@ -17,6 +17,7 @@ Learn Step — تعلّم البرمجة بالتجربة|Learn Step — learn p
 توسيع القائمة الجانبية|Expand navigation
 ملف التعلّم · المتعلم الحالي|Learner profile · Current learner
 أدوات التعلّم|Learning tools
+أدوات|Tools
 فكرة صغيرة اليوم|An idea for today
 مدرّب التعلم المحلي|On-device tutor
 فعّل النموذج المحلي|Enable on-device model
@@ -36,6 +37,13 @@ Learn Step — تعلّم البرمجة بالتجربة|Learn Step — learn p
 مفتاح API|API key
 المزوّد يعمل دون مفتاح|Provider works without a key
 تفعيل النموذج|Enable model
+الذكاء الاصطناعي|AI models
+اضبط عنوان المزوّد واسم النموذج والمفتاح لتجربة شبكة الوكلاء.|Set the provider URL, model, and key to try the agent network.
+إعداد المزوّد الخارجي|External model settings
+جرّب شبكة Learn Step|Try the Learn Step network
+حمّل النموذج علشان يقترح تلميحات ويشرح نتائج الكود على جهازك.|Download the on-device model for hints and code explanations.
+تقدّم تحميل النموذج|Model download progress
+اضبط المزوّد الخارجي من إعدادات الموقع لتشغيل الشبكة.|Configure an external model in Site settings to run the network.
 مسح الإعدادات|Clear model settings
 استخدام شبكة متوافقة|Use a compatible network
 تعمل الشبكة داخل المتصفح باستدلال مزوّدك. اكتب الطلب الذي تريد مشاركته وتجنّب الشيفرة الخاصة والبيانات الشخصية.|The network runs in your browser using your provider. Share only the text you want the network to receive.

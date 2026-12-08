@@ -1,4 +1,4 @@
-import { createAgentRuntime, DEFAULT_MODEL, modelConfiguration, modelConfigured, setModelConfiguration } from "./oaw-runtime.js";
+import { createAgentRuntime, DEFAULT_MODEL, learningSiteActions, modelConfiguration, modelConfigured, setModelConfiguration } from "./oaw-runtime.js?v=2";
 
 const mount = document.getElementById("open-agentic-web");
 if (mount) initialize(mount);
@@ -6,7 +6,7 @@ if (mount) initialize(mount);
 function initialize(target) {
   const style = document.createElement("link");
   style.rel = "stylesheet";
-  style.href = new URL("./oaw.css", import.meta.url);
+  style.href = new URL("./oaw.css?v=2", import.meta.url);
   document.head.append(style);
 
   const open = document.createElement("button");
@@ -44,6 +44,16 @@ function initialize(target) {
           </div>
           <p id="oaw-model-status" role="status" class="oaw-status"></p>
         </form>
+        <div class="oaw-buttons oaw-test-buttons">
+          <button id="oaw-local-run" type="button">جرّب شبكة Learn Step</button>
+          <button id="oaw-local-cancel" type="button" hidden>إيقاف الطلب</button>
+        </div>
+        <p id="oaw-local-status" role="status" class="oaw-status"></p>
+        <output id="oaw-local-result" dir="auto" hidden></output>
+        <details id="oaw-local-trace" hidden>
+          <summary>سجل التنفيذ</summary>
+          <ul id="oaw-local-trace-list"></ul>
+        </details>
       </section>
       <details id="oaw-peer-settings" class="oaw-settings">
         <summary>استخدام شبكة متوافقة</summary>
@@ -85,17 +95,13 @@ function initialize(target) {
   const element = (id) => shell.querySelector("#oaw-" + id);
   const dialog = element("dialog");
   const modelStatus = element("model-status");
-  const peerStatus = element("peer-status");
-  const peerResult = element("peer-result");
-  const peerTrace = element("peer-trace");
-  const peerTraceList = element("peer-trace-list");
   const router = element("model-router");
   const model = element("model-name");
   const key = element("model-key");
   const keyless = element("model-keyless");
   router.value = DEFAULT_MODEL.router;
   model.value = DEFAULT_MODEL.model;
-  let peerAbort;
+  let activeRun;
 
   function showStatus(node, message, failed = false) {
     node.textContent = message;
@@ -124,22 +130,26 @@ function initialize(target) {
 
   const runtime = createAgentRuntime({
     consent,
+    actions: learningSiteActions,
     trace(event) {
-      if (event.kind === "error") showStatus(peerStatus, event.message, true);
+      if (!activeRun) return;
+      const { kind } = activeRun;
       const value = [event.purpose || event.name || "خطأ", event.origin || event.message].filter(Boolean).join(" · ");
       const item = document.createElement("li");
       item.textContent = value;
-      peerTraceList.append(item);
-      peerTrace.hidden = false;
+      element(kind + "-trace-list").append(item);
+      element(kind + "-trace").hidden = false;
     }
   });
 
-  open.addEventListener("click", () => {
+  function openSettings() {
     dialog.showModal();
     element("title").focus();
-  });
+  }
+  open.addEventListener("click", openSettings);
+  document.getElementById("siteModelSettings")?.addEventListener("click", openSettings);
   element("close").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => peerAbort?.abort());
+  dialog.addEventListener("close", () => activeRun?.controller.abort());
 
   element("model-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -164,48 +174,62 @@ function initialize(target) {
     showStatus(modelStatus, "مُسحت إعدادات هذه الصفحة.");
   });
 
-  element("peer-cancel").addEventListener("click", () => peerAbort?.abort());
-  element("peer-form").addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (peerAbort) return;
+  async function runNetwork(kind, execute) {
+    if (activeRun) return;
+    const status = element(kind + "-status");
     if (!modelConfigured()) {
-      showStatus(peerStatus, "فعّل النموذج قبل تشغيل الشبكة.", true);
+      showStatus(status, "فعّل النموذج قبل تشغيل الشبكة.", true);
       return;
     }
-    const run = element("peer-run");
-    const cancel = element("peer-cancel");
-    const request = element("peer-request").value.trim();
-    if (!request) {
-      showStatus(peerStatus, "أدخل طلبًا قصيرًا للشبكة.", true);
-      return;
-    }
-    peerAbort = new AbortController();
-    run.disabled = true;
+    const cancel = element(kind + "-cancel");
+    const result = element(kind + "-result");
+    const controller = new AbortController();
+    activeRun = { kind, controller };
+    const actions = [element("local-run"), element("peer-run")];
+    for (const button of actions) button.disabled = true;
     cancel.hidden = false;
-    peerResult.textContent = "";
-    peerResult.hidden = true;
-    peerTraceList.replaceChildren();
-    peerTrace.hidden = true;
-    showStatus(peerStatus, "يجري تشغيل الشبكة…");
+    result.textContent = "";
+    result.hidden = true;
+    element(kind + "-trace-list").replaceChildren();
+    element(kind + "-trace").hidden = true;
+    showStatus(status, "يجري تشغيل الشبكة…");
     try {
-      const output = await runtime.runPeer(element("peer-url").value, request, {
-        signal: peerAbort.signal,
+      const output = await execute({
+        signal: controller.signal,
         onText(text) {
-          peerResult.textContent = (peerResult.textContent + text).slice(0, 12000);
-          peerResult.hidden = false;
+          result.textContent = (result.textContent + text).slice(0, 12000);
+          result.hidden = false;
         }
       });
-      peerResult.textContent = output.text.slice(0, 12000);
-      peerResult.hidden = false;
-      showStatus(peerStatus, "وصل رد الشبكة. راجع سجل التنفيذ لتفاصيل الاستدعاءات.");
+      result.textContent = output.text.slice(0, 12000);
+      result.hidden = false;
+      showStatus(status, "وصل رد الشبكة. راجع سجل التنفيذ لتفاصيل الاستدعاءات.");
     } catch (error) {
-      peerResult.textContent = "";
-      peerResult.hidden = true;
-      showStatus(peerStatus, error.message, true);
+      result.textContent = "";
+      result.hidden = true;
+      showStatus(status, error.message, !controller.signal.aborted);
     } finally {
-      peerAbort = null;
-      run.disabled = false;
+      activeRun = null;
+      for (const button of actions) button.disabled = false;
       cancel.hidden = true;
     }
+  }
+
+  element("local-cancel").addEventListener("click", () => activeRun?.controller.abort());
+  element("peer-cancel").addEventListener("click", () => activeRun?.controller.abort());
+  element("local-run").addEventListener("click", () => {
+    void runNetwork("local", options => runtime.runLocal(
+      "راجع المسارات المتاحة في Learn Step، واقترح تمرين HTML واحدًا قصيرًا لمتعلّم يبدأ من الصفر.",
+      options
+    ));
+  });
+  element("peer-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const request = element("peer-request").value.trim();
+    if (!request) {
+      showStatus(element("peer-status"), "أدخل طلبًا قصيرًا للشبكة.", true);
+      return;
+    }
+    void runNetwork("peer", options => runtime.runPeer(element("peer-url").value, request, options));
   });
 }

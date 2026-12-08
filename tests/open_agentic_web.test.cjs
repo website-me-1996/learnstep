@@ -229,7 +229,7 @@ test("model profiles require an explicit key choice and expose router metadata w
   assert.throws(() => setModelConfiguration({ router, model: testModel }, caller), /أدخل مفتاح/);
   assert.throws(() => setModelConfiguration({ router: "https://user:pass@models.example", model: testModel, key: testKey }, caller), /دون بيانات دخول/);
   const { fetcher, requests } = fixture();
-  await assert.rejects(createAgentRuntime({ origin: caller, fetcher }).runPeer(publisher + "/learnstep", "test"), /إعدادات النموذج/);
+  await assert.rejects(createAgentRuntime({ origin: caller, fetcher }).runPeer(publisher + "/learnstep", "test"), /إعدادات الموقع/);
   assert.equal(requests.length, 0);
   await profile();
   assert.deepEqual(modelConfiguration(), { endpoint: router + "/chat/completions", model: testModel });
