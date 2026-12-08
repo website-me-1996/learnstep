@@ -748,16 +748,21 @@
   }
 
   function buildJavascriptPreview(code) {
-    var safeCode = JSON.stringify(String(code || "")).replace(/</g, "\\u003c"),
-        page = "<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font:16px Arial;padding:12px;color:#234b3e;margin:0}h1{font-size:16px;margin:0 0 8px}button{padding:7px 10px;border:0;border-radius:7px;background:#e8f2ec;color:#256b57;cursor:pointer}#output{margin-top:9px;padding:8px;border-radius:7px;background:#f2f5ee;white-space:pre-wrap;font:15px/1.6 Consolas,monospace}#output.error{background:#fff0f0;color:#8d2020}</style></head><body><h1 id='result'>نتيجة تشغيل السطر</h1><button id='change'>جرّب الزر</button><canvas width='180' height='70' style='display:block;margin-top:8px;border:1px solid #dfe8dc;border-radius:7px'></canvas><pre id='output' aria-live='polite'></pre><script>" +
+    var english = typeof document !== "undefined" && document.documentElement?.lang === "en",
+        direction = english ? "lang='en' dir='ltr'" : "lang='ar' dir='rtl'",
+        title = english ? "Code output" : "نتيجة تشغيل السطر",
+        action = english ? "Try the button" : "جرّب الزر",
+        errorLabel = english ? "Error: " : "خطأ: ",
+        safeCode = JSON.stringify(String(code || "")).replace(/</g, "\\u003c"),
+        page = "<!doctype html><html " + direction + "><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>body{font:16px Arial;padding:12px;color:#234b3e;margin:0}h1{font-size:16px;margin:0 0 8px}button{padding:7px 10px;border:0;border-radius:7px;background:#e8f2ec;color:#256b57;cursor:pointer}#output{margin-top:9px;padding:8px;border-radius:7px;background:#f2f5ee;white-space:pre-wrap;font:15px/1.6 Consolas,monospace}#output.error{background:#fff0f0;color:#8d2020}</style></head><body><h1 id='result'>" + title + "</h1><button id='change'>" + action + "</button><canvas width='180' height='70' style='display:block;margin-top:8px;border:1px solid #dfe8dc;border-radius:7px'></canvas><pre id='output' aria-live='polite'></pre><script>" +
           "const out=document.querySelector('#output');" +
           "const originalLog=console.log.bind(console);" +
           "const originalError=console.error.bind(console);" +
           "console.log=(...args)=>{out.textContent+=args.map(String).join(' ')+'\\n';originalLog(...args)};" +
-          "function reportError(message){const text=String(message||'خطأ غير معروف');out.classList.add('error');out.textContent+='خطأ: '+text+'\\n';parent.postMessage({type:'lesson-preview-error',message:text},'*')}" +
+          "function reportError(message){const text=String(message||" + JSON.stringify(english ? "Unknown error" : "خطأ غير معروف") + ");out.classList.add('error');out.textContent+=" + JSON.stringify(errorLabel) + "+text+'\\n';parent.postMessage({type:'lesson-preview-error',message:text},'*')}" +
           "console.error=(...args)=>{originalError(...args);reportError(args.map(String).join(' '))};" +
-          "window.addEventListener('error',event=>reportError(event.message||'خطأ في صياغة JavaScript'));" +
-          "window.addEventListener('unhandledrejection',event=>{event.preventDefault();reportError(event.reason&&event.reason.message||event.reason||'رفض طلب غير معالج')});" +
+          "window.addEventListener('error',event=>reportError(event.message||" + JSON.stringify(english ? "JavaScript syntax error" : "خطأ في صياغة JavaScript") + "));" +
+          "window.addEventListener('unhandledrejection',event=>{event.preventDefault();reportError(event.reason&&event.reason.message||event.reason||" + JSON.stringify(english ? "Unhandled promise rejection" : "رفض طلب غير معالج") + ")});" +
           "const userCode=" + safeCode + ";try{new Function(userCode)()}catch(error){reportError(error&&error.message||error)}" +
           "</script></body></html>";
     return page;
@@ -905,7 +910,7 @@
       var clean = {},
           keyRule = kind === "answers" ? /^(?:bug|quiz):(html|css|js|database):\d{1,3}$/ : /^(html|css|js|database):\d{1,3}$/;
       if (!value || typeof value !== "object" || Array.isArray(value)) return clean;
-      Object.keys(value).slice(-300).forEach(function(id) {
+      Object.keys(value).slice(-450).forEach(function(id) {
         var item = value[id];
         if (!keyRule.test(id)) return;
         if (kind === "stages") {
@@ -921,7 +926,7 @@
     function lessonFlowMap(value) {
       var clean = {};
       if (!value || typeof value !== "object" || Array.isArray(value)) return clean;
-      Object.keys(value).slice(-300).forEach(function(id) {
+      Object.keys(value).slice(-450).forEach(function(id) {
         var item = value[id];
         if (!/^(html|css|js|database):\d{1,3}$/.test(id) || !item || typeof item !== "object" || Array.isArray(item)) return;
         var current = item.current,
@@ -1106,6 +1111,7 @@
 
   function saveGrowth() {
     try { localStorage.setItem(growthKey, JSON.stringify(growth)); } catch(e) {}
+    if (typeof window.dispatchEvent === "function" && typeof Event === "function") window.dispatchEvent(new Event("steplearn:progress-saved"));
   }
 
   function todayKey() {

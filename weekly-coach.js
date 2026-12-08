@@ -41,6 +41,12 @@ function normalize(raw) {
 
 function browserStorage() { try { return globalThis.localStorage; } catch { return undefined; } }
 
+export function cleanWeeklyEvents(events, now = Date.now()) {
+  return (Array.isArray(events) ? events : []).map(normalize)
+    .filter(event => event && event.at >= now - RETENTION && event.at <= now + 60_000)
+    .sort((a, b) => a.at - b.at).slice(-LIMIT);
+}
+
 export function createWeeklyJournal({ storage = browserStorage(), clock = Date.now } = {}) {
   const memory = new Map();
   function read(profileId, now) {

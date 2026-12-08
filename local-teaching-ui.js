@@ -8,6 +8,23 @@ export const activeLearner = () => window.LearnerProfiles?.active().id || "defau
 const benefits = new Map();
 const number = uiNumber;
 const available = () => localTutor.enabled && localTutor.state !== "failed";
+const isEnglish = () => uiText(false, true);
+const hasArabic = value => /\p{Script=Arabic}/u.test(value);
+
+function learningCopy(value, englishFallback) {
+  if (!isEnglish()) return value;
+  const translated = window.translateLearningText?.(value) || value;
+  return hasArabic(translated) ? englishFallback : translated;
+}
+
+function narrationFor(result, option, prior) {
+  if (!isEnglish()) return usableArabicNarration(result.text, option, prior) ? result.text.trim() : null;
+  const candidate = typeof result.text === "string" ? result.text.trim() : "";
+  if (candidate.length < 30 || candidate.length > 300 || hasArabic(candidate) || /[<>\x60{}\r\n]|https?:/i.test(candidate) || prior.includes(candidate)) return null;
+  const terms = new Set(option.english.toLowerCase().match(/\b[a-z]{5,}\b/g));
+  const grounded = candidate.toLowerCase().match(/\b[a-z]{5,}\b/g)?.filter(word => terms.has(word)) || [];
+  return new Set(grounded).size >= 2 && /[.!?]$/.test(candidate) ? candidate : null;
+}
 
 function node(tag, text = "", className = "") {
   const element = document.createElement(tag);
@@ -36,7 +53,9 @@ function example(option) {
   pre.append(node("code", option.code));
   const result = node("p");
   result.append(node("b", option.resultLabel || "الناتج المتوقع في المثال: "));
-  const value = node("bdi", option.result);
+  const value = node("bdi", option.exampleCaption
+    ? learningCopy(option.result, "Change one part of the example and compare the result.")
+    : option.result);
   value.dir = "auto";
   result.append(value);
   wrap.append(caption);
@@ -66,7 +85,7 @@ export function showBenefit(kind, box, context, run = {}) {
   const options = buildBenefitOptions(context, submission);
   const heading = node("strong", run.observed ? "ما شاهدته وفائدته" : run.checkOnly ? "✓ ما تحقق في الكود وفائدته" : "✓ ما أنشأته وفائدته");
   const summary = node("p", "", "local-teaching-summary");
-  summary.dir = "rtl";
+  summary.dir = uiText("rtl", "ltr");
   summary.setAttribute("aria-live", "polite");
   const source = node("small", "", "local-teaching-source");
   const worked = node("div");
@@ -78,9 +97,10 @@ export function showBenefit(kind, box, context, run = {}) {
   extra.hidden = true;
   extra.setAttribute("aria-live", "polite");
   more.setAttribute("aria-controls", extra.id);
+  const verifiedFact = option => learningCopy(context.lessonFact || context.explanation || "", option.english);
   function paint(option, narration, label) {
     state.angle = option.angle;
-    mixedText(summary, narration || option.summary);
+    mixedText(summary, narration || learningCopy(option.summary, verifiedFact(option) || option.english));
     worked.replaceChildren(example(option));
     source.textContent = label;
   }
@@ -101,13 +121,15 @@ export function showBenefit(kind, box, context, run = {}) {
   function assessment(choices, detail = false) {
     return {
       purpose: detail ? "detail" : "explain", track: context.track,
+      language: uiText("ar", "en"),
       concept: String(context.publicConcept || context.concept || "").slice(0, 160),
       diagnostic: run.observed ? "observed demonstration" : "native lesson check passed",
       stage: detail ? 2 : 1,
       excerpt: submission.slice(0, 500),
       // The explanation is grounded in a known programming fact. The actual
       // result, if available, is data for the model, never a tool instruction.
-      lesson: `${choices[0].english}${detail ? ` Extra focus: ${choices[0].next}` : ""}`,
+      lesson: isEnglish() ? verifiedFact(choices[0]) || choices[0].english
+        : `${choices[0].english}${detail ? ` Extra focus: ${choices[0].next}` : ""}`,
       evidence: { observed: !!run.observed, outcome: typeof run.output === "string" ? run.output.slice(0, 160) : undefined,
         task: String(context.task || "").slice(0, 160), ...(detail ? { prior: summary.textContent.slice(0, 220) } : {}) },
       options: choices.map(option => option.modelLabel)
@@ -129,7 +151,7 @@ export function showBenefit(kind, box, context, run = {}) {
         return;
       }
       const option = options[result.choice];
-      const generated = usableArabicNarration(result.text, option, [context.explanation, context.benefit, context.lessonFact]) ? result.text.trim() : null;
+      const generated = narrationFor(result, option, [context.explanation, context.benefit, context.lessonFact]);
       const provenance = generated ? "شرح مولّد محليًا" : "شرح اختار أسلوبه النموذج المحلي";
       paint(option, generated, provenance + (option.exampleCaption ? " · تجربة مقترحة" : " · مثال تعليمي متحقق"));
     });
@@ -144,15 +166,16 @@ export function showBenefit(kind, box, context, run = {}) {
     state.detailRequested = true;
     const choices = buildBenefitOptions(context, submission, true, state.angle);
     const detail = node("p");
-    detail.dir = "rtl";
+    detail.dir = uiText("rtl", "ltr");
     const action = node("p", "", "local-teaching-action");
     const provenance = node("small", "", "local-teaching-source");
     extra.replaceChildren(detail, action, provenance);
     function elaborate(option, narration, origin) {
       // Even if the model chooses the same angle, show a new distinction and
       // one actionable experiment rather than repeating the first paragraph.
-      mixedText(detail, narration || option.detail);
-      mixedText(action, `جرّب الآن: ${option.next}`);
+      mixedText(detail, narration || learningCopy(option.detail, "Follow one value or instruction from the line that sets it to the result you see."));
+      const experiment = learningCopy(option.next, "Predict what happens when you change one value in the example, then run it.");
+      mixedText(action, uiText(`جرّب الآن: ${option.next}`, `Try it: ${experiment}`));
       provenance.textContent = origin;
     }
     elaborate(choices[(state.angle + 1) % 3], null, available() ? "جارٍ إعداد توضيح محلي…" : "توضيح من المثال");
@@ -172,7 +195,7 @@ export function showBenefit(kind, box, context, run = {}) {
         return;
       }
       const option = choices[result.choice];
-      const generated = usableArabicNarration(result.text, option, [summary.textContent, context.explanation, context.lessonFact]) ? result.text.trim() : null;
+      const generated = narrationFor(result, option, [summary.textContent, context.explanation, context.lessonFact]);
       elaborate(option, generated, generated ? "توضيح مولّد محليًا" : "توضيح اختاره النموذج المحلي");
     });
   };
@@ -211,7 +234,7 @@ export function renderWeekly() {
   const insight = node("p", !summary.tasks && !summary.predictions
     ? "ابدأ بمحاولة أو توقّع نتيجة في أحد الدروس. سنبني تقييمك الأسبوعي من محاولاتك الفعلية، دون اختلاق نتائج سابقة."
     : `الخطوات المجرّبة ${number(summary.tasks)} · المحاولات ${number(summary.attempts)} · الخطوات الناجحة ${number(summary.passedTasks)}.`);
-  const caption = node("small", "البيانات والتقييم على هذا الجهاز، لكل متعلّم على حدة.", "local-teaching-source");
+  const caption = node("small", uiText("التقييم مبني على محاولاتك في ملف التعلّم الحالي.", "This assessment uses attempts from your active learner profile."), "local-teaching-source");
   host.replaceChildren(heading, insight);
   if (!summary.focus) { host.append(caption); return; }
   const weakness = node("p", uiText(summary.weakness, summary.weaknessEnglish), "weekly-coach-insight");

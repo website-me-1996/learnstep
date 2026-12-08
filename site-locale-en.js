@@ -1,7 +1,7 @@
 /* English UI catalog. Authored lesson prose, code, and learner names keep their
  * original language and are never sent to a translation service. */
 const labels = `
-steplearn — تعلّم البرمجة بالتجربة|LearnStep — learn programming by doing
+Learn Step — تعلّم البرمجة بالتجربة|Learn Step — learn programming by doing
 تعلّم البرمجة بالتجربة|Learn programming by doing
 مساحة التعلّم|Learning space
 حالتي|My progress
@@ -342,7 +342,7 @@ C# / .NET — نتيجة تشغيل كودك|C# / .NET · Output
 نزّل Program.cs|Download Program.cs
 الكود والخطوة محفوظان على هذا الجهاز.|Code and step saved on this device.
 خريطة دروس Angular|Angular course map
-Angular 22 · تطبيق عملي داخل steplearn|Angular 22 · Hands-on practice in LearnStep
+Angular 22 · تطبيق عملي داخل Learn Step|Angular 22 · Hands-on practice in Learn Step
 ابدأ رحلتك مع Angular|Start learning Angular
 فكرة واحدة، تعديل صغير، ونتيجة تعمل أمامك.|One idea, one edit, one visible result.
 التقدّم في المسار|Course progress
@@ -564,11 +564,78 @@ C# · الأساسيات|C# · Fundamentals
 نزّل كود الدرس الحالي كملف على جهازك|Download the current lesson code
 نسبة الكود المكتوب بيدك دون الاعتماد على القوالب الجاهزة|Share of code written by hand
 نسبة الكود المكتوب بيدك في مشروع Angular|Share of Angular project code written by hand
+مدرّب التعلّم المحلي|On-device learning coach
+المدرّب المحلي|On-device coach
+الثيمات الإضافية بتتفتح بنجومك من التمارين.|Earn stars in exercises to unlock additional themes.
+بتغيّر لغة الواجهة والدروس والخطوات. الكود بيتعرض بلغته الأصلية.|Change the language of the interface, lessons, and steps. Code stays in its original language.
+مزامنة الإنجاز|Sync your progress
+احتفظ بالدروس والخطوات المكتملة والنجوم والتقييمات عند الانتقال لجهاز آخر.|Keep completed lessons and steps, stars, and assessments when switching devices.
+أنشئ رمز ربط|Create a link code
+رمز الربط من جهازك الآخر|Link code from your other device
+اربط الجهاز|Link this device
+زامن الآن|Sync now
+اعرض رمز الربط|Show link code
+أخفِ رمز الربط|Hide link code
+انسخ الرمز واستخدمه على جهازك الآخر. احتفظ به في مكان خاص.|Copy this code to link your other device. Keep it private.
+انسخ الرمز|Copy code
+افصل هذا الجهاز|Unlink this device
+المزامنة اختيارية. مسودات الكود وملفات المشاريع تبقى على الجهاز.|Sync is optional. Code drafts and project files stay on this device.
+لغة التعلّم|Learning language
+تأسيس C#|C# foundations
+أول أمر: اطبع رسالة|Your first command: Print a message
+أمامك شاشة فارغة. نريد أن تظهر عليها رسالة قصيرة واحدة. هذا كل المطلوب الآن.|Start with a blank screen. Show one short message.
+يا كمبيوتر، أمامك شاشة فارغة. نريد أن تظهر عليها رسالة قصيرة واحدة. هذا كل المطلوب الآن.|Computer, show one short message on this blank screen.
+ما هو TypeScript ولماذا تحتاجه Angular؟|What is TypeScript, and why does Angular use it?
+الفكرة الأساسية ومخطط التدفق|Core idea and flow diagram
+فكرة واحدة، أمر واحد، وأثر تراه.|One idea, one instruction, and a result you can see.
+فضول قبل التشغيل · C#|Predict the result · C#
+فضول قبل التشغيل · Angular|Predict the result · Angular
+تخطَّ التوقّع|Skip prediction
+توقّع قبل التشغيل: لو شغلنا هذا السطر كما هو، ما الذي سيحدث؟|Predict the result. What will happen if you run this line as written?
+شغّل المثال الكامل أولًا لترى الهدف النهائي، ثم سنبنيه معًا قطعة قطعة بيدك.|Run the complete example first to see the goal. Then build it one piece at a time.
+أين يعيش؟|Where does it go?
+الأداة|What to use
+اترك بصمتك واكتب القيمة|Write your own value
+شغّل وشاهد أثرك|Run it and see what changes
+ابنِ الكود وضع بصمتك في المحرر|Build it and enter your value in the editor
+لبنة HTML|HTML element
+داخل|Inside
+ليظهر للزوار|so visitors can see it
+نموذج البيانات|The data model
+خاصية أو دالة في الصنف|A class property or method
+داخل <body> ليظهر للزوار|Inside <body> so visitors can see it
+داخل قوسي المحدد { }|Between the selector's braces { }
+في السطر المناسب من البرنامج|On the relevant line of the program
+تعديل موجه لضبط القيمة|Edit a specific value
+قاعدة CSS|CSS rule
+دالة console.log|The console.log function
+تعليمة JavaScript|JavaScript statement
+عنصر واجهة المستخدم|User interface element
+قالب المكون|Component template
+خدمة Angular|Angular service
+مستودع الحالة|State store
+مسارات التطبيق|Application routes
+منطق الكود|Component logic
+ملف|File
+وسم|Tag
+خاصية|Property
+محتوى اللبنة البرمجية|Code value to edit
+ابنِ تطبيقًا حقيقيًا خطوةً خطوة داخل المحرر.|Build an app one step at a time in the editor.
+المطلوب منك:|Your task
+سؤال الخطوة:|Question for this step
+افتح شرح Angular الرسمي|Open the official Angular guide
+اتبع التعليمات المعروضة في الخطوة الحالية، وافحص الكود عبر ( شغّل وافحص).|Follow the steps above, then choose Run and check.
+نحمّل محرر Angular للمرة الأولى…|Loading the Angular editor for the first time…
+معاينة حية لتطبيق Angular|Live Angular preview
+سيظهر هنا تثبيت الحزم وأخطاء البناء ونتيجة الأوامر.|Package installation, build errors, and command output appear here.
+الدرس التالي|Next lesson
+نتيجة تشغيل السطر|Code output
+جرّب الزر|Try the button
 `;
 const dictionary = new Map(labels.trim().split("\n").map(line => line.split("|")));
 const digits = value => value.replace(/[٠-٩]/g, digit => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit))).replace(/٪/g, "%");
 const patterns = [
-  [/^خطوة ([0-9]+) من ([0-9]+)(.*)$/u, (_, current, total, extra) => `Step ${current} of ${total}${extra ? ` · ${dictionary.get(extra.replace(/^\s*·\s*/, "")) || extra.replace(/^\s*·\s*/, "")}` : ""}`],
+  [/^خطوة ([0-9]+) من ([0-9]+)$/u, (_, current, total) => `Step ${current} of ${total}`],
   [/^خطوة ([0-9]+) · تطبيق$/u, (_, current) => `Step ${current} · Practice`],
   [/^([0-9]+) من ([0-9]+) درسًا$/u, (_, current, total) => `${current} of ${total} lessons`],
   [/^([0-9]+)\s*\/\s*([0-9]+) مهارة عملية$/u, (_, current, total) => `${current} of ${total} lessons completed`],
@@ -594,11 +661,40 @@ const patterns = [
   [/^ملف التعلّم · (.+)$/u, (_, name) => `Learner profile · ${name}`]
 ];
 
-export function englishText(value) {
+export function englishText(value, translate = () => null) {
   const key = value.replace(/\s+/g, " ").trim();
   if (dictionary.has(key)) return dictionary.get(key);
   const asciiNumbers = digits(key);
+  const piece = text => dictionary.get(text) || translate(text) || text;
+  let match;
+  if ((match = /^توقّع قبل التنفيذ:\s*(.+)$/u.exec(key))) return "Before you run it, predict the result. " + piece(match[1]);
+  if ((match = /^درس (\d+) من (\d+)$/u.exec(asciiNumbers))) return `Lesson ${match[1]} of ${match[2]}`;
+  if ((match = /^(.+) · (?:درس )?(\d+)(?: من (\d+))?$/u.exec(asciiNumbers))) {
+    return `${piece(match[1])} · ${match[3] ? `${match[2]} of ${match[3]}` : `Lesson ${match[2]}`}`;
+  }
+  if ((match = /^خطوة (\d+) من (\d+) · (.+)$/u.exec(asciiNumbers))) return `Step ${match[1]} of ${match[2]} · ${piece(match[3])}`;
+  if ((match = /^([1-4])\. (.+)$/u.exec(asciiNumbers))) {
+    const stage = match[2];
+    if (stage.startsWith("أين يعيش؟")) {
+      const place = stage.slice("أين يعيش؟".length).trim();
+      const file = /^(.+?) (\([\w.-]+\))$/u.exec(place);
+      return `${match[1]}. Where does it go? ${file ? `${piece(file[1])} ${file[2]}` : piece(place)}`;
+    }
+    if (stage.startsWith("الأداة:")) {
+      const tool = stage.slice("الأداة:".length).trim();
+      const snippet = /^(وسم|خاصية) (.+)$/u.exec(tool);
+      return `${match[1]}. Use ${snippet ? `${piece(snippet[1])} ${snippet[2]}` : piece(tool)}`;
+    }
+    if (piece(stage) !== stage) return `${match[1]}. ${piece(stage)}`;
+  }
+  if ((match = /^كتابتك بيدك \(بناء يدوي\):\s*(\d+)%$/u.exec(asciiNumbers))) return `Written by you · ${match[1]}%`;
+  if ((match = /^نفّذ التغيير المعروض في محرر (.+) ثم شغّل\.$/u.exec(key))) return `Make the change shown in ${match[1]}, then run the code.`;
+  if ((match = /^(.+?)\s*[←↵↗]$/u.exec(key)) && piece(match[1]) !== match[1]) return piece(match[1]) + (key.endsWith("↗") ? " ↗" : " →");
   if (/^[0-9]+(?:[:.%–][0-9%]*)?$/u.test(asciiNumbers)) return asciiNumbers;
   for (const [pattern, format] of patterns) if (pattern.test(asciiNumbers)) return asciiNumbers.replace(pattern, format);
+  if (asciiNumbers.includes(" · ")) {
+    const joined = asciiNumbers.split(" · ").map(piece).join(" · ");
+    if (joined !== asciiNumbers) return joined;
+  }
   return null;
 }

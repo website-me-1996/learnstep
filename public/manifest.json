@@ -1,6 +1,6 @@
 {
-  "name": "LearnStep",
-  "short_name": "LearnStep",
+  "name": "Learn Step",
+  "short_name": "Learn Step",
   "description": "منصة تعلّم البرمجة خطوة بخطوة بالتجربة العملية",
   "start_url": "/",
   "display": "standalone",

@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noai, noimageai">
 <meta name="robots" content="max-snippet:0, noarchive">
-<meta name="application-name" content="steplearn">
-<meta name="apple-mobile-web-app-title" content="steplearn">
+<meta name="application-name" content="Learn Step">
+<meta name="apple-mobile-web-app-title" content="Learn Step">
 <meta name="description" content="تعلّم HTML وCSS وJavaScript وقواعد البيانات (SQL) وC# وAngular بالتجربة، مع محرر كود ومعاينة مباشرة ودروس بخطوات قصيرة.">
-<title>steplearn — تعلّم البرمجة بالتجربة</title>
+<title>Learn Step — تعلّم البرمجة بالتجربة</title>
 <meta name="theme-color" content="#14201a">
 <script>
 try {
@@ -18,7 +18,7 @@ try {
     document.documentElement.dir = "ltr";
   }
   if (appearance) {
-    if (["classic", "emerald", "ocean", "violet"].includes(appearance.theme)) document.documentElement.dataset.theme = appearance.theme;
+    if (["classic", "emerald", "ocean"].includes(appearance.theme)) document.documentElement.dataset.theme = appearance.theme;
     if (["cairo", "noto", "system"].includes(appearance.font)) document.documentElement.dataset.siteFont = appearance.font;
     if (["small", "normal", "large", "extra-large"].includes(appearance.size)) document.documentElement.dataset.siteSize = appearance.size;
     if (appearance.spacing === "roomy") document.documentElement.dataset.siteSpacing = "roomy";
@@ -141,7 +141,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "LearnStep",
+  "name": "Learn Step",
   "alternateName": "خطوة",
   "url": "https://learn-step.dev/",
   "applicationCategory": "EducationalApplication",
@@ -197,7 +197,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <div class="shell">
 <aside class="side" id="sidebar">
   <div class="side-header">
-    <a class="brand" href="#home" title="steplearn — تعلّم البرمجة بالتجربة"><img class="logo brand-mark" src="/favicon.svg" alt="" width="32" height="32"><span class="brand-text"><b>steplearn</b><small>تعلّم البرمجة بالتجربة</small></span></a>
+    <a class="brand" href="#home" title="Learn Step — تعلّم البرمجة بالتجربة"><img class="logo brand-mark" src="/favicon.svg" alt="" width="32" height="32"><span class="brand-text"><b>Learn Step</b><small>تعلّم البرمجة بالتجربة</small></span></a>
     <button class="sidebar-toggle-btn" id="sidebarToggle" type="button" onclick="toggleSidebar()" aria-label="طي القائمة الجانبية" title="طي القائمة الجانبية" aria-expanded="true">
       <svg class="toggle-icon" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
     </button>
@@ -216,9 +216,9 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 
 <main id="learningMain">
   <header class="top">
-    <div class="mobile-brand-tag" aria-label="steplearn">
+    <div class="mobile-brand-tag" aria-label="Learn Step">
       <img class="logo brand-mark" src="/favicon.svg" alt="" width="32" height="32">
-      <b>steplearn</b>
+      <b>Learn Step</b>
     </div>
     <span class="crumb" id="viewBreadcrumb">الرئيسية</span>
     <div class="top-actions">
@@ -227,11 +227,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <summary>أدوات التعلّم</summary>
         <div class="utility-panel">
           <div class="utility-heading"><span class="date" id="date"></span><button class="quiet" id="tip" type="button">فكرة صغيرة اليوم</button></div>
-          <section class="local-tutor-settings" aria-labelledby="localTutorTitle">
-            <h2 id="localTutorTitle">مدرّب التعلم المحلي</h2>
-            <p id="localTutorStatus" role="status"></p>
-            <button id="localTutorToggle" class="quiet" type="button" aria-pressed="false">فعّل النموذج المحلي</button>
-          </section>
+          <a id="localTutorShortcut" class="coach-shortcut" href="#local-coach"><span data-site-icon="brain"></span> المدرّب المحلي</a>
           <div id="open-agentic-web"></div>
           <div class="utility-cards" id="rightRail">
             <section class="railcard daily">
@@ -272,6 +268,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           </div>
         </div>
       </details>
+      <button class="site-settings-link site-language-link" id="siteLanguageToggle" type="button" title="Change to English" aria-label="Change to English"><span data-site-icon="globe"></span><b id="siteLanguageCode" lang="en">EN</b></button>
       <a class="site-settings-link" id="siteSettingsLink" href="#settings" title="إعدادات الموقع" aria-label="إعدادات الموقع"><span data-site-icon="settings"></span></a>
     </div>
   </header>
@@ -282,6 +279,16 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       <span class="status-stars"><span data-site-icon="star"></span><b data-star-count>٠</b><span class="sr">نجمة مكتسبة</span></span>
       <span class="site-forward" data-site-icon="arrow"></span>
     </a>
+    <section class="local-coach-card card" id="local-coach" aria-labelledby="localTutorTitle">
+      <span class="local-coach-icon" data-site-icon="brain"></span>
+      <div class="local-coach-copy">
+        <h2 id="localTutorTitle">مدرّب التعلّم المحلي</h2>
+        <p id="localTutorIntro">ابدأ بتحميل النموذج علشان يشرح لك خطوات الكود ويقترح تلميحات أثناء التمرين.</p>
+        <p id="localTutorStatus" role="status">التحميل الأول حوالي ١٦٠ ميجابايت. التدريب يعمل على جهازك.</p>
+        <progress id="localTutorDownload" max="100" aria-label="تقدّم تحميل النموذج" hidden></progress>
+      </div>
+      <button id="localTutorToggle" class="local-coach-action" type="button" aria-pressed="false"><span data-site-icon="download"></span><span id="localTutorToggleLabel">حمّل النموذج المحلي</span></button>
+    </section>
     <section class="hero next-lesson-hero" aria-labelledby="heroNextTitle">
       <div class="hero-info">
         <h1 id="homeViewTitle" tabindex="-1">خطوتك التالية</h1>
@@ -374,7 +381,10 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <h2 id="progressViewTitle" tabindex="-1">حالة المتدرّب</h2>
         <p>تقييماتك وخطوتك القادمة.</p>
       </div>
-      <button class="textlink" id="journey">رحلتك كاملة ←</button>
+      <div class="progress-heading-actions">
+        <a class="textlink" href="#syncProgress"><span data-site-icon="sync"></span> مزامنة الإنجاز</a>
+        <button class="textlink" id="journey">رحلتك كاملة ←</button>
+      </div>
     </div>
     <div class="learner-status-grid" id="learnerEvaluations">
       <section class="learner-star-card card" aria-labelledby="learnerStarTitle">
@@ -429,33 +439,14 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     <form id="sitePreferencesForm" class="settings-grid">
       <fieldset class="settings-panel theme-panel">
         <legend><span data-site-icon="palette"></span> الثيم</legend>
-        <div class="theme-options">
-          <label class="theme-option" data-theme-option="classic">
-            <input type="radio" name="theme" value="classic" checked>
-            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>أخضر هادئ</span>
-          </label>
-          <label class="theme-option" data-theme-option="emerald">
-            <input type="radio" name="theme" value="emerald">
-            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>أخضر زجاجي</span>
-          </label>
-          <label class="theme-option" data-theme-option="ocean">
-            <input type="radio" name="theme" value="ocean">
-            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>أزرق ليلي</span>
-          </label>
-          <label class="theme-option" data-theme-option="violet">
-            <input type="radio" name="theme" value="violet">
-            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>بنفسجي هادئ</span>
-          </label>
-        </div>
+        <div class="theme-options" id="siteThemeChoices"></div>
+        <p class="settings-note" id="themeUnlockHelp">الثيمات الإضافية بتتفتح بنجومك من التمارين.</p>
       </fieldset>
       <fieldset class="settings-panel">
         <legend><span data-site-icon="type"></span> الخط والقراءة</legend>
         <div class="settings-fields">
-          <label><span>نوع الخط</span><select id="siteFont" name="font"><option value="cairo">Cairo</option><option value="noto">Noto Sans Arabic</option><option value="system">خط الجهاز</option></select></label>
+          <label><span>نوع الخط</span><select id="siteFont" name="font" aria-describedby="siteFontUnlocks"></select></label>
+          <div class="font-unlock-list" id="siteFontUnlocks"></div>
           <label><span>حجم النص</span><select id="siteFontSize" name="size"><option value="small">صغير</option><option value="normal">عادي</option><option value="large">كبير</option><option value="extra-large">كبير جدًا</option></select></label>
           <label><span>تباعد السطور</span><select id="siteLineSpacing" name="spacing"><option value="normal">عادي</option><option value="roomy">مريح</option></select></label>
         </div>
@@ -463,8 +454,8 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       </fieldset>
       <fieldset class="settings-panel">
         <legend><span data-site-icon="globe"></span> اللغة</legend>
-        <div class="settings-fields"><label><span>لغة الواجهة</span><select id="siteLanguage" name="language"><option lang="ar" value="ar">العربية</option><option lang="en" value="en">English</option></select></label></div>
-        <p class="settings-note">لغة الواجهة تشمل القوائم والأزرار. محتوى الدروس متاح بالعربية.</p>
+        <div class="settings-fields"><label><span>لغة التعلّم</span><select id="siteLanguage" name="language"><option lang="ar" value="ar">العربية</option><option lang="en" value="en">English</option></select></label></div>
+        <p class="settings-note">بتغيّر لغة الواجهة والدروس والخطوات. الكود بيتعرض بلغته الأصلية.</p>
       </fieldset>
       <fieldset class="settings-panel">
         <legend><span data-site-icon="sound"></span> صوت التشجيع</legend>
@@ -476,6 +467,29 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <button type="button" class="settings-secondary" id="resetSitePreferences">استرجع الإعدادات الأصلية</button>
       </footer>
     </form>
+    <section class="settings-panel progress-sync-panel" id="syncProgress" aria-labelledby="syncProgressTitle">
+      <h3 id="syncProgressTitle"><span data-site-icon="sync"></span><span id="syncTitleText">مزامنة الإنجاز</span></h3>
+      <p id="syncDescription">احتفظ بالدروس والخطوات المكتملة والنجوم والتقييمات عند الانتقال لجهاز آخر.</p>
+      <div class="sync-controls" id="syncSetup">
+        <button class="settings-secondary" id="syncCreate" type="button">أنشئ رمز ربط</button>
+        <form id="syncJoin">
+          <label for="syncCode">رمز الربط من جهازك الآخر</label>
+          <input id="syncCode" type="text" dir="ltr" maxlength="52" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="LS1-…" required>
+          <button class="settings-secondary" id="syncConnect" type="submit">اربط الجهاز</button>
+        </form>
+      </div>
+      <div class="sync-controls" id="syncLinked" hidden>
+        <button class="settings-secondary" id="syncNow" type="button">زامن الآن</button>
+        <button class="settings-secondary" id="syncShowCode" type="button" aria-expanded="false" aria-controls="syncCodeBox">اعرض رمز الربط</button>
+        <div id="syncCodeBox" class="sync-code-box" hidden>
+          <label for="syncShareCode">انسخ الرمز واستخدمه على جهازك الآخر. احتفظ به في مكان خاص.</label>
+          <input id="syncShareCode" type="text" dir="ltr" readonly autocomplete="off">
+          <button class="settings-secondary" id="syncCopy" type="button">انسخ الرمز</button>
+        </div>
+        <button class="settings-secondary" id="syncDisconnect" type="button">افصل هذا الجهاز</button>
+      </div>
+      <p id="syncStatus" class="settings-note" role="status">المزامنة اختيارية. مسودات الكود وملفات المشاريع تبقى على الجهاز.</p>
+    </section>
   </section>
 
   <section id="lesson" data-learning-view aria-labelledby="lessonViewTitle" hidden>
@@ -485,7 +499,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <p>فكرة واحدة وتطبيق في كل خطوة.</p>
       </div>
     </div>
-    <p id="englishLessonNotice" class="lesson-language-note" lang="en" hidden>Lesson explanations and exercises are authored in Arabic. English is available for the site interface.</p>
+    <p id="englishLessonNotice" class="lesson-language-note" lang="en" role="status" hidden></p>
     <div class="grid">
       <article class="card" data-mobile-view="editor">
         <div class="cardhead">
@@ -710,7 +724,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           <summary>خريطة دروس Angular</summary>
             <header class="angular-course-heading">
               <div>
-                <span class="eyebrow">Angular 22 · تطبيق عملي داخل steplearn</span>
+                <span class="eyebrow">Angular 22 · تطبيق عملي داخل Learn Step</span>
                 <h2 id="angularCourseTitle">ابدأ رحلتك مع Angular</h2>
                 <p id="angularCourseSubtitle">فكرة واحدة، تعديل صغير، ونتيجة تعمل أمامك.</p>
               </div>

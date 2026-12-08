@@ -44,6 +44,7 @@ function reportCsharpAgent(lesson, step, passed, errorType, line, submission = c
 
 function save() {
   const ok = saveProgress(storage, learnerId(), progress);
+  if (ok) window.dispatchEvent(new Event("steplearn:progress-saved"));
   $("csharpSaveStatus").textContent = ok ? "الكود والخطوة محفوظان على هذا الجهاز." : "تعذّر الحفظ على هذا الجهاز. نزّل كودك قبل المغادرة.";
 }
 function feedback(message, error = false) {
