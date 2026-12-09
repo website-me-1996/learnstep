@@ -1,0 +1,300 @@
+.guided-entry,
+.guided-course-entry {
+  text-decoration: none;
+}
+.guided-entry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: .85rem;
+  border: 1px solid #bcdbca55;
+  border-radius: 9px;
+  color: #e3f5eb;
+  font-weight: 700;
+}
+.guided-entry:hover {
+  background: #e3f5eb12;
+}
+.guided-course-entry {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 16px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.guided-course-entry:hover {
+  border-color: var(--green);
+}
+.guided-course-entry small {
+  display: block;
+  color: var(--muted);
+}
+.guided-entry-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 42px;
+  block-size: 42px;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--green);
+}
+.guided-course-entry .site-forward {
+  margin-inline-start: auto;
+  flex: none;
+}
+.guided-lesson-link {
+  flex: none;
+}
+#build-page {
+  max-width: 1040px;
+  margin-inline: auto;
+}
+#build-page .sectionhead,
+#lesson > .sectionhead {
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.guided-phases {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-block: 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.guided-phases li {
+  padding: .3rem .16rem;
+  border-block-end: 2px solid var(--line);
+  color: var(--muted);
+  font-size: .77rem;
+  font-weight: 650;
+  text-align: center;
+}
+.guided-phases li[aria-current="step"] {
+  border-color: var(--lime);
+  background: var(--soft);
+  color: var(--lime);
+}
+.guided-phases .guided-phase-done {
+  border-color: var(--green);
+}
+.guided-workspace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+.guided-task,
+.guided-panel,
+.guided-file {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  padding: clamp(12px, 2vw, 20px);
+  background: var(--surface);
+}
+.guided-task {
+  grid-column: 1 / -1;
+}
+.guided-task h3,
+.guided-panel h4 {
+  margin: 0;
+  color: var(--ink);
+}
+.guided-task h3 {
+  font-size: 1.25rem;
+}
+.guided-task p, .guided-panel p {
+  margin: .25rem 0 0;
+  line-height: var(--site-reading-line);
+}
+.guided-task p,
+.guided-measure,
+#guidedHint p {
+  color: var(--muted);
+}
+.guided-count {
+  display: block;
+  color: var(--green);
+  font-size: .78rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+.guided-panel-heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  justify-content: space-between;
+  margin-block-end: 8px;
+}
+.guided-sketch {
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  max-inline-size: 24rem;
+  padding: 12px;
+  border: 1px dashed var(--green);
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.guided-sketch div:first-child {
+  font-weight: 800;
+}
+.guided-sketch span {
+  padding: .15rem .6rem;
+  border: 1px solid var(--green);
+  border-radius: 6px;
+  font-size: .85rem;
+}
+#guidedPreview {
+  display: block;
+  inline-size: 100%;
+  block-size: 158px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+  color-scheme: light;
+}
+#guidedPreview.guided-narrow-preview {
+  max-inline-size: 350px;
+  margin-inline: auto;
+}
+.guided-measure {
+  font-size: .85rem;
+  font-variant-numeric: tabular-nums;
+}
+.guided-options {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 8px;
+}
+.guided-options button,
+.guided-compare button,
+.guided-file-picker button {
+  padding: 7px 10px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface-raised);
+  color: var(--ink);
+}
+.guided-options button {
+  text-align: start;
+}
+.guided-options button:hover,
+.guided-options .guided-option-retry,
+.guided-compare [aria-pressed="true"],
+.guided-file-picker [aria-pressed="true"] {
+  border-color: var(--green);
+  background: var(--soft);
+}
+#guidedForm label {
+  display: block;
+  margin-block-end: 8px;
+  font-weight: 650;
+}
+.guided-editor {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+#guidedCode,
+.guided-code-context {
+  font-family: var(--font-mono);
+  font-size: .9rem;
+  line-height: 1.55;
+  text-align: left;
+}
+#guidedCode {
+  display: block;
+  inline-size: 100%;
+  min-height: 65px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  resize: vertical;
+  background: transparent;
+  color: var(--ink);
+}
+.guided-code-context {
+  padding: 4px 10px;
+  color: var(--muted);
+}
+.guided-controls,
+.guided-compare,
+.guided-file-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.guided-controls:not(:has(button:not([hidden]))) {
+  display: none;
+}
+.guided-controls {
+  margin-block-start: 8px;
+}
+.guided-controls button, #guidedCheck {
+  min-height: 44px;
+}
+.guided-controls .cta {
+  margin: 0;
+}
+.guided-controls .quiet {
+  color: var(--ink);
+}
+.guided-panel .guided-feedback:empty {
+  margin: 0;
+}
+.guided-feedback[data-kind="success"] {
+  color: var(--green);
+}
+.guided-feedback[data-kind="retry"] {
+  border-inline-start: 2px solid var(--green);
+  padding-inline-start: 8px;
+}
+#guidedHint,
+.guided-file {
+  margin-block-start: 10px;
+}
+#guidedHint summary,
+.guided-file summary {
+  color: var(--ink);
+  cursor: pointer;
+  padding-block: 5px;
+}
+#guidedExample,
+.guided-file pre {
+  display: block;
+  margin-block: 8px 0;
+  padding: 9px;
+  border-radius: 7px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+  text-align: left;
+  white-space: pre-wrap;
+}
+.guided-entry:focus-visible,
+.guided-course-entry:focus-visible,
+#build-page :is(button, textarea, summary, a, pre):focus-visible {
+  outline: 2px solid var(--site-focus);
+  outline-offset: 2px;
+}
+html[data-theme="emerald"] :is(.guided-task, .guided-panel, .guided-file, .guided-course-entry) {
+  background: var(--glass-panel);
+  border-color: var(--glass-edge);
+  box-shadow: var(--glass-shine);
+}
+@media (max-width: 768px) {
+  .guided-workspace { grid-template-columns: minmax(0, 1fr); }
+  .guided-task, .guided-panel { padding: 11px; }
+  .guided-entry { padding-inline: .6rem; }
+}
