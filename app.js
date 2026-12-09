@@ -4387,6 +4387,7 @@
         reference = document.getElementById("lessonReference"),
         dots = document.getElementById("lessonDots"),
         exampleMarkup;
+    refreshDatabaseLessonScene(model);
     var previewCourse = lessonPreviewCourse(model, step);
     document.body.classList.toggle("is-html", model.key === "html");
     document.body.classList.toggle("is-course-guide", model.key === "css" || model.key === "js");
@@ -4772,6 +4773,11 @@
         state = growthLessonFlowState(model, steps),
         currentStep = steps[state.current];
     if (growthLessonDone(model.id) || !currentStep || currentStep.type !== "project") return;
+    saveGrowthLessonCompletion(model, steps, state);
+  }
+
+  function saveGrowthLessonCompletion(model, steps, state) {
+    if (growthLessonDone(model.id)) return;
     growth.completed.push(model.id);
     state.current = steps.length - 1;
     state.unlocked = steps.length - 1;
@@ -4788,6 +4794,38 @@
     celebrateGrowth(reward, unlockedNow.length ? "#nextUnlockCard" : "#profileCardPreview");
     renderGrowthDashboard();
   }
+
+  function refreshDatabaseLessonScene(model) {
+    if (typeof window === "undefined") return;
+    var presentation = window.LearnStepDatabaseLesson;
+    if (!presentation) return;
+    if (course !== "database") {
+      presentation.show(null);
+      return;
+    }
+    model = model || growthLessonModel();
+    if (!model.lesson || model.key !== "database") {
+      presentation.show(null);
+      return;
+    }
+    var next = model.index + 1 < courseTopics("database").length;
+    presentation.show({
+      lesson: model.lesson,
+      completed: growthLessonDone(model.id),
+      hasNext: next,
+      complete: function() {
+        if (course !== "database" || currentGrowthKey() !== model.id || growthLessonDone(model.id)) return;
+        var activeModel = growthLessonModel(), steps = growthLessonSteps(activeModel);
+        saveGrowthLessonCompletion(activeModel, steps, growthLessonFlowState(activeModel, steps));
+      },
+      next: function() {
+        if (course !== "database" || currentGrowthKey() !== model.id) return;
+        if (next) openRoadTopic("database", model.index + 1);
+        else if (window.navigateLearningView) window.navigateLearningView("courses");
+      }
+    });
+  }
+  if (typeof window !== "undefined") window.refreshLearnStepDatabaseLesson = refreshDatabaseLessonScene;
 
   function reviewPreviousGrowthStep() {
     var model = growthLessonModel(),
@@ -6384,7 +6422,7 @@
         spec = course === "css" ? cssLessonSpec(topic, index) : jsLessonSpec(topic, index),
         stepKey = course + "Step",
         versionKey = course + "StepVersion";
-    s[lessonKey] = index;
+    if (course !== "database" || curriculumTracks.database) s[lessonKey] = index;
     spec.details = courseLessonDetails(spec, course);
     if (s[versionKey] !== 2) {
       var oldStep = Math.max(1, Math.min(5, Math.floor(s[stepKey] || 1))),

@@ -1,6 +1,7 @@
 import { AutoModelForCausalLM, AutoTokenizer, InterruptableStoppingCriteria, env } from "@huggingface/transformers";
 import wasmUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.wasm?url";
 import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.mjs?url";
+import { databaseTutorMessages } from "./database-lesson-coach.js";
 
 const repository = "onnx-community/SmolLM2-135M-Instruct-ONNX";
 const revision = "b8a5c0f183b78c55955a5364f610c36668b5e681";
@@ -34,7 +35,7 @@ async function loadModel() {
   choices = ["1", "2", "3"].map(number => tokenizer.encode(number, { add_special_tokens: false })[0]);
 }
 
-async function chooseFocus({ track, concept, diagnostic, excerpt, options, stage, purpose = "hint", evidence, lesson }) {
+async function chooseFocus({ track, concept, diagnostic, excerpt, options, stage, purpose = "hint", evidence, lesson, databaseScene }) {
   const prompt = [
     purpose === "weekly" ? "You are a programming tutor. Choose a single five-minute exercise based only on observed practice evidence."
       : purpose === "explain" || purpose === "detail" ? "You are a programming tutor. Choose the most useful way to explain the verified lesson concept to a beginner."
@@ -46,7 +47,8 @@ async function chooseFocus({ track, concept, diagnostic, excerpt, options, stage
     ...options.map((description, index) => `${index + 1}. ${description}`),
     "Reply with only the number of the best check."
   ].join("\n");
-  const inputs = tokenizer.apply_chat_template([{ role: "user", content: prompt }], {
+  const messages = databaseScene ? databaseTutorMessages(databaseScene, options) : [{ role: "user", content: prompt }];
+  const inputs = tokenizer.apply_chat_template(messages, {
     add_generation_prompt: true,
     return_dict: true
   });
