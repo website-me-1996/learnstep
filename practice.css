@@ -9,7 +9,7 @@
 }
 .practice-tracks {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
 }
 .practice-tracks a {
@@ -43,6 +43,31 @@
 }
 .practice-list-heading h3 { margin: 0; font-size: 1.1rem; }
 .practice-list-heading span { color: var(--muted); font-size: .85rem; }
+.practice-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .5rem .75rem;
+  margin-block-end: .75rem;
+}
+.practice-filters label {
+  display: grid;
+  min-width: 0;
+  gap: .2rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.practice-filters select {
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding: .3rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+#practiceFilteredCount { color: var(--muted); font-size: .85rem; padding-block-end: .45rem; }
 .practice-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -128,6 +153,7 @@
 .practice-disclosure { margin-block-start: 8px; }
 .practice-disclosure summary { cursor: pointer; color: var(--ink); padding-block: 4px; }
 .practice-disclosure p { color: var(--muted); }
+#practiceDetailHint { margin-inline-start: .75rem; }
 .practice-code {
   margin: 8px 0 0;
   padding: 9px;

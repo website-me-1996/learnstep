@@ -25,9 +25,25 @@ function normalizeJs(code) {
 }
 
 export function checkWebSnippet(step, input) {
-  if (step.kind === "js") {
+  if (step.kind === "html" && step.canonical) {
+    const parse = source => {
+      const template = document.createElement("template");
+      template.innerHTML = source;
+      const text = document.createTreeWalker(template.content, NodeFilter.SHOW_TEXT);
+      const whitespace = [];
+      while (text.nextNode()) {
+        if (!text.currentNode.data.trim()) whitespace.push(text.currentNode);
+        else text.currentNode.data = text.currentNode.data.trim().replace(/\s+/g, " ");
+      }
+      whitespace.forEach(node => node.remove());
+      return template.content;
+    };
+    if (parse(input).isEqualNode(parse(step.canonical))) return { code: step.canonical };
+    return { error: ["راجع الوسوم والخصائص والنص المطلوب في السؤال.", "Check the tags, attributes, and text requested in the task."] };
+  }
+  if (step.kind === "js" || step.kind === "angular") {
     if (normalizeJs(input) !== normalizeJs(step.canonical)) {
-      return { error: ["نفّذ التغيير المطلوب في السطر ده. التلميح فيه طريقة كتابته.", "Make the change described in this step. Open the hint for its syntax."] };
+      return { error: ["راجع الجزء المطلوب. جرّب تفتح التلميح.", "Review the requested snippet. Try opening the hint."] };
     }
     return { code: step.canonical };
   }
@@ -72,7 +88,10 @@ async function evaluateSql(lab, step, code, snippets, runners, signal) {
     signal?.throwIfAborted();
     const actual = await runners.sql(sqlRequest(lab, step, snippets, code, test));
     if (index === 0) result = actual;
-    if (!sameRows(actual.rows, test.rows, step.ordered)) return { error: index ? laterCase : differentResult, result };
+    const columnsMatch = !test.columns || sameRows([actual.columns], [test.columns], true);
+    if (!columnsMatch || !sameRows(actual.rows, test.rows, step.ordered)) {
+      return { error: index ? laterCase : differentResult, result };
+    }
   }
   return { code, result };
 }

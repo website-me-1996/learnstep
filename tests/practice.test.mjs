@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import initSqlJs from "sql.js";
-import { practiceLabs, practiceRoute, practiceTracks } from "../practice-catalog.js";
-import { checkPracticeStep, expandPracticeTemplate } from "../practice-check.js";
+import { practiceLabs, practiceLevels, practiceRoute, practiceTopics, practiceTracks } from "../practice-catalog.js";
+import { checkPracticeStep, expandPracticeTemplate, practiceInputLimit } from "../practice-check.js";
 import { runSqliteLab } from "../practice-sqlite.js";
 
 const sqlite = await initSqlJs();
@@ -10,20 +10,43 @@ const sql = request => runSqliteLab(sqlite, request);
 
 test("every practice exercise has a unique route and bilingual steps", () => {
   assert.equal(new Set(practiceLabs.map(practiceRoute)).size, practiceLabs.length);
+  assert.equal(new Set(practiceLabs.map(lab => lab.id)).size, practiceLabs.length);
   for (const track of Object.keys(practiceTracks)) {
-    assert.ok(practiceLabs.filter(lab => lab.track === track).length >= 4);
+    const labs = practiceLabs.filter(lab => lab.track === track);
+    assert.equal(labs.length, 70, track);
+    assert.deepEqual(new Set(labs.map(lab => lab.level)), new Set(Object.keys(practiceLevels)), track);
   }
   for (const lab of practiceLabs.filter(lab => !lab.href)) {
+    assert.ok(Object.hasOwn(practiceTopics, lab.topic), lab.id);
+    assert.ok(lab.title.every(Boolean) && lab.goal.every(Boolean), lab.id);
     assert.ok(lab.steps.length >= 3);
     const ids = new Set();
     for (const step of lab.steps) {
       assert.ok(!ids.has(step.id));
       assert.equal(step.title.length, 2);
       assert.equal(step.task.length, 2);
+      if (step.kind === "choice") {
+        assert.ok(step.options[step.correct]?.every(Boolean), lab.id);
+      } else if (step.kind !== "interact") {
+        const example = step.example || step.canonical;
+        assert.ok(example && [example].flat().every(answer => answer.length <= practiceInputLimit), lab.id);
+        assert.ok(step.hint.every(Boolean), lab.id);
+      }
       for (const dependency of [...(step.depends || []), step.starterFrom, step.bridge?.query].filter(Boolean)) {
         assert.ok(ids.has(dependency), lab.id + "/" + step.id + " depends on " + dependency);
       }
       ids.add(step.id);
+    }
+  }
+});
+
+test("new Angular, JavaScript and CSS snippets check their model answer and reject an unrelated line", async () => {
+  const kinds = new Set(["angular", "js", "css"]);
+  for (const lab of practiceLabs) {
+    for (const step of lab.steps?.filter(step => kinds.has(step.kind) && step.id === "apply") || []) {
+      const answer = step.canonical || step.example;
+      assert.ok((await checkPracticeStep(lab, step, answer, {}, {})).code, lab.id);
+      assert.ok((await checkPracticeStep(lab, step, "unrelated line", {}, {})).error, lab.id);
     }
   }
 });
