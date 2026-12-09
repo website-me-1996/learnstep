@@ -10,6 +10,7 @@ Learn Step — تعلّم البرمجة بالتجربة|Learn Step — learn p
 المسارات|Courses
 مسارات التعلّم|Courses
 الدروس|Lessons
+التطبيق العملي|Practical exercises
 مشاريعي|My projects
 التقدّم|Progress
 التنقل الرئيسي|Main navigation

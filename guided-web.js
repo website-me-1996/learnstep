@@ -7,7 +7,6 @@ import { uiNumber, uiText } from "./site-preferences.js";
 const labels = {
   title: ["ابنِ صفحة من الصفر", "Build a page from scratch"],
   subtitle: ["دعوة لورشة، من رسم ترتيبها لحد أول نقرة.", "Build a workshop invitation, from its layout to the first click."],
-  tracks: ["مسارات التعلّم", "Learning tracks"],
   before: ["قبل", "Before"],
   after: ["بعد", "After"],
   sketchTitle: ["عنوان الورشة", "Workshop title"],
@@ -16,8 +15,7 @@ const labels = {
   check: ["شغّل الخطوة", "Run this step"],
   hint: ["تلميح", "Hint"],
   back: ["الخطوة السابقة", "Previous step"],
-  download: ["نزّل صفحتك", "Download your page"],
-  course: ["رتّب HTML، ونسّق نفس الصفحة بـ CSS، وخلّيها تتفاعل بـ JavaScript.", "Build your HTML, style the same page with CSS, and make it respond with JavaScript."]
+  download: ["نزّل صفحتك", "Download your page"]
 };
 const fileNames = { html: "index.html", css: "style.css", js: "script.js" };
 const messageType = "learnstep-guided-preview";
@@ -77,7 +75,6 @@ function installGuidedWeb() {
   const file = byId("File");
   const filePicker = byId("Files");
   const compareButtons = Array.from(byId("Compare").querySelectorAll("button"));
-  const lessonEntry = document.querySelector(".guided-lesson-link");
   const key = "learnstep-guided-build-v1:" + (window.LearnerProfiles?.active().id || "default");
   const state = restoreBuild(readBuild(key));
   const language = uiText("ar", "en");
@@ -95,21 +92,6 @@ function installGuidedWeb() {
   byId("Compare").setAttribute("role", "group");
   byId("Compare").setAttribute("aria-label", uiText("مقارنة التنسيق قبل وبعد", "Compare styling before and after"));
 
-  function updateEntry() {
-    const entry = state.answers.length === buildSteps.length
-      ? uiText("راجع صفحتك", "Revisit your page")
-      : state.answers.length || state.draft
-        ? uiText("كمّل بناء صفحتك", "Continue building your page")
-        : localized(labels.title);
-    for (const link of document.querySelectorAll("[data-guided-link]")) {
-      if (link.textContent !== entry) link.textContent = entry;
-    }
-  }
-
-  function updateLessonEntry(track = window.getLearningResumeTrack?.()) {
-    lessonEntry.hidden = !["html", "css", "js"].includes(track);
-  }
-
   function save() {
     try {
       // An open review tab must not replace a later checkpoint from another tab.
@@ -123,7 +105,6 @@ function installGuidedWeb() {
       }
       localStorage.setItem(key, JSON.stringify({ ...state, pending: buildSteps[state.answers.length]?.id }));
     } catch {}
-    updateEntry();
     return false;
   }
 
@@ -197,7 +178,6 @@ function installGuidedWeb() {
   }
 
   function render() {
-    updateEntry();
     const step = buildSteps[state.cursor];
     const passed = state.cursor < state.answers.length;
     const needsChoice = step && !passed && (step.kind === "choice" || (step.decision && state.decision !== step.id));
@@ -343,13 +323,9 @@ function installGuidedWeb() {
     measure.hidden = !description;
   });
 
-  window.addEventListener("steplearn:coursechange", event => updateLessonEntry(event.detail.course));
   window.addEventListener("steplearn:viewchange", event => {
     if (event.detail.view === "build-page") render();
-    if (event.detail.view === "lesson") updateLessonEntry();
   });
-  updateEntry();
-  updateLessonEntry();
   if (!view.hidden) render();
 }
 

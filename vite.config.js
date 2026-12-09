@@ -60,6 +60,8 @@ export default defineConfig({
     },
     versionClassicScripts()
   ],
+  // The SQLite dependency first appears in a lazily created worker.
+  optimizeDeps: { include: ["sql.js"] },
   worker: { format: "es" },
   build: {
     rollupOptions: {
