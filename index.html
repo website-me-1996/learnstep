@@ -296,7 +296,10 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <h1 id="homeViewTitle" tabindex="-1">خطوتك التالية</h1>
         <h2 id="heroNextTitle">أول صفحة HTML لي</h2>
         <p id="heroNextCopy">أضف عنوانًا وشاهد ظهوره في المعاينة.</p>
-        <div class="hero-actions"><button class="cta" id="continue" type="button">ابدأ الدرس ←</button></div>
+        <div class="hero-actions">
+          <button class="cta" id="continue" type="button">ابدأ الدرس ←</button>
+          <a class="guided-entry" href="#build-page" data-guided-link>ابنِ صفحة من الصفر</a>
+        </div>
       </div>
       <div class="step-diagram" aria-hidden="true">
         <div class="step-diagram-card"><span></span><span></span><b>&lt;/&gt;</b></div>
@@ -505,6 +508,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <h2 id="lessonViewTitle" tabindex="-1">الدروس</h2>
         <p>فكرة واحدة وتطبيق في كل خطوة.</p>
       </div>
+      <a class="textlink guided-lesson-link" href="#build-page" data-guided-link hidden>ابنِ صفحة من الصفر</a>
     </div>
     <p id="englishLessonNotice" class="lesson-language-note" lang="en" role="status" hidden></p>
     <div class="grid">
@@ -876,6 +880,71 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </section>
   </section>
 
+  <section id="build-page" data-learning-view aria-labelledby="guidedBuildTitle" hidden>
+    <div class="sectionhead">
+      <div>
+        <h2 id="guidedBuildTitle" tabindex="-1" data-guided-label="title">ابنِ صفحة من الصفر</h2>
+        <p data-guided-label="subtitle">دعوة لورشة، من رسم ترتيبها لحد أول نقرة.</p>
+      </div>
+      <a class="textlink" href="#courses" data-guided-label="tracks">مسارات التعلّم</a>
+    </div>
+    <ol class="guided-phases" id="guidedPhases"></ol>
+    <div class="guided-workspace">
+      <header class="guided-task">
+        <span class="guided-count" id="guidedCount"></span>
+        <h3 id="guidedStepTitle" tabindex="-1"></h3>
+        <p id="guidedTask"></p>
+      </header>
+      <section class="guided-panel" aria-labelledby="guidedOutputTitle">
+        <div class="guided-panel-heading">
+          <h4 id="guidedOutputTitle"></h4>
+          <div class="guided-compare" id="guidedCompare" hidden>
+            <button type="button" data-guided-compare="before" data-guided-label="before" aria-pressed="false">قبل</button>
+            <button type="button" data-guided-compare="after" data-guided-label="after" aria-pressed="true">بعد</button>
+          </div>
+        </div>
+        <div class="guided-sketch" id="guidedSketch" aria-hidden="true">
+          <div data-guided-label="sketchTitle">عنوان الورشة</div>
+          <div data-guided-label="sketchTime">الميعاد</div>
+          <span data-guided-label="sketchButton">زر التفاصيل</span>
+        </div>
+        <iframe id="guidedPreview" title="معاينة الصفحة" sandbox="allow-scripts" hidden></iframe>
+        <p class="guided-measure" id="guidedMeasure" hidden></p>
+      </section>
+      <div class="guided-panel guided-action">
+        <div id="guidedDecision" hidden>
+          <h4 id="guidedQuestion"></h4>
+          <div class="guided-options" id="guidedOptions"></div>
+        </div>
+        <form id="guidedForm" hidden>
+          <label for="guidedCode" id="guidedCodeLabel"></label>
+          <div class="guided-editor">
+            <div class="guided-code-context" id="guidedCodeContext" dir="ltr" aria-hidden="true" hidden>.invite {</div>
+            <textarea id="guidedCode" dir="ltr" lang="en" rows="3" maxlength="600" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
+            <div class="guided-code-context" id="guidedCodeClose" dir="ltr" aria-hidden="true" hidden>}</div>
+          </div>
+          <button class="cta" id="guidedCheck" type="submit" data-guided-label="check">شغّل الخطوة</button>
+        </form>
+        <details id="guidedHint" hidden>
+          <summary data-guided-label="hint">تلميح</summary>
+          <p id="guidedHintCopy"></p>
+          <code id="guidedExample" dir="ltr" hidden></code>
+        </details>
+        <p class="guided-feedback" id="guidedStatus" role="status"></p>
+        <div class="guided-controls">
+          <button class="quiet" id="guidedBack" type="button" data-guided-label="back" hidden>الخطوة السابقة</button>
+          <button class="cta" id="guidedNext" type="button" hidden></button>
+          <button class="cta" id="guidedDownload" type="button" data-guided-label="download" hidden>نزّل صفحتك</button>
+        </div>
+      </div>
+    </div>
+    <details class="guided-file" id="guidedFile" hidden>
+      <summary id="guidedFileLabel"></summary>
+      <div class="guided-file-picker" id="guidedFiles" hidden></div>
+      <pre dir="ltr" tabindex="0"><code id="guidedFileCode"></code></pre>
+    </details>
+  </section>
+
   <section class="project-workspace card" id="project" data-learning-view aria-labelledby="projectViewTitle" hidden>
     <header class="project-heading">
       <div>
@@ -1037,6 +1106,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       </div>
 
     </div>
+    <a class="guided-course-entry" href="#build-page">
+      <span class="guided-entry-icon" data-site-icon="laptop"></span>
+      <span><strong data-guided-link>ابنِ صفحة من الصفر</strong><small data-guided-label="course">رتّب HTML، ونسّق نفس الصفحة بـ CSS، وخلّيها تتفاعل بـ JavaScript.</small></span>
+      <span class="site-forward" data-site-icon="arrow"></span>
+    </a>
     <div class="courses">
       <button class="course active" data-course="html"><i></i><span id="htmlCourseCount">HTML</span></button>
       <button class="course" data-course="css"><i></i><span id="cssCourseCount">CSS</span></button>
@@ -1140,5 +1214,6 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <script type="module" src="/learning-agent-ui.js"></script>
 <script type="module" src="/oaw-ui.js?v=2"></script>
 <script type="module" src="/site-personalization.js"></script>
+<script type="module" src="/guided-web.js"></script>
 </body>
 </html>

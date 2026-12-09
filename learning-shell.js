@@ -62,12 +62,13 @@ function showView(fragment, { focus = false, openCourse = true } = {}) {
   activeFragment = fragment;
   document.documentElement.dataset.learningView = section.id;
   for (const item of views.values()) item.hidden = item !== section;
+  const navigationSection = section.id === "build-page" ? "courses" : section.id;
   if (section.id === "settings") {
     settingsLink?.setAttribute("aria-current", "page");
     breadcrumb.textContent = settingsLink?.title || "إعدادات الموقع";
   } else settingsLink?.removeAttribute("aria-current");
   for (const link of nav) {
-    const current = link.dataset.navView === section.id;
+    const current = link.dataset.navView === navigationSection;
     link.classList.toggle("active", current);
     if (current) {
       link.setAttribute("aria-current", "page");
