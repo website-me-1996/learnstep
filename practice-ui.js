@@ -1,5 +1,5 @@
 import "./practice.css";
-import { practiceLabs, practiceRoute, practiceTracks } from "./practice-catalog.js";
+import { practiceLabs, practiceLevels, practiceRoute, practiceTopics, practiceTracks } from "./practice-catalog.js";
 import { buildSteps } from "./guided-web-steps.js";
 import { restoreBuildAnswers } from "./guided-web-engine.js";
 import { checkPracticeStep, checkWebSnippet, expandPracticeTemplate, practiceInputLimit, practiceStarter } from "./practice-check.js";
@@ -14,27 +14,41 @@ const labels = {
   nav: ["تطبيق", "Practice"],
   intro: ["اختار تمرين قصير وطبّق فكرة من الدروس خطوة بخطوة.", "Choose a short exercise and put a lesson idea into practice, one step at a time."],
   lesson: ["طبّق اللي اتعلمته", "Put this into practice"],
-  course: ["تمارين الويب وSQL وC# خطوة بخطوة.", "Step-by-step exercises in web development, SQL, and C#."],
+  course: ["تمارين الويب وAngular وSQL وC# خطوة بخطوة.", "Step-by-step exercises in web development, Angular, SQL, and C#."],
   exercises: ["التمارين", "Exercises"],
   webExercises: ["تمارين الويب", "Web exercises"],
   before: ["قبل", "Before"],
   after: ["بعد", "After"],
   data: ["جداول التمرين", "Practice tables"],
   run: ["شغّل الخطوة", "Run this step"],
+  check: ["تحقّق من الكود", "Check the code"],
   stop: ["أوقف التشغيل", "Stop running"],
   hint: ["تلميح", "Hint"],
+  detailHint: ["تلميح أوضح", "More specific hint"],
+  solution: ["شوف الحل", "View solution"],
+  level: ["المستوى", "Level"],
+  topic: ["الموضوع", "Topic"],
   context: ["شوف الكود حوالين خطوتك", "View the code around this step"],
   diagnostics: ["رسالة المشغّل", "Runner message"],
   back: ["الخطوة السابقة", "Previous step"]
 };
 const localized = pair => uiText(...pair);
-const codeKinds = new Set(["html", "css", "js", "sql", "csharp"]);
-const languageNames = { html: "HTML", css: "CSS", js: "JavaScript", sql: "SQL", csharp: "C#" };
+const codeKinds = new Set(["html", "css", "js", "angular", "sql", "csharp"]);
+const languageNames = { html: "HTML", css: "CSS", js: "JavaScript", angular: "Angular", sql: "SQL", csharp: "C#" };
+const detailHints = {
+  html: ["الخصائص جوّه وسم الفتح، والنص بين وسم الفتح والقفل.", "Place attributes in the opening tag and text between the opening and closing tags."],
+  css: ["اكتب اسم الخاصية، نقطتين، والقيمة بوحدتها لو محتاجاها.", "Write the property, a colon, and the value with its unit if needed."],
+  js: ["حدّد العنصر أو المتغيّر المطلوب من الكود المحيط.", "Find the relevant element or variable in the surrounding code."],
+  angular: ["راجع اسم الحقل أو الدالة في الكود المحيط.", "Check the field or function name in the surrounding code."],
+  sql: ["ارجع لجدول البيانات وحدّد العمود اللي الشرط أو الحساب هيشتغل عليه.", "Find the column the condition or calculation uses in the starting data."],
+  csharp: ["تتبّع مدخل التجربة وخطوة واحدة من الكود عشان تعرف إيه اللي يتغيّر.", "Trace the sample input through one step to see what changes."]
+};
 const successCopy = {
   choice: ["اختيارك جاهز للخطوة الجاية.", "Use your decision in the next step."],
   html: ["الجزء اللي كتبته ظهر في المعاينة.", "The part you wrote is in the preview."],
   css: ["بدّل بين قبل وبعد وشوف أثر السطر اللي كتبته.", "Switch between Before and After to see what that line changed."],
   js: ["سطر التفاعل اتضاف لنفس الصفحة.", "Your interaction was added to the same page."],
+  angular: ["جزء الكود حقّق المطلوب.", "Your snippet satisfies the task."],
   sql: ["الاستعلام رجّع النتيجة المطلوبة. قارن الصفوف قبل وبعد.", "The statement produced the requested result. Compare the rows before and after."],
   csharp: ["الكود اتنفّذ وطلع النتيجة المطلوبة بمدخلات مختلفة.", "The program produced the expected result for different inputs."],
   interact: ["المعاينة استجابت للضغط زي ما خطّطت.", "The preview responded to your click as planned."]
@@ -61,7 +75,7 @@ function restoreCheckpoint(lab, saved) {
     const item = saved?.answers?.[answers.length];
     const hasCode = codeKinds.has(step.kind);
     if (item?.id !== step.id || (hasCode && (typeof item.code !== "string" || !item.code || item.code.length > practiceInputLimit))) break;
-    const code = hasCode && lab.web ? checkWebSnippet(step, item.code).code : hasCode ? item.code : null;
+    const code = hasCode && (lab.web || step.kind === "angular") ? checkWebSnippet(step, item.code).code : hasCode ? item.code : null;
     if (hasCode && !code) break;
     answers.push({ id: step.id, code, result: restoreResult(item.result) });
   }
@@ -85,6 +99,8 @@ function installPractice() {
   const lessonLink = document.getElementById("lessonPracticeLink");
   const practiceNav = document.querySelector('[data-nav-view="practice"]');
   const tabs = $("Tracks");
+  const levelFilter = $("Level");
+  const topicFilter = $("Topic");
   let catalogTrack = "web";
   let lab;
   let checkpoint;
@@ -120,7 +136,10 @@ function installPractice() {
   }
 
   function renderCatalog(track) {
-    catalogTrack = Object.hasOwn(practiceTracks, track) ? track : "web";
+    const nextTrack = Object.hasOwn(practiceTracks, track) ? track : "web";
+    const topic = nextTrack === catalogTrack ? topicFilter.value : "";
+    const level = nextTrack === catalogTrack ? levelFilter.value : "";
+    catalogTrack = nextTrack;
     tabs.replaceChildren(...Object.entries(practiceTracks).map(([id, metadata]) => {
       const link = document.createElement("a");
       link.href = "#practice/" + id;
@@ -129,11 +148,27 @@ function installPractice() {
       return link;
     }));
     $("TrackTitle").textContent = localized(practiceTracks[catalogTrack].name);
+    const topics = Object.fromEntries(practiceLabs.filter(item => item.track === catalogTrack)
+      .map(item => [item.topic, practiceTopics[item.topic]]));
+    setOptions(levelFilter, practiceLevels, uiText("كل المستويات", "All levels"), level);
+    setOptions(topicFilter, topics, uiText("كل الموضوعات", "All topics"), topic);
+    renderCards();
+  }
+
+  function setOptions(select, values, allLabel, selected) {
+    select.replaceChildren(new Option(allLabel, ""), ...Object.entries(values).map(([value, label]) =>
+      new Option(localized(label), value)));
+    select.value = Object.hasOwn(values, selected) ? selected : "";
+  }
+
+  function renderCards() {
     const items = practiceLabs.filter(item => item.track === catalogTrack);
+    const cards = [];
     let done = 0;
-    $("List").replaceChildren(...items.map(item => {
+    for (const item of items) {
       const status = labStatus(item);
       if (status.done) done++;
+      if (!matchesFilters(item)) continue;
       const row = document.createElement("li");
       const link = document.createElement("a");
       link.href = practiceRoute(item);
@@ -141,9 +176,11 @@ function installPractice() {
       const main = document.createElement("span");
       const title = document.createElement("strong");
       const goal = document.createElement("small");
+      const meta = document.createElement("small");
       title.textContent = localized(item.title);
       goal.textContent = localized(item.goal);
-      main.append(title, goal);
+      meta.textContent = localized(practiceTopics[item.topic]) + " · " + localized(practiceLevels[item.level]);
+      main.append(title, goal, meta);
       const state = document.createElement("span");
       state.className = "practice-card-state";
       if (status.done) state.append(siteIcon("check"), localized(["تم", "Done"]));
@@ -151,16 +188,25 @@ function installPractice() {
       else state.append(siteIcon("arrow"));
       link.append(main, state);
       row.append(link);
-      return row;
-    }));
+      cards.push(row);
+    }
+    $("List").replaceChildren(...cards);
+    $("FilteredCount").textContent = cards.length === items.length ? "" : uiText(
+      uiNumber(cards.length) + " تمرين", cards.length + " matching exercises"
+    );
     $("TrackProgress").textContent = uiText(
       "أكملت " + uiNumber(done) + " من " + uiNumber(items.length),
       done + " of " + items.length + " complete"
     );
   }
 
+  function matchesFilters(item) {
+    return (!levelFilter.value || item.level === levelFilter.value)
+      && (!topicFilter.value || item.topic === topicFilter.value);
+  }
+
   function updateLessonLink(track = window.getLearningResumeTrack?.()) {
-    const target = { html: "web", css: "web", js: "web", database: "sql", csharp: "csharp" }[track];
+    const target = { html: "web", css: "web", js: "web", angular: "angular", database: "sql", csharp: "csharp" }[track];
     lessonLink.hidden = !target;
     if (target) lessonLink.href = "#practice/" + target;
   }
@@ -198,7 +244,8 @@ function installPractice() {
     $("Compare").hidden = !canCompare;
     for (const button of compareButtons) button.setAttribute("aria-pressed", String(button.dataset.practiceCompare === compare));
     const previewSnippets = snippetsFor(canCompare && compare === "before" ? checkpoint.cursor : checkpoint.cursor + 1);
-    const webPreview = lab.web && (step?.kind !== "choice" && Object.keys(previewSnippets).length > 0);
+    const webPreview = lab.web && (step?.kind !== "choice" || step.id === "review")
+      && (lab.web.initialPreview || Object.keys(previewSnippets).length > 0);
     frame.hidden = !webPreview;
     $("Visual").hidden = !!webPreview;
     if (webPreview) {
@@ -225,9 +272,9 @@ function installPractice() {
     } else if (input) {
       title = uiText("مدخل التجربة", "Sample input");
       visual = practiceConsole(input);
-    } else if (previous?.columns?.length) {
+    } else if (previous?.columns?.length || typeof previous?.text === "string") {
       title = uiText("آخر نتيجة", "Last result");
-      visual = practiceTable(previous.columns, previous.rows);
+      visual = previous.columns?.length ? practiceTable(previous.columns, previous.rows) : practiceConsole(previous.text);
     } else if (fixtureTable) {
       title = uiText("بيانات البداية", "Starting data");
       visual = practiceTable(fixtureTable.columns, fixtureTable.rows, fixtureTable.name);
@@ -285,6 +332,7 @@ function installPractice() {
     }
     const snippets = snippetsFor(checkpoint.cursor);
     $("Form").hidden = !editing;
+    $("Run").textContent = localized(step?.kind === "angular" ? labels.check : labels.run);
     $("Run").disabled = !!job;
     $("Stop").hidden = !job;
     code.readOnly = !!job;
@@ -293,7 +341,7 @@ function installPractice() {
       code.value = checkpoint.draft?.id === step.id ? checkpoint.draft.value : practiceStarter(step, snippets);
     }
     const marker = uiText("كودك هنا", "Your code here");
-    const context = editing && (step.template ? expandPracticeTemplate(step.template, { ...snippets, edit: "// " + marker })
+    const context = editing && (step.template ? expandPracticeTemplate(step.template, { ...snippets, edit: step.kind === "angular" ? "…" : "// " + marker })
       : step.kind === "css" ? step.selector + " {\n  /* " + marker + " */\n}"
         : step.kind === "js" ? expandPracticeTemplate(lab.web.js || "", { ...snippets, [step.id]: "// " + marker })
           : "");
@@ -302,9 +350,15 @@ function installPractice() {
     $("Hint").hidden = !editing || !step.hint;
     if (!$("Hint").hidden) {
       $("HintText").textContent = localized(step.hint);
-      $("Example").hidden = !step.example;
-      $("ExampleCode").textContent = Array.isArray(step.example) ? localized(step.example) : step.example || "";
+      $("DetailHintText").textContent = localized(step.detailHint || detailHints[step.kind]);
     }
+    const example = editing && (step.example || step.canonical);
+    const snippet = Array.isArray(example) ? localized(example) : example || "";
+    $("Solution").hidden = !snippet;
+    $("Example").hidden = !snippet;
+    $("ExampleCode").textContent = snippet && step.template
+      ? expandPracticeTemplate(step.template, { ...snippets, edit: snippet })
+      : snippet;
     $("Diagnostics").hidden = !attempt?.diagnostic;
     $("DiagnosticText").textContent = attempt?.diagnostic || "";
     $("Back").hidden = checkpoint.cursor === 0 || !!job;
@@ -339,12 +393,14 @@ function installPractice() {
     $("LabTitle").textContent = localized(item.title);
     $("LabGoal").textContent = localized(item.goal);
     $("LabExit").href = "#practice/" + item.track;
-    const list = practiceLabs.filter(candidate => candidate.track === item.track);
+    const useFilters = catalogTrack === item.track && matchesFilters(item);
+    const list = practiceLabs.filter(candidate => candidate.track === item.track && (!useFilters || matchesFilters(candidate)));
     const next = list[list.indexOf(item) + 1];
     $("NextLab").href = next ? practiceRoute(next) : $("LabExit").href;
     $("NextLab").textContent = next ? uiText("التمرين التالي", "Next exercise") : localized(labels.exercises);
     $("Data").hidden = !item.fixture;
-    $("Data").open = $("Context").open = $("Hint").open = false;
+    closeStepHelp();
+    $("Data").open = false;
     if (item.fixture) {
       $("DataTables").replaceChildren(...item.fixture.tables.map(table => practiceTable(table.columns, table.rows, table.name)));
     }
@@ -373,10 +429,14 @@ function installPractice() {
     checkpoint.cursor = Math.min(Math.max(checkpoint.cursor + offset, 0), checkpoint.answers.length);
     attempt = null;
     compare = "after";
-    $("Context").open = $("Hint").open = $("Diagnostics").open = false;
+    closeStepHelp();
     save();
     renderStep();
     $("StepTitle").focus();
+  }
+
+  function closeStepHelp() {
+    for (const id of ["Context", "Hint", "DetailHint", "Solution", "Diagnostics"]) $(id).open = false;
   }
 
   $("Form").addEventListener("submit", async event => {
@@ -407,6 +467,8 @@ function installPractice() {
     if (save()) renderStep();
   });
   $("Back").addEventListener("click", () => move(-1));
+  levelFilter.addEventListener("change", renderCards);
+  topicFilter.addEventListener("change", renderCards);
   $("Next").addEventListener("click", () => move(1));
   $("Stop").addEventListener("click", () => {
     stop();

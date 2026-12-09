@@ -893,6 +893,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       <h3 id="practiceTrackTitle"></h3>
       <span id="practiceTrackProgress"></span>
     </div>
+    <div class="practice-filters">
+      <label><span data-practice-ui="level">المستوى</span><select id="practiceLevel"></select></label>
+      <label><span data-practice-ui="topic">الموضوع</span><select id="practiceTopic"></select></label>
+      <span id="practiceFilteredCount" role="status"></span>
+    </div>
     <ol class="practice-list" id="practiceList" aria-labelledby="practiceTrackTitle"></ol>
   </section>
 
@@ -943,6 +948,13 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <details class="practice-disclosure" id="practiceHint" hidden>
           <summary data-practice-ui="hint">تلميح</summary>
           <p id="practiceHintText"></p>
+          <details id="practiceDetailHint">
+            <summary data-practice-ui="detailHint">تلميح أوضح</summary>
+            <p id="practiceDetailHintText"></p>
+          </details>
+        </details>
+        <details class="practice-disclosure" id="practiceSolution" hidden>
+          <summary data-practice-ui="solution">شوف الحل</summary>
           <pre class="practice-code" dir="ltr" id="practiceExample" hidden><code id="practiceExampleCode"></code></pre>
         </details>
         <p class="guided-feedback" id="practiceFeedback" role="status"></p>
@@ -1187,7 +1199,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </div>
     <a class="guided-course-entry" href="#practice">
       <span class="guided-entry-icon" data-site-icon="laptop"></span>
-      <span><strong data-practice-ui="title">التطبيق العملي</strong><small data-practice-ui="course">تمارين الويب وSQL وC# خطوة بخطوة.</small></span>
+      <span><strong data-practice-ui="title">التطبيق العملي</strong><small data-practice-ui="course">تمارين الويب وAngular وSQL وC# خطوة بخطوة.</small></span>
       <span class="site-forward" data-site-icon="arrow"></span>
     </a>
     <div class="courses">
