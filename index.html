@@ -513,7 +513,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     </div>
     <p id="englishLessonNotice" class="lesson-language-note" lang="en" role="status" hidden></p>
     <div class="grid">
-      <article class="card" data-mobile-view="editor">
+      <article class="card" id="webLessonArticle" data-mobile-view="editor">
         <div class="cardhead">
           <div>
             <h3 id="title">أول صفحة HTML لي</h3>
@@ -521,6 +521,12 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           </div>
           <span class="badge" id="level">خطوة ٢ · تطبيق</span>
         </div>
+        <section id="databaseScene" class="database-scene" aria-label="تتبّع بيانات الدرس" hidden>
+          <div class="db-scene-bar">
+            <button id="databaseOriginalToggle" class="quiet" type="button" aria-controls="htmlGuide">الشرح والتمرين الأصلي</button>
+          </div>
+          <div id="databaseSceneBody"></div>
+        </section>
         <div class="steps learning-dots" id="lessonDots" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" aria-label="تقدم الدرس">
           <span class="growth-node now"></span><span class="growth-wire"></span><span class="growth-node"></span><span class="growth-wire"></span><span class="growth-node"></span><span class="growth-wire"></span><span class="growth-node"></span><span class="growth-wire"></span><span class="growth-node"></span><span class="growth-wire"></span><span class="growth-node"></span><span class="growth-wire"></span><span class="growth-node"></span>
         </div>
@@ -1307,5 +1313,6 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <script type="module" src="/site-personalization.js"></script>
 <script type="module" src="/guided-web.js"></script>
 <script type="module" src="/practice-ui.js"></script>
+<script type="module" src="/database-lesson-ui.js"></script>
 </body>
 </html>
