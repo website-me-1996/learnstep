@@ -118,7 +118,7 @@ export function installRewards() {
   // Resume audio during a validated action so the final callback can play it.
   function unlock(event) {
     if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") return;
-    if (!event.target.closest?.("#run, #csharpRun, #angularRun, [data-flow-answer], .cs-quiz button, #angularStepActions button, .predict-option-btn")) return;
+    if (!event.target.closest?.("#run, #csharpRun, #angularRun, #practiceRun, [data-flow-answer], .cs-quiz button, #angularStepActions button, .predict-option-btn")) return;
     const ctx = readyAudio();
     if (ctx?.state === "suspended") void ctx.resume().catch(() => {});
   }

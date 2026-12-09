@@ -30,6 +30,8 @@ function currentFragment() {
 
 function routeTarget(fragment) {
   if (lessonTracks.has(fragment)) return { view: views.get("lesson") };
+  const practice = /^practice\/[a-z]+(\/[a-z0-9-]+)?$/.exec(fragment);
+  if (practice) return { view: views.get(practice[1] ? "practice-lab" : "practice") };
   const target = document.getElementById(fragment);
   return {
     view: views.get(fragment) || target?.closest("[data-learning-view]"),
@@ -62,7 +64,7 @@ function showView(fragment, { focus = false, openCourse = true } = {}) {
   activeFragment = fragment;
   document.documentElement.dataset.learningView = section.id;
   for (const item of views.values()) item.hidden = item !== section;
-  const navigationSection = section.id === "build-page" ? "courses" : section.id;
+  const navigationSection = ["build-page", "practice-lab"].includes(section.id) ? "practice" : section.id;
   if (section.id === "settings") {
     settingsLink?.setAttribute("aria-current", "page");
     breadcrumb.textContent = settingsLink?.title || "إعدادات الموقع";
@@ -84,7 +86,7 @@ function showView(fragment, { focus = false, openCourse = true } = {}) {
     window.dispatchEvent(new Event("steplearn:web-lesson-route"));
   }
   updateLessonLink();
-  window.dispatchEvent(new CustomEvent("steplearn:viewchange", { detail: { view: section.id } }));
+  window.dispatchEvent(new CustomEvent("steplearn:viewchange", { detail: { view: section.id, fragment } }));
 
   const heading = document.getElementById(section.getAttribute("aria-labelledby"));
   if (anchor && section.contains(anchor)) {
@@ -100,7 +102,8 @@ function showView(fragment, { focus = false, openCourse = true } = {}) {
 
 window.navigateLearningView = (fragment, options = {}) => {
   if (!routeTarget(fragment).view) return;
-  if (location.hash !== "#" + fragment) history.pushState(null, "", "#" + encodeURIComponent(fragment));
+  const hash = "#" + fragment.split("/").map(encodeURIComponent).join("/");
+  if (location.hash !== hash) history.pushState(null, "", hash);
   showView(fragment, { focus: true, ...options });
 };
 
