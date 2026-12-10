@@ -38,6 +38,31 @@ html[data-learning-view="lesson"]:has(#webLessonArticle[data-database-mode="scen
 }
 .db-scene-count,
 .db-caption { color: var(--muted); font-size: .85rem; margin: 0; }
+.db-example-context,
+.db-task-focus,
+.db-step-effect,
+.db-result-heading,
+.db-recap :is(h5, p) { margin: 0; }
+.db-example-context { color: var(--muted); }
+.db-task-focus {
+  padding: .55rem .75rem;
+  border-inline-start: 3px solid var(--green);
+  background: var(--soft);
+  color: var(--ink);
+  border-radius: .45rem;
+  overflow-wrap: anywhere;
+}
+.db-result-heading, .db-recap h5 { color: var(--green); font-size: 1rem; }
+.db-recap {
+  display: grid;
+  gap: .35rem;
+  padding: .75rem .85rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  color: var(--ink);
+}
+.db-recap p { overflow-wrap: anywhere; }
 .db-data-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));

@@ -1,5 +1,6 @@
 import { school, sqlLabs } from "./practice-sql-content.js";
 import { expandedSqlLabs } from "./practice-expanded-sql.js";
+import { databaseLessonCases } from "./database-lesson-cases.js";
 
 const labs = new Map([...sqlLabs, ...expandedSqlLabs].map(lab => [lab.id, lab]));
 const shop = labs.get("sql-join-product-name").fixture;
@@ -18,6 +19,14 @@ const namesFixture = rows => ({ tables: [table("products", ["id", "product_name"
 const stockFixture = { tables: [table("stock", ["product_id", "quantity"], "product_id INTEGER PRIMARY KEY, quantity INTEGER NOT NULL", [[1, 12], [2, 30]])] };
 const salesFixture = { tables: [table("sales", ["id", "product_id", "sold_at"], "id INTEGER PRIMARY KEY, product_id INTEGER NOT NULL, sold_at TEXT NOT NULL",
   shopOrders.rows.map(([id, , productId, , date]) => [id, productId, date]))] };
+const departmentTree = { tables: [table("departments", ["id", "parent_id", "name"],
+  "id INTEGER PRIMARY KEY, parent_id INTEGER, name TEXT NOT NULL", [
+    [1, null, "School"], [2, 1, "Teaching"], [3, 2, "Languages"], [4, 1, "Administration"]
+  ])] };
+const schoolWithEmptyDepartment = {
+  tables: school.tables.map(item => item.name === "Departments"
+    ? { ...item, rows: [...item.rows, [4, "Testing"]] } : item)
+};
 const fixtureSource = ["بيانات من تطبيقات SQL، بأسماء الأعمدة المستخدمة في الدرس.", "Data from SQL Practice, with the lesson's column names."];
 const posSource = ["كميات المخزون 12 و30 من بيانات مشروع الكاشير.", "Stock quantities 12 and 30 from the POS project seed."];
 
@@ -82,8 +91,46 @@ const relatedExamples = {
   },
   71: {
     operation: "outer", labId: "unassigned-students", fixture: school, tableName: "Students",
-    sql: "SELECT s.Name, d.DepartmentName FROM Students s FULL OUTER JOIN Departments d ON s.DepartmentId = d.Id;"
+    sql: "SELECT s.Name, d.DepartmentName FROM Students s FULL OUTER JOIN Departments d ON s.DepartmentId = d.Id;",
+    alternateCases: [{ setup: "INSERT INTO Departments (Id, DepartmentName) VALUES (4, 'Testing');" }],
+    rightJoinExample: schoolWithEmptyDepartment
+  },
+  88: {
+    operation: "not-in", fixture: schoolWithEmptyDepartment, tableName: "Departments",
+    sql: "SELECT DepartmentName FROM Departments WHERE Id NOT IN (SELECT DepartmentId FROM Students WHERE DepartmentId IS NOT NULL);",
+    alternateCases: [{ setup: "UPDATE Students SET DepartmentId = 4 WHERE Id = 4;" }],
+    task: ["اعرض DepartmentName للأقسام من غير طلاب. تجاهل DepartmentId اللي قيمته NULL داخل الاستعلام الفرعي.",
+      "Return DepartmentName for departments with no students. Exclude NULL DepartmentId values inside the subquery."]
+  },
+  92: {
+    operation: "recursive", fixture: departmentTree, tableName: "departments",
+    sql: "WITH RECURSIVE tree AS (\n  SELECT id, parent_id, name FROM departments WHERE parent_id IS NULL\n  UNION ALL\n  SELECT d.id, d.parent_id, d.name FROM departments d JOIN tree t ON d.parent_id = t.id\n)\nSELECT name FROM tree ORDER BY id;",
+    alternateCases: [{ setup: "INSERT INTO departments VALUES (5, 3, 'Arabic');" }],
+    task: ["اكتب WITH RECURSIVE يبدأ بالقسم اللي parent_id بتاعه NULL، ويتبع الأبناء، ويعرض name بترتيب id.",
+      "Write a WITH RECURSIVE query starting at the NULL parent_id, following children, and listing name by id."]
+  },
+  108: {
+    operation: "page", fixture: shop, tableName: "Orders",
+    sql: "SELECT Id, Placed FROM Orders WHERE Id > 2 ORDER BY Id LIMIT 2;",
+    task: ["اعرض Id وPlaced لأول طلبين بعد Id = 2. رتّب حسب Id تصاعديًا.",
+      "Return Id and Placed for the first two orders after Id = 2, sorted by increasing Id."]
   }
+};
+
+const nativeTasks = {
+  8: ["اعرض product_name وunit_price من products.", "Return product_name and unit_price from products."],
+  50: ["اعرض اسم المنتج وسعره بترتيب الأعمدة product_name ثم unit_price.", "Return product name and price, with product_name followed by unit_price."],
+  53: ["اعرض id وproduct_name للمنتجات ذات unit_price يساوي 100 أو أعلى.", "Return id and product_name where unit_price is 100 or above."],
+  62: ["اعرض category_id وعدد منتجات الفئة في عمود item_count.", "Return category_id and the number of products in each category as item_count."],
+  65: ["اجمع المنتجات حسب category_id، واعرض رقم الفئة وعدد منتجاتها باسم item_count.", "Group products by category_id and return the category ID and its product count as item_count."],
+  69: ["اعرض product_name من products وname من categories. اربط category_id بمعرّف الفئة id.", "Return product_name from products and name from categories. Match category_id to the category id."],
+  77: ["أنشئ products بعمود id من نوع BIGINT مفتاح أساسي، وproduct_name من نوع TEXT إجباري.", "Create products with a BIGINT primary key id and required TEXT product_name."],
+  79: ["أنشئ products بمفتاح أساسي id نوعه BIGINT، وامنع NULL في product_name من نوع TEXT.", "Create products with a BIGINT primary key id and prevent NULL in its TEXT product_name."],
+  84: ["أضف منتجًا إلى products بحيث يكون id = 1 وproduct_name = Notebook.", "Insert a product into products with id = 1 and product_name = Notebook."],
+  85: ["غيّر اسم المنتج id = 1 إلى Notebook Pro. اعرض id وproduct_name بعد التعديل باستخدام RETURNING.", "Rename product id = 1 to Notebook Pro. Use RETURNING to display id and product_name after the update."],
+  93: ["اعرض product_id وsold_at ورقّم مبيعات كل منتج حسب sold_at في عمود اسمه position.", "Return product_id and sold_at, numbering each product’s sales by sold_at as position."],
+  100: ["اكتب أمر UPDATE يخصم قطعة واحدة من المنتج 1 في stock، بشرط تكون quantity أكبر من صفر.", "Write an UPDATE that subtracts one unit from product 1 in stock only when quantity is positive."],
+  101: ["اكتب تعديلًا يخصم قطعة من المنتج 1 لو متوفرة، ويسيّب باقي المنتجات في stock.", "Decrement available stock for product 1 by one, leaving the other products unchanged."]
 };
 
 const foundationQuestions = {
@@ -114,7 +161,16 @@ export function databaseLessonBinding(lesson) {
   const related = relatedExamples[number];
   if (related) return {
     ...related,
-    source: ["لقطة مكمّلة على بيانات تمرين مرتبط بالدرس.", "A supplementary scene using data from a related exercise."]
+    task: related.task || {
+      61: ["اعرض Name وDepartmentName وScore. استخدم Unassigned لو اسم القسم مفقود، وحوّل Score إلى نص.",
+        "Return Name, DepartmentName and Score. Use Unassigned for a missing department name and convert Score to text."],
+      67: ["اعرض تاريخ Placed وعدد الطلبات Total لكل يوم بترتيب التاريخ.", "Return Placed and the daily order count Total, sorted by date."],
+      71: ["اعرض Name وDepartmentName لكل الصفوف المطابقة، وخلي سجلات الطرفين غير المطابقة تظهر باستخدام FULL OUTER JOIN.",
+        "Return Name and DepartmentName for matches, keeping unmatched records on both sides with FULL OUTER JOIN."]
+    }[number],
+    source: related.labId
+      ? ["لقطة مكمّلة على بيانات تمرين مرتبط بالدرس.", "A supplementary scene using data from a related exercise."]
+      : ["بيانات تدريبية صغيرة لمثال الدرس.", "Small training dataset for this lesson."]
   };
   const native = nativeExamples[number];
   if (native) {
@@ -125,8 +181,14 @@ export function databaseLessonBinding(lesson) {
         : number === 84 || number === 85 ? ["حالة تدريبية لجدول products مبنية على INSERT في الدرس 84.", "A training state for products based on the INSERT in lesson 84."]
           : operation === "schema" ? ["مخطط جدول التدريب من تعريف الدرس.", "A training table schema from the lesson."]
             : fixtureSource;
-    return { operation, fixture, tableName, sql: lesson.code, verify, source, original: true, ordered: operation === "transaction" || operation === "write" || operation === "schema" };
+    return { operation, fixture, tableName, sql: lesson.code, verify, task: nativeTasks[number], source, original: true,
+      ordered: operation === "transaction" || operation === "write" || operation === "schema" };
   }
+  const decision = databaseLessonCases[number];
+  if (decision) return {
+    operation: "decision", fixture: { tables: [] }, decision,
+    source: ["موقف تدريبي من موضوع الدرس.", "A case study for this lesson."]
+  };
   const example = practiceExamples[number];
   if (!example) return null;
   const [labId, operation, stepId = "apply"] = example;
@@ -137,7 +199,7 @@ export function databaseLessonBinding(lesson) {
   return {
     operation, fixture: lab.fixture, tableName: step.table || lab.fixture.tables[0]?.name,
     sql: step.example, verify: step.verify, params: cases[0]?.params, setup: cases[0]?.setup,
-    alternateCases: cases.slice(1), ordered: step.ordered,
+    alternateCases: cases.slice(1), ordered: step.ordered, task: step.task,
     labId, labTitle: lab.title, source: ["مثال من تمرين مرتبط بالدرس.", "Example from a related Practice exercise."]
   };
 }

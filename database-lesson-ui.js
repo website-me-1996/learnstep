@@ -15,14 +15,15 @@ const original = document.getElementById("databaseOriginalToggle");
 const body = document.getElementById("databaseSceneBody");
 const article = host.closest("article");
 const text = pair => uiText(...pair);
+const labelFor = value => Array.isArray(value) ? text(value) : value;
 const focusCopy = {
-  correct: ["صحيح. شوف أثر الخطوة تحت.", "Correct. Look at the effect of this step below."],
-  retry: ["راجع الخانة أو الصف المميز وجرّب تاني.", "Check the highlighted row or cell and try again."],
-  clarify: ["اللقطة بتطلب فعل واحد. بص على الخانة المميزة وعنوانها.", "This scene asks for one action. Start with the highlighted cell and its header."],
+  correct: ["إجابتك صحيحة.", "Your answer is correct."],
+  retry: ["جرّب تاني بعد مراجعة السؤال أو افتح «تلميح».", "Review the task and try again, or open a hint."],
+  clarify: ["حدّدت لك مكان البداية في التوجيه.", "The guidance shows you where to start."],
   order: ["القيم موجودة. راجع ترتيب الصفوف حسب ORDER BY.", "The values are there. Check the row order specified by ORDER BY."],
   extra: ["فيه صف زيادة. راجع الصفوف اللي الشرط بيثبّتها.", "There is an extra row. Check which rows the condition keeps."],
   partial: ["الجزء الصحيح اتحفظ. كمّل الخانة اللي عليها الدور.", "The verified part is saved. Complete the highlighted missing cell."],
-  solution: ["الحل وأثره ظاهرين. تقدر تكمل لما تكون جاهز.", "The solution and its effect are visible. Continue when ready."]
+  solution: ["ده حل الخطوة.", "Here is this step’s solution."]
 };
 
 let context, session;
@@ -57,12 +58,13 @@ function codeBlock(code, active, full) {
 }
 
 function showTable(data) {
-  const name = data.name === "الناتج" ? uiText("جدول الناتج", "Result table") : data.name;
-  const wrapper = practiceTable(data.columns, data.rows, name);
+  const name = data.name === "الناتج" ? uiText("جدول الناتج", "Result table") : labelFor(data.name);
+  const wrapper = practiceTable(data.columns.map(labelFor), data.rows.map(row => row.map(labelFor)), name);
   wrapper.classList.add("db-source-table");
   wrapper.setAttribute("role", "region");
   wrapper.setAttribute("aria-label", name || uiText("البيانات", "Data"));
   const table = wrapper.querySelector("table");
+  if (Array.isArray(data.name)) table.dir = document.documentElement.dir;
   const rows = Array.from(table.tBodies[0].rows);
   for (const [row, column] of data.marks || []) {
     const index = data.columns.indexOf(column);
@@ -74,7 +76,7 @@ function showTable(data) {
     if (cell) {
       cell.textContent = "____";
       cell.classList.add("db-empty-cell");
-      cell.setAttribute("aria-label", uiText("خانة ناقصة", "Missing cell") + " " + data.columns[column]);
+      cell.setAttribute("aria-label", uiText("خانة ناقصة", "Missing cell") + " " + labelFor(data.columns[column]));
     }
   }
   if (!rows.length) {
@@ -122,30 +124,59 @@ function activeField(scene, answer) {
   const pending = scene.kind === "predict" ? predictionCell(scene, answer) : null;
   if (pending) {
     const field = scene.expected.columns[pending.columnIndex];
-    const label = answer.shaped ? scene.expected.rows[pending.rowIndex][0] : uiNumber(pending.rowIndex + 1);
-    return uiText("املأ " + field + " في صف " + label + ".", "Fill " + field + " in row " + label + ".");
+    const row = scene.expected.rows[pending.rowIndex];
+    const caption = answer.shaped || answer.cells.includes(pending.rowIndex + ":0") ? row[0] : null;
+    const rowLabel = uiNumber(pending.rowIndex + 1);
+    return caption === null ? uiText(
+      "اكتب قيمة " + field + " للصف رقم " + rowLabel + " في جدول الناتج.",
+      "Enter " + field + " for row " + rowLabel + " of the result table."
+    ) : uiText(
+      "إيه قيمة " + field + " للصف اللي فيه " + caption + "؟",
+      "What is the value of " + field + " for the row with " + caption + "?"
+    );
   }
   return text(scene.prompt);
 }
 
+function taskFocus(scene, answer) {
+  const target = scene.kind === "predict" ? predictionCell(scene, answer) : null;
+  if (target) {
+    const field = scene.expected.columns[target.columnIndex];
+    const row = scene.expected.rows[target.rowIndex];
+    const heading = scene.expected.columns[0];
+    const rowName = answer.shaped || answer.cells.includes(target.rowIndex + ":0") ? row[0] : null;
+    const source = rowName !== null && scene.tables.find(table => table.columns.includes(field) &&
+      table.columns.includes(heading) && table.rows.some(item => item[table.columns.indexOf(heading)] === rowName));
+    if (source) return uiText(
+      "في جدول " + source.name + "، دور على صف " + rowName + " واقرأ " + field + ". اكتب القيمة فقط في الخانة.",
+      "In " + source.name + ", find the row for " + rowName + " and read " + field + ". Type only that value."
+    );
+    return uiText("بص على الصف المظلّل في جدول الناتج. اكتب قيمة العمود " + field + " بس في الخانة.",
+      "Use the highlighted row in the result table. Type only the value for " + field + ".");
+  }
+  if (scene.focus) return text(scene.focus);
+  if (scene.kind === "choice") return uiText("اقرأ السؤال والبيانات، واضغط على اختيار واحد.", "Read the question and the data, then select one answer.");
+  if (scene.kind === "cell") return uiText("اكتب قيمة واحدة في الخانة، واضغط «تحقّق».", "Type a single value in the field and select Check.");
+  if (scene.kind === "sql") return uiText("اكتب أمر SQL واحد هنا، واضغط «جرّب في SQLite».", "Enter one SQL statement here, then select Run in SQLite.");
+  return "";
+}
+
 function guideChoices(scene, answer, stage, outcome) {
-  const field = scene.field ? text(scene.field) : scene.clause;
+  const field = scene.field ? text(scene.field) : labelFor(scene.clause);
   const source = scene.tables.find(table => table.marks?.length) || scene.tables[0];
   const activeColumn = source?.marks?.[0]?.[1];
-  const pointer = activeColumn ? uiText("ابدأ من خانة " + activeColumn + " في " + source.name + ".", "Start with the " + activeColumn + " cell in " + source.name + ".")
-    : uiText("ركّز على " + field + " في اللقطة الحالية.", "Focus on " + field + " in this scene.");
-  const hint = scene.hint ? text(scene.hint) : pointer;
-  const detail = scene.detail ? text(scene.detail) : uiText("اقرأ العنوان أولًا، وبعده القيمة اللي تحته في نفس الصف.", "Read the column heading, then the value beneath it in the same row.");
-  if (outcome === "partial") return [activeField(scene, answer), pointer, detail];
-  if (outcome === "clarify") return [pointer, detail, activeField(scene, answer)];
-  if (outcome === "correct") return [
-    uiText("بص على أثر " + scene.clause + " في الخانات اللي ظهرت.", "Look at the effect of " + scene.clause + " on the displayed cells."),
-    uiText("الخطوة اتحسمت. راجع الصف الظاهر قبل ما تكمل.", "This step is verified. Check the displayed row before continuing."),
-    uiText("وصّل اسم العمود في السطر بالقيمة اللي شوفتها.", "Connect the column name in the clause to the value you saw.")
-  ];
+  const focus = taskFocus(scene, answer);
+  const question = activeField(scene, answer);
+  const pointer = activeColumn ? uiText("ابدأ من خانة " + activeColumn + " في " + labelFor(source.name) + ".", "Start with the " + activeColumn + " cell in " + labelFor(source.name) + ".")
+    : uiText("اقرأ السؤال مرة تانية وركّز على " + field + ".", "Read the question again and focus on " + field + ".");
+  const hint = scene.hint ? text(scene.hint) : (focus || pointer);
+  const detail = scene.detail ? text(scene.detail) : pointer + " " + (focus || question);
+  const pending = scene.kind === "predict" && predictionCell(scene, answer);
+  if (pending) return [focus, question + " " + focus, stage > 1 ? hint + " " + focus : focus];
+  if (outcome === "clarify") return [question + " " + focus, focus + " " + hint, focus + " " + detail];
   if (outcome === "retry" && scene.retry) return [text(scene.retry), hint, detail];
-  if (stage > 1) return [detail, pointer, hint];
-  return [hint, pointer, detail];
+  if (stage > 1) return [hint + " " + detail, detail + " " + question, hint + " " + focus];
+  return [hint, scene.hint ? question + " " + hint : pointer, hint + " " + focus];
 }
 
 function help(stage, outcome, attempt, requested = false) {
@@ -161,10 +192,13 @@ function help(stage, outcome, attempt, requested = false) {
   if (requested) record("hint", null, stage);
   if (requested || localTutor.enabled || outcome === "clarify") helpText.textContent = options[0];
   modelNotice.textContent = "";
-  if (!localTutor.enabled) return;
+  if (!localTutor.enabled || localTutor.state === "failed") return;
+  if (requested) modelNotice.textContent = localTutor.state === "ready"
+    ? uiText("المدرّب المحلي بيراجع السؤال…", "The local coach is reviewing the question…")
+    : uiText("النموذج المحلي بيتجهّز. تقدر تستخدم التلميح الظاهر.", "The local model is getting ready. You can use the hint shown above.");
   const visible = scene.tables.slice(0, 2).map(table => ({
-    table: table.name, columns: table.columns.slice(0, 8),
-    rows: table.rows.slice(0, 4), highlighted: table.marks || []
+    table: labelFor(table.name), columns: table.columns.slice(0, 8).map(labelFor),
+    rows: table.rows.slice(0, 4).map(row => row.map(labelFor)), highlighted: table.marks || []
   }));
   const validated = ["correct", "partial", "clarify", "retry", "order", "extra"].includes(outcome) ? outcome : "help";
   const full = answer.state === "correct" || answer.state === "solution";
@@ -180,7 +214,9 @@ function help(stage, outcome, attempt, requested = false) {
       template: scene.full ? scene.kind === "predict" ? "predict-result" : "read-query"
         : scene.kind === "sql" ? "write-sql" : scene.kind === "cell" ? "fill-cell"
           : scene.id === "foundation" ? "foundation" : "track-operation",
-      question: activeField(scene, answer),
+      question: activeField(scene, answer), focus: taskFocus(scene, answer),
+      example: scene.context ? text(scene.context) : undefined,
+      hintStage: stage, language: document.documentElement.lang,
       activeLine: scene.showLineAfter && !full ? "" : (scene.line || "").slice(0, 280),
       task: scene.kind,
       visible,
@@ -192,7 +228,11 @@ function help(stage, outcome, attempt, requested = false) {
       confirmedEffect: full && scene.after ? { headings: scene.after.columns, rows: scene.after.rows.slice(0, 2) } : null
     }
   }, { current: () => session === here && !context?.showOriginal && version === selection && host.isConnected }).then(choice => {
-    if (choice === null || session !== here || version !== selection) return;
+    if (session !== here || version !== selection) return;
+    if (choice === null) {
+      modelNotice.textContent = "";
+      return;
+    }
     helpText.textContent = options[choice];
     modelNotice.textContent = uiText("توجيه مختار بالنموذج المحلي", "Guidance selected by the local model");
   });
@@ -236,7 +276,7 @@ async function submit(attempt) {
   render(fallback, outcome);
   if (outcome.status === "correct") body.querySelector("[data-db-next]")?.focus({ preventScroll: true });
   else if (outcome.status === "partial") body.querySelector("#databaseAttempt")?.focus({ preventScroll: true });
-  help(1, outcome.status, attempt);
+  if (outcome.status !== "correct") help(1, outcome.status, attempt);
 }
 
 function move(offset) {
@@ -281,8 +321,16 @@ function render(message = "", outcome = {}) {
   title.tabIndex = -1;
   const stepCount = node("span", uiText("لقطة " + uiNumber(cursor + 1) + " من " + uiNumber(plan.scenes.length),
     "Scene " + (cursor + 1) + " of " + plan.scenes.length), "db-scene-count");
-  heading.append(node("bdi", scene.clause, "db-clause"), stepCount);
-  panel.append(heading, title);
+  heading.append(node("bdi", labelFor(scene.clause), "db-clause"), stepCount);
+  panel.append(heading);
+  if (scene.context) panel.append(node("p", text(scene.context), "db-example-context"));
+  panel.append(title);
+  const focus = !done && taskFocus(scene, answer);
+  if (focus) {
+    const instruction = node("p", focus, "db-task-focus");
+    instruction.id = "databaseInstructions";
+    panel.append(instruction);
+  }
   const workspace = node("div", "", "db-data-grid");
   for (const table of scene.tables) workspace.append(showTable(table));
   if (["predict", "sql"].includes(scene.kind) && !done) {
@@ -313,9 +361,17 @@ function render(message = "", outcome = {}) {
     input.maxLength = practiceInputLimit;
     input.required = true;
     input.rows = scene.kind === "sql" ? 4 : 2;
+    if (focus) input.setAttribute("aria-describedby", "databaseInstructions");
+    if (pending) input.placeholder = uiText("اكتب قيمة واحدة", "Enter one value");
+    else if (scene.kind === "predict") input.placeholder = scene.expected.columns.map(column => "[" + column + "]").join(" | ");
     input.value = answer.draft;
     input.readOnly = busy;
-    input.addEventListener("input", () => { version++; answer.draft = input.value; save(); });
+    input.addEventListener("input", () => {
+      version++;
+      model.textContent = "";
+      answer.draft = input.value;
+      save();
+    });
     const run = node("button", scene.kind === "sql" ? uiText("جرّب في SQLite", "Run in SQLite") : uiText("تحقّق", "Check"), "cta");
     run.type = "submit";
     run.disabled = busy;
@@ -345,7 +401,17 @@ function render(message = "", outcome = {}) {
       else if (scene.options) panel.append(node("p", text(scene.options[scene.correct]), "db-solved-value"));
       else if (scene.kind === "cell") panel.append(node("bdi", scene.expected ?? "NULL", "db-solved-value"));
     }
-    if (scene.after) panel.append(showTable(scene.after));
+    if (scene.after) {
+      panel.append(node("h5", uiText("نتيجة الخطوة", "Result of this step"), "db-result-heading"), showTable(scene.after));
+    }
+    const last = cursor === plan.scenes.length - 1;
+    if (last && plan.scenes.every(item => session.record.answers[item.id].state)) {
+      const recap = node("section", "", "db-recap");
+      const title = node("h5", uiText("ملخّص المثال", "Example recap"));
+      const description = node("p", text(plan.recap));
+      recap.append(title, description);
+      panel.append(recap);
+    } else if (scene.effect) panel.append(node("p", text(scene.effect), "db-step-effect"));
   }
   const helpers = node("div", "", "db-help-actions");
   if (!done && !busy) {
