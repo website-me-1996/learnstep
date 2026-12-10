@@ -94,6 +94,10 @@ test("new Angular, JavaScript and CSS snippets check their model answer and reje
     for (const step of lab.steps?.filter(step => kinds.has(step.kind) && step.id === "apply") || []) {
       const answer = step.canonical || step.example;
       assert.ok((await checkPracticeStep(lab, step, answer, {}, {})).code, lab.id);
+      if (step.kind === "angular") {
+        const variant = answer.replace(/"([^"]*)"/g, "'$1'").replace(/;$/, "");
+        assert.ok((await checkPracticeStep(lab, step, "\n  " + variant + "\n", {}, {})).code, lab.id + " formatted");
+      }
       assert.ok((await checkPracticeStep(lab, step, "unrelated line", {}, {})).error, lab.id);
     }
   }

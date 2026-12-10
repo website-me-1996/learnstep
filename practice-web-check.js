@@ -160,7 +160,8 @@ function checkScript(step, input) {
   const parser = typed ? typescriptParser : javascriptParser;
   const wrappers = typed ? [
     code => code, code => "class Exercise {\n" + code + "\n}",
-    code => "const exercise = {\n" + code + "\n};", code => "const exercise = (" + code + ");"
+    code => "const exercise = {\n" + code + "\n};", code => "const exercise = (" + code + ");",
+    code => code + "\nclass Exercise {}"
   ] : [code => code];
   let expected, shape;
   if (template) shape = angularMarkupShape;
