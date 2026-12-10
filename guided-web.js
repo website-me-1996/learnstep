@@ -1,6 +1,7 @@
 import "./guided-web.css";
 import { buildPhases, buildSteps } from "./guided-web-steps.js";
-import { buildFiles, checkBuildAnswer, makeBuildPage, maxInputLength, restoreBuildAnswers } from "./guided-web-engine.js";
+import { buildFiles, checkBuildAnswer, classifyGuidedError, guidedJournalContext, makeBuildPage, maxInputLength, restoreBuildAnswers } from "./guided-web-engine.js";
+import { activeLearner, renderWeekly, weeklyJournal } from "./local-teaching-ui.js";
 import { celebrateCorrect } from "./learner-rewards.js";
 import { uiNumber, uiText } from "./site-preferences.js";
 
@@ -114,6 +115,15 @@ function installGuidedWeb() {
     status.dataset.kind = kind;
   }
 
+  function recordGuided(kind, step, data, isDecision = false) {
+    if (!step) return;
+    const context = guidedJournalContext(step, localized(step.title), isDecision);
+    if (weeklyJournal.record(activeLearner(), context, kind, data)) {
+      window.dispatchEvent(new Event("steplearn:progress-saved"));
+    }
+    renderWeekly();
+  }
+
   function renderFiles(files, step) {
     const phaseFile = step?.phase || activeFile;
     const content = files[phaseFile];
@@ -166,12 +176,14 @@ function installGuidedWeb() {
     const step = buildSteps[state.cursor];
     if (!step || state.cursor !== state.answers.length) return;
     if (index !== (step.decision?.correct ?? 0)) {
+      recordGuided("attempt", step, { passed: false, errorType: "concept" }, Boolean(step.decision));
       const options = byId("Options");
       for (const button of options.children) button.classList.toggle("guided-option-retry", button === options.children[index]);
       feedback(localized(step.decision?.retry || step.retry), "retry");
       return;
     }
     if (step.kind === "choice") return accept(true);
+    recordGuided("attempt", step, { passed: true }, true);
     state.decision = step.id;
     save();
     render();
@@ -248,6 +260,7 @@ function installGuidedWeb() {
     state.draft = state.decision = null;
     compare = "after";
     save();
+    recordGuided("attempt", step, { passed: true });
     render();
     if (step.kind === "preview") {
       celebrateCorrect({ track: "js", lessonId: "guided-invitation", stepId: "try" }, "attempt");
@@ -270,8 +283,13 @@ function installGuidedWeb() {
     const step = buildSteps[state.cursor];
     if (!step || form.hidden || state.cursor !== state.answers.length) return;
     const result = checkBuildAnswer(step, code.value, state.answers);
-    if (result.error) feedback(localized(result.error), "retry");
-    else accept(result.code);
+    if (result.error) {
+      recordGuided("attempt", step, { passed: false, errorType: classifyGuidedError(step, result.error, code.value) });
+      feedback(localized(result.error), "retry");
+    } else accept(result.code);
+  });
+  byId("Hint").addEventListener("toggle", () => {
+    if (byId("Hint").open && !byId("Hint").hidden) recordGuided("hint", buildSteps[state.cursor], { stage: 1 });
   });
   code.addEventListener("input", () => {
     state.draft = code.value;

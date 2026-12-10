@@ -5,7 +5,7 @@ import initSqlJs from "sql.js";
 import { runSqliteLab } from "../practice-sqlite.js";
 import { databaseLessonBinding } from "../database-lesson-catalog.js";
 import { prepareDatabaseLesson, evaluateDatabaseSql, sqlClauses } from "../database-lesson-plan.js";
-import { databaseResultDraft, databaseVisualRecord, evaluateDatabaseAnswer, predictionCell } from "../database-lesson-answer.js";
+import { databaseLessonVerification, databaseResultDraft, databaseVisualRecord, evaluateDatabaseAnswer, isDatabaseSceneVerified, predictionCell } from "../database-lesson-answer.js";
 import { databaseTutorMessages } from "../database-lesson-coach.js";
 
 const file = await readFile(new URL("../database-lessons.json", import.meta.url));
@@ -131,4 +131,45 @@ test("top-level SQL clauses ignore nested keywords and model replies use a separ
   assert.equal(messages[1].role, "user");
   assert.match(messages[1].content, /database-069-inner-join/);
   assert.match(messages[1].content, /مش فاهم/);
+});
+
+test("databaseLessonVerification requires state === 'correct' on every scene and preserves legacy solution records", () => {
+  assert.equal(isDatabaseSceneVerified({ state: "correct" }), true);
+  assert.equal(isDatabaseSceneVerified({ state: "solution" }), false);
+  assert.equal(isDatabaseSceneVerified({ state: "" }), false);
+  assert.equal(isDatabaseSceneVerified(null), false);
+
+  const allSolution = {
+    answers: Object.fromEntries(pilot.scenes.map(step => [step.id, { state: "solution" }]))
+  };
+  assert.deepEqual(databaseLessonVerification(pilot, allSolution), {
+    verified: false,
+    unverifiedCount: pilot.scenes.length,
+    firstUnverifiedIndex: 0
+  });
+
+  const mixed = {
+    answers: Object.fromEntries(pilot.scenes.map((step, index) => [step.id, { state: index === 2 ? "solution" : "correct" }]))
+  };
+  assert.deepEqual(databaseLessonVerification(pilot, mixed), {
+    verified: false,
+    unverifiedCount: 1,
+    firstUnverifiedIndex: 2
+  });
+
+  const allCorrect = {
+    answers: Object.fromEntries(pilot.scenes.map(step => [step.id, { state: "correct" }]))
+  };
+  assert.deepEqual(databaseLessonVerification(pilot, allCorrect), {
+    verified: true,
+    unverifiedCount: 0,
+    firstUnverifiedIndex: -1
+  });
+
+  const restored = databaseVisualRecord(pilot, {
+    revision: pilot.revision,
+    cursor: 0,
+    answers: allSolution.answers
+  });
+  for (const step of pilot.scenes) assert.equal(restored.answers[step.id].state, "solution");
 });

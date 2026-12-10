@@ -4715,27 +4715,33 @@
     growthPreview(code, previewCourse);
     growth.drafts[model.id] = code;
     s[model.key + "Code"] = code;
-    s.examples++;
+    if (!reviewing) s.examples++;
     if (step.type === "edit") {
       var editIndex = +((step.id.match(/^edit-(\d+)$/) || [])[1] || 0);
-      if (model.key === "html") growth.stages[model.id] = editIndex + 1;
-      else growth.stages[model.id] = editIndex === model.practiceSteps.length - 1 ? 3 : 2;
+      if (!reviewing) {
+        if (model.key === "html") growth.stages[model.id] = editIndex + 1;
+        else growth.stages[model.id] = editIndex === model.practiceSteps.length - 1 ? 3 : 2;
+      }
       if (editIndex === model.practiceSteps.length - 1) growth.experimentCodes[model.id] = code;
       hint.textContent = "نفّذت الخطوة وشاهدت أثرها. ظهرت الخطوة التالية وحدها.";
     } else if (step.type === "experiment") {
       growth.experimentCodes[model.id] = code;
-      growth.stages[model.id] = 4;
+      if (!reviewing) growth.stages[model.id] = 4;
       hint.textContent = "حفظنا تجربتك. ننتقل الآن لاكتشاف خطأ صغير وإصلاحه.";
     } else if (step.type === "repair") {
-      growth.stages[model.id] = 6;
-      s.fixes++;
+      if (!reviewing) {
+        growth.stages[model.id] = 6;
+        s.fixes++;
+      }
       hint.textContent = "اتصلح الخطأ. بقي أن تضيف نتيجة الدرس إلى مشروعك.";
     } else {
-      if (model.key !== "html") growth.stages[model.id] = 1;
-      var detailIndex = +(String(step.id).match(/^detail-(\d+)$/) || [])[1];
-      if (isFinite(detailIndex)) {
-        growth.readingSteps = growth.readingSteps || {};
-        growth.readingSteps[model.id] = detailIndex;
+      if (!reviewing) {
+        if (model.key !== "html") growth.stages[model.id] = 1;
+        var detailIndex = +(String(step.id).match(/^detail-(\d+)$/) || [])[1];
+        if (isFinite(detailIndex)) {
+          growth.readingSteps = growth.readingSteps || {};
+          growth.readingSteps[model.id] = detailIndex;
+        }
       }
       hint.textContent = step.build
         ? "كتبت الجزء بنفسك وظهرت نتيجته. نكمل للجزء التالي."

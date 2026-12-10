@@ -169,3 +169,35 @@ export function makeBuildPage(files, { lang, title, previewScript = "", previewS
     (script ? "<script>{const node=document.createElement('script');node.textContent=" + script +
       ";document.body.append(node);}</script>\n" : "") + "</body>\n</html>\n";
 }
+
+export function guidedJournalContext(step, stepTitle, isDecision = false) {
+  const track = step?.phase === "css" ? "css" : step?.phase === "js" ? "js" : "html";
+  return {
+    track,
+    lessonId: "guided-invitation",
+    stepId: isDecision ? step.id + "-decision" : step.id,
+    publicConcept: stepTitle || "",
+    activity: isDecision ? "choice" : step.kind
+  };
+}
+
+export function classifyGuidedError(step, errorPair, rawInput = "") {
+  if (typeof rawInput === "string" && !rawInput.trim()) return "empty";
+  if (typeof rawInput === "string" && rawInput.length > maxInputLength) return "limit";
+  const errEn = String(errorPair?.[1] || "");
+  if (step?.kind === "html") {
+    if (/opening and closing tag/i.test(errEn)) return "delimiter";
+    if (/opening tag|attributes/i.test(errEn)) return "syntax";
+    return "incomplete";
+  }
+  if (step?.kind === "css") {
+    if (/with a colon|directly after a number/i.test(errEn)) return "syntax";
+    return "output";
+  }
+  if (step?.kind === "js") {
+    if (/Store .* in /i.test(errEn)) return "name";
+    if (/between the quotes in addEventListener/i.test(errEn)) return "syntax";
+    return "output";
+  }
+  return "output";
+}

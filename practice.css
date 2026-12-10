@@ -160,6 +160,12 @@
   overflow-wrap: anywhere;
 }
 #practiceDetailHint { margin-inline-start: .75rem; }
+.practice-hint-status {
+  display: block;
+  margin-block-start: 6px;
+  color: var(--muted);
+  font-size: .82rem;
+}
 .practice-code {
   margin: 8px 0 0;
   padding: 9px;

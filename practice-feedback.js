@@ -146,3 +146,100 @@ export function practiceGuidance(lab, step) {
   }
   return [first || step.hint || outputName(step), next || step.detailHint || step.hint || outputName(step)];
 }
+
+const practiceTrackMap = {
+  html: "html",
+  css: "css",
+  js: "js",
+  interact: "js",
+  sql: "database",
+  csharp: "csharp",
+  angular: "angular"
+};
+
+export function practiceJournalContext(lab, step, language = "ar", fallbackTrack = "js") {
+  const track = practiceTrackMap[step?.kind] || fallbackTrack;
+  const concept = Array.isArray(lab?.title) ? (lab.title[language === "en" ? 1 : 0] || lab.title[0]) : lab?.title;
+  return {
+    track,
+    lessonId: "practice-" + lab.id,
+    stepId: step.id,
+    publicConcept: concept || "",
+    activity: step.kind
+  };
+}
+
+export function classifyPracticeError(step, result = {}, rawInput = "") {
+  if (step?.kind === "choice") return "concept";
+  if (step?.kind === "interact") return "output";
+  const diag = String(result?.diagnostic || "");
+  const errEn = String(result?.error?.[1] || "");
+  if ((typeof rawInput === "string" && !rawInput.trim()) || /Enter the code for this step/i.test(errEn)) return "empty";
+  if (/could not start|could not finish|retry once the connection/i.test(errEn)) return "unsupported";
+  if (/time limit|did not respond in time/i.test(diag + " " + errEn)) return "limit";
+  if (step?.kind === "sql" || result?.evidence?.params) {
+    if (/no such (?:column|table)/i.test(diag)) return "name";
+    if (/syntax|incomplete input|one SQL statement/i.test(diag)) return "syntax";
+    if (/constraint/i.test(diag)) return "output";
+    return diag ? "runtime" : "output";
+  }
+  if (step?.kind === "csharp") {
+    if (/\bCS0103\b/.test(diag)) return "name";
+    if (/\b(?:CS0029|CS1503)\b/.test(diag)) return "type";
+    if (/\b(?:CS1002|CS1026|CS1513|CS1514|CS1010|CS1003)\b/.test(diag)) return "delimiter";
+    if (/\bCS\d{4}\b/.test(diag)) return "syntax";
+    if (diag) {
+      if (/no such (?:column|table)/i.test(diag)) return "name";
+      if (/syntax|incomplete/i.test(diag)) return "syntax";
+      return "runtime";
+    }
+    return "output";
+  }
+  if (step?.kind === "html") {
+    if (/^Start with /i.test(errEn)) return "syntax";
+    return "output";
+  }
+  if (step?.kind === "css") {
+    if (/Check the selector/i.test(errEn)) return "scope";
+    if (/with a colon before the value|Put .* directly after a number/i.test(errEn)) return "syntax";
+    return "output";
+  }
+  if (step?.kind === "js" || step?.kind === "angular") {
+    if (/Check the statement, brackets, and quotes|Check its tags and quotes/i.test(errEn)) return "delimiter";
+    return diag ? "runtime" : "output";
+  }
+  return "output";
+}
+
+export function practiceHintStatus(localState, enabled, resolution = "pending") {
+  if (!enabled) return { hidden: true, text: null };
+  if (localState === "failed") {
+    return {
+      hidden: false,
+      text: [
+        "التلميح الجاهز ظاهر هنا. تعذّر تشغيل النموذج المحلي — تقدر تكمل أو توقفه من أيقونة المدرّب.",
+        "Showing the built-in hint. The local model could not start — you can retry or turn it off from the coach button."
+      ]
+    };
+  }
+  if (resolution === "local") {
+    return {
+      hidden: false,
+      text: ["تلميح مختار بالنموذج المحلي", "Hint selected by the local model"]
+    };
+  }
+  if (resolution === "fallback") return { hidden: true, text: null };
+  if (localState === "ready") {
+    return {
+      hidden: false,
+      text: ["المدرّب المحلي بيراجع الخطوة…", "The local coach is reviewing this step…"]
+    };
+  }
+  if (localState === "loading" || localState === "standby") {
+    return {
+      hidden: false,
+      text: ["النموذج المحلي بيتجهّز. تقدر تستخدم التلميح الظاهر.", "The local model is getting ready. You can use the hint shown above."]
+    };
+  }
+  return { hidden: true, text: null };
+}

@@ -4,7 +4,10 @@ import initSqlJs from "sql.js";
 import { practiceLabs, practiceLevels, practiceRoute, practiceTopics, practiceTracks } from "../practice-catalog.js";
 import { checkPracticeStep, expandPracticeTemplate, practiceInputLimit } from "../practice-check.js";
 import { runSqliteLab } from "../practice-sqlite.js";
-import { practiceGuidance } from "../practice-feedback.js";
+import { practiceGuidance, classifyPracticeError, practiceHintStatus, practiceJournalContext } from "../practice-feedback.js";
+import { classifyGuidedError, guidedJournalContext } from "../guided-web-engine.js";
+import { createWeeklyJournal } from "../weekly-coach.js";
+import { normalizeProgress } from "../progress-sync-data.js";
 
 const sqlite = await initSqlJs();
 const sql = request => runSqliteLab(sqlite, request);
@@ -141,4 +144,107 @@ test("a later C# step includes prior learner code in the right context", () => {
   });
   assert.match(context, /Console.WriteLine\(amount \+ DeliveryFee\(amount\)\)/);
   assert.match(context, /int DeliveryFee\(int subtotal\)\s*\{\s*return subtotal < 200 \? 25 : 0;/);
+});
+
+test("Practice attempts, errors, recoveries, and hints record into weeklyJournal without learner source code", () => {
+  const values = new Map();
+  const storage = { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, String(v)) };
+  let clock = Date.UTC(2026, 11, 8, 12);
+  const journal = createWeeklyJournal({ storage, clock: () => clock });
+
+  const sqlLab = practiceLabs.find(item => item.id === "sql-sold-out");
+  const sqlStep = sqlLab.steps[1];
+  const sqlCtx = practiceJournalContext(sqlLab, sqlStep, "en", "database");
+  assert.equal(sqlCtx.track, "database");
+  assert.equal(classifyPracticeError(sqlStep, { diagnostic: "no such column: BookTitle" }, "SELECT BookTitle FROM Books"), "name");
+  journal.record("default", sqlCtx, "attempt", { passed: false, errorType: "name" });
+  clock += 2000;
+  journal.record("default", sqlCtx, "attempt", { passed: true });
+  journal.record("default", sqlCtx, "hint", { stage: 1 });
+
+  const csLab = practiceLabs.find(item => item.track === "csharp");
+  const csStep = csLab.steps.find(s => s.kind === "csharp");
+  const csCtx = practiceJournalContext(csLab, csStep, "ar", "csharp");
+  assert.equal(classifyPracticeError(csStep, { diagnostic: "error CS0029: Cannot implicitly convert" }, "int x = \"a\";"), "type");
+  assert.equal(classifyPracticeError(csStep, { diagnostic: "error CS0103: The name 'foo' does not exist" }, "foo();"), "name");
+  assert.equal(classifyPracticeError(csStep, { error: ["", "mismatch"] }, "Console.WriteLine(1);"), "output");
+  assert.equal(classifyPracticeError(csStep, { error: ["", "Enter the code for this step."] }, "   "), "empty");
+  journal.record("default", csCtx, "attempt", { passed: false, errorType: "type" });
+  clock += 2000;
+  journal.record("default", csCtx, "hint", { stage: 2 });
+
+  const jsLab = practiceLabs.find(item => item.id === "js-object-field");
+  const jsStep = jsLab.steps.find(s => s.kind === "js");
+  const jsCtx = practiceJournalContext(jsLab, jsStep, "en", "js");
+  assert.equal(classifyPracticeError(jsStep, { error: ["", "Check the statement, brackets, and quotes."] }, "secret_code("), "delimiter");
+  journal.record("default", jsCtx, "attempt", { passed: false, errorType: "delimiter" });
+  clock += 2000;
+  journal.record("default", jsCtx, "attempt", { passed: true });
+
+  const choiceStep = sqlLab.steps[0];
+  const choiceCtx = practiceJournalContext(sqlLab, choiceStep, "ar", practiceTracks[sqlLab.track].reward);
+  assert.equal(choiceCtx.track, "database");
+  assert.equal(classifyPracticeError(choiceStep, {}, ""), "concept");
+  journal.record("default", choiceCtx, "attempt", { passed: false, errorType: "concept" });
+
+  const summary = journal.summary("default");
+  assert.equal(summary.tasks, 4);
+  assert.equal(summary.attempts, 6);
+  assert.equal(summary.passedTasks, 2);
+  assert.equal(summary.recovered, 2);
+  assert.equal(summary.hints, 2);
+  assert.ok(summary.focus);
+
+  const stored = [...values.values()].join("");
+  assert.doesNotMatch(stored, /BookTitle|secret_code|Console\.WriteLine/);
+});
+
+test("Guided Web attempts, error classification, and hints integrate with weeklyJournal and sync", () => {
+  const values = new Map();
+  const storage = { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, String(v)) };
+  let clock = Date.UTC(2026, 11, 8, 12);
+  const journal = createWeeklyJournal({ storage, clock: () => clock });
+
+  const cssStep = { id: "width", phase: "css", kind: "css", title: ["عرض البطاقة", "Card width"] };
+  const decisionCtx = guidedJournalContext(cssStep, "Card width", true);
+  assert.deepEqual(decisionCtx, { track: "css", lessonId: "guided-invitation", stepId: "width-decision", publicConcept: "Card width", activity: "choice" });
+  journal.record("default", decisionCtx, "attempt", { passed: false, errorType: "concept" });
+  clock += 2000;
+  journal.record("default", decisionCtx, "attempt", { passed: true });
+
+  const cssCtx = guidedJournalContext(cssStep, "Card width", false);
+  assert.equal(classifyGuidedError(cssStep, ["", "Write one declaration for max-width with a colon before the value."], "max-width 360px"), "syntax");
+  assert.equal(classifyGuidedError(cssStep, ["", "Try a value in the range 260px - 420px."], "max-width: 100px;"), "output");
+  journal.record("default", cssCtx, "attempt", { passed: false, errorType: "syntax" });
+  clock += 2000;
+  journal.record("default", cssCtx, "attempt", { passed: true });
+  journal.record("default", cssCtx, "hint", { stage: 1 });
+
+  const htmlStep = { id: "title", phase: "html", kind: "html", title: ["العنوان", "Title"] };
+  assert.equal(classifyGuidedError(htmlStep, ["", "Write one h1 element with an opening and closing tag."], "<h1>Hi"), "delimiter");
+  const jsStep = { id: "js-button", phase: "js", kind: "js", title: ["الزر", "Button"] };
+  assert.equal(classifyGuidedError(jsStep, ["", "Store details-button in button with document.querySelector."], "const btn = null;"), "name");
+  journal.record("default", guidedJournalContext(jsStep, "Button"), "attempt", { passed: false, errorType: "name" });
+
+  const summary = journal.summary("default");
+  assert.equal(summary.tasks, 3);
+  assert.equal(summary.recovered, 2);
+  assert.equal(summary.hints, 1);
+
+  const rawEvents = JSON.parse(values.get("learnstep-weekly-v1:default"));
+  const cleaned = normalizeProgress({ assessments: rawEvents }, clock + 1000).assessments;
+  assert.equal(cleaned.length, rawEvents.length);
+});
+
+test("practiceHintStatus reports hidden when disabled, loading/ready states, local selection, and failed fallback", () => {
+  assert.deepEqual(practiceHintStatus("off", false), { hidden: true, text: null });
+  assert.deepEqual(practiceHintStatus("failed", false), { hidden: true, text: null });
+  assert.equal(practiceHintStatus("standby", true).hidden, false);
+  assert.equal(practiceHintStatus("loading", true).hidden, false);
+  assert.equal(practiceHintStatus("ready", true).hidden, false);
+  assert.deepEqual(practiceHintStatus("ready", true, "fallback"), { hidden: true, text: null });
+  assert.match(practiceHintStatus("ready", true, "local").text[1], /local model/i);
+  const failed = practiceHintStatus("failed", true);
+  assert.equal(failed.hidden, false);
+  assert.match(failed.text[1], /could not start/i);
 });
