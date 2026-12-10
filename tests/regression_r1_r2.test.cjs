@@ -131,7 +131,9 @@ function createAngularContext() {
   };
   const elements = {};
   const context = {
-    window: {},
+    window: { dispatchEvent() {} },
+    localStorage: { setItem() {} },
+    Event,
     document: {
       getElementById(id) {
         if (!elements[id]) elements[id] = Object.assign({}, elementMock);
