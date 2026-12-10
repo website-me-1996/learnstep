@@ -1,0 +1,148 @@
+const outputName = step => step.task || step.title;
+
+export function sqlMismatch(actual, expected) {
+  const columnCount = expected.columns?.length ?? expected.rows[0]?.length;
+  if (columnCount !== undefined && actual.columns.length !== columnCount) return [
+    "الاستعلام رجّع " + actual.columns.length + " عمود. المطلوب " + columnCount + ". راجع الأعمدة بعد SELECT.",
+    "The statement returned " + actual.columns.length + " columns. This task needs " + columnCount + ". Check the SELECT list."
+  ];
+  if (expected.columns && actual.columns.some((name, index) => name.trim().toLowerCase() !== expected.columns[index].trim().toLowerCase())) return [
+    "عدد الأعمدة مناسب. راجع أسماء أعمدة الناتج بالترتيب المكتوب في السؤال.",
+    "The column count matches. Check the output column names and order against the task."
+  ];
+  if (actual.rows.length !== expected.rows.length) return [
+    "ظهر " + actual.rows.length + " صف. المطلوب " + expected.rows.length + ". راجع الصفوف المعروضة والشرط أو الربط المستخدم.",
+    "The result contains " + actual.rows.length + " rows. The task needs " + expected.rows.length + ". Check the rows and your condition or join."
+  ];
+  return [
+    "عدد الصفوف مناسب. راجع القيم جوّه الجدول وترتيبها لو السؤال طلب ترتيب.",
+    "The row count matches. Check the returned values and their order if the task specifies one."
+  ];
+}
+
+export function consoleMismatch(actual, expected) {
+  const found = actual.split("\n");
+  const wanted = expected.split("\n");
+  const index = wanted.findIndex((line, i) => line !== found[i]);
+  if (!actual && expected) return [
+    "البرنامج اشتغل. مكان النتيجة فاضي. راجع هل السطر المطلوب وصل لـ Console.WriteLine أو رجّع القيمة للدالة.",
+    "The program ran and produced no output. Check that the requested code reaches Console.WriteLine or returns a value to its caller."
+  ];
+  if (index < 0) return [
+    "القيم الأساسية ظهرت، وفيه سطور زيادة في الناتج.",
+    "The required values appeared, followed by extra output lines."
+  ];
+  return [
+    "البرنامج اشتغل. أول اختلاف في سطر الناتج رقم " + (index + 1) + ". راجع القيمة والفواصل مع مدخل الحالة.",
+    "The program ran. The first difference is on output line " + (index + 1) + ". Check the value and separators using this case's input."
+  ];
+}
+
+export function runnerFeedback(kind, diagnostic = "") {
+  if (kind === "sql") {
+    const missing = /no such (column|table):\s*([^\n]{1,72})/i.exec(diagnostic);
+    if (missing) return missing[1].toLowerCase() === "column" ? [
+      "SQLite ملقاش العمود " + missing[2] + ". قارن الاسم بعناوين الأعمدة، وراجع اسم الجدول المختصر لو استخدمته.",
+      "SQLite could not find column " + missing[2] + ". Check the column headings and any table alias."
+    ] : ["SQLite ملقاش جدول " + missing[2] + ". راجع اسمه في جداول التمرين.",
+      "SQLite could not find table " + missing[2] + ". Check the exercise tables."];
+    if (/constraint/i.test(diagnostic)) return [
+      "SQLite رفض التغيير بسبب قيد في الجدول. افتح التفاصيل عشان تحدد العمود أو العلاقة اللي لازم تراجعها.",
+      "SQLite rejected the change because of a table constraint. Open the details to find the column or relationship to check."
+    ];
+    const near = /near "([^"]{1,40})"/i.exec(diagnostic)?.[1];
+    if (/syntax|incomplete input/i.test(diagnostic)) return near ? [
+      "راجع صياغة SQL عند " + near + " والجزء اللي قبله.",
+      "Check the SQL syntax at " + near + " and the part just before it."
+    ] : ["راجع نهاية أمر SQL والأقواس والاقتباسات.", "Check how the SQL statement ends, including brackets and quotes."];
+    if (/one SQL statement/i.test(diagnostic)) return ["اكتب أمر SQL واحد للخطوة دي.", "Enter one SQL statement for this step."];
+  }
+  if (kind === "csharp") {
+    const first = diagnostic.match(/CS\d{4}/)?.[0];
+    if (first === "CS0103") return [
+      "المترجم مش لاقي اسم استخدمته. بص على الاسم في أول خطأ وقارنه بالمتغيّرات في الكود المحيط.",
+      "The compiler could not find a name you used. Check the first error against names in the surrounding code."
+    ];
+    if (first === "CS0029" || first === "CS1503") return [
+      "نوع القيمة مختلف عن اللي الكود منتظره. راجع قيمة الإسناد أو معامل استدعاء الدالة في السطر المحدد.",
+      "The value has a different type from what the code expects. Check the assignment or function argument on the reported line."
+    ];
+    if (first) return [
+      "مترجم C# وقف عند خطأ في الكود. افتح التفاصيل وابدأ بأول سطر مذكور.",
+      "The C# compiler found an error. Open the details and start with the first reported line."
+    ];
+  }
+  if (/time limit|مهلة التنفيذ|تجاوز المهلة/.test(diagnostic)) return [
+    "التشغيل أخد وقت أطول من المهلة. راجع شرط الحلقة أو حجم العملية، وبعدها جرّب تاني.",
+    "Execution exceeded the time limit. Check the loop condition or the amount of work, then retry."
+  ];
+  if (/could not start|loading|تحميل|network|fetch|connection/i.test(diagnostic)) return [
+    "المشغّل ماقدرش يجهز. كودك محفوظ. جرّب التشغيل مرة تانية بعد ما الاتصال يستقر.",
+    "The runner could not start. Your code is saved. Retry once the connection is stable."
+  ];
+  return [
+    "الخطوة ما كملتش التشغيل. افتح تفاصيل الخطأ وجرّب تاني بعد مراجعته.",
+    "The step could not finish running. Review the error details and retry."
+  ];
+}
+
+export function practiceGuidance(lab, step) {
+  if (step.kind === "choice") {
+    if (step.id === "review") return [
+      ["ارجع لنتيجة الخطوة اللي نفّذتها وقارنها بالاختيارات.", "Use the result you produced to compare the options."],
+      ["حدّد القيمة أو التغيير اللي السؤال بيسأل عنه من النتيجة الظاهرة.", "Find the value or change the question asks about in the displayed result."]
+    ];
+    return [step.hint, step.detailHint || ["اقرأ المطلوب من التطبيق، واختار الفعل اللي يجهّزك للخطوة الجاية.",
+      "Read the exercise goal and choose the action that sets up the next step."]];
+  }
+  if (step.kind === "interact") return [
+    ["اضغط على العنصر المذكور في السؤال جوّه المعاينة.", "Use the control named in the question inside the preview."],
+    ["بعد الضغط، راقب التغيير المطلوب. لو المعاينة قديمة، ارجع راجع خطوة الكود.", "After the action, look for the requested change. Use Previous step to review your code if needed."]
+  ];
+  const query = step.canonical || (Array.isArray(step.example) ? step.example[1] : step.example) || "";
+  let first, next;
+  if (step.kind === "html") {
+    const tag = step.tag || /^<([\w-]+)/.exec(query)?.[1];
+    const attribute = step.attribute?.[0] || /^<[^ >]+\s+([\w-]+)(?:=|\s|>)/.exec(query)?.[1];
+    first = ["ابدأ بالوسم " + tag + " للشكل المطلوب.", "Start with the " + tag + " element the task describes."];
+    next = attribute
+      ? ["حط " + attribute + " في وسم الفتح. طابق قيمتها مع المطلوب، ثم راجع اللي بين الوسمين.", "Put " + attribute + " in the opening tag. Match its value to the task and check the element's contents."]
+      : ["اكتب النص أو العناصر المطلوبة جوّه " + tag + ". راجع ترتيبها في السؤال.", "Put the requested text or elements inside " + tag + " and check their order."];
+  }
+  if (step.kind === "css") {
+    first = ["العنصر المطلوب هو " + step.selector + ". الخاصية اللي هتغيّرها هي " + step.property + ".",
+      "The target is " + step.selector + ". Change the " + step.property + " property."];
+    next = ["اكتب تصريح واحد لـ " + step.property + " بالقيمة المطلوبة، وشوف فرقها في المعاينة بعد التحقق.",
+      "Enter one " + step.property + " declaration with the requested value, then check the preview."];
+  }
+  if (step.kind === "sql") {
+    const clause = query.match(/\b(?:ON CONFLICT|WITH RECURSIVE|LEFT JOIN|INNER JOIN|GROUP BY|ORDER BY|WINDOW|OVER|HAVING|EXISTS|JOIN|CASE|LIMIT|WHERE|CREATE|INSERT|UPDATE|DELETE|SELECT)\b/gi) || [];
+    const focus = (clause.find(key => key.toUpperCase() !== "SELECT") || clause[0] || "SQL").toUpperCase();
+    const table = step.table || lab.fixture?.tables[0]?.name;
+    const tokens = new Set(query.toLowerCase().match(/[a-z_]\w*/g) || []);
+    const relevantColumns = [...new Set((lab.fixture?.tables || []).filter(item => tokens.has(item.name.toLowerCase()))
+      .flatMap(item => item.columns.filter(column => tokens.has(column.toLowerCase()))))].slice(0, 4);
+    first = ["راجع " + focus + " في الأمر، وابص على البيانات في " + (table || "الجدول") + ".",
+      "Focus on " + focus + " in the statement and look at the data in " + (table || "the table") + "."];
+    next = step.cases?.[0]?.params
+      ? ["استخدم الوسيط " + Object.keys(step.cases[0].params).join("، ") + " في مكان القيمة المتغيرة.",
+        "Use " + Object.keys(step.cases[0].params).join(", ") + " for the value that changes between cases."]
+      : relevantColumns.length ? [
+        "في اللقطة دي ركّز على " + relevantColumns.join("، ") + ". " + outputName(step)[0],
+        "Focus on " + relevantColumns.join(", ") + " for this step. " + outputName(step)[1]
+      ] : ["راجع الجزء " + focus + " وحدّد الأعمدة اللي هتظهر أو الصفوف اللي هتتغير.", "Check " + focus + " to identify the displayed columns or affected rows."];
+  }
+  if (step.kind === "js" || step.kind === "angular" || step.kind === "csharp") {
+    const term = /\b(addEventListener|Number|querySelector|setAttribute|reduce|map|filter|find|computed|signal|FormControl|FormGroup|Injectable|return|foreach|while|if|class|interface)\b/i.exec(query)?.[1]
+      || /\b(textContent|WriteLine|ReadLine)\b/.exec(query)?.[1];
+    if (term) first = [
+      "ابدأ من " + term + " في خطوتك. حدّد القيمة أو العنصر اللي السؤال طلب منك تستخدمه معها.",
+      "Start at " + term + " in your edit. Identify the value or element the task asks it to use."
+    ];
+    next = step.template ? [
+      "اكتب الجزء اللي مكان علامة «كودك هنا» من الكود المحيط. " + outputName(step)[0],
+      "Fill only the marked edit in the surrounding code. " + outputName(step)[1]
+    ] : step.detailHint;
+  }
+  return [first || step.hint || outputName(step), next || step.detailHint || step.hint || outputName(step)];
+}

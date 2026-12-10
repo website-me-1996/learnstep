@@ -260,10 +260,12 @@
   padding-inline-start: 8px;
 }
 #guidedHint,
+#guidedSolution,
 .guided-file {
   margin-block-start: 10px;
 }
 #guidedHint summary,
+#guidedSolution summary,
 .guided-file summary {
   color: var(--ink);
   cursor: pointer;

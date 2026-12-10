@@ -153,6 +153,12 @@
 .practice-disclosure { margin-block-start: 8px; }
 .practice-disclosure summary { cursor: pointer; color: var(--ink); padding-block: 4px; }
 .practice-disclosure p { color: var(--muted); }
+.practice-format, .practice-attempt-case {
+  margin-block: .35rem;
+  color: var(--muted);
+  font-size: .86rem;
+  overflow-wrap: anywhere;
+}
 #practiceDetailHint { margin-inline-start: .75rem; }
 .practice-code {
   margin: 8px 0 0;

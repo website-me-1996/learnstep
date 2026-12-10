@@ -4,6 +4,7 @@ import initSqlJs from "sql.js";
 import { practiceLabs, practiceLevels, practiceRoute, practiceTopics, practiceTracks } from "../practice-catalog.js";
 import { checkPracticeStep, expandPracticeTemplate, practiceInputLimit } from "../practice-check.js";
 import { runSqliteLab } from "../practice-sqlite.js";
+import { practiceGuidance } from "../practice-feedback.js";
 
 const sqlite = await initSqlJs();
 const sql = request => runSqliteLab(sqlite, request);
@@ -25,6 +26,8 @@ test("every practice exercise has a unique route and bilingual steps", () => {
       assert.ok(!ids.has(step.id));
       assert.equal(step.title.length, 2);
       assert.equal(step.task.length, 2);
+      assert.ok(practiceGuidance(lab, step).every(pair => pair.length === 2 && pair.every(Boolean)),
+        lab.id + "/" + step.id + " guidance");
       if (step.kind === "choice") {
         assert.ok(step.options[step.correct]?.every(Boolean), lab.id);
       } else if (step.kind !== "interact") {
@@ -38,6 +41,51 @@ test("every practice exercise has a unique route and bilingual steps", () => {
       ids.add(step.id);
     }
   }
+});
+
+test("equivalent JavaScript and Angular fragments tolerate formatting and preserve the required behavior", async () => {
+  const cases = [
+    ["js-object-field", 'output["textContent"] = (product["name"])'],
+    ["js-map-values", "output.textContent = values.map(n => { return (2 * n) }).join(', ') // same display"],
+    ["ticket-total", 'total.textContent = 35 * quantity', "multiply"],
+    ["js-stock-branch", 'output.textContent = (0 < stock) ? "Available" : "Sold out"'],
+    ["ng-group-submit", '<form (ngSubmit)="save()" [formGroup]=\'form\'></form>'],
+    ["ng-pass-input", '<app-card [title]="name"></app-card>'],
+    ["ng-typed-title", "/* entry */ const title: string = 'Workshop'"]
+  ];
+  for (const [id, answer, stepId = "apply"] of cases) {
+    const lab = practiceLabs.find(item => item.id === id);
+    const step = lab.steps.find(item => item.id === stepId);
+    assert.equal((await checkPracticeStep(lab, step, answer, {}, {})).code, answer, id);
+  }
+  const lab = practiceLabs.find(item => item.id === "ng-group-submit");
+  const wrong = '<form (ngsubmit)="save()" [formGroup]="form"></form>';
+  assert.ok((await checkPracticeStep(lab, lab.steps[1], wrong, {}, {})).error);
+});
+
+test("SQL reports the result that failed on a subsequent case, and identifies a missing column", async () => {
+  const lab = practiceLabs.find(item => item.id === "sql-sold-out");
+  const step = lab.steps[1];
+  const partial = await checkPracticeStep(lab, step, "SELECT Title FROM Books WHERE Id = 3", {}, { sql });
+  assert.equal(partial.evidence.caseNumber, 2);
+  assert.deepEqual(partial.result.rows, [["JavaScript"]]);
+  assert.match(partial.error[1], /1 rows.*2/);
+  const nameError = await checkPracticeStep(lab, step, "SELECT BookTitle FROM Books", {}, { sql });
+  assert.match(nameError.error[1], /column BookTitle/);
+  assert.ok((await checkPracticeStep(lab, step, "SELECT b.Title FROM Books AS b WHERE 0 = b.Copies", {}, { sql })).code);
+});
+
+test("C# shows the failing input and actual output from the same test", async () => {
+  const step = { kind: "csharp", template: "{{edit}}", cases: [
+    { input: "2", output: "4" },
+    { input: "3", output: "6" }
+  ] };
+  const lab = { steps: [step] };
+  const runner = { csharp: async (_, input) => ({ ok: true, output: input === "2" ? "4 \r\n" : "8\n" }) };
+  const result = await checkPracticeStep(lab, step, "Console.WriteLine(value * 2);", {}, runner);
+  assert.deepEqual(result.evidence, { caseNumber: 2, input: "3" });
+  assert.deepEqual(result.result, { text: "8" });
+  assert.match(result.error[1], /output line 1/);
 });
 
 test("new Angular, JavaScript and CSS snippets check their model answer and reject an unrelated line", async () => {

@@ -14,6 +14,7 @@ const labels = {
   sketchButton: ["زر التفاصيل", "Details button"],
   check: ["شغّل الخطوة", "Run this step"],
   hint: ["تلميح", "Hint"],
+  solution: ["شوف الحل", "View solution"],
   back: ["الخطوة السابقة", "Previous step"],
   download: ["نزّل صفحتك", "Download your page"]
 };
@@ -216,13 +217,20 @@ function installGuidedWeb() {
       code.value = state.draft ?? step.starter ?? "";
     }
     const hint = byId("Hint");
+    const solution = byId("Solution");
     hint.open = false;
-    hint.hidden = !editsCode || !step.hint;
-    if (!hint.hidden) {
-      byId("HintCopy").textContent = localized(step.hint);
-      byId("Example").hidden = !step.example;
-      byId("Example").textContent = step.example ? localized(step.example) : "";
-    }
+    solution.open = false;
+    const hintCopy = needsChoice ? step.decision?.retry || step.retry : step?.kind === "preview" && !passed ? step.task : editsCode ? step.hint : null;
+    hint.hidden = !hintCopy;
+    byId("HintCopy").textContent = hintCopy ? localized(hintCopy) : "";
+    const example = needsChoice ? step.choices?.[0] || step.decision?.options[step.decision.correct]
+      : editsCode ? step.example : null;
+    const practicePadding = step?.id === "adjust" && editsCode
+      ? parseFloat(state.answers[buildSteps.findIndex(item => item.id === "padding")]?.split(":")[1]) : NaN;
+    const source = example ? localized(example) : Number.isFinite(practicePadding) ? "padding: " + Math.max(8, practicePadding - 2) + "px;" : "";
+    solution.hidden = !source;
+    byId("Example").hidden = !source;
+    byId("Example").textContent = source;
     byId("Back").hidden = state.cursor === 0;
     next.hidden = !step || !passed;
     next.textContent = step?.kind === "preview"

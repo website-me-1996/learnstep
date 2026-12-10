@@ -8,6 +8,8 @@ import { practiceConsole, practiceFrameSource, practicePreviewMessage, practiceS
 import { uiNumber, uiText } from "./site-preferences.js";
 import { celebrateCorrect } from "./learner-rewards.js";
 import { siteIcon } from "./site-icons.js";
+import { practiceGuidance } from "./practice-feedback.js";
+import { localTutor } from "./local-tutor.js";
 
 const labels = {
   title: ["التطبيق العملي", "Practical exercises"],
@@ -29,20 +31,13 @@ const labels = {
   level: ["المستوى", "Level"],
   topic: ["الموضوع", "Topic"],
   context: ["شوف الكود حوالين خطوتك", "View the code around this step"],
-  diagnostics: ["رسالة المشغّل", "Runner message"],
+  diagnostics: ["تفاصيل الخطأ من المشغّل", "Runner error details"],
+  accepted: ["كودك المقبول", "Your accepted code"],
   back: ["الخطوة السابقة", "Previous step"]
 };
 const localized = pair => uiText(...pair);
 const codeKinds = new Set(["html", "css", "js", "angular", "sql", "csharp"]);
 const languageNames = { html: "HTML", css: "CSS", js: "JavaScript", angular: "Angular", sql: "SQL", csharp: "C#" };
-const detailHints = {
-  html: ["الخصائص جوّه وسم الفتح، والنص بين وسم الفتح والقفل.", "Place attributes in the opening tag and text between the opening and closing tags."],
-  css: ["اكتب اسم الخاصية، نقطتين، والقيمة بوحدتها لو محتاجاها.", "Write the property, a colon, and the value with its unit if needed."],
-  js: ["حدّد العنصر أو المتغيّر المطلوب من الكود المحيط.", "Find the relevant element or variable in the surrounding code."],
-  angular: ["راجع اسم الحقل أو الدالة في الكود المحيط.", "Check the field or function name in the surrounding code."],
-  sql: ["ارجع لجدول البيانات وحدّد العمود اللي الشرط أو الحساب هيشتغل عليه.", "Find the column the condition or calculation uses in the starting data."],
-  csharp: ["تتبّع مدخل التجربة وخطوة واحدة من الكود عشان تعرف إيه اللي يتغيّر.", "Trace the sample input through one step to see what changes."]
-};
 const successCopy = {
   choice: ["اختيارك جاهز للخطوة الجاية.", "Use your decision in the next step."],
   html: ["الجزء اللي كتبته ظهر في المعاينة.", "The part you wrote is in the preview."],
@@ -106,6 +101,8 @@ function installPractice() {
   let checkpoint;
   let attempt;
   let job;
+  let pendingPreview;
+  let guidanceVersion = 0;
   let compare = "after";
   let previewId = 0;
   let previewContents = "";
@@ -240,6 +237,7 @@ function installPractice() {
     const chosen = checkpoint.answers[checkpoint.cursor]?.result;
     const previous = checkpoint.answers.slice(0, checkpoint.cursor).findLast(answer => answer.result)?.result;
     const latest = attempt?.result || chosen || (!step ? previous : null);
+    const evidence = attempt?.evidence;
     const canCompare = !!step && (step.kind === "css" ? passed : !!latest && ["sql", "csharp"].includes(step.kind));
     $("Compare").hidden = !canCompare;
     for (const button of compareButtons) button.setAttribute("aria-pressed", String(button.dataset.practiceCompare === compare));
@@ -262,18 +260,22 @@ function installPractice() {
     $("Measure").hidden = true;
     const result = compare === "after" && latest ? latest : null;
     const fixtureTable = lab.fixture?.tables.find(table => table.name === step?.table);
-    const input = step?.kind === "csharp" && step.cases[0]?.input;
+    const input = evidence?.input ?? (step?.kind === "csharp" ? step.cases[0]?.input : undefined);
     let title, visual;
     if (result) {
-      title = uiText("النتيجة الفعلية", "Actual result");
+      title = evidence ? uiText("نتيجة محاولتك في الحالة " + uiNumber(evidence.caseNumber), "Your result for case " + evidence.caseNumber)
+        : uiText("النتيجة الفعلية", "Actual result");
       if (result.columns?.length) visual = practiceTable(result.columns, result.rows);
       else if (Object.hasOwn(result, "text")) visual = practiceConsole(result.text);
       else visual = practiceConsole(uiText("مافيش صفوف للعرض", "No rows to display"));
-    } else if (input) {
-      title = uiText("مدخل التجربة", "Sample input");
+    } else if (typeof input === "string") {
+      title = evidence ? uiText("مدخل الحالة " + uiNumber(evidence.caseNumber), "Input for case " + evidence.caseNumber)
+        : uiText("مدخل التجربة", "Sample input");
       visual = practiceConsole(input);
-    } else if (previous?.columns?.length || typeof previous?.text === "string") {
-      title = uiText("آخر نتيجة", "Last result");
+    } else if ((step?.kind === "choice" || step?.bridge?.direction === "read") &&
+        (previous?.columns?.length || typeof previous?.text === "string")) {
+      title = step.bridge?.direction === "read" ? uiText("الصفوف اللي هتدخل لـ C#", "Rows passed into C#")
+        : uiText("آخر نتيجة", "Last result");
       visual = previous.columns?.length ? practiceTable(previous.columns, previous.rows) : practiceConsole(previous.text);
     } else if (fixtureTable) {
       title = uiText("بيانات البداية", "Starting data");
@@ -284,7 +286,7 @@ function installPractice() {
     }
     $("OutputTitle").textContent = title;
     $("Visual").replaceChildren(visual);
-    const params = step?.cases?.[0]?.params;
+    const params = evidence?.params ?? step?.cases?.[0]?.params;
     if (params) {
       $("Measure").textContent = Object.entries(params).map(([name, value]) => name + " = " + value).join(" · ");
       $("Measure").dir = "ltr";
@@ -297,6 +299,7 @@ function installPractice() {
     checkpoint.answers.push({ id: currentStep().id, ...answer });
     checkpoint.draft = null;
     attempt = null;
+    guidanceVersion++;
     compare = "after";
     save();
     if (checkpoint.answers.length === lab.steps.length) {
@@ -317,6 +320,17 @@ function installPractice() {
       : uiText("اكتمل التمرين", "Exercise complete");
     $("StepTitle").textContent = step ? localized(step.title) : uiText("التطبيق جاهز", "Your exercise is ready");
     $("Task").textContent = step ? localized(step.task) : localized(lab.goal);
+    const format = choosing ? uiText("اختار إجابة واحدة.", "Choose one answer.")
+      : editing ? {
+        html: uiText("اكتب الوسم أو الجزء المطلوب في المحرّر.", "Enter the requested HTML fragment."),
+        css: uiText("اكتب تصريح CSS للعنصر المطلوب.", "Enter the CSS declaration for the target element."),
+        js: uiText("اكتب السطر المطلوب جوّه المحرّر، وشوف الناتج في المعاينة.", "Enter the requested JavaScript and check the preview."),
+        angular: uiText("افتح الكود المحيط واكتب مكان الجزء الناقص بس.", "Open the surrounding code and fill only the missing fragment."),
+        sql: uiText("اكتب أمر SQL واحد وشغّله على بيانات التمرين.", "Run one SQL statement against the exercise data."),
+        csharp: uiText("افتح الكود المحيط لو عايز تعرف مكان السطر، وبعدين شغّله على مدخل التجربة.", "Use the surrounding code to locate the edit, then run it with the sample input.")
+      }[step.kind] : "";
+    $("Format").textContent = format;
+    $("Format").hidden = !format;
     $("Options").hidden = !choosing;
     if (choosing) {
       $("Options").replaceChildren(...step.options.map((option, index) => {
@@ -325,7 +339,8 @@ function installPractice() {
         button.textContent = localized(option);
         button.addEventListener("click", () => {
           if (index === step.correct) approve({ code: null });
-          else feedback(localized(step.hint), "retry");
+          else feedback(uiText("الاختيار ده مش مناسب للمطلوب هنا. راجع السؤال أو افتح التلميح.",
+            "This choice does not fit the task. Review the question or open the hint."), "retry");
         });
         return button;
       }));
@@ -340,19 +355,25 @@ function installPractice() {
       $("CodeLabel").textContent = uiText("كود الخطوة · " + languageNames[step.kind], "Step code · " + languageNames[step.kind]);
       code.value = checkpoint.draft?.id === step.id ? checkpoint.draft.value : practiceStarter(step, snippets);
     }
+    const accepted = step && passed ? checkpoint.answers[checkpoint.cursor]?.code : "";
+    $("Accepted").hidden = !accepted;
+    $("AcceptedCode").textContent = accepted || "";
     const marker = uiText("كودك هنا", "Your code here");
     const context = editing && (step.template ? expandPracticeTemplate(step.template, { ...snippets, edit: step.kind === "angular" ? "…" : "// " + marker })
       : step.kind === "css" ? step.selector + " {\n  /* " + marker + " */\n}"
         : step.kind === "js" ? expandPracticeTemplate(lab.web.js || "", { ...snippets, [step.id]: "// " + marker })
-          : "");
+          : step.kind === "sql" && ((step.depends || []).map(id => snippets[id]).concat(step.cases?.[0]?.setup || "").filter(Boolean)).join("\n"));
     $("Context").hidden = !context;
     if (context) $("ContextCode").textContent = context;
-    $("Hint").hidden = !editing || !step.hint;
+    $("Hint").hidden = !step || passed;
     if (!$("Hint").hidden) {
-      $("HintText").textContent = localized(step.hint);
-      $("DetailHintText").textContent = localized(step.detailHint || detailHints[step.kind]);
+      const [first, detail] = practiceGuidance(lab, step);
+      $("HintText").textContent = localized(first);
+      $("DetailHintText").textContent = localized(detail);
+      delete $("HintText").dataset.model;
+      delete $("DetailHintText").dataset.model;
     }
-    const example = editing && (step.example || step.canonical);
+    const example = choosing ? step.options[step.correct] : editing && (step.example || step.canonical);
     const snippet = Array.isArray(example) ? localized(example) : example || "";
     $("Solution").hidden = !snippet;
     $("Example").hidden = !snippet;
@@ -361,6 +382,17 @@ function installPractice() {
       : snippet;
     $("Diagnostics").hidden = !attempt?.diagnostic;
     $("DiagnosticText").textContent = attempt?.diagnostic || "";
+    const evidence = attempt?.evidence;
+    const caseParts = [];
+    if (evidence) {
+      caseParts.push(uiText("الحالة " + uiNumber(evidence.caseNumber), "Case " + evidence.caseNumber));
+      if (typeof evidence.input === "string") {
+        const preview = evidence.input.split("\n").slice(0, 3).join(" | ").slice(0, 170);
+        caseParts.push(uiText("المدخل " + (preview || "فارغ"), "Input " + (preview || "empty")));
+      }
+    }
+    $("Case").hidden = !caseParts.length;
+    $("Case").textContent = caseParts.join(" · ");
     $("Back").hidden = checkpoint.cursor === 0 || !!job;
     $("Next").hidden = !step || !passed;
     $("Next").textContent = checkpoint.cursor + 1 === lab.steps.length
@@ -376,6 +408,9 @@ function installPractice() {
   }
 
   function stop() {
+    guidanceVersion++;
+    clearTimeout(pendingPreview?.timeout);
+    pendingPreview = null;
     if (job) {
       job.abort();
       job = null;
@@ -436,22 +471,11 @@ function installPractice() {
   }
 
   function closeStepHelp() {
-    for (const id of ["Context", "Hint", "DetailHint", "Solution", "Diagnostics"]) $(id).open = false;
+    guidanceVersion++;
+    for (const id of ["Context", "Hint", "DetailHint", "Solution", "Accepted", "Diagnostics"]) $(id).open = false;
   }
 
-  $("Form").addEventListener("submit", async event => {
-    event.preventDefault();
-    if (job || !lab || $("Form").hidden || checkpoint.cursor !== checkpoint.answers.length) return;
-    const step = currentStep();
-    const run = new AbortController();
-    job = run;
-    $("Run").disabled = true;
-    $("Stop").hidden = !["sql", "csharp"].includes(step.kind);
-    $("Back").hidden = true;
-    $("Diagnostics").hidden = true;
-    code.readOnly = true;
-    feedback(uiText("جاري تشغيل الخطوة…", "Running this step…"));
-    const result = await checkPracticeStep(lab, step, code.value, snippetsFor(), runners, run.signal).catch(() => null);
+  function finishAttempt(run, result) {
     if (job !== run) return;
     job = null;
     if (result?.code) approve(result);
@@ -460,12 +484,105 @@ function installPractice() {
       compare = "after";
       renderStep();
     }
+  }
+
+  function finishPreview(error, text) {
+    const candidate = pendingPreview;
+    if (!candidate) return;
+    clearTimeout(candidate.timeout);
+    pendingPreview = null;
+    const mismatch = candidate.expected !== undefined && candidate.expected !== text;
+    if (error || mismatch) {
+      previewContents = "";
+      finishAttempt(candidate.run, {
+        error: error ? ["تعذّر تشغيل السطر في المعاينة. افتح تفاصيل الخطأ وراجع الكود المحيط.",
+          "The preview could not run the statement. Check the error details and the surrounding code."]
+          : ["الكود اشتغل، لكن النص اللي ظهر مختلف عن المطلوب. راجع القيمة اللي وصلت لـ output.",
+            "The code ran, but the preview text differs from the task. Check the value sent to output."],
+        diagnostic: error || undefined
+      });
+    } else finishAttempt(candidate.run, candidate.result);
+  }
+
+  $("Form").addEventListener("submit", async event => {
+    event.preventDefault();
+    if (job || !lab || $("Form").hidden || checkpoint.cursor !== checkpoint.answers.length) return;
+    const step = currentStep();
+    const run = new AbortController();
+    job = run;
+    guidanceVersion++;
+    checkpoint.draft = { id: step.id, value: code.value };
+    const wasRestored = save();
+    if (wasRestored) {
+      job = null;
+      renderStep();
+      return;
+    }
+    $("Run").disabled = true;
+    $("Stop").hidden = !["sql", "csharp", "js"].includes(step.kind);
+    $("Back").hidden = true;
+    $("Diagnostics").hidden = true;
+    code.readOnly = true;
+    feedback(uiText("جاري تشغيل الخطوة…", "Running this step…"));
+    const result = await checkPracticeStep(lab, step, code.value, snippetsFor(), runners, run.signal).catch(() => ({
+      error: ["تعذّر فحص المحاولة. كودك محفوظ، جرّب تشغيل الخطوة تاني.", "The check could not finish. Your code is saved. Try again."]
+    }));
+    if (job !== run) return;
+    if (result?.code && step.kind === "js" && lab.web) {
+      const id = ++previewId;
+      pendingPreview = { id, run, result, expected: step.previewExpected,
+        timeout: setTimeout(() => finishPreview(uiText("المعاينة ما ردّتش في الوقت المحدد.", "The preview did not respond in time.")), 5000) };
+      previewContents = "";
+      frame.hidden = false;
+      $("Visual").hidden = true;
+      frame.srcdoc = practiceFrameSource(lab, step, { ...snippetsFor(), [step.id]: result.code }, id);
+      return;
+    }
+    finishAttempt(run, result);
   });
   code.addEventListener("input", () => {
     if (!lab || !currentStep() || $("Form").hidden) return;
+    guidanceVersion++;
     checkpoint.draft = { id: currentStep().id, value: code.value };
-    if (save()) renderStep();
+    if (save()) { renderStep(); return; }
+    if (attempt) {
+      attempt = null;
+      $("Case").hidden = true;
+      $("Diagnostics").hidden = true;
+      $("Diagnostics").open = false;
+      feedback("");
+    }
   });
+  code.addEventListener("keydown", event => {
+    if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+      event.preventDefault();
+      $("Form").requestSubmit($("Run"));
+    }
+  });
+  function askForHint(stage) {
+    const step = currentStep();
+    if (!step || !localTutor.enabled) return;
+    const id = ++guidanceVersion;
+    const [first, detail] = practiceGuidance(lab, step);
+    const primary = stage === 1 ? first : detail;
+    const options = [localized(primary),
+      localized(primary) + " " + localized(step.task),
+      attempt?.error ? localized(attempt.error) + " " + localized(primary) : localized(primary) + " " + localized(step.title)];
+    const current = () => guidanceVersion === id && currentStep() === step && !$("Hint").hidden && $("Hint").open;
+    const target = stage === 1 ? $("HintText") : $("DetailHintText");
+    void localTutor.assess({
+      track: lab.track, concept: localized(step.title), purpose: "hint", stage, options,
+      excerpt: checkpoint.draft?.value?.slice(0, 240), diagnostic: attempt?.error ? localized(attempt.error) : "",
+      lesson: localized(step.task)
+    }, { current }).then(choice => {
+      if (choice !== null && current()) {
+        target.textContent = options[choice];
+        target.dataset.model = "local";
+      }
+    });
+  }
+  $("Hint").addEventListener("toggle", () => { if ($("Hint").open && !$("Hint").hidden) askForHint(1); });
+  $("DetailHint").addEventListener("toggle", () => { if ($("DetailHint").open && !$("Hint").hidden) askForHint(2); });
   $("Back").addEventListener("click", () => move(-1));
   levelFilter.addEventListener("change", renderCards);
   topicFilter.addEventListener("change", renderCards);
@@ -484,8 +601,16 @@ function installPractice() {
     const value = event.data;
     if (!lab || frame.hidden || labView.hidden || event.source !== frame.contentWindow || value?.channel !== practicePreviewMessage || value.id !== previewId) return;
     if (Number.isFinite(value.height)) frame.style.height = Math.max(100, Math.min(290, Math.ceil(value.height) + 10)) + "px";
+    if (pendingPreview?.id === value.id && (value.ready || value.error)) {
+      finishPreview(value.error, value.text);
+      return;
+    }
     const step = currentStep();
     if (step?.kind === "interact" && value.interacted === true) approve({ code: null });
+    if (step?.kind === "interact" && value.interactionFailed) {
+      feedback(uiText("الضغط وصل للمعاينة. راقب المطلوب في السؤال وجرّب بالقيمة المناسبة.",
+        "The preview received the click. Check the task and try again with a suitable value."), "retry");
+    }
     if (step?.measure && typeof value.value === "string" && value.value) {
       $("Measure").textContent = localized(step.measure.label) + " · " + value.value;
       $("Measure").dir = "";
