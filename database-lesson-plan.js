@@ -1,4 +1,5 @@
 import { databaseLessonBinding } from "./database-lesson-catalog.js";
+import { databaseRecaps } from "./database-lesson-copy.js";
 import { checkPracticeStep, practiceInputLimit } from "./practice-check.js";
 
 const pair = value => [String(value), String(value)];
@@ -84,10 +85,27 @@ function authoredFoundation(lesson, binding) {
     ask("foundation", column, prompt, [onlyRow(source, row, [column]), ...(related ? [snapshot(related)] : [])], options, 0, {
       note: lesson.order + 1 === 14 || lesson.order + 1 === 45 ? source.definition : undefined,
       after: onlyRow(source, row, [column]),
-      hint: ["اقرأ عنوان الخانة المبرزة في الصف.", "Read the highlighted cell's heading."],
-      detail: ["اربط قيمة " + column + " بسجلها أو بتعريف العمود.", "Connect " + column + " to the row or to the column definition."]
+      hint: second ? [
+        "ابدأ من " + column + " في " + name + " وطابقه مع Id في " + second + ".",
+        "Start at " + column + " in " + name + " and match it to Id in " + second + "."
+      ] : [
+        "بص على الخانة المظلّلة في " + name + " واقرأ اسم العمود والقيمة اللي تحته.",
+        "Read the highlighted column heading and the value underneath it in " + name + "."
+      ]
     })
   ];
+}
+
+function authoredDecision(decision, order) {
+  const { context, columns, rows, question, options, hint, effect, code } = decision;
+  const table = { name: ["بيانات المثال", "Example data"], columns, rows };
+  // Vary button order without changing it on every visit.
+  const correct = order % options.length;
+  const buttons = options.slice();
+  if (correct) [buttons[0], buttons[correct]] = [buttons[correct], buttons[0]];
+  return [ask("decision", ["قرار في المثال", "Case study"], question, [table], buttons, correct, {
+    context, line: code, hint, effect
+  })];
 }
 
 function sourceStep(binding, clauses) {
@@ -97,7 +115,6 @@ function sourceStep(binding, clauses) {
   return ask("source", "FROM", ["من أي جدول يبدأ المثال ده؟", "Which table supplies the starting rows?"],
     [onlyRow(table, 0)], [table.name, other], 0, {
       line: "FROM " + clauses.FROM.body.split(/\b(?:LEFT|RIGHT|FULL|INNER|CROSS|JOIN)\b/i)[0].trim(),
-      showLineAfter: true,
       after: onlyRow(table, 0),
       hint: ["ابدأ بالجدول المكتوب فوق صف المصدر.", "Start with the table named above the source row."],
       detail: ["FROM يحدد منين جاية الصفوف قبل اختيار خانات العرض.", "FROM supplies the rows before output columns are chosen."]
@@ -112,8 +129,11 @@ function compareStage(id, key, state, rowIndex, accepted, line) {
       key === "HAVING" ? "Does this group satisfy HAVING?" : "Does this row satisfy the condition and remain?"],
     [onlyRow(sceneTable, rowIndex)],
     [["يفضل في النتيجة", "Keep it"], ["يتشال من النتيجة", "Exclude it"]], accepted ? 0 : 1, {
-      line,
+      line, focus: ["اقرأ الشرط في السطر، وقارنه بالقيم في الصف. اختار الزر المناسب.",
+        "Read the condition in the SQL and compare it with the row. Choose the matching button."],
       after: accepted ? onlyRow(sceneTable, rowIndex) : { ...sceneTable, rows: [] },
+      effect: accepted ? ["القيم حققت الشرط. الصف المعروض يفضل في الناتج.", "The values met the condition, so this row remains."]
+        : ["الصف لم يحقق الشرط، فمش هيظهر في الناتج.", "The row failed the condition, so it is excluded."],
       hint: ["اختبر الشرط على القيم الظاهرة في الصف ده.", "Test the condition against the displayed row."],
       detail: ["اقرأ القيمة اللي الشرط بيختبرها، واحسم هل الشرط صحيح للصف الحالي.", "Read the tested value and decide whether the condition is true for this row."]
     });
@@ -158,6 +178,10 @@ function joinDecision(spec, leftRow, rightRow, id, showLineAfter = false) {
     [onlyRow(left, leftRow, [left.columns[leftIndex]]), onlyRow(right, rightRow, [right.columns[rightIndex]])],
     [labels, ["تخطّى الزوج", "Skip this pair"]], accepted ? 0 : 1, {
       line: clause, showLineAfter, after: result,
+      focus: ["قارن الرقم المظلّل في الجدول الأول بالرقم المظلّل في الجدول التاني، واختار هل يتضموا.",
+        "Compare the highlighted values in both tables. Choose whether to join these rows."],
+      effect: accepted ? ["الرقمين متساويين، فـ ON ضم الصفين.", "The two values match, so ON joins the rows."]
+        : ["الرقمين مختلفين، فـ ON تخطّى الزوج ده.", "The two values differ, so ON skips this pair."],
       hint: ["بص على الرقم المميز في كل جدول.", "Look at the highlighted ID in each table."],
       detail: ["قارن " + left.columns[leftIndex] + " مع " + right.columns[rightIndex] + " في الصفّين دول.", "Compare " + left.columns[leftIndex] + " with " + right.columns[rightIndex] + " in these two rows."],
       retry: [
@@ -244,7 +268,7 @@ async function readScenes(binding, execute, result) {
   const select = clauseCode(clauses, "SELECT");
   const order = clauseCode(clauses, "ORDER BY");
   const steps = [];
-  if (operation !== "join-pilot" && !["cte", "outer", "cross"].includes(operation)) {
+  if (!["join-pilot", "cte", "recursive", "outer", "cross"].includes(operation)) {
     const stage = sourceStep(binding, clauses);
     if (stage) steps.push(stage);
   }
@@ -328,13 +352,24 @@ async function readScenes(binding, execute, result) {
       steps.push(fill("first", "ORDER BY",
         ["اكتب قيمة " + sorted.columns[0] + " للصف اللي هيظهر أولًا بعد الترتيب.", "Enter " + sorted.columns[0] + " for the first row after sorting."],
         [prior], pair(sorted.columns[0]), expected, { line: order, after: output(sorted), hint: ["بص على عمود الترتيب واتجاهه في السطر.", "Check the sort key and direction in the clause."] }));
-      if (operation === "page") {
+      if (operation === "page" && clauses.OFFSET) {
         const skipped = Number(clauses.OFFSET?.body || 0);
         steps.push(fill("offset", "OFFSET", ["كام صف هنتخطّى من القائمة المرتبة؟", "How many rows are skipped in the sorted list?"],
           [sorted], pair("OFFSET"), skipped, {
             line: combined(clauseCode(clauses, "LIMIT"), clauseCode(clauses, "OFFSET")),
             after: output(result), hint: ["عدّ الصفوف من بداية القائمة المرتبة.", "Count from the start of the sorted list."]
           }));
+      } else if (operation === "page" && clauses.WHERE) {
+        steps.push(ask("keyset-boundary", "WHERE", [
+          "آخر طلب في الصفحة السابقة رقمه 2. هل الطلب 2 يظهر تاني في الصفحة الجديدة؟",
+          "The previous page ended on order 2. Does order 2 appear again on the new page?"
+        ], [primarySnapshots(binding)[0]], [["يتخطّى الطلب 2", "Skip order 2"], ["يظهر الطلب 2", "Include order 2"]], 0, {
+          line: where, after: output(result),
+          hint: ["قارن علامة > بالحد 2. هل القيمة اللي بتساوي الحد تعدّي؟",
+            "Look at > and the boundary 2. Does a value equal to the boundary pass?"],
+          effect: ["الصفحة بتبدأ بعد 2، والطلب 2 يفضل في الصفحة السابقة.",
+            "The new page starts after 2, keeping order 2 on the previous page."]
+        }));
       }
     }
   }
@@ -392,11 +427,67 @@ async function readScenes(binding, execute, result) {
     const chosen = result.columns[0];
     steps.push(ask("project", "SELECT", ["إيه اسم أول خانة في ناتج العرض؟", "What is the first output column called?"],
       original ? [onlyRow(original, 0, [chosen])] : [], [chosen, result.columns[1] || (chosen === "Id" ? "Label" : "Id")], 0, {
-        line: select, showLineAfter: true,
+      line: select,
         after: output(result), hint: ["اقرأ أول عمود أو اسمه المستعار بعد SELECT.", "Read the first expression or alias after SELECT."]
       }));
   }
   return steps;
+}
+
+async function linkedQueryScenes(binding, execute) {
+  const [source] = primarySnapshots(binding);
+  if (binding.rightJoinExample) {
+    const statement = binding.sql.replace("FULL OUTER JOIN", "RIGHT JOIN");
+    const query = await execute(setupRequest(binding, statement, { fixture: binding.rightJoinExample }));
+    const departments = binding.rightJoinExample.tables.find(table => table.name === "Departments");
+    return [ask("preserve-right", "RIGHT JOIN",
+      ["قسم Testing موجود في الجدول اليمين ومفيش طالب تابع له. هل القسم يظهر في ناتج RIGHT JOIN؟",
+        "Testing is in the right-hand table and has no students. Does it appear in the RIGHT JOIN result?"],
+      [source, onlyRow(departments, departments.rows.length - 1, ["DepartmentName"])],
+      [["يظهر القسم واسم الطالب NULL", "Keep the department with a NULL student name"], ["القسم يختفي", "Exclude the department"]],
+      query.rows.some(row => row[0] === null && row[1] === "Testing") ? 0 : 1, {
+        line: statement, after: output(queryStage(query, "الناتج"), query.rows.findIndex(row => row[1] === "Testing")),
+        hint: ["حدد الجدول المكتوب بعد RIGHT JOIN. بعد كده شوف Testing موجود في أنهي جدول.",
+          "Find the table after RIGHT JOIN. Then check which table contains Testing."],
+        effect: ["Testing فضل في النتيجة لأنه في Departments، الجدول اليمين. خانة الطالب ظهرت NULL.",
+          "Testing stays in the result because it is in Departments, the right-hand table. The student name is NULL."]
+      })];
+  }
+  if (binding.operation === "recursive") {
+    const index = source.rows.findIndex(row => row[1] === null);
+    const root = source.rows[index];
+    const childIndex = source.rows.findIndex(row => row[1] === root[0]);
+    return [
+      fill("root", "WITH RECURSIVE", ["اكتب اسم القسم اللي parent_id بتاعه NULL.", "Enter the name of the department whose parent_id is NULL."],
+        [source], pair("name"), root[2], {
+          line: "SELECT id, parent_id, name FROM departments WHERE parent_id IS NULL",
+          hint: ["ابدأ بعمود parent_id ودور فيه على NULL.", "Start at parent_id and find NULL."],
+          after: onlyRow(source, index, ["name"])
+        }),
+      fill("child", "JOIN", ["اكتب parent_id في صف Teaching اللي يربطه بالجذر.", "Enter the parent_id in Teaching's row that links it to the root."],
+        [snapshot(source, { marks: [[index, "id"], [childIndex, "parent_id"]] })], pair("parent_id"), root[0], {
+          line: "JOIN tree t ON d.parent_id = t.id",
+          hint: ["قارن id في صف School بقيمة parent_id في صف Teaching.", "Compare id in School with parent_id in Teaching."],
+          after: onlyRow(source, childIndex, ["parent_id"])
+        })
+    ];
+  }
+  if (binding.operation === "not-in") {
+    const students = binding.fixture.tables.find(table => table.name === "Students");
+    const withNull = binding.sql.replace(" WHERE DepartmentId IS NOT NULL", "");
+    const blocked = queryStage(await execute(setupRequest(binding, withNull)), "الناتج");
+    return [ask("not-in-null", "NOT IN",
+      ["قبل استبعاد NULL، هل هيظهر قسم من غير طلاب في نتيجة NOT IN؟", "Before excluding NULL, will NOT IN return any departments without students?"],
+      [snapshot(students, { marks: students.rows.flatMap((row, i) => row[2] === null ? [[i, "DepartmentId"]] : []) }), source],
+      [["ولا قسم هيظهر", "No departments appear"], ["هيظهر كل قسم من غير طلاب", "All departments without students appear"]],
+      blocked.rows.length === 0 ? 0 : 1, {
+        line: withNull, after: blocked,
+        hint: ["عمود DepartmentId في الطلاب فيه NULL. قارن معنى رقم مفقود برقم قسم معروف.", "Students.DepartmentId contains NULL. Think about comparing an unknown value with a department ID."],
+        effect: ["وجود NULL خلّى المقارنة غير محسومة للأقسام اللي ملهاش تطابق. الخطوة الجاية تستبعد NULL.",
+          "NULL makes the comparison unknown for departments without a match. The next step excludes NULL."]
+      })];
+  }
+  return [];
 }
 
 function writeScenes(binding, before, after) {
@@ -412,6 +503,7 @@ function writeScenes(binding, before, after) {
         line: op === "transaction" ? before : binding.sql,
         showLineAfter: true,
         after: op === "transaction" ? start[0] : output(after),
+      context: binding.task,
         hint: ["حدّد هل الأمر يغيّر البيانات أو تعريف الجدول، وبص على اسم هدفه.", "Identify whether the statement changes rows or schema, and find its target."]
       })
   ];
@@ -420,7 +512,10 @@ function writeScenes(binding, before, after) {
 export async function prepareDatabaseLesson(lesson, execute) {
   const binding = databaseLessonBinding(lesson);
   if (!binding) return null;
-  if (binding.operation === "foundation") return { lesson, binding, scenes: authoredFoundation(lesson, binding), revision: 1 };
+  const recap = binding.decision?.effect || databaseRecaps[lesson.order + 1];
+  const plan = { lesson, binding, recap, revision: 1 };
+  if (binding.decision) return { ...plan, scenes: authoredDecision(binding.decision, lesson.order) };
+  if (binding.operation === "foundation") return { ...plan, scenes: authoredFoundation(lesson, binding) };
   if (!isPrepared(binding)) return null;
   const before = binding.sql.trim();
   const transaction = binding.operation === "transaction";
@@ -431,14 +526,21 @@ export async function prepareDatabaseLesson(lesson, execute) {
     ? setupRequest(binding, binding.verify, { previous: authoredStatements })
     : request), "الناتج");
   const reading = selectKinds.has(query.split(/\s+/)[0].toUpperCase()) && !binding.verify;
-  const scenes = reading ? await readScenes(binding, execute, result) : writeScenes(binding, authoredStatements[0], result);
+  const scenes = reading ? [
+    ...await linkedQueryScenes(binding, execute), ...await readScenes(binding, execute, result)
+  ] : writeScenes(binding, authoredStatements[0], result);
   const clauses = reading ? sqlClauses(before) : {};
   const ordered = Boolean(binding.ordered || clauses["ORDER BY"]);
   if (reading) {
     scenes.push({
       id: "predict", kind: "predict", clause: "SELECT", full: true,
-      line: clauseCode(clauses, "SELECT"), tables: primarySnapshots(binding),
-      prompt: ["كوّن جدول الناتج بنفسك. اكتب صفًا في كل سطر وافصل الخانات بفاصلة أو |.", "Predict the result table. Enter one row per line, separating cells with a comma or |."],
+      line: clauseCode(clauses, "SELECT"), tables: predictionSources(binding),
+      prompt: ["توقّع الصفوف اللي الاستعلام هيعرضها.", "Predict the rows this query will display."],
+      focus: result.rows.length
+        ? ["ابدأ بصف واحد. اكتب قيمه بنفس ترتيب أعمدة جدول الناتج، وبين كل قيمتين حط |. تقدر تضيف باقي الصفوف كل صف في سطر.",
+          "Start with one row. Use the output column order and separate values with |. Enter any additional rows on separate lines."]
+        : ["اكتب القيم حسب أعمدة الناتج. لو الاستعلام مش هيرجّع صفوف، اكتب «لا توجد صفوف».",
+          "Use the output column order. If the query returns nothing, enter “no rows.”"],
       hint: ["ابدأ برؤوس أعمدة الناتج. اختار صفًا واحدًا وتتبّع القيم منه.", "Start with the output headers and trace one row."],
       detail: ["اقرأ السطر المميز واملأ الخانات حسب ترتيب رؤوس الجدول.", "Read the active clause and fill cells in the displayed column order."],
       expected: result, ordered, after: result
@@ -455,10 +557,10 @@ export async function prepareDatabaseLesson(lesson, execute) {
   ) + ";" : query.replace(/\b(WHERE|VALUES|AS)\b[\s\S]*$/i, "$1 ____;");
   scenes.push({
     id: "write", kind: "sql", clause: reading ? "SQL" : transaction ? "UPDATE" : query.split(/\s+/)[0].toUpperCase(),
-    tables: primarySnapshots(binding),
-    prompt: reading
+    tables: reading ? predictionSources(binding) : primarySnapshots(binding),
+    prompt: binding.task || (reading
       ? ["اكتب الاستعلام اللي يرجّع الأعمدة المطلوبة لنفس النتيجة.", "Write a query that returns the required columns and rows."]
-      : ["اكتب الأمر اللي يعمل نفس التغيير في جدول التدريب.", "Write the statement that makes the same change in the training data."],
+      : ["اكتب الأمر اللي يعمل نفس التغيير في جدول التدريب.", "Write the statement that makes the same change in the training data."]),
     field: pair("SQL"),
     hint: ["ابدأ من اسم الجدول اللي قدّامك واكتب الجزء الأول من الأمر.", "Start with the visible table name and the first clause."],
     detail: ["لو عرفت شكل الأمر وناقصك اسم، افتح الهيكل وكمّل الفراغ من الجدول.", "If you know the statement shape, open the scaffold and fill the missing name from the table."],
@@ -466,7 +568,14 @@ export async function prepareDatabaseLesson(lesson, execute) {
     solution: query, expected: result, after: result,
     check: { id: "write", kind: "sql", cases, verify: binding.verify, ordered }
   });
-  return { lesson, binding, scenes, revision: 1 };
+  return { ...plan, scenes };
+}
+
+function predictionSources(binding) {
+  const sources = primarySnapshots(binding);
+  const referenced = binding.fixture.tables.filter(table =>
+    table.name !== sources[0]?.name && new RegExp("\\b(?:FROM|JOIN)\\s+" + table.name + "\\b", "i").test(binding.sql));
+  return [...sources, ...referenced.map(table => snapshot(table))];
 }
 
 export function evaluateDatabaseSql(plan, scene, code, execute, signal) {

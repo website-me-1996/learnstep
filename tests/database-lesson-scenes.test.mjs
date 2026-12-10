@@ -16,29 +16,49 @@ const pilot = await prepareDatabaseLesson(lessons[68], execute);
 const scene = id => pilot.scenes.find(item => item.id === id);
 const untouched = { shaped: false, cells: [] };
 
-test("the original database curriculum stays in order and the visual bindings are scoped", async () => {
+test("every lesson has a visual binding and the original curriculum stays in order", async () => {
   assert.equal(lessons.length, 124);
   assert.deepEqual(file, await readFile(new URL("../public/database-lessons.json", import.meta.url)));
-  assert.equal(lessons.filter(databaseLessonBinding).length, 58);
-  assert.equal(databaseLessonBinding(lessons[0]), null);
+  assert.equal(lessons.filter(databaseLessonBinding).length, lessons.length);
+  assert.equal(databaseLessonBinding(lessons[0]).operation, "decision");
   assert.equal(databaseLessonBinding(lessons[42]).operation, "foundation");
   for (const [index, lesson] of lessons.entries()) assert.equal(lesson.legacyId, "database:" + index);
 });
 
-test("every visual lesson prepares with SQLite and accepts its reference program", async () => {
-  for (const lesson of lessons.filter(databaseLessonBinding)) {
+test("every lesson prepares with bilingual guidance and a recap, and SQL lessons accept their reference program", async () => {
+  for (const lesson of lessons) {
     const plan = await prepareDatabaseLesson(lesson, execute);
     assert.ok(plan.scenes.length, lesson.id);
+    assert.ok(plan.recap.length === 2 && plan.recap.every(Boolean), lesson.id);
     assert.equal(new Set(plan.scenes.map(scene => scene.id)).size, plan.scenes.length, lesson.id);
     if (plan.binding.original) assert.equal(plan.binding.sql, lesson.code);
     for (const scene of plan.scenes) {
       assert.ok(scene.prompt.every(Boolean), lesson.id + "/" + scene.id);
       assert.ok(scene.tables.every(table => table.columns && table.rows), lesson.id + "/" + scene.id);
-      if (scene.kind === "sql") {
+      if (scene.kind === "choice") {
+        assert.ok(scene.options.length >= 2);
+        assert.equal(evaluateDatabaseAnswer(scene, scene.correct).status, "correct", lesson.id);
+      } else if (scene.kind === "sql") {
+        assert.ok(plan.binding.task?.every(Boolean), lesson.id);
         assert.ok((await evaluateDatabaseSql(plan, scene, scene.solution, execute)).code, lesson.id);
       }
     }
   }
+});
+
+test("new queries demonstrate unmatched rows, NULL, recursion and an exclusive page boundary", async () => {
+  const getPlan = number => prepareDatabaseLesson(lessons[number - 1], execute);
+  const right = await getPlan(71);
+  assert.deepEqual(right.scenes.find(item => item.id === "preserve-right").after.rows, [[null, "Testing"]]);
+  const nullable = await getPlan(88);
+  assert.deepEqual(nullable.scenes.find(item => item.id === "not-in-null").after.rows, []);
+  assert.deepEqual(nullable.scenes.at(-1).expected.rows, [["Testing"]]);
+  const tree = await getPlan(92);
+  assert.equal(tree.scenes.find(item => item.id === "child").expected, 1);
+  assert.deepEqual(tree.scenes.at(-1).expected.rows.map(row => row[0]), ["School", "Teaching", "Languages", "Administration"]);
+  const keyset = await getPlan(108);
+  assert.equal(keyset.scenes.find(item => item.id === "keyset-boundary").correct, 0);
+  assert.deepEqual(keyset.scenes.at(-1).expected.rows.map(row => row[0]), [3, 4]);
 });
 
 test("INNER JOIN rejects a mismatched pair, then teaches one confirmed cell at a time", () => {
