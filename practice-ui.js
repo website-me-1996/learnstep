@@ -104,6 +104,7 @@ function installPractice() {
   let job;
   let pendingPreview;
   let guidanceVersion = 0;
+  let pendingHint = null;
   let compare = "after";
   let previewId = 0;
   let previewContents = "";
@@ -394,6 +395,7 @@ function installPractice() {
     $("Context").hidden = !context;
     if (context) $("ContextCode").textContent = context;
     $("Hint").hidden = !step || passed;
+    pendingHint = null;
     if ($("HintStatus")) {
       $("HintStatus").hidden = true;
       $("HintStatus").textContent = "";
@@ -441,6 +443,7 @@ function installPractice() {
 
   function stop() {
     guidanceVersion++;
+    pendingHint = null;
     clearTimeout(pendingPreview?.timeout);
     pendingPreview = null;
     if (job) {
@@ -504,6 +507,7 @@ function installPractice() {
 
   function closeStepHelp() {
     guidanceVersion++;
+    pendingHint = null;
     for (const id of ["Context", "Hint", "DetailHint", "Solution", "Accepted", "Diagnostics"]) $(id).open = false;
     if ($("HintStatus")) {
       $("HintStatus").hidden = true;
@@ -604,23 +608,26 @@ function installPractice() {
     if (!step) return;
     recordPractice("hint", step, { stage });
     if (!localTutor.enabled || localTutor.state === "failed") {
+      pendingHint = null;
       paintHintStatus("pending");
       return;
     }
-    paintHintStatus("pending");
     const id = ++guidanceVersion;
     const [first, detail] = practiceGuidance(lab, step);
     const primary = stage === 1 ? first : detail;
     const options = [localized(primary),
       localized(primary) + " " + localized(step.task),
       attempt?.error ? localized(attempt.error) + " " + localized(primary) : localized(primary) + " " + localized(step.title)];
-    const current = () => guidanceVersion === id && currentStep() === step && !$("Hint").hidden && (stage === 1 ? $("Hint").open : $("DetailHint").open);
+    const current = () => guidanceVersion === id && currentStep() === step && !$("Hint").hidden && $("Hint").open && (stage === 1 || $("DetailHint").open);
     const target = stage === 1 ? $("HintText") : $("DetailHintText");
+    pendingHint = { id, stage, current };
+    paintHintStatus("pending");
     void localTutor.assess({
       track: lab.track, concept: localized(step.title), purpose: "hint", stage, options,
       excerpt: checkpoint.draft?.value?.slice(0, 240), diagnostic: attempt?.error ? localized(attempt.error) : "",
       lesson: localized(step.task)
     }, { current }).then(choice => {
+      if (pendingHint?.id === id) pendingHint = null;
       if (!current()) return;
       if (choice !== null) {
         target.textContent = options[choice];
@@ -636,6 +643,12 @@ function installPractice() {
     const activeTarget = $("DetailHint").open ? $("DetailHintText") : $("HintText");
     if (localTutor.enabled && localTutor.state !== "failed" && activeTarget.dataset.model === "local") {
       paintHintStatus("local");
+      return;
+    }
+    const activeStage = $("DetailHint").open ? 2 : 1;
+    const assessing = pendingHint && pendingHint.stage === activeStage && pendingHint.current();
+    if (localTutor.state === "ready" && !assessing) {
+      paintHintStatus("fallback");
       return;
     }
     paintHintStatus("pending");
@@ -665,8 +678,8 @@ function installPractice() {
       return;
     }
     const step = currentStep();
-    if (step?.kind === "interact" && value.interacted === true) approve({ code: null });
-    if (step?.kind === "interact" && value.interactionFailed) {
+    if (step?.kind === "interact" && value.interacted === true && checkpoint.cursor === checkpoint.answers.length) approve({ code: null });
+    if (step?.kind === "interact" && value.interactionFailed && checkpoint.cursor === checkpoint.answers.length) {
       recordPractice("attempt", step, { passed: false, errorType: "output" });
       feedback(uiText("الضغط وصل للمعاينة. راقب المطلوب في السؤال وجرّب بالقيمة المناسبة.",
         "The preview received the click. Check the task and try again with a suitable value."), "retry");

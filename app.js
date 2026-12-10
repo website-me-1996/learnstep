@@ -4501,11 +4501,14 @@
           }
           reportWebAgent(model, step, true);
           growth.answers[answerKey] = true;
-          if (step.type === "diagnose") {
-            growth.stages[model.id] = 5;
-            growth.repairStarted[model.id] = false;
-            growth.drafts[model.id] = model.brokenCode;
-          } else growth.stages[model.id] = 1;
+          var flowState = growthLessonFlowState(model, steps);
+          if (flowState.current >= flowState.unlocked) {
+            if (step.type === "diagnose") {
+              growth.stages[model.id] = 5;
+              growth.repairStarted[model.id] = false;
+              growth.drafts[model.id] = model.brokenCode;
+            } else growth.stages[model.id] = 1;
+          }
           completeCurrentFlowStep(model, steps);
           saveGrowth();
           renderGrowthLesson();

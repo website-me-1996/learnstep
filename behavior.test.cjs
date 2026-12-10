@@ -1059,6 +1059,8 @@ test("reviewing and rerunning already passed steps via guidePrevious does not do
     const flow = context.growthLessonSteps(model);
     let editIndex = -1;
     let experimentIndex = -1;
+    let diagnoseIndex = -1;
+    let quizIndex = -1;
     let repairIndex = -1;
     context.renderGrowthLesson();
 
@@ -1070,6 +1072,8 @@ test("reviewing and rerunning already passed steps via guidePrevious does not do
         element("code").value = context.growth.drafts[model.id] || model.code;
         context.runGrowthLesson();
       } else if (step.type === "quiz" || step.type === "diagnose") {
+        if (step.type === "quiz") quizIndex = state.current;
+        else diagnoseIndex = state.current;
         element("guideActions").flowAnswers[0].onclick();
       } else if (step.type === "edit") {
         if (editIndex < 0) editIndex = state.current;
@@ -1105,6 +1109,16 @@ test("reviewing and rerunning already passed steps via guidePrevious does not do
     assert.equal(context.s.fixes, 1, `${course} does not double-count s.fixes when rerunning repair`);
     assert.equal(context.s.examples, examplesBefore, `${course} does not double-count s.examples when rerunning repair`);
 
+    assert.ok(diagnoseIndex >= 0, `${course} includes a diagnose step`);
+    while (context.growth.lessonFlow[model.id].current > diagnoseIndex) {
+      element("guidePrevious").onclick();
+    }
+    assert.equal(flow[context.growth.lessonFlow[model.id].current].type, "diagnose");
+    element("guideActions").flowAnswers[0].onclick();
+    assert.equal(context.growth.stages[model.id], 6, `${course} keeps growth.stages at 6 when reviewing diagnose`);
+    assert.equal(context.growth.drafts[model.id], model.fixedCode, `${course} does not overwrite growth.drafts with brokenCode on diagnose review`);
+    assert.notEqual(context.growth.drafts[model.id], model.brokenCode, `${course} draft is not brokenCode on diagnose review`);
+
     while (context.growth.lessonFlow[model.id].current > experimentIndex) {
       element("guidePrevious").onclick();
     }
@@ -1122,6 +1136,17 @@ test("reviewing and rerunning already passed steps via guidePrevious does not do
     context.runGrowthLesson();
     assert.equal(context.s.examples, examplesBefore, `${course} does not increment s.examples on edit review`);
     assert.equal(context.s.fixes, 1);
+
+    if (quizIndex >= 0) {
+      while (context.growth.lessonFlow[model.id].current > quizIndex) {
+        element("guidePrevious").onclick();
+      }
+      assert.equal(flow[context.growth.lessonFlow[model.id].current].type, "quiz");
+      const draftBeforeQuiz = context.growth.drafts[model.id];
+      element("guideActions").flowAnswers[0].onclick();
+      assert.equal(context.growth.stages[model.id], 6, `${course} keeps growth.stages at 6 when reviewing quiz`);
+      assert.equal(context.growth.drafts[model.id], draftBeforeQuiz, `${course} preserves draft on quiz review`);
+    }
 
     const loadContext = {
       growthKey: "khotwa-growth-v1",
