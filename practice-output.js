@@ -52,7 +52,15 @@ export function practiceConsole(text) {
   return pre;
 }
 
-function observePreview(channel, id, measure, clickTarget, checkClick) {
+function watchPreviewErrors(channel, id) {
+  function send(error) {
+    parent.postMessage({ channel, id, error: String(error || "JavaScript error").slice(0, 500) }, "*");
+  }
+  addEventListener("error", event => send(event.message));
+  addEventListener("unhandledrejection", event => send(event.reason?.message || event.reason));
+}
+
+function observePreview(channel, id, measure, clickTarget, expectText, checkClick) {
   function report(interacted = false) {
     const target = measure && document.querySelector(measure.selector);
     const value = target ? getComputedStyle(target).getPropertyValue(measure.property) : "";
@@ -60,11 +68,19 @@ function observePreview(channel, id, measure, clickTarget, checkClick) {
     parent.postMessage({ channel, id, value, interacted, height: body.height + body.top * 2 }, "*");
   }
   if (clickTarget) document.querySelector(clickTarget)?.addEventListener("click", event => {
-    if (event.isTrusted) setTimeout(() => report(checkClick()), 0);
+    if (!event.isTrusted) return;
+    setTimeout(() => {
+      if (checkClick()) report(true);
+      else parent.postMessage({ channel, id, interactionFailed: true }, "*");
+    }, 0);
   });
   const observer = new ResizeObserver(() => report());
   observer.observe(document.body);
   report();
+  setTimeout(() => {
+    const text = expectText ? document.getElementById("result")?.textContent : null;
+    parent.postMessage({ channel, id, ready: true, text }, "*");
+  }, 0);
 }
 
 export function practiceFrameSource(lab, step, snippets, id) {
@@ -72,7 +88,8 @@ export function practiceFrameSource(lab, step, snippets, id) {
   const files = practiceWebFiles(lab, snippets, lang);
   const measure = step?.measure ? { selector: step.selector, property: step.measure.property } : null;
   const click = step?.kind === "interact" ? lab.web.interaction : null;
-  const args = [practicePreviewMessage, id, measure, click?.selector || null].map(value => JSON.stringify(value));
+  const args = [practicePreviewMessage, id, measure, click?.selector || null, step?.previewExpected !== undefined].map(value => JSON.stringify(value));
   const previewScript = "(" + observePreview.toString() + ")(" + args.join(", ") + ", () => (" + (click?.check || "false") + "));";
-  return makeBuildPage(files, { lang, title: uiText(...lab.title), previewScript });
+  const previewSetup = "(" + watchPreviewErrors.toString() + ")(" + JSON.stringify(practicePreviewMessage) + ", " + id + ");";
+  return makeBuildPage(files, { lang, title: uiText(...lab.title), previewScript, previewSetup });
 }

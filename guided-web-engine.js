@@ -154,15 +154,18 @@ export function buildFiles(answers) {
   return { html, css, js };
 }
 
-export function makeBuildPage(files, { lang, title, previewScript = "", previewStyles = "" }) {
+export function makeBuildPage(files, { lang, title, previewScript = "", previewStyles = "", previewSetup = "" }) {
   const css = [files.css, previewStyles].filter(Boolean).join("\n");
-  // The only less-than signs the exercise accepts in JavaScript are inside text literals.
-  const js = [files.js.replace(/</g, "\\u003c"), previewScript].filter(Boolean).join("\n");
+  const js = [files.js, previewScript].filter(Boolean).join("\n;\n");
+  // Safely serialize script text without changing operators or string values in it.
+  const script = js && JSON.stringify(js).replace(/</g, "\\u003c");
   return "<!doctype html>\n" +
     '<html lang="' + lang + '" dir="' + (lang === "en" ? "ltr" : "rtl") + '">\n<head>\n' +
     '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
     (previewScript ? '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">\n' : "") +
     "<title>" + title + "</title>\n" +
     (css ? "<style>\n" + css + "\n</style>\n" : "") + "</head>\n<body>\n" + files.html + "\n" +
-    (js ? "<script>\n" + js + "\n</script>\n" : "") + "</body>\n</html>\n";
+    (previewSetup ? "<script>" + previewSetup + "</script>\n" : "") +
+    (script ? "<script>{const node=document.createElement('script');node.textContent=" + script +
+      ";document.body.append(node);}</script>\n" : "") + "</body>\n</html>\n";
 }

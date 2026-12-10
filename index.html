@@ -939,10 +939,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       </section>
       <div class="guided-panel guided-action">
         <div class="guided-options" id="practiceOptions" hidden></div>
+        <p id="practiceFormat" class="practice-format" hidden></p>
         <form id="practiceForm" hidden>
           <label for="practiceCode" id="practiceCodeLabel"></label>
           <div class="guided-editor">
-            <textarea id="practiceCode" dir="ltr" lang="en" rows="3" maxlength="1600" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off"></textarea>
+            <textarea id="practiceCode" dir="ltr" lang="en" rows="3" maxlength="1600" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" aria-describedby="practiceTask practiceFormat"></textarea>
           </div>
           <button class="cta" id="practiceRun" type="submit" data-practice-ui="run">شغّل الخطوة</button>
           <button class="quiet" id="practiceStop" type="button" data-practice-ui="stop" hidden>أوقف التشغيل</button>
@@ -963,6 +964,11 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
           <summary data-practice-ui="solution">شوف الحل</summary>
           <pre class="practice-code" dir="ltr" id="practiceExample" hidden><code id="practiceExampleCode"></code></pre>
         </details>
+        <details class="practice-disclosure" id="practiceAccepted" hidden>
+          <summary data-practice-ui="accepted">كودك المقبول</summary>
+          <pre class="practice-code" dir="ltr"><code id="practiceAcceptedCode"></code></pre>
+        </details>
+        <p class="practice-attempt-case" id="practiceCase" hidden></p>
         <p class="guided-feedback" id="practiceFeedback" role="status"></p>
         <details class="practice-disclosure" id="practiceDiagnostics" hidden>
           <summary data-practice-ui="diagnostics">رسالة المشغّل</summary>
@@ -1025,6 +1031,9 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <details id="guidedHint" hidden>
           <summary data-guided-label="hint">تلميح</summary>
           <p id="guidedHintCopy"></p>
+        </details>
+        <details id="guidedSolution" hidden>
+          <summary data-guided-label="solution">شوف الحل</summary>
           <code id="guidedExample" dir="ltr" hidden></code>
         </details>
         <p class="guided-feedback" id="guidedStatus" role="status"></p>

@@ -157,6 +157,7 @@ function jsLab([id, title, goal, setup, canonical, output, interaction], index) 
     ],
     step: {
       kind: "js", canonical,
+      previewExpected: interaction ? undefined : output,
       hint: ["بص على قيم المتغيّرات في الكود المحيط.", "Find the variable values in the surrounding code."],
       detailHint: interaction
         ? ["اربط حدث click واكتب تعديل output.textContent جوّه المعالج.", "Attach a click handler and update output.textContent inside it."]
