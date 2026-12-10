@@ -147,18 +147,10 @@ test("M2 Suite 1: Markup of #layoutToggleBtn and .editor-preview-split in index.
     );
   });
 
-  await t.test("#layoutToggleBtn exists inside .editor-head-meta after #filename", () => {
-    const metaIndex = indexHtml.indexOf('<div class="editor-head-meta">');
-    assert.ok(metaIndex !== -1, ".editor-head-meta must exist in index.html");
-    const closingIndex = indexHtml.indexOf("</div>", metaIndex);
-    const metaSlice = indexHtml.slice(metaIndex, closingIndex);
-
-    assert.ok(metaSlice.includes('id="filename"'), "filename must exist inside editor-head-meta");
-    assert.ok(metaSlice.includes('id="layoutToggleBtn"'), "#layoutToggleBtn must exist inside editor-head-meta");
-    assert.ok(
-      metaSlice.indexOf('id="layoutToggleBtn"') > metaSlice.indexOf('id="filename"'),
-      "#layoutToggleBtn must come after #filename in DOM order"
-    );
+  await t.test("#layoutToggleBtn is grouped with the lesson tools", () => {
+    const tools = indexHtml.match(/<div class="lesson-tool-buttons">([\s\S]*?)<\/div>/)?.[1];
+    assert.ok(tools, ".lesson-tool-buttons must exist");
+    assert.match(tools, /<button[^>]+id="layoutToggleBtn"/);
   });
 
   await t.test("#layoutToggleBtn has full accessibility attributes, SVGs, and labels", () => {

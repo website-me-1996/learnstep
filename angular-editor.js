@@ -91,7 +91,7 @@ function loadEditorModules() {
 function createRecord() {
   return {
     version: 1,
-    progress: { lessonIndex: 0, completed: [], mode: "playground", stepAttempts: {} },
+    progress: { lessonIndex: 0, completed: [], mode: "playground", stepAttempts: {}, stepByLesson: {} },
     workspaces: { project: null, playground: {}, playgroundBaseline: {} }
   };
 }
@@ -233,6 +233,10 @@ async function loadRecord(id) {
       : [];
     clean.progress.mode = stored.progress.mode === "project" ? "project" : "playground";
     clean.progress.stepAttempts = (stored.progress.stepAttempts && typeof stored.progress.stepAttempts === "object" && !Array.isArray(stored.progress.stepAttempts)) ? stored.progress.stepAttempts : {};
+    for (const lesson of COURSE.lessons) {
+      const savedId = stored.progress.stepByLesson?.[lesson.id];
+      if (lesson.steps?.some(step => step.id === savedId)) clean.progress.stepByLesson[lesson.id] = savedId;
+    }
   }
   const spaces = stored.workspaces || {};
   clean.workspaces.project = normalizeFiles(spaces.project);
@@ -2112,10 +2116,7 @@ function advanceStep() {
     return;
   }
   if (currentStepIndex < steps.length - 1) {
-    currentStepIndex++;
-    currentQuizSelected = null;
-    renderLesson();
-    updateStepContext();
+    openLessonStep(currentStepIndex + 1);
   } else {
     if (completedSet().has(lesson.id) && currentLessonIndex < COURSE.lessons.length - 1) {
       void selectLesson(currentLessonIndex + 1);
@@ -2124,12 +2125,27 @@ function advanceStep() {
 }
 
 function previousStep() {
-  if (currentStepIndex > 0) {
-    currentStepIndex--;
-    currentQuizSelected = null;
-    renderLesson();
-    updateStepContext();
-  }
+  if (currentStepIndex > 0) openLessonStep(currentStepIndex - 1);
+}
+
+function openLessonStep(index) {
+  const lesson = activeLesson();
+  const step = lesson?.steps?.[index];
+  if (!step) return;
+  currentStepIndex = index;
+  currentQuizSelected = null;
+  record.progress.stepByLesson[lesson.id] = step.id;
+  renderLesson();
+  updateStepContext();
+  saveCurrentWorkspace();
+  void saveRecord();
+}
+
+function restoreLessonStep() {
+  const lesson = activeLesson();
+  const savedId = record.progress.stepByLesson[lesson.id];
+  currentStepIndex = Math.max(0, lesson.steps?.findIndex(step => step.id === savedId) ?? -1);
+  currentQuizSelected = null;
 }
 
 function updateStepContext() {
@@ -2739,11 +2755,13 @@ function renderLesson() {
       dot.setAttribute("role", "button");
       dot.setAttribute("tabindex", "0");
       dot.setAttribute("aria-label", "خطوة " + (idx + 1) + ": " + st.title);
-      dot.addEventListener("click", () => {
-        currentStepIndex = idx;
-        currentQuizSelected = null;
-        renderLesson();
-        updateStepContext();
+      if (isNow) dot.setAttribute("aria-current", "step");
+      dot.addEventListener("click", () => openLessonStep(idx));
+      dot.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        openLessonStep(idx);
+        $("angularLessonDots").querySelector('[aria-current="step"]')?.focus();
       });
       dotsHost.appendChild(dot);
       if (idx < steps.length - 1) {
@@ -2872,13 +2890,14 @@ async function loadCurrentWorkspace() {
     currentFiles = ensurePlaygroundFiles(activeLesson().id);
   }
   const lesson = activeLesson();
-  const lessonFile = lesson && (lesson.file || (lesson.steps && lesson.steps[0] && lesson.steps[0].file));
+  const lessonFile = lesson?.steps?.[currentStepIndex]?.file || lesson?.file;
   if (lessonFile && currentFiles[lessonFile] !== undefined) {
     activePath = lessonFile;
   } else if (!currentFiles[activePath]) {
     activePath = currentFiles["src/app/app.ts"] ? "src/app/app.ts" : Object.keys(currentFiles)[0];
   }
   createEditor(activePath);
+  renderLesson();
   await saveRecord();
   if (runtime) {
     await mountWorkspace(currentFiles);
@@ -2903,17 +2922,9 @@ async function selectLesson(index, options = {}) {
     await snapshotRuntime();
   }
   currentLessonIndex = index;
-  currentStepIndex = 0;
-  currentQuizSelected = null;
+  restoreLessonStep();
   record.progress.lessonIndex = index;
 
-  const targetLesson = COURSE.lessons[index];
-  const targetFile = targetLesson && (targetLesson.file || (targetLesson.steps && targetLesson.steps[0] && targetLesson.steps[0].file));
-  if (targetFile) {
-    activePath = targetFile;
-  }
-
-  renderLesson();
   await loadCurrentWorkspace();
   if (runtime) await startDevServer();
 }
@@ -2935,7 +2946,6 @@ async function switchMode(nextMode) {
   mode = nextMode;
   record.progress.mode = mode;
   if (mode === "project" && !record.workspaces.project) record.workspaces.project = cloneFiles(COURSE.starterFiles);
-  renderLesson();
   await loadCurrentWorkspace();
   if (runtime) await startDevServer();
 }
@@ -2978,15 +2988,17 @@ async function runLesson() {
   const agentContext = lesson && angularAgentContext(lesson, step);
   const startedAtStep = currentStepIndex;
   const editVersion = angularEditVersion;
+  const current = () => activeLesson()?.id === lesson?.id &&
+    currentStepIndex === startedAtStep && angularEditVersion === editVersion;
   const submission = lesson && (lesson.command || currentFiles[step?.file || lesson.file || activePath]);
   const report = (passed, errorType, line) => {
-    if (currentStepIndex === startedAtStep && angularEditVersion === editVersion) {
+    if (current()) {
       const submission = passed ? undefined : currentFiles[step?.file || lesson.file || activePath];
       window.StepLearnAgents?.report("angular", agentContext, { passed, errorType, line, submission });
     }
   };
   const explain = (output, observed = false, checkOnly = false) => {
-    if (activeLesson()?.id === lesson?.id && currentStepIndex === startedAtStep && angularEditVersion === editVersion && !angularTinkerMode) {
+    if (current() && !angularTinkerMode) {
       window.StepLearnAgents?.showBenefit("angular", $("angularStepBenefit"), agentContext, { submission, output, observed, checkOnly });
     }
   };
@@ -3004,6 +3016,12 @@ async function runLesson() {
       }
       return;
     }
+    // Observation and quiz steps can preview the code without completing the lesson.
+    if (step?.type === "observe" || step?.type === "quiz") {
+      updateAngularSimulatedPreview();
+      $("angularLessonFeedback").textContent = "المعاينة جاهزة. تابع لخطوة التطبيق عشان تتحقق من الكود وتحفظ الإكمال.";
+      return;
+    }
     let runtimeActive = false;
     try {
       if (window.crossOriginIsolated && window.isSecureContext) {
@@ -3012,32 +3030,37 @@ async function runLesson() {
         runtimeActive = !!runtime;
       }
     } catch {}
+    if (!current()) return;
     if (runtimeActive) {
       if (lesson.command) {
         if (lesson.command === "npm start") {
           await startDevServer();
-          if (activeLesson()?.id !== lesson.id) return;
+          if (!current()) return;
           report(true);
           await markComplete("بدأ خادم Angular وظهرت معاينته. جرّب تغييرًا صغيرًا قبل الانتقال.");
           explain();
           return;
         }
         const result = await executeCommand(lesson.command);
-        if (activeLesson()?.id !== lesson.id) return;
+        if (!current()) return;
         await snapshotRuntime();
         if (result.exitCode !== 0) throw new Error("لم يكتمل الأمر. راجع المخرجات وحاول مرة أخرى.");
         if (lesson.expected && !result.output.includes(lesson.expected)) throw new Error("الأمر لم يعرض النتيجة المتوقعة. تأكد من تثبيت Angular CLI.");
         if (["npm run build", "npm test"].includes(lesson.command)) {
           if (lesson.command === "npm run build") await startDevServer();
         }
-        if (activeLesson()?.id !== lesson.id) return;
+        if (!current()) return;
         report(true);
         await markComplete("نجح الأمر داخل الترمينال. يمكنك مراجعة النتيجة ثم الانتقال.");
         explain(result.output);
         return;
       }
     }
-    if (activeLesson()?.id !== lesson.id) return;
+    if (!current()) return;
+    if (lesson.command) {
+      showFallback(new Error("الأمر " + lesson.command + " محتاج مشغّل Angular. ملفاتك محفوظة."));
+      return;
+    }
     if (!supportedTask(lesson)) {
       const targetFile = step?.file || lesson.file || activePath;
       const diagnostic = window.SmartCodeCoach?.evaluate({
@@ -3067,16 +3090,20 @@ async function runLesson() {
     } else {
       updateAngularSimulatedPreview();
     }
-    if (activeLesson()?.id !== lesson.id) return;
+    if (!current()) return;
     const application = step && step.type !== "observe" && step.type !== "quiz";
     const passed = application && isStepCompleted(step, lesson, currentFiles);
     if (application) report(passed, "incomplete");
+    if (!passed) {
+      $("angularLessonFeedback").textContent = "الجزء المطلوب في الخطوة الحالية لسه ناقص. راجع المطلوب وجرّب تاني.";
+      return;
+    }
     await markComplete(runtimeActive ? "البناء نجح، والجزء المطلوب موجود. أضفت اللبنة إلى مشروع السينما."
       : "أحسنت! فحص الكود نجح وظهر أثره في المعاينة الحية. أضفت اللبنة إلى مشروع السينما.");
-    if (passed || step?.type === "observe") explain(undefined, !application, !runtimeActive);
+    explain(undefined, false, !runtimeActive);
   } catch (error) {
     const message = error && error.message ? error.message : String(error);
-    if (activeLesson()?.id !== lesson.id) return;
+    if (!current()) return;
     if (!runtime || !window.crossOriginIsolated || !window.isSecureContext) showFallback(error);
     else {
       setRuntimeStatus("ظهر خطأ أثناء التشغيل.", "error");
@@ -3256,8 +3283,8 @@ async function enterCourse() {
       await initialize();
     } else {
       currentLessonIndex = record.progress.lessonIndex;
+      restoreLessonStep();
       mode = record.progress.mode === "project" ? "project" : "playground";
-      renderLesson();
       await loadCurrentWorkspace();
     }
     setMobilePane("code");
@@ -3374,11 +3401,9 @@ async function initialize() {
   learnerId = currentProfileId();
   record = await loadRecord(learnerId);
   currentLessonIndex = record.progress.lessonIndex;
+  restoreLessonStep();
   mode = record.progress.mode === "project" ? "project" : "playground";
-  currentFiles = mode === "project" ? cloneFiles(record.workspaces.project || COURSE.starterFiles) : ensurePlaygroundFiles(activeLesson().id);
-  activePath = currentFiles["src/app/app.ts"] ? "src/app/app.ts" : Object.keys(currentFiles)[0];
-  createEditor(activePath);
-  renderLesson();
+  await loadCurrentWorkspace();
   bindInterface();
   initialized = true;
 }

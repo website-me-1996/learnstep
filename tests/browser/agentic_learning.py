@@ -162,6 +162,27 @@ class AgenticLearningBrowserTests(unittest.TestCase):
             self.nav(page, "courses").click()
             self.assert_view(page, "courses", "courses")
 
+    def test_angular_restores_the_step_and_its_file_after_reload(self):
+        page = self.open_page((390, 844), "/#angular")
+        expect(page.locator("#angularLessonTitle")).not_to_be_empty(timeout=20000)
+        expected_file = "src/app/models/movie.model.ts"
+        expect(page.locator("#angularCurrentPath")).to_have_text(expected_file)
+        page.locator("#angularRun").evaluate("(button) => button.click()")
+        expect(page.locator("#angularLessonFeedback")).to_contain_text("تابع لخطوة التطبيق")
+        expect(page.locator("#angularNext")).to_be_disabled()
+
+        page.evaluate("""() => {
+          window.angularStepSaved = false;
+          window.addEventListener('steplearn:progress-saved', () => { window.angularStepSaved = true; }, {once:true});
+        }""")
+        page.locator("#angularLessonDots [role='button']").nth(2).press("Enter")
+        expect(page.locator("#angularLessonDots [aria-current='step']")).to_have_attribute("aria-label", re.compile("خطوة 3"))
+        page.wait_for_function("window.angularStepSaved")
+        page.reload()
+        expect(page.locator("#angularLessonDots [aria-current='step']")).to_have_attribute("aria-label", re.compile("خطوة 3"), timeout=20000)
+        expect(page.locator("#angularCurrentPath")).to_have_text(expected_file)
+        self.assert_no_page_overflow(page)
+
     def test_legacy_project_and_lesson_progress_survive_reload(self):
         current_lesson = "html:1"
         stored_code = "<!DOCTYPE html>\n<html lang=\"ar\"><body>مسودة قديمة</body></html>"
@@ -805,9 +826,9 @@ class AgenticLearningBrowserTests(unittest.TestCase):
     def test_practice_catalog_separates_tracks_and_translates_on_mobile(self):
         page = self.open_page((320, 740), "/#practice")
         expect(self.nav(page, "practice")).to_have_attribute("aria-current", "page")
-        for track, count in {"web": 6, "sql": 7, "csharp": 7, "combined": 4}.items():
+        for track in ("web", "sql", "csharp", "angular", "combined"):
             page.locator(f'#practiceTracks a[href="#practice/{track}"]').click()
-            expect(page.locator("#practiceList > li")).to_have_count(count)
+            expect(page.locator("#practiceList > li")).to_have_count(70)
             self.assert_no_page_overflow(page)
         page.locator("#siteLanguageToggle").click()
         expect(page.locator("#practiceTitle")).to_have_text("Practical exercises")
@@ -838,7 +859,7 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         page.locator("[data-practice-compare='before']").click()
         expect(preview.locator("p")).to_have_css("line-height", "normal")
         next_step.click()
-        expect(page.locator("#practiceNextLab")).to_have_attribute("href", "#practice/web/responsive-shelf")
+        expect(page.locator("#practiceNextLab")).to_have_attribute("href", "#practice/web/form-label")
         self.nav(page, "practice").click()
         expect(page.locator("#practiceList a[href$='/reading-card']")).to_contain_text("تم")
 
@@ -851,7 +872,8 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         next_step.click()
         editor.fill("SELECT Name FROM Students;")
         run.click()
-        expect(page.locator("#practiceFeedback")).to_contain_text("قارن")
+        expect(page.locator("#practiceFeedback")).to_have_attribute("data-kind", "retry")
+        expect(page.locator("#practiceFeedback")).to_contain_text("راجع الأعمدة بعد SELECT")
         expect(next_step).to_be_hidden()
         editor.fill("SELECT Name, Score FROM Students;")
         run.click()
@@ -880,7 +902,8 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         next_step.click()
         editor.fill("Console.WriteLine(guest);")
         run.click()
-        expect(page.locator("#practiceFeedback")).to_contain_text("قارن", timeout=95000)
+        expect(page.locator("#practiceFeedback")).to_have_attribute("data-kind", "retry", timeout=95000)
+        expect(page.locator("#practiceFeedback")).to_contain_text("أول اختلاف في سطر الناتج")
         expect(next_step).to_be_hidden()
         editor.fill("Console.WriteLine(guest.Trim());")
         run.click()
