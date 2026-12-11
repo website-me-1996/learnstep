@@ -450,6 +450,18 @@ test("R1.8 Angular Editor advanceStep guard: halts and provides feedback when st
   // Select correct option -> advanceStep should be permitted
   AC.setQuizSelected(1);
   assert.equal(AC.isStepCompleted(testLesson.steps[2], testLesson, AC.getCurrentFiles()), true, "Correct quiz option satisfies isStepCompleted");
+
+  // Commented-out expected snippet must NOT satisfy isStepCompleted, while quote/semicolon variations MUST pass
+  assert.equal(
+    AC.isStepCompleted(testLesson.steps[1], testLesson, { "src/app/app.ts": "// readonly title: string = 'cinema';" }),
+    false,
+    "Commented-out expected snippet must be rejected"
+  );
+  assert.equal(
+    AC.isStepCompleted(testLesson.steps[1], testLesson, { "src/app/app.ts": 'readonly title: string = "cinema"' }),
+    true,
+    "Equivalent quotes and omitted semicolon must be accepted"
+  );
 });
 
 test("R1.9 Detail Step Validation: strictly rejects code missing required tag like <body> or attribute like id", () => {

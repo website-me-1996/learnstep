@@ -3,6 +3,7 @@ import { practiceLabs, practiceLevels, practiceRoute, practiceTopics, practiceTr
 import { buildSteps } from "./guided-web-steps.js";
 import { restoreBuildAnswers } from "./guided-web-engine.js";
 import { checkPracticeStep, checkWebSnippet, expandPracticeTemplate, practiceInputLimit, practiceStarter } from "./practice-check.js";
+import { isValidJsSyntax } from "./practice-web-check.js";
 import { createPracticeRunners } from "./practice-runners.js";
 import { practiceConsole, practiceFrameSource, practicePreviewMessage, practiceSketch, practiceTable } from "./practice-output.js";
 import { uiNumber, uiText } from "./site-preferences.js";
@@ -62,7 +63,10 @@ function restoreResult(candidate) {
     if (value === null || typeof value === "number") return value;
     return typeof value === "string" ? value.slice(0, 240) : "";
   }));
-  return { columns, rows };
+  const params = candidate.params && typeof candidate.params === "object"
+    ? Object.fromEntries(Object.entries(candidate.params).slice(0, 8).map(([k, v]) => [String(k).slice(0, 40), String(v).slice(0, 240)]))
+    : undefined;
+  return params ? { columns, rows, params } : { columns, rows };
 }
 
 function restoreCheckpoint(lab, saved) {
@@ -71,7 +75,11 @@ function restoreCheckpoint(lab, saved) {
     const item = saved?.answers?.[answers.length];
     const hasCode = codeKinds.has(step.kind);
     if (item?.id !== step.id || (hasCode && (typeof item.code !== "string" || !item.code || item.code.length > practiceInputLimit))) break;
-    const code = hasCode && (lab.web || step.kind === "angular") ? checkWebSnippet(step, item.code).code : hasCode ? item.code : null;
+    let code = hasCode ? item.code : null;
+    if (hasCode && (lab.web || step.kind === "angular")) {
+      const checked = checkWebSnippet(step, item.code);
+      code = checked.code || (step.kind === "js" && isValidJsSyntax(item.code) ? item.code.trim() : null);
+    }
     if (hasCode && !code) break;
     answers.push({ id: step.id, code, result: restoreResult(item.result) });
   }
@@ -309,8 +317,24 @@ function installPractice() {
       visual = practiceSketch(lab.sketch);
     }
     $("OutputTitle").textContent = title;
-    $("Visual").replaceChildren(visual);
-    const params = evidence?.params ?? step?.cases?.[0]?.params;
+    const visualNodes = [visual];
+    const expected = compare === "after" && !passed ? attempt?.expected : null;
+    if (expected) {
+      const box = document.createElement("div");
+      box.className = "practice-expected";
+      const heading = document.createElement("h5");
+      heading.className = "practice-expected-title";
+      heading.textContent = evidence
+        ? uiText("النتيجة المطلوبة في الحالة " + uiNumber(evidence.caseNumber), "Expected result for case " + evidence.caseNumber)
+        : uiText("النتيجة المطلوبة", "Expected result");
+      const content = expected.rows
+        ? practiceTable(expected.columns || result?.columns || [], expected.rows)
+        : practiceConsole(expected.text);
+      box.append(heading, content);
+      visualNodes.push(box);
+    }
+    $("Visual").replaceChildren(...visualNodes);
+    const params = evidence?.params ?? chosen?.params ?? latest?.params ?? step?.cases?.[0]?.params;
     if (params) {
       $("Measure").textContent = Object.entries(params).map(([name, value]) => name + " = " + value).join(" · ");
       $("Measure").dir = "ltr";
@@ -411,9 +435,7 @@ function installPractice() {
     const snippet = Array.isArray(example) ? localized(example) : example || "";
     $("Solution").hidden = !snippet;
     $("Example").hidden = !snippet;
-    $("ExampleCode").textContent = snippet && step.template
-      ? expandPracticeTemplate(step.template, { ...snippets, edit: snippet })
-      : snippet;
+    $("ExampleCode").textContent = snippet;
     $("Diagnostics").hidden = !attempt?.diagnostic;
     $("DiagnosticText").textContent = attempt?.diagnostic || "";
     const evidence = attempt?.evidence;
@@ -543,7 +565,9 @@ function installPractice() {
           "The preview could not run the statement. Check the error details and the surrounding code."]
           : ["الكود اشتغل، لكن النص اللي ظهر مختلف عن المطلوب. راجع القيمة اللي وصلت لـ output.",
             "The code ran, but the preview text differs from the task. Check the value sent to output."],
-        diagnostic: error || undefined
+        diagnostic: error || undefined,
+        result: mismatch ? { text: String(text ?? "") } : undefined,
+        expected: mismatch ? { text: String(candidate.expected) } : undefined
       });
     } else finishAttempt(candidate.run, candidate.result);
   }

@@ -631,12 +631,39 @@ async function runReal() {
     }
     $("csharpDotnetStatus").textContent = result.ok ? "اكتمل التشغيل الفعلي عبر .NET." : result.kind === 'compile' ? "المترجم وجد خطأ قبل التنفيذ. راجع السطر المحدد أدناه." : result.message || "توقف البرنامج بخطأ أثناء التنفيذ.";
     if(result.ok && step.challenge) {
-      const baseline = activeLesson().steps.find(s=>s.id==='edit').challenge.output;
+      const baseline = activeLesson().steps.find(s=>s.id==='edit')?.challenge?.output ?? null;
       const check = checkChallenge(source, step.challenge, baseline, input);
-      const matches = check.passed && check.result.output === result.output;
+      const normOut = text => String(text ?? "").replace(/\r\n/g, "\n");
+      let matches = check.passed && normOut(check.result?.output) === normOut(result.output);
+      let message = check.message;
+      // If real .NET compiled and ran valid C# syntax unsupported by the teaching interpreter,
+      // grade directly using real .NET output and stdin test cases.
+      if (!matches && check.error && !step.challenge.cases?.some(ex => ex.inputs && Object.keys(ex.inputs).length)) {
+        const expectedOut = step.challenge.output;
+        const actualOut = normOut(result.output);
+        if (expectedOut !== undefined && actualOut !== normOut(expectedOut)) {
+          matches = false;
+          message = "شُغّل الكود عبر .NET، لكن الناتج يحتاج مراجعة. قارن كل سطر بالناتج المطلوب.";
+        } else if (step.challenge.differentOutput && baseline !== null && actualOut === normOut(baseline)) {
+          matches = false;
+          message = "غيّر قيمة تؤثر في الناتج، ثم شغّل.";
+        } else {
+          matches = true;
+          for (const example of step.challenge.cases || []) {
+            if (example.stdin === undefined) continue;
+            const alt = await dotnetRunner.run(source, example.stdin);
+            if (version !== runVersion) return;
+            if (!alt.ok || normOut(alt.output) !== normOut(example.output)) {
+              matches = false;
+              message = "الناتج الحالي صحيح، لكن الحل لم ينجح بمدخل آخر في .NET.";
+              break;
+            }
+          }
+        }
+      }
       r.verified[step.id] = matches; $("csharpNext").disabled = !matches; save();
-      const coaching = reportCsharpAgent(lesson, step, matches, check.error?.code || "output", check.error?.line);
-      feedback(matches ? "صحيح. نُفّذ الكود بواسطة .NET وحقق المطلوب." : coaching ? "راجع تلميح الخطوة." : check.message, !matches);
+      const coaching = reportCsharpAgent(lesson, step, matches, matches ? "" : (check.error?.code || "output"), check.error?.line);
+      feedback(matches ? "صحيح. نُفّذ الكود بواسطة .NET وحقق المطلوب." : coaching ? "راجع تلميح الخطوة." : message, !matches);
       if (matches) showCsharpBenefit(lesson, step, source, result.output);
     } else if (!result.ok && step.challenge) {
       reportCsharpAgent(lesson, step, false, result.kind === "compile" ? "syntax" : "runtime", result.diagnostics?.[0]?.line);

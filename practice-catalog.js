@@ -7,6 +7,7 @@ import { expandedSqlLabs } from "./practice-expanded-sql.js";
 import { expandedCsharpLabs } from "./practice-expanded-csharp.js";
 import { expandedCombinedLabs } from "./practice-expanded-combined.js";
 import { angularLabs } from "./practice-angular-content.js";
+import { sqlPracticeVariants } from "./practice-sql-variants.js";
 
 export const practiceTracks = {
   web: { name: ["الويب", "Web"], icon: "laptop", reward: "js" },
@@ -97,9 +98,27 @@ const bank = {
 };
 const levelOrder = Object.keys(practiceLevels);
 
+function withSqlVariants(lab) {
+  if (!Array.isArray(lab.steps)) return lab;
+  return {
+    ...lab,
+    steps: lab.steps.map(step => {
+      if (step.kind !== "sql") return step;
+      const variant = sqlPracticeVariants[lab.id + "/" + step.id];
+      if (!variant) return step;
+      const baseCases = step.cases ? [...step.cases] : [{ rows: step.rows }];
+      if (baseCases.length > 1) return step;
+      const columns = baseCases[0]?.columns;
+      baseCases.push(columns ? { ...variant, columns } : variant);
+      return { ...step, cases: baseCases };
+    })
+  };
+}
+
 export const practiceLabs = Object.entries(bank).flatMap(([track, labs]) => labs.map(lab => {
   const [topic, level] = originalMetadata[lab.id] || [lab.topic, lab.level];
-  return { ...lab, track, topic, level };
+  const enriched = track === "sql" ? withSqlVariants(lab) : lab;
+  return { ...enriched, track, topic, level };
 }).sort((left, right) => levelOrder.indexOf(left.level) - levelOrder.indexOf(right.level)));
 
 export const practiceRoute = lab => lab.href || "#practice/" + lab.track + "/" + lab.id;

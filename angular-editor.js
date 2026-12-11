@@ -1847,6 +1847,8 @@ function assertRuntimeSupport() {
   }
 }
 
+const WEBCONTAINER_BOOT_TIMEOUT = 15000;
+
 async function ensureRuntime() {
   if (runtime) {
     await ensureDependencies();
@@ -1855,7 +1857,17 @@ async function ensureRuntime() {
   if (runtimeFailure) throw new Error(runtimeFailure);
   assertRuntimeSupport();
   if (!runtimeBoot) {
-    runtimeBoot = WebContainer.boot({ coep: "credentialless" }).then(async (instance) => {
+    let bootTimer = null;
+    const bootWithTimeout = new Promise((resolve, reject) => {
+      bootTimer = window.setTimeout(() => {
+        reject(new Error("تعذّر تشغيل بيئة Angular في المتصفح خلال المهلة المحددة. يمكنك متابعة التحرير والحفظ أو الفحص الفوري."));
+      }, WEBCONTAINER_BOOT_TIMEOUT);
+      WebContainer.boot({ coep: "credentialless" }).then(
+        (instance) => { clearTimeout(bootTimer); resolve(instance); },
+        (error) => { clearTimeout(bootTimer); reject(error); }
+      );
+    });
+    runtimeBoot = bootWithTimeout.then(async (instance) => {
       runtime = instance;
       $("angularFallback").hidden = true;
       runtime.on("server-ready", (port, url) => {
@@ -1873,6 +1885,7 @@ async function ensureRuntime() {
       await ensureDependencies();
       return instance;
     }).catch((error) => {
+      clearTimeout(bootTimer);
       runtimeFailure = error && error.message ? error.message : String(error);
       runtimeBoot = null;
       throw error;
@@ -1949,10 +1962,85 @@ async function snapshotRuntime() {
   }
 }
 
+function stripAngularComments(text) {
+  if (typeof text !== "string") return "";
+  let out = "";
+  let i = 0;
+  let quote = "";
+  while (i < text.length) {
+    const ch = text[i];
+    const next = text[i + 1];
+    if (quote) {
+      out += ch;
+      if (ch === "\\" && next !== undefined) {
+        out += next;
+        i += 2;
+        continue;
+      }
+      if (ch === quote) quote = "";
+      i++;
+      continue;
+    }
+    if (ch === "'" || ch === '"' || ch === "`") {
+      quote = ch;
+      out += ch;
+      i++;
+      continue;
+    }
+    if (ch === "/" && next === "/") {
+      while (i < text.length && text[i] !== "\n") i++;
+      continue;
+    }
+    if (ch === "/" && next === "*") {
+      i += 2;
+      while (i < text.length && !(text[i] === "*" && text[i + 1] === "/")) i++;
+      i += 2;
+      continue;
+    }
+    if (ch === "<" && text.slice(i, i + 4) === "<!--") {
+      const end = text.indexOf("-->", i + 4);
+      i = end < 0 ? text.length : end + 3;
+      continue;
+    }
+    out += ch;
+    i++;
+  }
+  return out;
+}
+
 function normalizeWhitespace(text) {
-  return typeof text === "string"
-    ? text.replace(/\s+/g, " ").replace(/\s*([;:,{}()[\]=<>])\s*/g, "$1").trim()
-    : "";
+  if (typeof text !== "string") return "";
+  return text
+    .replace(/'([^'\r\n\\]*(?:\\.[^'\r\n\\]*)*)'/g, '"$1"')
+    .replace(/;(?=\s*(?:[\r\n}]|$))/g, "")
+    .replace(/\s+/g, " ")
+    .replace(/\s*([;:,{}()[\]=<>])\s*/g, "$1")
+    .trim();
+}
+
+function normalizeTagAttributes(text) {
+  return text.replace(/<([a-zA-Z][\w-]*)(\s+[^>]+?)(\/?)>/g, (full, tag, attrs, close) => {
+    const parts = attrs.trim().match(/[^\s=<>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'=<>]+))?/g);
+    if (!parts || parts.length < 2) return full;
+    const sorted = parts.map((p) => p.replace(/\s*=\s*/, "=").replace(/'/g, '"')).sort((a, b) => a.localeCompare(b));
+    return "<" + tag + " " + sorted.join(" ") + close + ">";
+  });
+}
+
+function matchesExpectedSnippet(content, expected) {
+  if (!expected) return true;
+  const activeCode = stripAngularComments(content);
+  if (activeCode.includes(expected)) return true;
+  const normContent = normalizeWhitespace(activeCode);
+  const normExpected = normalizeWhitespace(expected);
+  if (!normExpected) return true;
+  if (normContent.includes(normExpected)) return true;
+  if (expected.includes("<")) {
+    const tagContent = normalizeWhitespace(normalizeTagAttributes(activeCode));
+    const tagExpected = normalizeWhitespace(normalizeTagAttributes(expected));
+    if (tagExpected && tagContent.includes(tagExpected)) return true;
+  }
+  return false;
 }
 
 function supportedTask(lesson) {
@@ -1961,12 +2049,7 @@ function supportedTask(lesson) {
     if (!check.expected) return true;
     const content = currentFiles[check.file] || "";
     const list = Array.isArray(check.expected) ? check.expected : [check.expected];
-    return list.every((expected) => {
-      if (content.includes(expected)) return true;
-      const normContent = normalizeWhitespace(content);
-      const normExpected = normalizeWhitespace(expected);
-      return normExpected ? normContent.includes(normExpected) : true;
-    });
+    return list.every((expected) => matchesExpectedSnippet(content, expected));
   });
 }
 
@@ -2064,12 +2147,7 @@ function isStepCompleted(step, lesson, files) {
   if (!expected || !targetFile) return true;
   const content = (files || currentFiles)[targetFile] || "";
   const list = Array.isArray(expected) ? expected : [expected];
-  return list.every((item) => {
-    if (content.includes(item)) return true;
-    const normContent = normalizeWhitespace(content);
-    const normExpected = normalizeWhitespace(item);
-    return normExpected ? normContent.includes(normExpected) : true;
-  });
+  return list.every((item) => matchesExpectedSnippet(content, item));
 }
 
 function updateStepNavigation() {
@@ -3023,14 +3101,21 @@ async function runLesson() {
       return;
     }
     let runtimeActive = false;
+    let runtimeError = null;
     try {
       if (window.crossOriginIsolated && window.isSecureContext) {
         await ensureRuntime();
         await syncAllFiles();
         runtimeActive = !!runtime;
       }
-    } catch {}
+    } catch (bootError) {
+      runtimeError = bootError;
+    }
     if (!current()) return;
+    if (runtimeError && !runtimeActive) {
+      setRuntimeStatus("وضع تحرير وحفظ؛ التشغيل غير متاح في هذا المتصفح.", "fallback");
+      $("angularFallback").hidden = false;
+    }
     if (runtimeActive) {
       if (lesson.command) {
         if (lesson.command === "npm start") {

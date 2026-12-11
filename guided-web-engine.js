@@ -7,21 +7,22 @@ function checkHtml(step, source) {
   const invalid = {
     error: ["اكتب عنصر " + step.tag + " واحد بوسم فتح ووسم قفل.", "Write one " + step.tag + " element with an opening and closing tag."]
   };
+  const cleaned = source.replace(/<!--[\s\S]*?-->/g, "").trim();
   const tagPattern = new RegExp("^<" + step.tag + "\\b[\\s\\S]*</" + step.tag + "\\s*>$", "i");
-  if (!tagPattern.test(source)) return invalid;
+  if (!tagPattern.test(cleaned)) return invalid;
   const template = document.createElement("template");
-  template.innerHTML = source;
+  template.innerHTML = cleaned;
   const element = template.content.firstElementChild;
   if (element?.localName !== step.tag
     || Array.from(template.content.childNodes).some(node => node !== element && (node.nodeType !== 3 || node.textContent.trim()))
     || Array.from(element.childNodes).some(node => node.nodeType !== 3)) return invalid;
 
   const [name, value] = step.attribute || [];
-  if (name && element.getAttribute(name) !== value) {
+  if (name && (element.getAttribute(name) || "").trim() !== value) {
     return { error: ["اكتب " + name + '="' + value + '" في وسم الفتح.', 'Put ' + name + '="' + value + '" in the opening tag.'] };
   }
   if (Array.from(element.attributes).some(attr => attr.name !== name
-    && !(step.tag === "button" && attr.name === "type" && attr.value.toLowerCase() === "button"))) {
+    && !(step.tag === "button" && attr.name === "type" && attr.value.trim().toLowerCase() === "button"))) {
     return { error: ["استخدم الخصائص المطلوبة في الخطوة الحالية فقط.", "Use just the attributes for this step."] };
   }
   const content = element.textContent.trim();
@@ -38,21 +39,64 @@ function checkHtml(step, source) {
   return { code: "<" + step.tag + attribute + type + ">" + safeText + "</" + step.tag + ">" };
 }
 
+const namedColorRgb = {
+  white: [255, 255, 255], ivory: [255, 255, 240], snow: [255, 250, 250], ghostwhite: [248, 248, 255],
+  whitesmoke: [245, 245, 245], seashell: [255, 245, 238], beige: [245, 245, 220], oldlace: [253, 245, 230],
+  floralwhite: [255, 250, 240], honeydew: [240, 255, 240], mintcream: [245, 255, 250], azure: [240, 255, 255],
+  aliceblue: [240, 248, 255], lavender: [230, 230, 250], lavenderblush: [255, 240, 245], mistyrose: [255, 228, 225],
+  linen: [250, 240, 230], antiquewhite: [250, 235, 215], cornsilk: [255, 248, 220], lightyellow: [255, 255, 224],
+  lemonchiffon: [255, 250, 205], papayawhip: [255, 239, 213], blanchedalmond: [255, 235, 205], bisque: [255, 228, 196],
+  lightcyan: [224, 255, 255], palegreen: [152, 251, 152], lightgreen: [144, 238, 144], lightblue: [173, 216, 230],
+  powderblue: [176, 224, 230], paleturquoise: [175, 238, 238], lightgray: [211, 211, 211], lightgrey: [211, 211, 211],
+  gainsboro: [220, 220, 220], silver: [192, 192, 192], wheat: [245, 222, 179], khaki: [240, 230, 140],
+  pink: [255, 192, 203], lightpink: [255, 182, 193], peachpuff: [255, 218, 185], moccasin: [255, 228, 181],
+  black: [0, 0, 0], navy: [0, 0, 128], darkblue: [0, 0, 139], darkgreen: [0, 100, 0], maroon: [128, 0, 0],
+  purple: [128, 0, 128], teal: [0, 128, 128], red: [255, 0, 0], blue: [0, 0, 255], green: [0, 128, 0],
+  gray: [128, 128, 128], grey: [128, 128, 128], yellow: [255, 255, 0], cyan: [0, 255, 255], orange: [255, 165, 0]
+};
+
+function parseCssColorChannels(value) {
+  const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(value)?.[1];
+  if (hex) {
+    return (hex.length === 3 ? [...hex].map(char => char + char) : hex.match(/../g)).map(char => parseInt(char, 16));
+  }
+  const rgb = /^rgba?\(\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})\s*[,\s]\s*(\d{1,3})(?:\s*[,/]\s*(?:1|0?\.\d+|100%))?\s*\)$/i.exec(value);
+  if (rgb) {
+    const ch = [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])];
+    if (ch.every(n => n >= 0 && n <= 255)) return ch;
+  }
+  const hsl = /^hsla?\(\s*(\d+(?:\.\d+)?)(?:deg)?\s*[,\s]\s*(\d+(?:\.\d+)?)%\s*[,\s]\s*(\d+(?:\.\d+)?)%(?:\s*[,/]\s*(?:1|0?\.\d+|100%))?\s*\)$/i.exec(value);
+  if (hsl) {
+    const h = ((Number(hsl[1]) % 360) + 360) % 360;
+    const s = Math.min(100, Math.max(0, Number(hsl[2]))) / 100;
+    const l = Math.min(100, Math.max(0, Number(hsl[3]))) / 100;
+    const c = (1 - Math.abs(2 * l - 1)) * s;
+    const x = c * (1 - Math.abs(((h / 60) % 2) - 1));
+    const m = l - c / 2;
+    const [r1, g1, b1] = h < 60 ? [c, x, 0] : h < 120 ? [x, c, 0] : h < 180 ? [0, c, x]
+      : h < 240 ? [0, x, c] : h < 300 ? [x, 0, c] : [c, 0, x];
+    return [Math.round((r1 + m) * 255), Math.round((g1 + m) * 255), Math.round((b1 + m) * 255)];
+  }
+  if (Object.hasOwn(namedColorRgb, value)) return namedColorRgb[value];
+  return null;
+}
+
 function checkCss(step, source, answers) {
   const match = /^([a-z-]+)\s*:\s*([^;{}]+?)\s*;?$/i.exec(source);
   if (match?.[1].toLowerCase() !== step.property) {
     return { error: ["اكتب " + step.property + " وحط نقطتين قبل القيمة في نفس السطر.", "Write one declaration for " + step.property + " with a colon before the value."] };
   }
-  const value = match[2].trim().toLowerCase().replace(/\s+/g, " ");
+  const value = match[2].replace(/\s*!important\s*$/i, "").trim().toLowerCase().replace(/\s+/g, " ");
   if (step.allowed && !step.allowed.includes(value)) {
     return { error: ["جرّب القيمة " + step.allowed[0] + ".", "Try the value " + step.allowed[0] + "."] };
   }
   if (step.unit) {
-    const numericValue = /^(\d+(?:\.\d+)?)(%|px)$/.exec(value);
-    if (numericValue?.[2] !== step.unit) {
+    const numericValue = /^(\d+(?:\.\d+)?)(%|px|rem)$/.exec(value);
+    const matchesUnit = numericValue && (numericValue[2] === step.unit || (step.unit === "px" && numericValue[2] === "rem"));
+    if (!matchesUnit) {
       return { error: ["اكتب رقم وبعده " + step.unit + " مباشرة.", "Put " + step.unit + " directly after a number."] };
     }
-    const amount = Number(numericValue[1]);
+    const amount = numericValue[2] === "rem" ? Number(numericValue[1]) * 16 : Number(numericValue[1]);
     if (step.range && (amount < step.range[0] || amount > step.range[1])) {
       const range = step.range.map(limit => limit + step.unit).join(" – ");
       return { error: ["جرّب قيمة في النطاق " + range + ".", "Try a value in the range " + range + "."] };
@@ -66,9 +110,8 @@ function checkCss(step, source, answers) {
     }
   }
   if (step.property === "background-color") {
-    const hex = /^#([\da-f]{3}|[\da-f]{6})$/i.exec(value)?.[1];
-    if (!hex) return { error: ["اكتب لون سداسي يبدأ بـ # مثل #eaf6ed.", "Use a hex color starting with #, such as #eaf6ed."] };
-    const channels = (hex.length === 3 ? [...hex].map(char => char + char) : hex.match(/../g)).map(char => parseInt(char, 16));
+    const channels = parseCssColorChannels(value);
+    if (!channels) return { error: ["اكتب لونًا صحيحًا مثل #eaf6ed أو rgb(234, 246, 237).", "Use a valid color such as #eaf6ed or rgb(234, 246, 237)."] };
     if (channels[0] * .21 + channels[1] * .72 + channels[2] * .07 < 155) {
       return { error: ["اختار درجة أفتح علشان النص يفضل واضح.", "Pick a lighter shade so the text stays readable."] };
     }

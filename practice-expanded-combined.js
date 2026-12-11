@@ -204,10 +204,17 @@ function groupTotals(context) {
       "اعرض اسم المجموعة و" + aggregate.sql + "(" + metric + ") لعناصرها اللي Id عندها ≥ @start. رتّب حسب g.Id.",
       "Return the group name and " + aggregate.sql + "(" + metric + ") for its rows with Id >= @start. Sort by g.Id."
     ],
-    samples: [1, 2].map(start => ({
-      params: { "@start": start },
-      rows: groupRows.map(([group, name]) => [name, aggregate.apply(rows.filter(row => row[0] >= start && row[2] === group).map(row => row[3]))])
-    })),
+    samples: [1, 2].map((start, idx) => {
+      const dropGroup2 = idx === 1 && aggregate.sql !== "COUNT";
+      const adjustedRows = dropGroup2
+        ? rows.map(row => row[0] === 2 ? [row[0], row[1], row[2], 0] : row)
+        : rows;
+      return {
+        params: { "@start": start },
+        setup: dropGroup2 ? "UPDATE " + table + " SET " + metric + " = 0 WHERE Id = 2;" : undefined,
+        rows: groupRows.map(([group, name]) => [name, aggregate.apply(adjustedRows.filter(row => row[0] >= start && row[2] === group).map(row => row[3]))])
+      };
+    }),
     format: ([name, value]) => name + ": " + (value >= threshold ? "Target" : "Pending"),
     example: 'Console.WriteLine(fields[0] + ": " + (int.Parse(fields[1]) >= ' + threshold + ' ? "Target" : "Pending"));',
     csharpTask: [
@@ -293,7 +300,8 @@ const analyticsTasks = [
 function analysisReport(context) {
   const [ar, en, sql, evaluate] = analyticQuery(context);
   const { table, metric, rows } = context;
-  const changed = rows.map(([id, label, group, value]) => [id, label, group, id === 4 ? value + 40 : value]);
+  const targetId = context.index === 4 ? 3 : 4;
+  const changed = rows.map(([id, label, group, value]) => [id, label, group, id === targetId ? value + 40 : value]);
   const task = analyticsTasks[context.index];
   return reportLab(context, {
     id: "analysis", topic: "combined-reports", level: "advanced",
@@ -302,7 +310,7 @@ function analysisReport(context) {
     sqlTask: [task[0] + " عمود القيمة هنا " + metric + ".", task[1] + " The value column is " + metric + "."],
     samples: [
       { rows: evaluate(rows) },
-      { rows: evaluate(changed), setup: "UPDATE " + table + " SET " + metric + " = " + metric + " + 40 WHERE Id = 4;" }
+      { rows: evaluate(changed), setup: "UPDATE " + table + " SET " + metric + " = " + metric + " + 40 WHERE Id = " + targetId + ";" }
     ],
     format: ([label, value]) => label + " = " + value,
     example: 'Console.WriteLine(fields[0] + " = " + fields[1]);',

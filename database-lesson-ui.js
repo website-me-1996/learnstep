@@ -471,7 +471,11 @@ function render(message = "", outcome = {}) {
   if (!localTutor.enabled && !done) helpers.append(button(uiText("فعّل المدرّب المحلي", "Enable the local coach"), () => document.getElementById("localTutorToggle")?.click()));
   panel.append(helpers, guidance, model);
   const sources = plan.binding.fixture.tables.map(table => showTable(table));
-  if (sources.length) panel.append(disclosure(uiText("كل بيانات المصدر", "All source data"), ...sources));
+  if (sources.length) {
+    const sourceBox = disclosure(uiText("كل بيانات المصدر", "All source data"), ...sources);
+    if (scene.kind === "predict" && !done) sourceBox.open = true;
+    panel.append(sourceBox);
+  }
   const linkSource = node("p", text(plan.binding.source), "db-caption");
   if (plan.binding.labId) {
     const link = node("a", uiText("افتح التمرين المرتبط", "Open the related exercise"));

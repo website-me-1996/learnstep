@@ -248,3 +248,97 @@ test("practiceHintStatus reports hidden when disabled, loading/ready states, loc
   assert.equal(failed.hidden, false);
   assert.match(failed.text[1], /could not start/i);
 });
+
+test("M2/M3: CSS, JS, and Angular validators accept valid equivalents and reject close-wrong/empty attempts", async () => {
+  const passCases = [
+    ["css-font-weight", "font-weight: bold;"],
+    ["css-grid-columns", "grid-template-columns: repeat(2, 1fr);"],
+    ["css-grid-span", "grid-column: 1 / span 2;"],
+    ["css-overflow-wrap", "overflow-wrap: break-word;"],
+    ["css-margin", "margin-bottom: 12px;"],
+    ["css-padding", "padding: 1rem;"],
+    ["css-border", "border: 2px solid #008080;"],
+    ["css-border", "border: 2px solid teal !important;"],
+    ["reading-card", "line-height: 1.7;", "leading"],
+    ["js-show-message", "output.textContent = `${message}`;"],
+    ["js-show-message", "output.innerText = message;"],
+    ["js-add-prices", "output.textContent = second + first;"],
+    ["js-convert-input", "output.textContent = parseInt(raw, 10) + 2;"],
+    ["js-stock-branch", 'if (stock > 0) { output.textContent = "Available"; } else { output.textContent = "Sold out"; }'],
+    ["js-last-item", "output.textContent = tasks.at(-1);"],
+    ["js-count-clicks", 'button.addEventListener("click", () => { count++; output.textContent = count; });'],
+    ["js-map-values", 'output.textContent = values.map(v => v + v).join(", ");'],
+    ["js-promise-then", "pending.then(v => output.textContent = v);"],
+    ["faq", "answer.hidden = answer.hidden ? false : true;", "toggle"],
+    ["faq", 'button.setAttribute("aria-expanded", (!answer.hidden).toString());', "expose"],
+    ["ng-typed-title", 'let title: string = "Workshop";'],
+    ["ng-typed-array", 'const rooms: Array<string> = ["East", "West"];'],
+    ["ng-movie-interface", "interface Movie { title: string; id: number; }"],
+    ["ng-typed-function", "function double(x: number): number { return x * 2; }"],
+    ["ng-increment-count", "this.count.update(v => v + 1);"],
+    ["ng-required-form-control", 'name = new FormControl("", [Validators.required]);'],
+    ["ng-render-title", "<p>{{ this.title }}</p>"],
+    ["ng-disabled-binding", '<button [disabled]="busy" type="button">Save</button>'],
+    ["ng-if-available", "@if (available === true) { <p>Open</p> }"],
+    ["ng-for-track-id", "@for (x of items; track x.id) { <p>{{ x.name }}</p> }"]
+  ];
+  for (const [id, code, stepId = "apply"] of passCases) {
+    const lab = practiceLabs.find(item => item.id === id);
+    const step = lab.steps.find(item => item.id === stepId);
+    const res = await checkPracticeStep(lab, step, code, {}, {});
+    assert.ok(res.code, `Expected ${id}/${stepId} to accept: ${code}`);
+  }
+  const rejectCases = [
+    ["css-font-weight", "font-weight: 400;"],
+    ["css-border", "border: 2px solid red;"],
+    ["js-add-prices", "output.textContent = first - second;"],
+    ["js-add-prices", "   "],
+    ["js-stock-branch", 'output.textContent = stock > 0 ? "Sold out" : "Available";'],
+    ["ng-typed-title", "const title: number = 10;"],
+    ["ng-for-track-id", "@for (x of items; track x.name) { <p>{{ x.name }}</p> }"]
+  ];
+  for (const [id, code, stepId = "apply"] of rejectCases) {
+    const lab = practiceLabs.find(item => item.id === id);
+    const step = lab.steps.find(item => item.id === stepId);
+    const res = await checkPracticeStep(lab, step, code, {}, {});
+    assert.ok(res.error, `Expected ${id}/${stepId} to reject: ${code}`);
+  }
+});
+
+test("M3: pure SQL drills reject hardcoded literals on case 2, return expected output, and C#/Combined have distinct multi-case outputs", async () => {
+  // Hardcoded SQL fails case 2 on previously single-case drill
+  const budgetLab = practiceLabs.find(item => item.id === "sql-below-budget");
+  const budgetStep = budgetLab.steps[1];
+  const hardcoded = await checkPracticeStep(budgetLab, budgetStep, "SELECT 'HTML Basics', 50 UNION ALL SELECT 'SQL Starter', 60;", {}, { sql });
+  assert.equal(hardcoded.evidence.caseNumber, 2);
+  assert.ok(hardcoded.expected?.rows?.length >= 2);
+  // sql-sold-out rejects wrong column alias
+  const soldOut = practiceLabs.find(item => item.id === "sql-sold-out");
+  const wrongAlias = await checkPracticeStep(soldOut, soldOut.steps[1], "SELECT Title AS WrongCol FROM Books WHERE Copies = 0;", {}, { sql });
+  assert.ok(wrongAlias.error);
+  // Write-bridge SQL error preserves caseNumber & params, and success attaches params
+  const workshop = practiceLabs.find(item => item.id === "workshop-registration");
+  const insertStep = workshop.steps.find(s => s.id === "insert");
+  const submitStep = workshop.steps.find(s => s.id === "submit");
+  const okRun = await checkPracticeStep(workshop, submitStep, "Console.WriteLine(guest.Trim());", { insert: insertStep.example }, {
+    sql,
+    csharp: async (_, input) => ({ ok: true, output: input.trim() + "\n" })
+  });
+  assert.ok(okRun.code);
+  assert.deepEqual(okRun.result.params, { "@name": "Hana" });
+  const sqlErrRun = await checkPracticeStep(workshop, submitStep, "Console.WriteLine(guest.Trim());", { insert: "INSERT INTO MissingTable VALUES (@name);" }, {
+    sql,
+    csharp: async (_, input) => ({ ok: true, output: input.trim() + "\n" })
+  });
+  assert.equal(sqlErrRun.evidence.caseNumber, 1);
+  assert.deepEqual(sqlErrRun.evidence.params, { "@name": "Hana" });
+  // All 149 C# practice steps have distinct outputs across cases
+  for (const lab of practiceLabs) {
+    for (const step of lab.steps || []) {
+      if (step.kind === "csharp" && Array.isArray(step.cases) && step.cases.length >= 2) {
+        const distinct = new Set(step.cases.map(c => c.output));
+        assert.ok(distinct.size > 1, `Duplicate outputs across all cases in ${lab.id}/${step.id}`);
+      }
+    }
+  }
+});
