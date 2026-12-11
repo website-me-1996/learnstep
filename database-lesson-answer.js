@@ -164,3 +164,21 @@ export function databaseResultDraft(scene, progress) {
   const current = scene.kind === "predict" ? predictionCell(scene, progress) : null;
   return { ...expected, rows, empty, marks: current ? [[current.rowIndex, expected.columns[current.columnIndex]]] : [] };
 }
+
+export function isDatabaseSceneVerified(answer) {
+  return answer?.state === "correct";
+}
+
+export function databaseLessonVerification(plan, record) {
+  const scenes = Array.isArray(plan?.scenes) ? plan.scenes : [];
+  const answers = record?.answers || {};
+  const unverifiedIndices = [];
+  for (const [index, scene] of scenes.entries()) {
+    if (!isDatabaseSceneVerified(answers[scene.id])) unverifiedIndices.push(index);
+  }
+  return {
+    verified: scenes.length > 0 && unverifiedIndices.length === 0,
+    unverifiedCount: unverifiedIndices.length,
+    firstUnverifiedIndex: unverifiedIndices.length ? unverifiedIndices[0] : -1
+  };
+}

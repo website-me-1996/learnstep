@@ -160,6 +160,12 @@
   overflow-wrap: anywhere;
 }
 #practiceDetailHint { margin-inline-start: .75rem; }
+.practice-hint-status {
+  display: block;
+  margin-block-start: 6px;
+  color: var(--muted);
+  font-size: .82rem;
+}
 .practice-code {
   margin: 8px 0 0;
   padding: 9px;
@@ -179,6 +185,16 @@
   min-height: 42px;
   margin: 0;
   border: 1px solid var(--line);
+}
+.practice-expected {
+  margin-block-start: 10px;
+  padding-block-start: 8px;
+  border-block-start: 1px dashed var(--line);
+}
+.practice-expected-title {
+  margin: 0 0 6px;
+  font-size: .85rem;
+  color: var(--muted);
 }
 #practiceFrame {
   display: block;

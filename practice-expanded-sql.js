@@ -51,7 +51,7 @@ const groups = [
     hint: ["WHERE بيختبر كل صف قبل ما يظهر.", "WHERE tests each row before it appears."],
     detail: ["القيمة النصية بين اقتباسين. افحص القيمة المفقودة بـ IS NULL.", "Quote text values. Check missing values with IS NULL."],
     drills: [
-      ["sold-out", ["الكتب اللي خلصت", "Find sold-out books"], ["اعرض Title للكتب اللي Copies عندها صفر.", "Return Title for books with zero copies."], "SELECT Title FROM Books WHERE Copies = 0;", [["JavaScript"]], { variant: { setup: "UPDATE Books SET Copies = 0 WHERE Id = 1;", rows: [["HTML Basics"], ["JavaScript"]] } }],
+      ["sold-out", ["الكتب اللي خلصت", "Find sold-out books"], ["اعرض Title للكتب اللي Copies عندها صفر.", "Return Title for books with zero copies."], "SELECT Title FROM Books WHERE Copies = 0;", [["JavaScript"]], { columns: ["Title"], variant: { setup: "UPDATE Books SET Copies = 0 WHERE Id = 1;", rows: [["HTML Basics"], ["JavaScript"]] } }],
       ["below-budget", ["كتب تحت الميزانية", "Find books under budget"], ["اعرض Title وPrice للأسعار الأقل من 70.", "Return Title and Price for books below 70."], "SELECT Title, Price FROM Books WHERE Price < 70;", [["HTML Basics", 50], ["SQL Starter", 60]]],
       ["allowed-prices", ["سعر من مجموعة قيم", "Match a set of prices"], ["باستخدام IN اعرض Title للأسعار 50 أو 80.", "Use IN to return Title at prices 50 or 80."], "SELECT Title FROM Books WHERE Price IN (50, 80);", [["HTML Basics"], ["C# Starter"]]],
       ["inclusive-range", ["نطاق بيشمل الحدّين", "Filter an inclusive range"], ["اعرض Title للأسعار من 60 إلى 80 شاملًا الطرفين.", "Return Title for prices between 60 and 80 inclusive."], "SELECT Title FROM Books WHERE Price BETWEEN 60 AND 80;", [["CSS Layout"], ["SQL Starter"], ["C# Starter"]]],

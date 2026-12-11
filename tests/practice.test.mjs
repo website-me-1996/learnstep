@@ -4,7 +4,10 @@ import initSqlJs from "sql.js";
 import { practiceLabs, practiceLevels, practiceRoute, practiceTopics, practiceTracks } from "../practice-catalog.js";
 import { checkPracticeStep, expandPracticeTemplate, practiceInputLimit } from "../practice-check.js";
 import { runSqliteLab } from "../practice-sqlite.js";
-import { practiceGuidance } from "../practice-feedback.js";
+import { practiceGuidance, classifyPracticeError, practiceHintStatus, practiceJournalContext } from "../practice-feedback.js";
+import { classifyGuidedError, guidedJournalContext } from "../guided-web-engine.js";
+import { createWeeklyJournal } from "../weekly-coach.js";
+import { normalizeProgress } from "../progress-sync-data.js";
 
 const sqlite = await initSqlJs();
 const sql = request => runSqliteLab(sqlite, request);
@@ -141,4 +144,201 @@ test("a later C# step includes prior learner code in the right context", () => {
   });
   assert.match(context, /Console.WriteLine\(amount \+ DeliveryFee\(amount\)\)/);
   assert.match(context, /int DeliveryFee\(int subtotal\)\s*\{\s*return subtotal < 200 \? 25 : 0;/);
+});
+
+test("Practice attempts, errors, recoveries, and hints record into weeklyJournal without learner source code", () => {
+  const values = new Map();
+  const storage = { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, String(v)) };
+  let clock = Date.UTC(2026, 11, 8, 12);
+  const journal = createWeeklyJournal({ storage, clock: () => clock });
+
+  const sqlLab = practiceLabs.find(item => item.id === "sql-sold-out");
+  const sqlStep = sqlLab.steps[1];
+  const sqlCtx = practiceJournalContext(sqlLab, sqlStep, "en", "database");
+  assert.equal(sqlCtx.track, "database");
+  assert.equal(classifyPracticeError(sqlStep, { diagnostic: "no such column: BookTitle" }, "SELECT BookTitle FROM Books"), "name");
+  journal.record("default", sqlCtx, "attempt", { passed: false, errorType: "name" });
+  clock += 2000;
+  journal.record("default", sqlCtx, "attempt", { passed: true });
+  journal.record("default", sqlCtx, "hint", { stage: 1 });
+
+  const csLab = practiceLabs.find(item => item.track === "csharp");
+  const csStep = csLab.steps.find(s => s.kind === "csharp");
+  const csCtx = practiceJournalContext(csLab, csStep, "ar", "csharp");
+  assert.equal(classifyPracticeError(csStep, { diagnostic: "error CS0029: Cannot implicitly convert" }, "int x = \"a\";"), "type");
+  assert.equal(classifyPracticeError(csStep, { diagnostic: "error CS0103: The name 'foo' does not exist" }, "foo();"), "name");
+  assert.equal(classifyPracticeError(csStep, { error: ["", "mismatch"] }, "Console.WriteLine(1);"), "output");
+  assert.equal(classifyPracticeError(csStep, { error: ["", "Enter the code for this step."] }, "   "), "empty");
+  journal.record("default", csCtx, "attempt", { passed: false, errorType: "type" });
+  clock += 2000;
+  journal.record("default", csCtx, "hint", { stage: 2 });
+
+  const jsLab = practiceLabs.find(item => item.id === "js-object-field");
+  const jsStep = jsLab.steps.find(s => s.kind === "js");
+  const jsCtx = practiceJournalContext(jsLab, jsStep, "en", "js");
+  assert.equal(classifyPracticeError(jsStep, { error: ["", "Check the statement, brackets, and quotes."] }, "secret_code("), "delimiter");
+  journal.record("default", jsCtx, "attempt", { passed: false, errorType: "delimiter" });
+  clock += 2000;
+  journal.record("default", jsCtx, "attempt", { passed: true });
+
+  const choiceStep = sqlLab.steps[0];
+  const choiceCtx = practiceJournalContext(sqlLab, choiceStep, "ar", practiceTracks[sqlLab.track].reward);
+  assert.equal(choiceCtx.track, "database");
+  assert.equal(classifyPracticeError(choiceStep, {}, ""), "concept");
+  journal.record("default", choiceCtx, "attempt", { passed: false, errorType: "concept" });
+
+  const summary = journal.summary("default");
+  assert.equal(summary.tasks, 4);
+  assert.equal(summary.attempts, 6);
+  assert.equal(summary.passedTasks, 2);
+  assert.equal(summary.recovered, 2);
+  assert.equal(summary.hints, 2);
+  assert.ok(summary.focus);
+
+  const stored = [...values.values()].join("");
+  assert.doesNotMatch(stored, /BookTitle|secret_code|Console\.WriteLine/);
+});
+
+test("Guided Web attempts, error classification, and hints integrate with weeklyJournal and sync", () => {
+  const values = new Map();
+  const storage = { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, String(v)) };
+  let clock = Date.UTC(2026, 11, 8, 12);
+  const journal = createWeeklyJournal({ storage, clock: () => clock });
+
+  const cssStep = { id: "width", phase: "css", kind: "css", title: ["عرض البطاقة", "Card width"] };
+  const decisionCtx = guidedJournalContext(cssStep, "Card width", true);
+  assert.deepEqual(decisionCtx, { track: "css", lessonId: "guided-invitation", stepId: "width-decision", publicConcept: "Card width", activity: "choice" });
+  journal.record("default", decisionCtx, "attempt", { passed: false, errorType: "concept" });
+  clock += 2000;
+  journal.record("default", decisionCtx, "attempt", { passed: true });
+
+  const cssCtx = guidedJournalContext(cssStep, "Card width", false);
+  assert.equal(classifyGuidedError(cssStep, ["", "Write one declaration for max-width with a colon before the value."], "max-width 360px"), "syntax");
+  assert.equal(classifyGuidedError(cssStep, ["", "Try a value in the range 260px - 420px."], "max-width: 100px;"), "output");
+  journal.record("default", cssCtx, "attempt", { passed: false, errorType: "syntax" });
+  clock += 2000;
+  journal.record("default", cssCtx, "attempt", { passed: true });
+  journal.record("default", cssCtx, "hint", { stage: 1 });
+
+  const htmlStep = { id: "title", phase: "html", kind: "html", title: ["العنوان", "Title"] };
+  assert.equal(classifyGuidedError(htmlStep, ["", "Write one h1 element with an opening and closing tag."], "<h1>Hi"), "delimiter");
+  const jsStep = { id: "js-button", phase: "js", kind: "js", title: ["الزر", "Button"] };
+  assert.equal(classifyGuidedError(jsStep, ["", "Store details-button in button with document.querySelector."], "const btn = null;"), "name");
+  journal.record("default", guidedJournalContext(jsStep, "Button"), "attempt", { passed: false, errorType: "name" });
+
+  const summary = journal.summary("default");
+  assert.equal(summary.tasks, 3);
+  assert.equal(summary.recovered, 2);
+  assert.equal(summary.hints, 1);
+
+  const rawEvents = JSON.parse(values.get("learnstep-weekly-v1:default"));
+  const cleaned = normalizeProgress({ assessments: rawEvents }, clock + 1000).assessments;
+  assert.equal(cleaned.length, rawEvents.length);
+});
+
+test("practiceHintStatus reports hidden when disabled, loading/ready states, local selection, and failed fallback", () => {
+  assert.deepEqual(practiceHintStatus("off", false), { hidden: true, text: null });
+  assert.deepEqual(practiceHintStatus("failed", false), { hidden: true, text: null });
+  assert.equal(practiceHintStatus("standby", true).hidden, false);
+  assert.equal(practiceHintStatus("loading", true).hidden, false);
+  assert.equal(practiceHintStatus("ready", true).hidden, false);
+  assert.deepEqual(practiceHintStatus("ready", true, "fallback"), { hidden: true, text: null });
+  assert.match(practiceHintStatus("ready", true, "local").text[1], /local model/i);
+  const failed = practiceHintStatus("failed", true);
+  assert.equal(failed.hidden, false);
+  assert.match(failed.text[1], /could not start/i);
+});
+
+test("M2/M3: CSS, JS, and Angular validators accept valid equivalents and reject close-wrong/empty attempts", async () => {
+  const passCases = [
+    ["css-font-weight", "font-weight: bold;"],
+    ["css-grid-columns", "grid-template-columns: repeat(2, 1fr);"],
+    ["css-grid-span", "grid-column: 1 / span 2;"],
+    ["css-overflow-wrap", "overflow-wrap: break-word;"],
+    ["css-margin", "margin-bottom: 12px;"],
+    ["css-padding", "padding: 1rem;"],
+    ["css-border", "border: 2px solid #008080;"],
+    ["css-border", "border: 2px solid teal !important;"],
+    ["reading-card", "line-height: 1.7;", "leading"],
+    ["js-show-message", "output.textContent = `${message}`;"],
+    ["js-show-message", "output.innerText = message;"],
+    ["js-add-prices", "output.textContent = second + first;"],
+    ["js-convert-input", "output.textContent = parseInt(raw, 10) + 2;"],
+    ["js-stock-branch", 'if (stock > 0) { output.textContent = "Available"; } else { output.textContent = "Sold out"; }'],
+    ["js-last-item", "output.textContent = tasks.at(-1);"],
+    ["js-count-clicks", 'button.addEventListener("click", () => { count++; output.textContent = count; });'],
+    ["js-map-values", 'output.textContent = values.map(v => v + v).join(", ");'],
+    ["js-promise-then", "pending.then(v => output.textContent = v);"],
+    ["faq", "answer.hidden = answer.hidden ? false : true;", "toggle"],
+    ["faq", 'button.setAttribute("aria-expanded", (!answer.hidden).toString());', "expose"],
+    ["ng-typed-title", 'let title: string = "Workshop";'],
+    ["ng-typed-array", 'const rooms: Array<string> = ["East", "West"];'],
+    ["ng-movie-interface", "interface Movie { title: string; id: number; }"],
+    ["ng-typed-function", "function double(x: number): number { return x * 2; }"],
+    ["ng-increment-count", "this.count.update(v => v + 1);"],
+    ["ng-required-form-control", 'name = new FormControl("", [Validators.required]);'],
+    ["ng-render-title", "<p>{{ this.title }}</p>"],
+    ["ng-disabled-binding", '<button [disabled]="busy" type="button">Save</button>'],
+    ["ng-if-available", "@if (available === true) { <p>Open</p> }"],
+    ["ng-for-track-id", "@for (x of items; track x.id) { <p>{{ x.name }}</p> }"]
+  ];
+  for (const [id, code, stepId = "apply"] of passCases) {
+    const lab = practiceLabs.find(item => item.id === id);
+    const step = lab.steps.find(item => item.id === stepId);
+    const res = await checkPracticeStep(lab, step, code, {}, {});
+    assert.ok(res.code, `Expected ${id}/${stepId} to accept: ${code}`);
+  }
+  const rejectCases = [
+    ["css-font-weight", "font-weight: 400;"],
+    ["css-border", "border: 2px solid red;"],
+    ["js-add-prices", "output.textContent = first - second;"],
+    ["js-add-prices", "   "],
+    ["js-stock-branch", 'output.textContent = stock > 0 ? "Sold out" : "Available";'],
+    ["ng-typed-title", "const title: number = 10;"],
+    ["ng-for-track-id", "@for (x of items; track x.name) { <p>{{ x.name }}</p> }"]
+  ];
+  for (const [id, code, stepId = "apply"] of rejectCases) {
+    const lab = practiceLabs.find(item => item.id === id);
+    const step = lab.steps.find(item => item.id === stepId);
+    const res = await checkPracticeStep(lab, step, code, {}, {});
+    assert.ok(res.error, `Expected ${id}/${stepId} to reject: ${code}`);
+  }
+});
+
+test("M3: pure SQL drills reject hardcoded literals on case 2, return expected output, and C#/Combined have distinct multi-case outputs", async () => {
+  // Hardcoded SQL fails case 2 on previously single-case drill
+  const budgetLab = practiceLabs.find(item => item.id === "sql-below-budget");
+  const budgetStep = budgetLab.steps[1];
+  const hardcoded = await checkPracticeStep(budgetLab, budgetStep, "SELECT 'HTML Basics', 50 UNION ALL SELECT 'SQL Starter', 60;", {}, { sql });
+  assert.equal(hardcoded.evidence.caseNumber, 2);
+  assert.ok(hardcoded.expected?.rows?.length >= 2);
+  // sql-sold-out rejects wrong column alias
+  const soldOut = practiceLabs.find(item => item.id === "sql-sold-out");
+  const wrongAlias = await checkPracticeStep(soldOut, soldOut.steps[1], "SELECT Title AS WrongCol FROM Books WHERE Copies = 0;", {}, { sql });
+  assert.ok(wrongAlias.error);
+  // Write-bridge SQL error preserves caseNumber & params, and success attaches params
+  const workshop = practiceLabs.find(item => item.id === "workshop-registration");
+  const insertStep = workshop.steps.find(s => s.id === "insert");
+  const submitStep = workshop.steps.find(s => s.id === "submit");
+  const okRun = await checkPracticeStep(workshop, submitStep, "Console.WriteLine(guest.Trim());", { insert: insertStep.example }, {
+    sql,
+    csharp: async (_, input) => ({ ok: true, output: input.trim() + "\n" })
+  });
+  assert.ok(okRun.code);
+  assert.deepEqual(okRun.result.params, { "@name": "Hana" });
+  const sqlErrRun = await checkPracticeStep(workshop, submitStep, "Console.WriteLine(guest.Trim());", { insert: "INSERT INTO MissingTable VALUES (@name);" }, {
+    sql,
+    csharp: async (_, input) => ({ ok: true, output: input.trim() + "\n" })
+  });
+  assert.equal(sqlErrRun.evidence.caseNumber, 1);
+  assert.deepEqual(sqlErrRun.evidence.params, { "@name": "Hana" });
+  // All 149 C# practice steps have distinct outputs across cases
+  for (const lab of practiceLabs) {
+    for (const step of lab.steps || []) {
+      if (step.kind === "csharp" && Array.isArray(step.cases) && step.cases.length >= 2) {
+        const distinct = new Set(step.cases.map(c => c.output));
+        assert.ok(distinct.size > 1, `Duplicate outputs across all cases in ${lab.id}/${step.id}`);
+      }
+    }
+  }
 });

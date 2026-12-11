@@ -1,7 +1,7 @@
 import "./database-lesson.css";
 import { databaseLessonBinding } from "./database-lesson-catalog.js";
 import { prepareDatabaseLesson, evaluateDatabaseSql } from "./database-lesson-plan.js";
-import { databaseResultDraft, databaseVisualRecord, evaluateDatabaseAnswer, predictionCell } from "./database-lesson-answer.js";
+import { databaseLessonVerification, databaseResultDraft, databaseVisualRecord, evaluateDatabaseAnswer, isDatabaseSceneVerified, predictionCell } from "./database-lesson-answer.js";
 import { createPracticeRunners } from "./practice-runners.js";
 import { practiceTable } from "./practice-output.js";
 import { practiceInputLimit } from "./practice-check.js";
@@ -23,7 +23,7 @@ const focusCopy = {
   order: ["القيم موجودة. راجع ترتيب الصفوف حسب ORDER BY.", "The values are there. Check the row order specified by ORDER BY."],
   extra: ["فيه صف زيادة. راجع الصفوف اللي الشرط بيثبّتها.", "There is an extra row. Check which rows the condition keeps."],
   partial: ["الجزء الصحيح اتحفظ. كمّل الخانة اللي عليها الدور.", "The verified part is saved. Complete the highlighted missing cell."],
-  solution: ["ده حل الخطوة.", "Here is this step’s solution."]
+  solution: ["ده حل الخطوة للمراجعة. التحقق من الإجابة هو اللي بيحسب إكمال اللقطة.", "Here is this step’s solution for review. Passing verification is required to count this scene."]
 };
 
 let context, session;
@@ -243,7 +243,7 @@ async function submit(attempt) {
   if (here.busy) return;
   const scene = currentScene();
   const answer = currentAnswer();
-  if (answer.state) return;
+  if (isDatabaseSceneVerified(answer)) return;
   let outcome;
   if (scene.kind === "sql") {
     // Natural-language requests for help remain help in the SQL editor.
@@ -297,7 +297,23 @@ function showSolution() {
   record("hint", null, 3);
   save();
   render(text(focusCopy.solution), { status: "solution" });
-  if (scene.kind !== "sql") body.querySelector("[data-db-next]")?.focus({ preventScroll: true });
+  if (scene.kind !== "sql") {
+    const more = session.record.cursor + 1 < session.plan.scenes.length;
+    const verification = databaseLessonVerification(session.plan, session.record);
+    const target = more || context.completed || verification.verified ? "[data-db-next]" : "[data-db-retry]";
+    body.querySelector(target)?.focus({ preventScroll: true });
+  }
+}
+
+function retryScene() {
+  const answer = currentAnswer();
+  if (session.busy || isDatabaseSceneVerified(answer)) return;
+  answer.state = "";
+  session.hintStage = 0;
+  version++;
+  save();
+  render();
+  body.querySelector("#databaseAttempt, .db-choices button")?.focus({ preventScroll: true });
 }
 
 function renderFeedback(active, diagnostic) {
@@ -314,6 +330,7 @@ function render(message = "", outcome = {}) {
   const done = Boolean(answer.state);
   const busy = Boolean(session.busy);
   const cursor = session.record.cursor;
+  const verification = databaseLessonVerification(plan, session.record);
   const panel = node("div", "", "db-active-scene");
   const heading = node("div", "", "db-scene-heading");
   const title = node("h4", activeField(scene, answer));
@@ -405,13 +422,32 @@ function render(message = "", outcome = {}) {
       panel.append(node("h5", uiText("نتيجة الخطوة", "Result of this step"), "db-result-heading"), showTable(scene.after));
     }
     const last = cursor === plan.scenes.length - 1;
-    if (last && plan.scenes.every(item => session.record.answers[item.id].state)) {
+    if (last && verification.verified) {
       const recap = node("section", "", "db-recap");
       const title = node("h5", uiText("ملخّص المثال", "Example recap"));
       const description = node("p", text(plan.recap));
       recap.append(title, description);
       panel.append(recap);
-    } else if (scene.effect) panel.append(node("p", text(scene.effect), "db-step-effect"));
+    } else {
+      if (scene.effect) panel.append(node("p", text(scene.effect), "db-step-effect"));
+      if (last && !context.completed && !verification.verified) {
+        const notice = node("section", "", "db-unverified-notice");
+        notice.setAttribute("role", "status");
+        notice.dataset.dbUnverifiedNotice = "";
+        const noticeTitle = node("h5", uiText("إكمال الدرس لسه محتاج تحقق", "Lesson completion is not verified yet"));
+        const noticeCopy = node("p", verification.unverifiedCount === 1 && answer.state === "solution"
+          ? uiText(
+            "شاهدت حل اللقطة دي بدون التحقق من إجابتك. اضغط «حاول تحل اللقطة» وحلّها بنفسك عشان تقدر تحفظ إكمال الدرس.",
+            "You viewed the solution for this scene without passing verification. Select “Try solving this scene” and pass verification to save lesson completion."
+          )
+          : uiText(
+            "اطّلعت على الحل في " + uiNumber(verification.unverifiedCount) + (verification.unverifiedCount === 1 ? " لقطة" : " لقطات") + " بدون التحقق من إجابتك. لحفظ إكمال الدرس، ارجع وحلّ كل لقطة بنفسك عبر زر التحقق أو التشغيل.",
+            "You viewed the solution for " + verification.unverifiedCount + (verification.unverifiedCount === 1 ? " scene" : " scenes") + " without passing verification. Go back and solve every scene with Check or Run to save lesson completion."
+          ));
+        notice.append(noticeTitle, noticeCopy);
+        panel.append(notice);
+      }
+    }
   }
   const helpers = node("div", "", "db-help-actions");
   if (!done && !busy) {
@@ -435,7 +471,11 @@ function render(message = "", outcome = {}) {
   if (!localTutor.enabled && !done) helpers.append(button(uiText("فعّل المدرّب المحلي", "Enable the local coach"), () => document.getElementById("localTutorToggle")?.click()));
   panel.append(helpers, guidance, model);
   const sources = plan.binding.fixture.tables.map(table => showTable(table));
-  if (sources.length) panel.append(disclosure(uiText("كل بيانات المصدر", "All source data"), ...sources));
+  if (sources.length) {
+    const sourceBox = disclosure(uiText("كل بيانات المصدر", "All source data"), ...sources);
+    if (scene.kind === "predict" && !done) sourceBox.open = true;
+    panel.append(sourceBox);
+  }
   const linkSource = node("p", text(plan.binding.source), "db-caption");
   if (plan.binding.labId) {
     const link = node("a", uiText("افتح التمرين المرتبط", "Open the related exercise"));
@@ -445,17 +485,38 @@ function render(message = "", outcome = {}) {
   panel.append(linkSource);
   const nav = node("nav", "", "db-scene-nav");
   if (cursor > 0 && !busy) nav.append(button(uiText("اللقطة السابقة", "Previous scene"), () => move(-1)));
+  if (answer.state === "solution" && !busy) {
+    const retry = button(uiText("حاول تحل اللقطة", "Try solving this scene"), retryScene);
+    retry.dataset.dbRetry = "";
+    nav.append(retry);
+  }
   if (done) {
     const more = cursor + 1 < plan.scenes.length;
     const complete = () => {
-        if (!plan.scenes.every(item => session.record.answers[item.id].state)) return;
-        context.complete();
+      if (!databaseLessonVerification(plan, session.record).verified) return;
+      context.complete();
     };
+    if (!more && !context.completed && !verification.verified && verification.firstUnverifiedIndex >= 0 && verification.firstUnverifiedIndex !== cursor) {
+      const review = button(uiText("ارجع لأول لقطة غير محققة", "Go to unverified scene"), () => {
+        session.record.cursor = verification.firstUnverifiedIndex;
+        session.hintStage = 0;
+        version++;
+        save();
+        render();
+        body.querySelector("#databaseQuestion")?.focus({ preventScroll: true });
+      });
+      review.dataset.dbReviewUnverified = "";
+      nav.append(review);
+    }
     const title = more ? uiText("اللقطة التالية", "Next scene")
       : context.completed ? context.hasNext ? uiText("الدرس التالي", "Next lesson") : uiText("خريطة المسار", "Course roadmap")
         : uiText("احفظ إكمال الدرس", "Save lesson completion");
     const next = button(title, more ? () => move(1) : context.completed ? context.next : complete, "cta");
     next.dataset.dbNext = "";
+    if (!more && !context.completed && !verification.verified) {
+      next.disabled = true;
+      next.setAttribute("aria-disabled", "true");
+    }
     nav.append(next);
   }
   panel.append(nav);

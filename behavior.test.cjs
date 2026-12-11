@@ -299,10 +299,11 @@ test("three independent starter projects are available without unlocking another
 });
 
 function sourceBetween(startMarker, endMarker, source = app) {
-  const start = source.indexOf(startMarker);
-  const end = source.indexOf(endMarker, start);
+  const normalized = source.replace(/\r\n/g, "\n");
+  const start = normalized.indexOf(startMarker);
+  const end = normalized.indexOf(endMarker, start);
   assert.ok(start >= 0 && end > start, `Could not find source section: ${startMarker}`);
-  return source.slice(start, end);
+  return normalized.slice(start, end);
 }
 
 function htmlEscape(value) {
@@ -1049,6 +1050,124 @@ test("each course reveals one dynamic lesson step at a time and requires every e
     assert.equal(context.s.lessons, 1);
     assert.equal(element("guideMeter").style.width, "100%");
     assert.equal(element("code").readOnly, false, "completed examples remain editable when reopened");
+  }
+});
+
+test("reviewing and rerunning already passed steps via guidePrevious does not double-count examples or fixes", () => {
+  for (const course of ["html", "css", "js"]) {
+    const { context, model, element } = lessonContext(course);
+    const flow = context.growthLessonSteps(model);
+    let editIndex = -1;
+    let experimentIndex = -1;
+    let diagnoseIndex = -1;
+    let quizIndex = -1;
+    let repairIndex = -1;
+    context.renderGrowthLesson();
+
+    while (context.growth.lessonFlow[model.id].current < flow.length) {
+      const state = context.growth.lessonFlow[model.id];
+      const step = flow[state.current];
+      context.renderGrowthLesson();
+      if (step.type === "observe") {
+        element("code").value = context.growth.drafts[model.id] || model.code;
+        context.runGrowthLesson();
+      } else if (step.type === "quiz" || step.type === "diagnose") {
+        if (step.type === "quiz") quizIndex = state.current;
+        else diagnoseIndex = state.current;
+        element("guideActions").flowAnswers[0].onclick();
+      } else if (step.type === "edit") {
+        if (editIndex < 0) editIndex = state.current;
+        element("code").value = step.after;
+        context.runGrowthLesson();
+      } else if (step.type === "experiment") {
+        experimentIndex = state.current;
+        const lastEdit = model.practiceSteps[model.practiceSteps.length - 1].after;
+        element("code").value = course === "html"
+          ? lastEdit.replace("</body>", "<p>تجربتي</p></body>")
+          : course === "css" ? `${lastEdit}\n.card { outline: 1px solid green; }` : `${lastEdit}\nconsole.log("تجربتي");`;
+        context.runGrowthLesson();
+      } else if (step.type === "repair") {
+        repairIndex = state.current;
+        element("code").value = model.fixedCode;
+        context.runGrowthLesson();
+      } else if (step.type === "project") {
+        break;
+      }
+    }
+
+    const examplesBefore = context.s.examples;
+    assert.equal(context.s.fixes, 1, `${course} counts exactly 1 fix on initial repair`);
+
+    while (context.growth.lessonFlow[model.id].current > repairIndex) {
+      element("guidePrevious").onclick();
+    }
+    element("code").value = model.fixedCode;
+    context.runGrowthLesson();
+    element("guidePrevious").onclick();
+    element("code").value = model.fixedCode;
+    context.runGrowthLesson();
+    assert.equal(context.s.fixes, 1, `${course} does not double-count s.fixes when rerunning repair`);
+    assert.equal(context.s.examples, examplesBefore, `${course} does not double-count s.examples when rerunning repair`);
+
+    assert.ok(diagnoseIndex >= 0, `${course} includes a diagnose step`);
+    while (context.growth.lessonFlow[model.id].current > diagnoseIndex) {
+      element("guidePrevious").onclick();
+    }
+    assert.equal(flow[context.growth.lessonFlow[model.id].current].type, "diagnose");
+    element("guideActions").flowAnswers[0].onclick();
+    assert.equal(context.growth.stages[model.id], 6, `${course} keeps growth.stages at 6 when reviewing diagnose`);
+    assert.equal(context.growth.drafts[model.id], model.fixedCode, `${course} does not overwrite growth.drafts with brokenCode on diagnose review`);
+    assert.notEqual(context.growth.drafts[model.id], model.brokenCode, `${course} draft is not brokenCode on diagnose review`);
+
+    while (context.growth.lessonFlow[model.id].current > experimentIndex) {
+      element("guidePrevious").onclick();
+    }
+    const lastEdit = model.practiceSteps[model.practiceSteps.length - 1].after;
+    element("code").value = course === "html"
+      ? lastEdit.replace("</body>", "<p>تجربة ثانية</p></body>")
+      : course === "css" ? `${lastEdit}\n.card { color: red; }` : `${lastEdit}\nconsole.log("ثانية");`;
+    context.runGrowthLesson();
+    assert.equal(context.s.examples, examplesBefore, `${course} does not increment s.examples on experiment review`);
+
+    while (context.growth.lessonFlow[model.id].current > editIndex) {
+      element("guidePrevious").onclick();
+    }
+    element("code").value = flow[editIndex].after;
+    context.runGrowthLesson();
+    assert.equal(context.s.examples, examplesBefore, `${course} does not increment s.examples on edit review`);
+    assert.equal(context.s.fixes, 1);
+
+    if (quizIndex >= 0) {
+      while (context.growth.lessonFlow[model.id].current > quizIndex) {
+        element("guidePrevious").onclick();
+      }
+      assert.equal(flow[context.growth.lessonFlow[model.id].current].type, "quiz");
+      const draftBeforeQuiz = context.growth.drafts[model.id];
+      element("guideActions").flowAnswers[0].onclick();
+      assert.equal(context.growth.stages[model.id], 6, `${course} keeps growth.stages at 6 when reviewing quiz`);
+      assert.equal(context.growth.drafts[model.id], draftBeforeQuiz, `${course} preserves draft on quiz review`);
+    }
+
+    const loadContext = {
+      growthKey: "khotwa-growth-v1",
+      localStorage: { getItem: () => JSON.stringify(context.growth) },
+      migrateGrowth(value) { return value; },
+      legacyPracticeDraft() { return ""; }
+    };
+    vm.createContext(loadContext);
+    vm.runInContext(sourceBetween("  function loadGrowth() {", "  function saveGrowth() {"), loadContext);
+    const reloaded = loadContext.loadGrowth();
+    assert.deepEqual(
+      { current: reloaded.lessonFlow[model.id].current, unlocked: reloaded.lessonFlow[model.id].unlocked },
+      { current: context.growth.lessonFlow[model.id].current, unlocked: context.growth.lessonFlow[model.id].unlocked }
+    );
+    context.growth.lessonFlow[model.id].current = repairIndex;
+    context.growth.lessonFlow[model.id].unlocked = reloaded.lessonFlow[model.id].unlocked;
+    context.renderGrowthLesson();
+    element("code").value = model.fixedCode;
+    context.runGrowthLesson();
+    assert.equal(context.s.fixes, 1, `${course} stays idempotent after loadGrowth() round-trip`);
+    assert.equal(context.s.examples, examplesBefore);
   }
 });
 

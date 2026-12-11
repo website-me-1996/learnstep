@@ -63,6 +63,17 @@ html[data-learning-view="lesson"]:has(#webLessonArticle[data-database-mode="scen
   color: var(--ink);
 }
 .db-recap p { overflow-wrap: anywhere; }
+.db-unverified-notice {
+  display: grid;
+  gap: .35rem;
+  padding: .75rem .85rem;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--green);
+  border-radius: .6rem;
+  color: var(--ink);
+}
+.db-unverified-notice :is(h5, p) { margin: 0; overflow-wrap: anywhere; }
 .db-data-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));

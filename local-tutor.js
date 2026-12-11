@@ -162,7 +162,7 @@ async function load() {
     return startup;
   } catch {
     closeWorker();
-    publish("failed");
+    publish(enabled ? "failed" : "off");
     return false;
   }
 }
@@ -202,7 +202,7 @@ if (trigger && dialog) {
     standby: ["النموذج مفعّل. جهّزه الآن أو اطلب تلميحًا من الدرس.", "The model is enabled. Prepare it here or request a lesson hint."],
     loading: ["جارٍ تجهيز النموذج على جهازك…", "Preparing the model on your device…"],
     ready: ["جاهز للتلميحات وشرح النتائج وتحليل التقدّم.", "Ready to give hints, explain results, and review your progress."],
-    failed: ["تعذّر تشغيل النموذج. جرّب إعادة التحميل عند استقرار الاتصال.", "The model could not start. Try downloading it again on a stable connection."]
+    failed: ["تعذّر تشغيل النموذج. تقدر تعيد التحميل أو توقفه وتكمل بالتلميحات الجاهزة.", "The model could not start. You can retry downloading or turn it off to continue with built-in hints."]
   };
   const captions = {
     off: ["حمّل النموذج", "Download model"],
@@ -227,7 +227,8 @@ if (trigger && dialog) {
     indicator.hidden = !loading;
     if (amount === null) indicator.removeAttribute("value");
     else indicator.value = amount;
-    deactivate.hidden = state !== "standby";
+    deactivate.hidden = state !== "standby" && state !== "failed";
+    deactivate.textContent = uiText("أوقف النموذج المحلي", "Turn off on-device model");
     label.textContent = state === "standby" ? uiText("جهّز النموذج الآن", "Prepare the model")
       : state === "failed" ? uiText("أعد تحميل النموذج", "Retry download")
       : loading ? uiText("أوقف التحميل", "Cancel download")

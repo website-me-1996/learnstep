@@ -90,7 +90,7 @@ test("Angular editor is wired into Step with local persistence, WebContainers, Z
   assert.doesNotMatch(editor, /^import .* from "codemirror"/m);
   assert.match(editor, /await new Promise\(\(resolve\) => window\.addEventListener\("load"/);
   assert.match(editor, /window\.LearnerProfiles\.active\(\)/);
-  assert.match(editor, /async function loadCurrentWorkspace\(\) \{\n  if \(editorView\)/, "changing lessons or modes does not resave the old draft into the destination");
+  assert.match(editor, /async function loadCurrentWorkspace\(\) \{\r?\n  if \(editorView\)/, "changing lessons or modes does not resave the old draft into the destination");
   assert.match(editor, /record\.workspaces\.playground/);
   assert.match(editor, /record\.workspaces\.project/);
   assert.match(editor, /zip\.generateAsync/);

@@ -80,7 +80,8 @@ async function evaluateSql(lab, step, code, snippets, runners, signal) {
       [test.columns.map(column => column.trim().toLowerCase())], true
     );
     if (!columnsMatch || !sameRows(actual.rows, test.rows, step.ordered)) {
-      return { error: sqlMismatch(actual, test), result: actual, evidence };
+      const expected = { columns: test.columns || actual.columns, rows: test.rows };
+      return { error: sqlMismatch(actual, test), result: actual, expected, evidence };
     }
   }
   return { code, result };
@@ -119,16 +120,24 @@ async function evaluateCsharp(lab, step, code, snippets, runners, signal) {
     const expected = comparableConsole(test.output);
     // The bridge carries actual string data, including spaces, into SQL.
     if (bridge?.direction === "write" ? output !== test.output : comparable !== expected) {
-      return { error: consoleMismatch(bridge?.direction === "write" ? output : comparable,
-        bridge?.direction === "write" ? test.output : expected), result: actual, evidence };
+      const wantedText = bridge?.direction === "write" ? test.output : expected;
+      return { error: consoleMismatch(bridge?.direction === "write" ? output : comparable, wantedText),
+        result: actual, expected: { text: wantedText }, evidence };
     }
     if (bridge?.direction === "write") {
       signal?.throwIfAborted();
       const testParams = { params: { [bridge.parameter]: output } };
-      const table = await runners.sql(sqlRequest(lab, queryStep, snippets, snippets[bridge.query], testParams));
-      if (index === 0) result = table;
+      let table;
+      try {
+        table = await runners.sql(sqlRequest(lab, queryStep, snippets, snippets[bridge.query], testParams));
+      } catch (error) {
+        signal?.throwIfAborted();
+        const diagnostic = String(error.message || error).slice(0, 800);
+        return { error: runnerFeedback("sql", diagnostic), diagnostic, evidence: { ...evidence, params: testParams.params } };
+      }
+      if (index === 0) result = { ...table, params: testParams.params };
       if (!sameRows(table.rows, test.rows, queryStep.ordered)) {
-        return { error: sqlMismatch(table, test), result: table, evidence: { ...evidence, params: testParams.params } };
+        return { error: sqlMismatch(table, test), result: table, expected: { columns: table.columns, rows: test.rows }, evidence: { ...evidence, params: testParams.params } };
       }
     }
   }

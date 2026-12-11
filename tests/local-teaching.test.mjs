@@ -247,3 +247,76 @@ test("local worker powers benefit, additional clarification and weekly workout w
     assert.match(weekly.textContent, /ابدأ بمحاولة/);
   } finally { localTutor.disable(); }
 });
+
+test("local tutor failed state keeps turn-off control visible and persists off across reloads while allowing retry", async () => {
+  const storage = createStorage();
+  storage.setItem("learnstep-local-tutor", "on");
+  globalThis.localStorage = storage;
+
+  const makeDomEl = tag => {
+    const el = new Element(tag);
+    el.dataset = {};
+    el.title = "";
+    el.showModal = () => {};
+    el.focus = () => {};
+    el.removeAttribute = key => el.attributes.delete(key);
+    el.click = () => el.dispatchEvent(new Event("click"));
+    return el;
+  };
+  const dom = {
+    localTutorToggle: makeDomEl("button"),
+    localTutorDialog: makeDomEl("dialog"),
+    localTutorStatus: makeDomEl("p"),
+    localTutorAction: makeDomEl("button"),
+    localTutorActionLabel: makeDomEl("span"),
+    localTutorDeactivate: makeDomEl("button"),
+    localTutorRingText: makeDomEl("textPath"),
+    localTutorPercentage: makeDomEl("span"),
+    localTutorDownload: makeDomEl("progress"),
+    localTutorTitle: makeDomEl("h2")
+  };
+  globalThis.document = {
+    documentElement: { lang: "ar", dir: "rtl" },
+    getElementById: id => dom[id] || null,
+    readyState: "complete",
+    createElement: tag => new Element(tag),
+    createTextNode: text => { const node = new Element("text"); node.textContent = text; return node; }
+  };
+  globalThis.window = new EventTarget();
+  globalThis.Worker = class FailingWorker {
+    constructor() {
+      queueMicrotask(() => this.onerror?.({ preventDefault() {} }));
+    }
+    postMessage() {}
+    terminate() {}
+  };
+
+  const { localTutor } = await import("../local-tutor.js?failed_test=1");
+  try {
+    assert.equal(await localTutor.enable(), false);
+    assert.equal(localTutor.state, "failed");
+    assert.equal(dom.localTutorDeactivate.hidden, false);
+    assert.equal(storage.getItem("learnstep-local-tutor"), "on");
+
+    dom.localTutorDeactivate.click();
+    assert.equal(localTutor.enabled, false);
+    assert.equal(localTutor.state, "off");
+    assert.equal(dom.localTutorDeactivate.hidden, true);
+    assert.equal(storage.getItem("learnstep-local-tutor"), "off");
+    assert.equal(dom.localTutorActionLabel.textContent, "حمّل النموذج المحلي");
+
+    const { localTutor: reloaded } = await import("../local-tutor.js?failed_test=2");
+    assert.equal(reloaded.enabled, false);
+    assert.equal(reloaded.state, "off");
+
+    // Re-enabling after failure and clicking Retry when Worker recovers works cleanly.
+    assert.equal(await localTutor.enable(), false);
+    assert.equal(localTutor.state, "failed");
+    globalThis.Worker = FakeWorker;
+    dom.localTutorAction.click();
+    await until(() => localTutor.state === "ready");
+    assert.equal(localTutor.enabled, true);
+  } finally {
+    localTutor.disable();
+  }
+});
