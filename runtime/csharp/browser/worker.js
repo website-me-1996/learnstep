@@ -37,6 +37,9 @@ export async function start(files, references) {
     const exports = await runtime.getAssemblyExports(runtime.getConfig().mainAssemblyName);
     const compiler = exports.StepLearn.CSharp.CompilerBridge;
     for(const file of references) compiler.AddReference(new Uint8Array(assets.get('refs/'+file)));
+    self.postMessage({type:'status',message:'جاري تهيئة مترجم C#…'});
+    const warm = JSON.parse(await compiler.Run(JSON.stringify({Source:'int _warm = 1;',Input:''})));
+    if(!warm?.ok) throw new Error(warm?.message || 'فشلت تهيئة مترجم C#.');
     self.onmessage = async ({data}) => {
       if(typeof data?.source !== 'string' || typeof data?.input !== 'string') return;
       try {

@@ -41,8 +41,14 @@ export function createPracticeRunners(onDotnetStatus) {
       signal?.throwIfAborted();
       const { DotnetRunner } = await import("./csharp-dotnet-client.js");
       signal?.throwIfAborted();
-      dotnet ??= new DotnetRunner({ onStatus: onDotnetStatus });
-      return dotnet.run(source, input);
+      dotnet ??= new DotnetRunner({ onStatus: onDotnetStatus, maxRuns: 24 });
+      const onAbort = () => dotnet?.stop();
+      signal?.addEventListener("abort", onAbort, { once: true });
+      try {
+        return await dotnet.run(source, input);
+      } finally {
+        signal?.removeEventListener("abort", onAbort);
+      }
     },
     stop() {
       sqlite.stop();

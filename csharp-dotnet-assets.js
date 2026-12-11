@@ -8,9 +8,19 @@ export function compilerFiles(manifest) {
   if(files.reduce((sum,file)=>sum+file.bytes,0)>80000000 || !files.some(file=>file.file==='_framework/dotnet.js') || !files.some(file=>file.file==='worker.js') || !manifest.references.length || manifest.references.some(name=>!files.some(file=>file.file==='refs/'+name))) throw new Error('قائمة ملفات .NET غير مكتملة.');
   return files;
 }
+async function fetchVerifiedAsset(fetcher, file, signal) {
+  for (const init of [{signal, credentials: 'omit'}, {signal, credentials: 'omit', cache: 'reload'}]) {
+    const response = await fetcher('/csharp-dotnet/' + file.file, init);
+    if (!response.ok) throw new Error('تعذّر تحميل ملف .NET: ' + file.file);
+    const bytes = await response.arrayBuffer();
+    const hash = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)), v => v.toString(16).padStart(2, '0')).join('');
+    if (bytes.byteLength === file.bytes && hash === file.sha256) return bytes;
+  }
+  throw new Error('ملف .NET غير مطابق للإصدار. حدّث الصفحة وأعد المحاولة.');
+}
 export async function loadDotnetAssets({signal,onStatus=()=>{},fetch:fetcher=globalThis.fetch}={}) {
   if(cachedAssets) return cachedAssets;
-  const manifestResponse=await fetcher('/csharp-dotnet/manifest.json',{signal,credentials:'omit'});
+  const manifestResponse=await fetcher('/csharp-dotnet/manifest.json',{signal,credentials:'omit',cache:'no-cache'});
   if(!manifestResponse.ok) throw new Error('تعذّر تحميل قائمة ملفات .NET.');
   const manifest=await manifestResponse.json(), inventory=compilerFiles(manifest);
   const files=new Array(inventory.length); let next=0,loaded=0;
@@ -18,11 +28,7 @@ export async function loadDotnetAssets({signal,onStatus=()=>{},fetch:fetcher=glo
   await Promise.all(Array.from({length:6},async()=>{
     while(next<inventory.length) {
       const index=next++, file=inventory[index];
-      const response=await fetcher('/csharp-dotnet/'+file.file,{signal,credentials:'omit'});
-      if(!response.ok) throw new Error('تعذّر تحميل ملف .NET: '+file.file);
-      const bytes=await response.arrayBuffer();
-      const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('');
-      if(bytes.byteLength!==file.bytes || hash!==file.sha256) throw new Error('ملف .NET غير مطابق للإصدار. حدّث الصفحة وأعد المحاولة.');
+      const bytes=await fetchVerifiedAsset(fetcher, file, signal);
       files[index]={file:file.file,bytes};loaded++;
       if(loaded%20===0 || loaded===inventory.length) onStatus('تحميل .NET: '+Math.round(loaded/inventory.length*100)+'٪');
     }

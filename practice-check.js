@@ -93,8 +93,75 @@ function readConsoleOutput(output) {
 
 const comparableConsole = output => output.split("\n").map(line => line.trimEnd()).join("\n").trimEnd();
 
+function lastNonEmptyLineIndex(lines) {
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (lines[i].trim().length > 0) return i + 1;
+  }
+  return lines.length || 1;
+}
+
+function mapCsharpDiagnostic(item, { codeLines, editStartLine, editStartColumnOffset, editEndLine, editLineCount, source }) {
+  const rawLine = Number(item.line);
+  const rawColumn = Number(item.column);
+  if (!Number.isFinite(rawLine) || rawLine < 1) {
+    return { ...item, templateLine: item.line ?? null, learnerLine: 1, learnerColumn: 1 };
+  }
+  let learnerLine;
+  let learnerColumn = Number.isFinite(rawColumn) && rawColumn >= 1 ? rawColumn : 1;
+  let fromTemplateContext = false;
+
+  if (rawLine >= editStartLine && rawLine <= editEndLine) {
+    learnerLine = rawLine - editStartLine + 1;
+    learnerColumn = rawLine === editStartLine ? Math.max(1, learnerColumn - editStartColumnOffset) : learnerColumn;
+  } else if (rawLine > editEndLine) {
+    const id = String(item.id || "");
+    if (id === "CS1002" || id === "CS1003" || id === "CS1513" || id === "CS1026" || id === "CS1010") {
+      learnerLine = lastNonEmptyLineIndex(codeLines);
+      learnerColumn = Math.max(1, codeLines[learnerLine - 1].length + 1);
+    } else if (id === "CS1022" || id === "CS8803") {
+      const braceLine = codeLines.findLastIndex(l => l.includes("}"));
+      learnerLine = braceLine >= 0 ? braceLine + 1 : lastNonEmptyLineIndex(codeLines);
+      learnerColumn = braceLine >= 0 ? codeLines[braceLine].lastIndexOf("}") + 1 : 1;
+    } else if (id === "CS0103") {
+      const missingName = /'([^']+)'/.exec(item.message || "")?.[1] || "";
+      const sourceLines = source.split("\n");
+      const refLine = sourceLines[rawLine - 1] || "";
+      if (missingName && refLine.includes(missingName)) {
+        fromTemplateContext = true;
+        const declIdx = codeLines.findIndex(l => /\b(?:int|string\??|bool|double|var|float|decimal)\s+[A-Za-z_]\w*/.test(l));
+        learnerLine = declIdx >= 0 ? declIdx + 1 : 1;
+        learnerColumn = 1;
+      } else {
+        learnerLine = Math.min(Math.max(1, rawLine - editStartLine + 1), editLineCount);
+      }
+    } else {
+      learnerLine = Math.min(Math.max(1, rawLine - editStartLine + 1), editLineCount);
+    }
+  } else {
+    learnerLine = Math.min(Math.max(1, rawLine - editStartLine + 1), editLineCount);
+  }
+
+  return {
+    ...item,
+    templateLine: rawLine,
+    learnerLine,
+    learnerColumn,
+    ...(fromTemplateContext ? { fromTemplateContext: true } : {})
+  };
+}
+
 async function evaluateCsharp(lab, step, code, snippets, runners, signal) {
   const source = expandPracticeTemplate(step.template, { ...snippets, edit: code });
+  const beforeEdit = typeof step.template === "string" && step.template.includes("{{edit}}")
+    ? expandPracticeTemplate(step.template.split("{{edit}}")[0], snippets)
+    : "";
+  const editStartLine = beforeEdit ? beforeEdit.split("\n").length : 1;
+  const editStartColumnOffset = beforeEdit ? beforeEdit.split("\n").at(-1).length : 0;
+  const codeLines = code.split("\n");
+  const editLineCount = codeLines.length;
+  const editEndLine = editStartLine + editLineCount - 1;
+  const mappingContext = { codeLines, editStartLine, editStartColumnOffset, editEndLine, editLineCount, source };
+
   const bridge = step.bridge;
   const queryStep = bridge && findStep(lab, bridge.query);
   let result;
@@ -109,9 +176,24 @@ async function evaluateCsharp(lab, step, code, snippets, runners, signal) {
     const evidence = { caseNumber: index + 1, input: input.slice(0, 4000) };
     if (!program.ok) {
       const details = (program.diagnostics || []).filter(item => item.severity === "Error" || item.severity === "error");
-      const diagnostic = details.map(item => (item.id ? item.id + " · " : "") + "Line " + item.line + " · " + item.message).join("\n") ||
-        program.message || (program.diagnostics || []).map(item => item.message).join("\n");
-      return { error: runnerFeedback("csharp", diagnostic), diagnostic, evidence };
+      const mappedDiagnostics = details.map(item => mapCsharpDiagnostic(item, mappingContext));
+      const baseMsg = program.message || (program.diagnostics || []).map(item => item.message).join("\n");
+      const runtimeMsg = program.exceptionType && !String(baseMsg || "").includes(program.exceptionType)
+        ? program.exceptionType + (baseMsg ? ": " + baseMsg : "")
+        : baseMsg;
+      const diagnostic = mappedDiagnostics.map(item =>
+        (item.id ? item.id + " · " : "") + "Line " + item.learnerLine + (item.learnerColumn ? ":" + item.learnerColumn : "") + " · " + item.message
+      ).join("\n") || runtimeMsg;
+      return {
+        error: runnerFeedback("csharp", diagnostic),
+        diagnostic,
+        evidence,
+        diagnostics: mappedDiagnostics,
+        editStartLine,
+        editEndLine,
+        editStartColumnOffset,
+        exceptionType: program.exceptionType || null
+      };
     }
     const output = readConsoleOutput(program.output);
     const actual = { text: output.slice(0, 4000) };

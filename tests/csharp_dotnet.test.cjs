@@ -118,3 +118,79 @@ test('Downloads check HTTP errors and file integrity; verified compiler bytes ar
  const again=await loadDotnetAssets({fetch:()=>{throw Error('unexpected download');}});assert.equal(again,loaded);
  assert.ok(calls.every(url=>url.startsWith('/csharp-dotnet/')));
 });
+
+test('DotnetRunner applies mobile-safe timeout defaults while preserving overrides and maxRuns',async()=>{
+ const {DotnetRunner}=await client;
+ const frames=[],listeners=new Set();
+ const window={addEventListener:(_,fn)=>listeners.add(fn),removeEventListener:(_,fn)=>listeners.delete(fn)};
+ const document={body:{append:frame=>frames.push(frame)},createElement:()=>({attributes:{},contentWindow:{messages:[],postMessage(data){this.messages.push(data);}},setAttribute(name,value){this.attributes[name]=value;},remove(){this.removed=true;}})};
+
+ const defaultsRunner=new DotnetRunner({window,document,loadAssets:async()=>({files:[],references:[]})});
+ try{
+  assert.ok(defaultsRunner.bootTimeout>=120000,`expected bootTimeout >= 120000, got ${defaultsRunner.bootTimeout}`);
+  assert.ok(defaultsRunner.runTimeout>=20000,`expected runTimeout >= 20000, got ${defaultsRunner.runTimeout}`);
+  assert.ok(defaultsRunner.coldRunTimeout>=45000,`expected coldRunTimeout >= 45000, got ${defaultsRunner.coldRunTimeout}`);
+  assert.equal(defaultsRunner.maxRuns,12);
+ }finally{defaultsRunner.dispose();}
+
+ const customTimeout=new DotnetRunner({window,document,loadAssets:async()=>({files:[],references:[]}),runTimeout:30});
+ try{
+  assert.equal(customTimeout.runTimeout,30);
+  assert.equal(customTimeout.coldRunTimeout,30);
+ }finally{customTimeout.dispose();}
+
+ const f=await fixture({maxRuns:24});
+ try{
+  assert.equal(f.runner.maxRuns,24);
+  for(let i=0;i<24;i++){
+   const pending=f.runner.run('Console.WriteLine(1);');
+   if(!f.runner.frame)await f.ready();else await tick();
+   f.send({type:'result',id:f.runner.pending.id,result:{ok:true}});
+   await pending;
+   if(i===22){
+    assert.equal(f.frames.length,1);
+    assert.notEqual(f.frames[0].removed,true);
+   }
+  }
+  assert.equal(f.frames.length,1);
+  assert.equal(f.frames[0].removed,true);
+  const run25=f.runner.run('Console.WriteLine(2);');
+  await f.ready();
+  f.send({type:'result',id:f.runner.pending.id,result:{ok:true}});
+  await run25;
+  assert.equal(f.frames.length,2);
+ }finally{f.runner.dispose();}
+});
+
+test('Cache headers revalidate csharp-dotnet worker/manifest and asset loader retries corrupted reads once with reload',async()=>{
+ const root=path.resolve(__dirname,'..');
+ for(const headerPath of [path.join(root,'public/_headers'),path.join(root,'_headers')]){
+  const text=fs.readFileSync(headerPath,'utf8');
+  assert.match(text,/\/csharp-dotnet\/manifest\.json[\s\S]*?Cache-Control:\s*public,\s*max-age=0,\s*must-revalidate/);
+  assert.match(text,/\/csharp-dotnet\/worker\.js[\s\S]*?Cache-Control:\s*public,\s*max-age=0,\s*must-revalidate/);
+ }
+
+ const freshAssets=await import('../csharp-dotnet-assets.js?retry-check='+Date.now());
+ const bytes=new TextEncoder().encode('trusted-retry');
+ const sha256=createHash('sha256').update(bytes).digest('hex');
+ const manifest={schemaVersion:1,references:['System.Runtime.dll'],files:['_framework/dotnet.js','worker.js','refs/System.Runtime.dll'].map(file=>({file,bytes:bytes.length,sha256}))};
+ const calls=[];
+ let corruptedWorkerFirstRead=false;
+ const loaded=await freshAssets.loadDotnetAssets({
+  fetch:async(url,init={})=>{
+   calls.push({url,cache:init.cache});
+   if(url.endsWith('manifest.json'))return{ok:true,json:async()=>manifest};
+   if(url.endsWith('worker.js')&&!corruptedWorkerFirstRead){
+    corruptedWorkerFirstRead=true;
+    return new Response('stale-worker');
+   }
+   return new Response(bytes);
+  }
+ });
+ assert.equal(loaded.files.length,3);
+ const manifestCall=calls.find(c=>c.url.endsWith('manifest.json'));
+ assert.equal(manifestCall?.cache,'no-cache');
+ const workerCalls=calls.filter(c=>c.url.endsWith('worker.js'));
+ assert.equal(workerCalls.length,2);
+ assert.equal(workerCalls[1].cache,'reload');
+});

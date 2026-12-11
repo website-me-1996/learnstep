@@ -3,9 +3,9 @@ import {loadDotnetAssets} from './csharp-dotnet-assets.js';
 // A disposable opaque-origin iframe owns the actual .NET Web Worker.
 // Killing the iframe also kills synchronous infinite loops inside the runtime.
 export class DotnetRunner {
-  constructor({document: doc = globalThis.document, window: win = globalThis.window, onStatus = () => {}, bootTimeout = 90000, runTimeout = 6000, coldRunTimeout = runTimeout === 6000 ? 20000 : runTimeout, loadAssets = loadDotnetAssets} = {}) {
+  constructor({document: doc = globalThis.document, window: win = globalThis.window, onStatus = () => {}, bootTimeout = 120000, runTimeout = 20000, coldRunTimeout = runTimeout === 20000 ? 45000 : runTimeout, maxRuns = 12, loadAssets = loadDotnetAssets} = {}) {
     this.doc = doc; this.win = win; this.onStatus = onStatus;
-    this.bootTimeout = bootTimeout; this.runTimeout = runTimeout; this.coldRunTimeout = coldRunTimeout;
+    this.bootTimeout = bootTimeout; this.runTimeout = runTimeout; this.coldRunTimeout = coldRunTimeout; this.maxRuns = maxRuns;
     this.loadAssets = loadAssets;
     this.frame = null; this.ready = null; this.pending = null; this.id = 0; this.runs = 0;
     this.operation = 0; this.busy = false;
@@ -52,7 +52,7 @@ export class DotnetRunner {
       if(!payload.result || typeof payload.result.ok !== 'boolean') { pending.reject(new Error('وصل رد غير صالح من المشغّل.')); this.stop(); return; }
       this.runs++; pending.resolve(payload.result);
       // Loaded student assemblies are isolated and reclaimed periodically.
-      if(this.runs >= 12) this.release();
+      if(this.runs >= this.maxRuns) this.release();
     }
   }
   async run(source, input = '') {
@@ -65,7 +65,7 @@ export class DotnetRunner {
       return await new Promise((resolve, reject) => {
         const id = ++this.id; this.pending = {id, resolve, reject};
         const limit = this.runs === 0 ? Math.max(this.runTimeout, this.coldRunTimeout) : this.runTimeout;
-        this.runTimer = setTimeout(() => this.stop('أُوقف البرنامج بعد تجاوز مهلة التنفيذ. راجع شرط الحلقة أو قلّل حجم العمل.'), limit);
+        this.runTimer = setTimeout(() => this.stop('أُوقف البرنامج بعد تجاوز مهلة التنفيذ. تأكد أن الكود لا يدخل في حلقة لانهائية، ثم أعد المحاولة.'), limit);
         this.frame.contentWindow.postMessage({channel:'steplearn-dotnet',nonce:this.nonce,payload:{id,source,input}}, '*');
       });
     } finally { if(operation === this.operation) this.busy = false; }

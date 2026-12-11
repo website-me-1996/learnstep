@@ -172,8 +172,8 @@
     "mscorlib.dll",
     "netstandard.dll"
   ],
-  "rawBytes": 47714918,
-  "gzipBytes": 17701486,
+  "rawBytes": 47715195,
+  "gzipBytes": 17701547,
   "files": [
     {
       "file": "DOTNET-LICENSE.txt",
@@ -2601,9 +2601,9 @@
     },
     {
       "file": "worker.js",
-      "bytes": 2967,
-      "gzipBytes": 1310,
-      "sha256": "8619c3ea6f576eacb3e527793ffd0f39bbf121b9d45adbfe4c6a326066bad13a"
+      "bytes": 3244,
+      "gzipBytes": 1371,
+      "sha256": "dea65d13286bad4f122194ac5296b470c7c950bf84e329288898d35ccb1b8b4a"
     }
   ]
 }

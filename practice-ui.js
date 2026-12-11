@@ -10,6 +10,7 @@ import { uiNumber, uiText } from "./site-preferences.js";
 import { celebrateCorrect } from "./learner-rewards.js";
 import { siteIcon } from "./site-icons.js";
 import { classifyPracticeError, practiceGuidance, practiceHintStatus, practiceJournalContext } from "./practice-feedback.js";
+import { buildCsharpHintOptions, diagnoseCsharpAttempt, usableCsharpNarration } from "./practice-csharp-coach.js";
 import { localTutor } from "./local-tutor.js";
 import { activeLearner, renderWeekly, weeklyJournal } from "./local-teaching-ui.js";
 
@@ -111,8 +112,9 @@ function installPractice() {
   let attempt;
   let job;
   let pendingPreview;
-  let guidanceVersion = 0;
-  let pendingHint = null;
+  let hintVersions = { 1: 0, 2: 0 };
+  let pendingHints = { 1: null, 2: null };
+  let attemptVersion = 0;
   let compare = "after";
   let previewId = 0;
   let previewContents = "";
@@ -249,6 +251,26 @@ function installPractice() {
     renderWeekly();
   }
 
+  function clearPendingHints() {
+    hintVersions[1]++;
+    hintVersions[2]++;
+    pendingHints = { 1: null, 2: null };
+  }
+
+  function paintErrorPinpoint(label = "") {
+    const pinpointEl = $("ErrorPinpoint");
+    if (!pinpointEl) return;
+    pinpointEl.hidden = !label;
+    pinpointEl.textContent = label;
+  }
+
+  function paintErrorStatus(text = "", hidden = !text) {
+    const statusEl = $("ErrorStatus");
+    if (!statusEl) return;
+    statusEl.hidden = hidden;
+    statusEl.textContent = text;
+  }
+
   function paintHintStatus(resolution = "pending") {
     const statusEl = $("HintStatus");
     if (!statusEl) return;
@@ -348,7 +370,8 @@ function installPractice() {
     checkpoint.answers.push({ id: step.id, ...answer });
     checkpoint.draft = null;
     attempt = null;
-    guidanceVersion++;
+    attemptVersion++;
+    clearPendingHints();
     compare = "after";
     save();
     recordPractice("attempt", step, { passed: true });
@@ -419,7 +442,7 @@ function installPractice() {
     $("Context").hidden = !context;
     if (context) $("ContextCode").textContent = context;
     $("Hint").hidden = !step || passed;
-    pendingHint = null;
+    pendingHints = { 1: null, 2: null };
     if ($("HintStatus")) {
       $("HintStatus").hidden = true;
       $("HintStatus").textContent = "";
@@ -438,6 +461,8 @@ function installPractice() {
     $("ExampleCode").textContent = snippet;
     $("Diagnostics").hidden = !attempt?.diagnostic;
     $("DiagnosticText").textContent = attempt?.diagnostic || "";
+    paintErrorPinpoint(attempt?.diagnosis?.pinpointLabel ? localized(attempt.diagnosis.pinpointLabel) : "");
+    if (!attempt?.error) paintErrorStatus("", true);
     const evidence = attempt?.evidence;
     const caseParts = [];
     if (evidence) {
@@ -464,8 +489,8 @@ function installPractice() {
   }
 
   function stop() {
-    guidanceVersion++;
-    pendingHint = null;
+    clearPendingHints();
+    attemptVersion++;
     clearTimeout(pendingPreview?.timeout);
     pendingPreview = null;
     if (job) {
@@ -476,11 +501,12 @@ function installPractice() {
   }
 
   function openLab(item) {
-    if (lab?.id === item.id) return;
+    if (lab?.id === item.id && checkpoint?.answers?.length <= (readJson(prefix + item.id)?.answers?.length || 0)) return;
     if (job) stop();
     lab = item;
     checkpoint = restoreCheckpoint(item, readJson(prefix + item.id));
     attempt = null;
+    attemptVersion++;
     compare = "after";
     $("LabTitle").textContent = localized(item.title);
     $("LabGoal").textContent = localized(item.goal);
@@ -520,6 +546,7 @@ function installPractice() {
     if (job || !lab) return;
     checkpoint.cursor = Math.min(Math.max(checkpoint.cursor + offset, 0), checkpoint.answers.length);
     attempt = null;
+    attemptVersion++;
     compare = "after";
     closeStepHelp();
     save();
@@ -528,8 +555,7 @@ function installPractice() {
   }
 
   function closeStepHelp() {
-    guidanceVersion++;
-    pendingHint = null;
+    clearPendingHints();
     for (const id of ["Context", "Hint", "DetailHint", "Solution", "Accepted", "Diagnostics"]) $(id).open = false;
     if ($("HintStatus")) {
       $("HintStatus").hidden = true;
@@ -537,15 +563,134 @@ function installPractice() {
     }
   }
 
+  function requestCsharpErrorExplanation(step, targetAttempt, diagnosis, lang) {
+    if (!localTutor.enabled || localTutor.state === "failed") {
+      targetAttempt.errorModelDone = true;
+      if (localTutor.enabled && localTutor.state === "failed") {
+        paintErrorStatus(uiText(
+          "تعذّر تشغيل النموذج المحلي — ظاهر هنا شرح الخطأ المبدئي.",
+          "The local model could not start — showing the built-in error explanation."
+        ), false);
+      } else {
+        paintErrorStatus("", true);
+      }
+      return;
+    }
+    const myAttemptVersion = ++attemptVersion;
+    const baseSummary = localized(diagnosis.summary);
+    const options = diagnosis.options.map(option => localized([option.ar, option.en]));
+    const currentAttempt = () =>
+      attemptVersion === myAttemptVersion &&
+      attempt === targetAttempt &&
+      currentStep() === step &&
+      !job;
+
+    paintErrorStatus(
+      localTutor.state === "ready"
+        ? uiText("المدرّب المحلي بيحلّل سبب الخطأ…", "The local coach is analyzing this error…")
+        : uiText("النموذج المحلي بيتجهّز. ظاهر هنا شرح الخطأ المبدئي.", "The local model is getting ready. Showing the initial error explanation."),
+      false
+    );
+
+    let selectedByModel = false;
+    const applyErrorText = (text, statusCopy) => {
+      if (!currentAttempt()) return;
+      const chosen = String(text || "").trim();
+      const combined = chosen && !chosen.includes(baseSummary)
+        ? (diagnosis.kind === "output" && !/(?:أول اختلاف في سطر الناتج|output line)/i.test(chosen) ? baseSummary + " " + chosen : chosen)
+        : (chosen || baseSummary);
+      feedback(combined, "retry");
+      paintErrorStatus(statusCopy, false);
+    };
+
+    void localTutor.compose({
+      purpose: "error",
+      track: "csharp",
+      language: lang,
+      concept: localized(step.title),
+      diagnostic: diagnosis.kind,
+      stage: 1,
+      excerpt: code.value.slice(0, 440),
+      lesson: localized(step.task),
+      evidence: diagnosis.evidence,
+      options
+    }, {
+      current: currentAttempt,
+      onChoice(choice) {
+        if (!currentAttempt()) return;
+        selectedByModel = true;
+        targetAttempt.errorModelResolved = true;
+        applyErrorText(
+          options[choice],
+          uiText("تفسير مختار بالنموذج المحلي", "Explanation selected by the local model")
+        );
+      }
+    }).then(result => {
+      if (!currentAttempt()) return;
+      targetAttempt.errorModelDone = true;
+      if (!result) {
+        if (selectedByModel) return;
+        if (localTutor.state === "failed") {
+          paintErrorStatus(uiText(
+            "تعذّر تشغيل النموذج المحلي — ظاهر هنا شرح الخطأ المبدئي.",
+            "The local model could not start — showing the built-in error explanation."
+          ), false);
+        } else {
+          paintErrorStatus("", true);
+        }
+        return;
+      }
+      targetAttempt.errorModelResolved = true;
+      const narrated = usableCsharpNarration(result.text, {
+        language: lang,
+        anchors: diagnosis.anchors,
+        example: step.example,
+        prior: [baseSummary]
+      }) ? result.text.trim() : null;
+      if (narrated) {
+        applyErrorText(narrated, uiText("تفسير مولّد محليًا", "Explanation generated locally"));
+      } else {
+        applyErrorText(options[result.choice], uiText("تفسير مختار بالنموذج المحلي", "Explanation selected by the local model"));
+      }
+    });
+  }
+
   function finishAttempt(run, result) {
     if (job !== run) return;
     job = null;
     if (result?.code) approve(result);
     else {
-      recordPractice("attempt", currentStep(), {
+      const step = currentStep();
+      recordPractice("attempt", step, {
         passed: false,
-        errorType: classifyPracticeError(currentStep(), result, code.value)
+        errorType: classifyPracticeError(step, result, code.value)
       });
+      const hasCsharpEvidence = Boolean(
+        result?.diagnostic ||
+        result?.diagnostics?.length ||
+        result?.exceptionType ||
+        result?.result != null ||
+        result?.expected != null
+      );
+      if (step?.kind === "csharp" && hasCsharpEvidence) {
+        const lang = uiText("ar", "en");
+        const diagnosis = diagnoseCsharpAttempt({
+          lab,
+          step,
+          userCode: code.value,
+          snippets: snippetsFor(checkpoint.cursor),
+          attempt: result,
+          language: lang
+        });
+        if (diagnosis) {
+          const nextAttempt = { ...result, error: diagnosis.summary, diagnosis, errorModelResolved: false, errorModelDone: false };
+          attempt = nextAttempt;
+          compare = "after";
+          renderStep();
+          requestCsharpErrorExplanation(step, nextAttempt, diagnosis, lang);
+          return;
+        }
+      }
       attempt = result;
       compare = "after";
       renderStep();
@@ -578,7 +723,10 @@ function installPractice() {
     const step = currentStep();
     const run = new AbortController();
     job = run;
-    guidanceVersion++;
+    clearPendingHints();
+    attemptVersion++;
+    paintErrorPinpoint("");
+    paintErrorStatus("", true);
     checkpoint.draft = { id: step.id, value: code.value };
     const wasRestored = save();
     if (wasRestored) {
@@ -610,12 +758,15 @@ function installPractice() {
   });
   code.addEventListener("input", () => {
     if (!lab || !currentStep() || $("Form").hidden) return;
-    guidanceVersion++;
+    clearPendingHints();
+    attemptVersion++;
     checkpoint.draft = { id: currentStep().id, value: code.value };
     if (save()) { renderStep(); return; }
     if (attempt) {
       attempt = null;
       $("Case").hidden = true;
+      paintErrorPinpoint("");
+      paintErrorStatus("", true);
       $("Diagnostics").hidden = true;
       $("Diagnostics").open = false;
       feedback("");
@@ -631,38 +782,131 @@ function installPractice() {
     const step = currentStep();
     if (!step) return;
     recordPractice("hint", step, { stage });
+    const target = stage === 1 ? $("HintText") : $("DetailHintText");
+    const activeStage = () => $("DetailHint").open ? 2 : 1;
+    const isCsharpContext = step.kind === "csharp" || (step.kind === "choice" && (lab?.track === "csharp" || lab?.track === "combined"));
+    const draftCode = !$("Form").hidden ? code.value : (checkpoint.draft?.value || "");
+    const csharpHint = isCsharpContext
+      ? buildCsharpHintOptions({
+          lab,
+          step,
+          userCode: draftCode,
+          snippets: snippetsFor(checkpoint.cursor),
+          attempt,
+          stage
+        })
+      : null;
+    if (csharpHint) {
+      target.textContent = localized(csharpHint.fallback);
+      delete target.dataset.model;
+    }
     if (!localTutor.enabled || localTutor.state === "failed") {
-      pendingHint = null;
-      paintHintStatus("pending");
+      pendingHints[stage] = null;
+      if (stage === activeStage()) paintHintStatus("pending");
       return;
     }
-    const id = ++guidanceVersion;
+    const id = ++hintVersions[stage];
     const [first, detail] = practiceGuidance(lab, step);
     const primary = stage === 1 ? first : detail;
-    const options = [localized(primary),
-      localized(primary) + " " + localized(step.task),
-      attempt?.error ? localized(attempt.error) + " " + localized(primary) : localized(primary) + " " + localized(step.title)];
-    const current = () => guidanceVersion === id && currentStep() === step && !$("Hint").hidden && $("Hint").open && (stage === 1 || $("DetailHint").open);
-    const target = stage === 1 ? $("HintText") : $("DetailHintText");
-    pendingHint = { id, stage, current };
-    paintHintStatus("pending");
+    const options = csharpHint
+      ? csharpHint.options.map(option => localized([option.ar, option.en]))
+      : [
+          localized(primary),
+          localized(primary) + " " + localized(step.task),
+          attempt?.error ? localized(attempt.error) + " " + localized(primary) : localized(primary) + " " + localized(step.title)
+        ];
+    const current = () =>
+      hintVersions[stage] === id &&
+      currentStep() === step &&
+      !$("Hint").hidden &&
+      $("Hint").open &&
+      (stage === 1 || $("DetailHint").open);
+    pendingHints[stage] = { id, stage, current };
+    if (stage === activeStage()) paintHintStatus("pending");
+
+    const track = step.kind === "csharp" ? "csharp" : lab.track;
+    const lang = uiText("ar", "en");
+    if (step.kind === "csharp") {
+      let selectedByModel = false;
+      const prior = [target.textContent];
+      void localTutor.compose({
+        track,
+        concept: localized(step.title),
+        purpose: "hint",
+        stage,
+        language: lang,
+        options,
+        excerpt: draftCode.slice(0, 440),
+        diagnostic: attempt?.diagnosis?.kind || (attempt?.error ? localized(attempt.error) : ""),
+        lesson: localized(step.task),
+        evidence: csharpHint?.evidence
+      }, {
+        current,
+        onChoice(choice) {
+          if (!current()) return;
+          selectedByModel = true;
+          target.textContent = options[choice];
+          target.dataset.model = "local";
+          if (stage === activeStage()) paintHintStatus("local");
+        }
+      }).then(result => {
+        if (pendingHints[stage]?.id === id) pendingHints[stage] = null;
+        if (!current()) return;
+        if (!result) {
+          if (stage === activeStage()) {
+            paintHintStatus(selectedByModel ? "local" : localTutor.state === "failed" ? "failed" : "fallback");
+          }
+          return;
+        }
+        const narrated = usableCsharpNarration(result.text, {
+          language: lang,
+          anchors: csharpHint?.anchors,
+          example: step.example,
+          prior
+        }) ? result.text.trim() : null;
+        target.textContent = narrated || options[result.choice];
+        target.dataset.model = "local";
+        if (stage === activeStage()) paintHintStatus("local");
+      });
+      return;
+    }
+
     void localTutor.assess({
-      track: lab.track, concept: localized(step.title), purpose: "hint", stage, options,
+      track, concept: localized(step.title), purpose: "hint", stage, options,
       excerpt: checkpoint.draft?.value?.slice(0, 240), diagnostic: attempt?.error ? localized(attempt.error) : "",
       lesson: localized(step.task)
     }, { current }).then(choice => {
-      if (pendingHint?.id === id) pendingHint = null;
+      if (pendingHints[stage]?.id === id) pendingHints[stage] = null;
       if (!current()) return;
       if (choice !== null) {
         target.textContent = options[choice];
         target.dataset.model = "local";
-        paintHintStatus("local");
+        if (stage === activeStage()) paintHintStatus("local");
       } else {
-        paintHintStatus(localTutor.state === "failed" ? "failed" : "fallback");
+        if (stage === activeStage()) paintHintStatus(localTutor.state === "failed" ? "failed" : "fallback");
       }
     });
   }
   localTutor.subscribe(() => {
+    if (lab && attempt?.diagnosis && !attempt.errorModelResolved) {
+      if (!localTutor.enabled || (attempt.errorModelDone && localTutor.state === "ready")) {
+        paintErrorStatus("", true);
+      } else if (!attempt.errorModelDone) {
+        if (localTutor.state === "failed") {
+          paintErrorStatus(uiText(
+            "تعذّر تشغيل النموذج المحلي — ظاهر هنا شرح الخطأ المبدئي.",
+            "The local model could not start — showing the built-in error explanation."
+          ), false);
+        } else if (localTutor.state === "ready") {
+          paintErrorStatus(uiText("المدرّب المحلي بيحلّل سبب الخطأ…", "The local coach is analyzing this error…"), false);
+        } else {
+          paintErrorStatus(uiText(
+            "النموذج المحلي بيتجهّز. ظاهر هنا شرح الخطأ المبدئي.",
+            "The local model is getting ready. Showing the initial error explanation."
+          ), false);
+        }
+      }
+    }
     if (!lab || $("Hint").hidden || !$("Hint").open) return;
     const activeTarget = $("DetailHint").open ? $("DetailHintText") : $("HintText");
     if (localTutor.enabled && localTutor.state !== "failed" && activeTarget.dataset.model === "local") {
@@ -670,7 +914,8 @@ function installPractice() {
       return;
     }
     const activeStage = $("DetailHint").open ? 2 : 1;
-    const assessing = pendingHint && pendingHint.stage === activeStage && pendingHint.current();
+    const activePending = pendingHints[activeStage];
+    const assessing = activePending && activePending.current();
     if (localTutor.state === "ready" && !assessing) {
       paintHintStatus("fallback");
       return;

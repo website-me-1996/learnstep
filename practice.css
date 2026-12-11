@@ -166,6 +166,19 @@
   color: var(--muted);
   font-size: .82rem;
 }
+.practice-error-pinpoint {
+  margin-block: .4rem .2rem;
+  padding: .45rem .65rem;
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--green);
+  border-radius: 8px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: .88rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
 .practice-code {
   margin: 8px 0 0;
   padding: 9px;

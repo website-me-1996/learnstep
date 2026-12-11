@@ -72,9 +72,9 @@ export function runnerFeedback(kind, diagnostic = "") {
       "The C# compiler found an error. Open the details and start with the first reported line."
     ];
   }
-  if (/time limit|مهلة التنفيذ|تجاوز المهلة/.test(diagnostic)) return [
-    "التشغيل أخد وقت أطول من المهلة. راجع شرط الحلقة أو حجم العملية، وبعدها جرّب تاني.",
-    "Execution exceeded the time limit. Check the loop condition or the amount of work, then retry."
+  if (/time limit|مهلة التنفيذ|تجاوز المهلة|مهلة/.test(diagnostic)) return [
+    "التشغيل أخد وقت أطول من المهلة المحددة. لو عندك حلقة تأكد أنها بتتوقف، أو جرّب التشغيل تاني.",
+    "Execution exceeded the time limit. If your code has a loop, make sure it terminates, then retry."
   ];
   if (/could not start|loading|تحميل|network|fetch|connection/i.test(diagnostic)) return [
     "المشغّل ماقدرش يجهز. كودك محفوظ. جرّب التشغيل مرة تانية بعد ما الاتصال يستقر.",
@@ -139,10 +139,17 @@ export function practiceGuidance(lab, step) {
       "ابدأ من " + term + " في خطوتك. حدّد القيمة أو العنصر اللي السؤال طلب منك تستخدمه معها.",
       "Start at " + term + " in your edit. Identify the value or element the task asks it to use."
     ];
-    next = step.template ? [
-      "اكتب الجزء اللي مكان علامة «كودك هنا» من الكود المحيط. " + outputName(step)[0],
-      "Fill only the marked edit in the surrounding code. " + outputName(step)[1]
-    ] : step.detailHint;
+    if (step.kind === "csharp" && step.detailHint) {
+      next = [
+        step.detailHint[0] + (step.template ? " اكتب الجزء اللي مكان علامة «كودك هنا» في الكود المحيط." : ""),
+        step.detailHint[1] + (step.template ? " Fill only the marked edit in the surrounding code." : "")
+      ];
+    } else {
+      next = step.template ? [
+        "اكتب الجزء اللي مكان علامة «كودك هنا» من الكود المحيط. " + outputName(step)[0],
+        "Fill only the marked edit in the surrounding code. " + outputName(step)[1]
+      ] : step.detailHint;
+    }
   }
   return [first || step.hint || outputName(step), next || step.detailHint || step.hint || outputName(step)];
 }

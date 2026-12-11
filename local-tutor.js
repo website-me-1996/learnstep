@@ -100,7 +100,7 @@ function enqueue(assessment, compose, options = {}) {
     }
     if (queue.length >= 3) queue.shift().resolve(null);
     const job = { assessment, compose, resolve, generation, current: options.current || (() => true), onChoice: options.onChoice };
-    if (assessment.purpose === "hint" || assessment.purpose === "detail") {
+    if (assessment.purpose === "hint" || assessment.purpose === "detail" || assessment.purpose === "error") {
       // Interactive help takes priority over the optional wording pass.
       activeNarration?.interrupt();
       queue.unshift(job);
