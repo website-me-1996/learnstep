@@ -14,7 +14,7 @@ let requestedWidth = null;
 // The iframe owns the layout viewport. Scale only its rendered pixels to fit.
 function fitPreview() {
   if (!stage.clientWidth || !stage.clientHeight) return;
-  const width = requestedWidth || stage.clientWidth;
+  const width = requestedWidth || document.documentElement.clientWidth;
   const scale = Math.min(1, stage.clientWidth / width);
   frame.style.width = width + "px";
   frame.style.setProperty("--frame-height", Math.ceil(stage.clientHeight / scale) + "px");
@@ -47,6 +47,7 @@ pixels.oninput = () => {
 pixels.onblur = fitPreview;
 pixels.onkeydown = event => { if (event.key === "Enter") pixels.blur(); };
 new ResizeObserver(fitPreview).observe(stage);
+window.addEventListener("resize", fitPreview);
 pixels.setAttribute("aria-label", uiText("العرض الدقيق بالبكسل", "Exact width in pixels"));
 slider.setAttribute("aria-label", uiText("عرض الصفحة بالبكسل", "Page width in pixels"));
 
@@ -94,6 +95,8 @@ guide.addEventListener("toggle", () => {
   const task = Array.from(document.querySelectorAll(
     "#practiceTask, #guidedTask, #csharpInstruction, #angularLessonTask, .db-task-focus, #guideTitle"
   )).find(node => node.getClientRects().length && node.textContent.trim());
+  const activeHint = document.querySelectorAll("[data-agent-hint], #csharpHintButton");
+  const ask = Array.from(activeHint).find(button => button.getClientRects().length && !button.disabled);
   const week = weeklyJournal.summary(activeLearner());
   const plan = weeklyPlanOptions(week)[0];
   const action = byId("studyGo");
@@ -102,12 +105,18 @@ guide.addEventListener("toggle", () => {
     : uiText("تدريب لخمس دقائق", "Five-minute practice");
   byId("studyTask").textContent = task?.textContent.trim()
     || (plan ? uiText(plan.instruction, plan.label) : byId("heroNextCopy").textContent);
-  action.textContent = hint ? uiText("افتح التلميح", "Open hint")
+  action.textContent = hint || ask ? uiText("افتح التلميح", "Open hint")
     : task ? uiText("ارجع للخطوة", "Go to step")
     : plan ? uiText("راجع الموضوع", "Review topic") : uiText("كمّل الدرس", "Resume lesson");
   action.onclick = async () => {
     guide.open = false;
     if (task) {
+      if (!hint && ask) {
+        ask.click();
+        const result = ask.closest("[data-learning-agent]")?.querySelector("[data-agent-feedback]") || byId("csharpHint");
+        result.scrollIntoView({ block: "center" });
+        return;
+      }
       if (hint) hint.open = true;
       const destination = hint || task;
       destination.tabIndex = -1;

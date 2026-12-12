@@ -5,6 +5,17 @@ import { buildBenefitOptions, teachingFact, hintOptions, usableArabicNarration }
 import { createWeeklyJournal, summarizeWeek, weeklyPlanOptions } from "../weekly-coach.js";
 import { runProgram } from "../csharp-runtime.js";
 
+import { recommendTutor } from "../tutor-models.js";
+
+test("model suggestions account for memory, storage and data saving", () => {
+  const desktop = { deviceMemory: 8, hardwareConcurrency: 8 };
+  assert.equal(recommendTutor(desktop, 3e9), "balanced");
+  assert.equal(recommendTutor({}), "light");
+  assert.equal(recommendTutor({ ...desktop, deviceMemory: 4 }), "light");
+  assert.equal(recommendTutor(desktop, 100e6), "light");
+  assert.equal(recommendTutor({ ...desktop, connection: { saveData: true } }, 3e9), "light");
+});
+
 const day = 86_400_000;
 const now = Date.UTC(2026, 11, 8, 12);
 const js = { track: "js", lessonId: "js:0", lessonIndex: 0, stepId: "idea", publicConcept: "مقدمة في لغة JavaScript ودورها في صفحات الويب", explanation: "تخزن JavaScript القيم في الذاكرة." };

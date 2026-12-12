@@ -3,8 +3,8 @@ import wasmUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd
 import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.mjs?url";
 import { databaseTutorMessages } from "./database-lesson-coach.js";
 
-const repository = "onnx-community/SmolLM2-135M-Instruct-ONNX";
-const revision = "b8a5c0f183b78c55955a5364f610c36668b5e681";
+import { tutorModels } from "./tutor-models.js";
+
 env.allowLocalModels = false;
 env.useBrowserCache = true;
 env.backends.onnx.wasm.wasmPaths = {
@@ -19,8 +19,9 @@ let tokenizer;
 let choices;
 let activeRequest;
 
-async function loadModel() {
+async function loadModel(profile) {
   if (model) return;
+  const { repository, revision } = tutorModels[profile];
   tokenizer = await AutoTokenizer.from_pretrained(repository, { revision });
   model = await AutoModelForCausalLM.from_pretrained(repository, {
     revision,
@@ -125,7 +126,7 @@ self.addEventListener("message", async ({ data }) => {
   const active = { id, stopper: new InterruptableStoppingCriteria() };
   activeRequest = active;
   try {
-    await loadModel();
+    await loadModel(data.profile);
     const choice = assessment ? await chooseFocus(assessment) : null;
     if (compose && choice !== null) {
       self.postMessage({ id, choice, partial: true });

@@ -126,3 +126,14 @@ html[data-theme=emerald] :is(.study-plan,.guided-panel,.railcard,.preview-panel,
   backdrop-filter: blur(14px);
 }
 html[data-theme] .editor-preview-split .studio-full { border-radius: 0; background: var(--bg); }
+.model-picker { display: grid; gap: .45rem; margin-bottom: .5rem; }
+.model-picker select {
+  width: 100%;
+  padding: .7rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface-raised);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+#modelSuggestion { display: block; color: var(--muted); line-height: 1.7; }

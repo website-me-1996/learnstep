@@ -1,7 +1,13 @@
 import { uiNumber, uiText } from "./site-preferences.js";
 
+import { recommendTutor, tutorModels } from "./tutor-models.js";
+
+const modelKey = "learnstep-tutor-profile";
+let profile = "light";
 const preferenceKey = "learnstep-local-tutor";
-const downloadKey = "learnstep-local-tutor-downloaded-v1";
+function downloadKey() {
+  return "learnstep-local-tutor-downloaded-v1" + (profile === "light" ? "" : "-" + profile);
+}
 const availability = new EventTarget();
 const requests = new Map();
 let enabled = false;
@@ -17,8 +23,9 @@ const queue = [];
 let activeNarration;
 
 try {
+  if (localStorage.getItem(modelKey) === "balanced") profile = "balanced";
   enabled = localStorage.getItem(preferenceKey) === "on";
-  downloaded = localStorage.getItem(downloadKey) === "yes";
+  downloaded = localStorage.getItem(downloadKey()) === "yes";
 } catch {}
 if (enabled) state = "standby";
 
@@ -27,8 +34,8 @@ function publish(next, percentage) {
   if (next === "ready" || next === "failed") {
     downloaded = next === "ready";
     try {
-      if (downloaded) localStorage.setItem(downloadKey, "yes");
-      else localStorage.removeItem(downloadKey);
+      if (downloaded) localStorage.setItem(downloadKey(), "yes");
+      else localStorage.removeItem(downloadKey());
     } catch {}
   }
   state = next;
@@ -139,6 +146,7 @@ async function load() {
   try {
     worker = new Worker(new URL("./local-tutor-worker.js", import.meta.url), { type: "module" });
     worker.onmessage = ({ data }) => {
+      if (worker !== activeWorker) return;
       if (Number.isFinite(data.progress) && state === "loading") publish("loading", data.progress);
       requests.get(data.id)?.(data);
     };
@@ -149,7 +157,7 @@ async function load() {
       closeWorker();
       publish(enabled ? "failed" : "off");
     };
-    startup = send({}, 180_000).then(result => {
+    startup = send({ profile }, profile === "balanced" ? 600_000 : 180_000).then(result => {
       if (worker !== activeWorker) return false;
       if (result.failed) {
         closeWorker();
@@ -198,7 +206,7 @@ if (trigger && dialog) {
   const percentage = document.getElementById("localTutorPercentage");
   const indicator = document.getElementById("localTutorDownload");
   const messages = {
-    off: ["التحميل الأول حوالي ١٦٠ ميجابايت.", "The first download is about 160 MB."],
+
     standby: ["النموذج مفعّل. جهّزه الآن أو اطلب تلميحًا من الدرس.", "The model is enabled. Prepare it here or request a lesson hint."],
     loading: ["جارٍ تجهيز النموذج على جهازك…", "Preparing the model on your device…"],
     ready: ["جاهز للتلميحات وشرح النتائج وتحليل التقدّم.", "Ready to give hints, explain results, and review your progress."],
@@ -211,7 +219,42 @@ if (trigger && dialog) {
     ready: ["النموذج جاهز", "Model ready"],
     failed: ["أعد التحميل", "Retry download"]
   };
+  const select = document.getElementById("modelChoice");
+  if (select) {
+    document.getElementById("modelLabel").textContent = uiText("نموذج التدريب", "Coaching model");
+    for (const [key, model] of Object.entries(tutorModels)) {
+      select.add(new Option(model.name + " · ~" + model.megabytes + " MB", key));
+    }
+    select.value = profile;
+    select.onchange = () => {
+      localTutor.disable();
+      profile = select.value;
+      downloaded = false;
+      try {
+        localStorage.setItem(modelKey, profile);
+        downloaded = localStorage.getItem(downloadKey()) === "yes";
+      } catch {}
+      render();
+    };
+  }
+  async function suggest() {
+    let free;
+    try {
+      const space = await navigator.storage.estimate();
+      free = space.quota - space.usage;
+    } catch {}
+    const suggestion = document.getElementById("modelSuggestion");
+    if (!suggestion) return;
+    const model = tutorModels[recommendTutor(navigator, free)];
+    suggestion.textContent = uiText("المقترح لجهازك حسب الموارد المتاحة", "Suggested for this device")
+      + " · " + model.name + uiText(". لو التشغيل بطيء اختار SmolLM2.", ". Choose SmolLM2 if responses are slow.");
+  }
   function render() {
+    const size = tutorModels[profile].megabytes;
+    messages.off = downloaded
+      ? ["سبق تنزيل النموذج. تقدر تفعّله تاني.", "Previously downloaded. You can enable it again."]
+      : ["التحميل الأول حوالي " + uiNumber(size) + " ميجابايت.", "First download is about " + size + " MB."];
+    if (select) select.disabled = state === "loading";
     const loading = state === "loading";
     const amount = loading && Number.isFinite(progress) ? Math.max(0, Math.min(100, Math.round(progress))) : null;
     const caption = uiText(...captions[state]);
@@ -239,6 +282,7 @@ if (trigger && dialog) {
   }
   trigger.addEventListener("click", () => {
     dialog.showModal();
+    if (select) void suggest();
     document.getElementById("localTutorTitle").focus();
   });
   action.addEventListener("click", () => {

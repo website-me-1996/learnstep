@@ -273,6 +273,28 @@ function currentStep(kind, context) {
   return session;
 }
 
+// Keep a stable, local diagnosis even if the optional model chooses a new hint.
+function buildReason(context) {
+  const missing = context.missingPart?.();
+  if (!missing) return "";
+  if (context.track === "html") {
+    if (/^<!doctype\b/i.test(missing)) {
+      return uiText("راجع إعلان نوع المستند في أول الصفحة، قبل أي وسم. المتصفح بيستخدمه لتحديد طريقة عرض الصفحة.",
+        "Check the document type declaration before the first tag. It tells the browser how to render the page.");
+    }
+    const tag = missing.match(/^<(\/?)([\w-]+)/);
+    if (tag) {
+      return tag[1] ? uiText("راجع مكان إغلاق العنصر " + tag[2] + ".", "Check where you close the " + tag[2] + " element.")
+        : uiText("راجع وسم الفتح " + tag[2] + " وترتيبه في الصفحة.", "Check the opening " + tag[2] + " tag and its position.");
+    }
+  }
+  const property = context.track === "css" && missing.match(/^([\w-]+)\s*:/);
+  if (property) return uiText("راجع قيمة " + property[1] + " داخل القاعدة المطلوبة.", "Check " + property[1] + " in the requested rule.");
+  const keyword = missing.match(/^(SELECT|FROM|WHERE|JOIN|GROUP BY|ORDER BY|const|let|function|if|for|return)\b/i);
+  if (keyword) return uiText("راجع الجزء اللي بيبدأ بـ " + keyword[1] + " ومكانه.", "Check the position and content of the " + keyword[1] + " statement.");
+  return "";
+}
+
 function paint(session, plan, verified = session?.context.verified) {
   if (!session) return;
   const { levelLabel, exercise, evaluation, next } = plan;
@@ -281,7 +303,7 @@ function paint(session, plan, verified = session?.context.verified) {
   session.approach.textContent = exercise.approach;
   session.visual.textContent = exercise.visual;
   session.attemptEvidence = evaluation?.passed === false
-    ? formatDiagnostic(restoredDiagnostic(session)) : "";
+    ? [formatDiagnostic(restoredDiagnostic(session)), buildReason(session.context)].filter(Boolean).join(" ") : "";
   session.baseFeedback = evaluation && !evaluation.passed
     ? [session.attemptEvidence, `${evaluation.category}. ${evaluation.hint}`].filter(Boolean).join(" ")
     : evaluation?.passed && verified !== false ? next.label : "";
