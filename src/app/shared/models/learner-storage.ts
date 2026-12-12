@@ -1,4 +1,4 @@
-export type LearnerRecordKind = "state" | "growth" | "profile" | "stars" | "weekly";
+export type LearnerRecordKind = "state" | "growth" | "profile" | "stars" | "weekly" | "csharp";
 
 export interface LearnerProfile {
   id: string;
@@ -11,6 +11,7 @@ export interface LearnerStorageKeys {
   profile: string;
   stars: string;
   weekly: string;
+  csharp: string;
 }
 
 export type StorageReadError = "storage-unavailable" | "invalid-json" | "invalid-registry" | "unknown-profile";

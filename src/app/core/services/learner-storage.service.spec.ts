@@ -14,7 +14,8 @@ describe("learner storage compatibility reader", () => {
       "khotwa-v1": JSON.stringify({ lessons: 7 }),
       "khotwa-growth-v1": JSON.stringify({ stars: 4 }),
       "learnstep-stars-v1:default": JSON.stringify(["attempt"]),
-      "learnstep-weekly-v1:default": JSON.stringify([])
+      "learnstep-weekly-v1:default": JSON.stringify([]),
+      "steplearn-csharp-v1:default": JSON.stringify({ version: 1, activeLessonId: "csharp-one", lessons: {} })
     });
     const reader = new LearnerStorageService(storage);
 
@@ -23,6 +24,10 @@ describe("learner storage compatibility reader", () => {
     expect(reader.read("growth")).toEqual({ ok: true, value: { stars: 4 } });
     expect(reader.read("stars")).toEqual({ ok: true, value: ["attempt"] });
     expect(reader.read("weekly")).toEqual({ ok: true, value: [] });
+    expect(reader.read("csharp")).toEqual({
+      ok: true,
+      value: { version: 1, activeLessonId: "csharp-one", lessons: {} }
+    });
   });
 
   it("resolves only registered profiles and preserves profile-specific keys", () => {
@@ -48,7 +53,8 @@ describe("learner storage compatibility reader", () => {
           growth: "khotwa-learner:learner-abc-123:growth",
           profile: "khotwa-learner:learner-abc-123:profile",
           stars: "learnstep-stars-v1:learner-abc-123",
-          weekly: "learnstep-weekly-v1:learner-abc-123"
+          weekly: "learnstep-weekly-v1:learner-abc-123",
+          csharp: "steplearn-csharp-v1:learner-abc-123"
         }
       }
     });

@@ -16,7 +16,8 @@ const DEFAULT_KEYS: LearnerStorageKeys = {
   growth: "khotwa-growth-v1",
   profile: "khotwa-profile-card-v1",
   stars: "learnstep-stars-v1:default",
-  weekly: "learnstep-weekly-v1:default"
+  weekly: "learnstep-weekly-v1:default",
+  csharp: "steplearn-csharp-v1:default"
 };
 
 export const LEARNER_STORAGE = new InjectionToken<ReadonlyStorage | null>("LEARNER_STORAGE", {
@@ -42,7 +43,8 @@ function profileKeys(profileId: string): LearnerStorageKeys {
     growth: `${prefix}growth`,
     profile: `${prefix}profile`,
     stars: `learnstep-stars-v1:${profileId}`,
-    weekly: `learnstep-weekly-v1:${profileId}`
+    weekly: `learnstep-weekly-v1:${profileId}`,
+    csharp: `steplearn-csharp-v1:${profileId}`
   };
 }
 
