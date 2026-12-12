@@ -1,10 +1,11 @@
 <div class="preview-shell">
   <header class="preview-header">
-    <a class="brand" routerLink="/learning-paths" [attr.aria-label]="appearance.text('Learn Step — مسارات التعلّم', 'Learn Step — Learning paths')">
+    <a class="brand" routerLink="/home" [attr.aria-label]="appearance.text('Learn Step — الرئيسية', 'Learn Step — Home')">
       <img src="/favicon.svg" alt="" width="34" height="34">
       <span><strong>Learn Step</strong><small>{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</small></span>
     </a>
     <div class="header-actions">
+      <a routerLink="/home">{{ appearance.text('الرئيسية', 'Home') }}</a>
       <a routerLink="/progress">{{ appearance.text('التقدم', 'Progress') }}</a>
       <a routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
       <a routerLink="/practice/web" data-nav-view="practice">{{ appearance.text('التطبيق', 'Practice') }}</a>

@@ -6,6 +6,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 - The independent Angular app provides a course catalog, per-track lesson lists, and read-only lesson pages using the existing curriculum JSON and checked-in English translation packs.
 - Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies and requires English catalog title/description translations.
+- The lazy `/home` landing page displays all six current tracks, their real lesson counts, and a read-only summary from the active learner profile. The original resume-learning action, daily challenge, and curiosity queue are still pending.
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. Sound playback is not migrated yet; the stored preference is retained for later interaction slices.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. The growth dashboard, coach's optional local-AI interaction, and broader weakness-remediation parity remain pending.
 - Angular practice routes currently host the legacy exercise list and guided practice engine, and `/build-page` hosts the existing guided web-project engine through the same compatibility bridge. SQL worker/WASM execution and guided-project navigation have been verified in production configuration, but these are not Angular-native feature parity; the practice/project checklist below remains open.
@@ -13,7 +14,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 ## Routes and views
 
-- [ ] Home dashboard and resume-learning entry points (`#home`).
+- [ ] Full legacy home dashboard and resume-learning entry points (`#home`); `/home` currently shows real course and progress data, but daily challenges, resume position, and curiosity features remain pending.
 - [x] Read-only learner counter, star, and recent-attempt summary from the active profile (`/progress`).
 - [x] Deterministic weekly assessment and evidence-based practice plan from the active learner's recorded journal (`/progress`).
 - [ ] Full learner dashboard, skill-growth analytics, optional local-AI coaching, and broader weakness-remediation suggestions (`#progress`).

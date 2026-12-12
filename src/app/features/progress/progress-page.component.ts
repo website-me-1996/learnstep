@@ -7,6 +7,7 @@ import {
   LearnerProgressSnapshot,
   WeeklyActivityDay
 } from "../../shared/models/learner-progress";
+import { learnerProgressErrorText } from "../../shared/utils/learner-progress-error";
 
 @Component({
   imports: [RouterLink],
@@ -53,18 +54,6 @@ export class ProgressPageComponent implements OnInit {
   }
 
   errorCopy(): string {
-    switch (this.error()) {
-      case "storage-unavailable":
-        return this.appearance.text("تخزين المتصفح غير متاح؛ لم نتمكن من قراءة تقدمك.", "Browser storage is unavailable, so progress could not be read.");
-      case "invalid-json":
-      case "invalid-progress-state":
-        return this.appearance.text("تعذر تحليل سجل التقدم؛ لم نعرض أرقامًا بديلة.", "The saved progress record could not be parsed; no replacement figures were shown.");
-      case "invalid-registry":
-        return this.appearance.text("قائمة ملفات المتعلمين غير صالحة؛ لم نغيّرها.", "The learner profile registry is invalid; it was not changed.");
-      case "unknown-profile":
-        return this.appearance.text("ملف المتعلم النشط غير موجود في القائمة المحفوظة.", "The active learner profile is not in the saved registry.");
-      default:
-        return this.appearance.text("تعذر قراءة تقدم المتعلم.", "Learner progress could not be read.");
-    }
+    return learnerProgressErrorText(this.appearance, this.error());
   }
 }

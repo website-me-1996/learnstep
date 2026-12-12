@@ -4,7 +4,12 @@ export const routes: Routes = [
   {
     path: "",
     pathMatch: "full",
-    redirectTo: "learning-paths"
+    redirectTo: "home"
+  },
+  {
+    path: "home",
+    loadComponent: () =>
+      import("./features/home/home-page.component").then(module => module.HomePageComponent)
   },
   {
     path: "learning-paths",
