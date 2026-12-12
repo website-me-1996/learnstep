@@ -5,6 +5,8 @@ const catalogEntry = (track: string) => ({
   track,
   title: `${track} path`,
   description: `${track} description`,
+  titleEn: `${track} learning path`,
+  descriptionEn: `${track} course`,
   totalLessons: 1
 });
 

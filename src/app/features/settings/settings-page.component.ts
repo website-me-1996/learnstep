@@ -1,0 +1,82 @@
+import { Component, inject, signal } from "@angular/core";
+import { RouterLink } from "@angular/router";
+import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
+import {
+  APPEARANCE_FONTS,
+  APPEARANCE_THEMES,
+  AppearanceFont,
+  AppearanceTheme,
+  LineSpacing,
+  TextSize,
+  UiLanguage
+} from "../../shared/models/appearance-preferences";
+
+const TEXT_SIZES: readonly TextSize[] = ["small", "normal", "large", "extra-large"];
+const LINE_SPACINGS: readonly LineSpacing[] = ["normal", "roomy"];
+const LANGUAGES: readonly UiLanguage[] = ["ar", "en"];
+
+function selectedValue<T extends string>(event: Event, choices: readonly T[]): T | null {
+  const target = event.target;
+  if (!(target instanceof HTMLSelectElement)) return null;
+  return choices.find(choice => choice === target.value) ?? null;
+}
+
+@Component({
+  imports: [RouterLink],
+  selector: "learnstep-settings-page",
+  styleUrl: "./settings-page.component.css",
+  templateUrl: "./settings-page.component.html"
+})
+export class SettingsPageComponent {
+  readonly preferences = inject(AppearancePreferencesService);
+  readonly themes = APPEARANCE_THEMES;
+  readonly fonts = APPEARANCE_FONTS;
+  readonly status = signal("");
+
+  setTheme(theme: AppearanceTheme): void {
+    this.report(this.preferences.setTheme(theme));
+  }
+
+  setFont(event: Event): void {
+    const font = selectedValue(event, APPEARANCE_FONTS.map(option => option.id));
+    if (font) this.report(this.preferences.setFont(font));
+  }
+
+  setLanguage(event: Event): void {
+    const language = selectedValue(event, LANGUAGES);
+    if (language) this.report(this.preferences.setLanguage(language));
+  }
+
+  setSize(event: Event): void {
+    const size = selectedValue(event, TEXT_SIZES);
+    if (size) this.report(this.preferences.setSize(size));
+  }
+
+  setSpacing(event: Event): void {
+    const spacing = selectedValue(event, LINE_SPACINGS);
+    if (spacing) this.report(this.preferences.setSpacing(spacing));
+  }
+
+  setSound(event: Event): void {
+    if (event.target instanceof HTMLInputElement) this.report(this.preferences.setSound(event.target.checked));
+  }
+
+  reset(): void {
+    this.report(this.preferences.reset());
+  }
+
+  lockedLabel(stars: number): string {
+    const count = new Intl.NumberFormat(this.preferences.locale() === "en" ? "en-US" : "ar-EG").format(stars);
+    return this.preferences.text(`تُفتح عند ${count} نجوم`, `Unlocks at ${count} stars`);
+  }
+
+  private report(result: ReturnType<AppearancePreferencesService["setLanguage"]>): void {
+    if (!result.ok && result.error === "locked-option") {
+      this.status.set(this.preferences.text("هذا الخيار مقفل حتى تجمع نجومًا أكثر.", "Earn more stars to unlock this option."));
+      return;
+    }
+    this.status.set(result.ok
+      ? this.preferences.text("حُفظت إعداداتك على هذا الجهاز.", "Your preferences were saved on this device.")
+      : this.preferences.text("تعذّر حفظ الإعدادات؛ قد يكون تخزين المتصفح غير متاح.", "Preferences could not be saved because browser storage is unavailable."));
+  }
+}

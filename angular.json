@@ -27,9 +27,19 @@
                 "output": "/"
               },
               {
+                "glob": "*.woff2",
+                "input": "public/fonts",
+                "output": "fonts"
+              },
+              {
                 "glob": "*-lessons.json",
                 "input": "public",
                 "output": "curriculum"
+              },
+              {
+                "glob": "*.json",
+                "input": "public/i18n/en",
+                "output": "i18n/en"
               },
               {
                 "glob": "course-catalog.json",

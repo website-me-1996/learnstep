@@ -1,7 +1,9 @@
 import { Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
-import { EMPTY, catchError, distinctUntilChanged, map, switchMap, tap } from "rxjs";
+import { EMPTY, catchError, distinctUntilChanged, forkJoin, map, switchMap, tap } from "rxjs";
+import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
+import { CurriculumLocaleService } from "../../core/services/curriculum-locale.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
 import { CourseDocument, CourseLesson } from "../../shared/models/curriculum";
 
@@ -20,10 +22,13 @@ export class LessonReadingPageComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
   private readonly curriculum = inject(CurriculumDataService);
+  private readonly locale = inject(CurriculumLocaleService);
+  readonly appearance = inject(AppearancePreferencesService);
 
   readonly selection = signal<LessonSelection | null>(null);
   readonly loading = signal(true);
   readonly loadError = signal(false);
+  readonly localeUnavailable = signal(false);
 
   ngOnInit(): void {
     this.route.paramMap.pipe(
@@ -36,12 +41,16 @@ export class LessonReadingPageComponent implements OnInit {
         this.selection.set(null);
         this.loading.set(true);
         this.loadError.set(false);
+        this.localeUnavailable.set(false);
       }),
-      switchMap(({ track, lessonId }) => this.curriculum.loadCourse(track).pipe(
-        map(course => {
+      switchMap(({ track, lessonId }) => forkJoin({
+        course: this.curriculum.loadCourse(track),
+        localeAvailable: this.locale.load(track)
+      }).pipe(
+        map(({ course, localeAvailable }) => {
           const lesson = course.lessons.find(item => item.id === lessonId);
           if (!lesson) throw new Error("Lesson not found.");
-          return { course, lesson };
+          return { course, lesson, localeAvailable };
         }),
         catchError(() => {
           this.loading.set(false);
@@ -50,9 +59,18 @@ export class LessonReadingPageComponent implements OnInit {
         })
       )),
       takeUntilDestroyed(this.destroyRef)
-    ).subscribe(selection => {
-      this.selection.set(selection);
+    ).subscribe(({ course, lesson, localeAvailable }) => {
+      this.selection.set({ course, lesson });
+      this.localeUnavailable.set(!localeAvailable);
       this.loading.set(false);
     });
+  }
+
+  translate(track: string, value: string): string {
+    return this.locale.translate(track, value);
+  }
+
+  direction(track: string, value: string): "ltr" | "rtl" {
+    return this.locale.direction(track, value);
   }
 }

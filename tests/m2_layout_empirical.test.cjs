@@ -10,7 +10,7 @@ const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const stylesCss = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-const appJs = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const appJs = fs.readFileSync(path.join(root, "app.js"), "utf8").replace(/\r\n/g, "\n");
 
 // =============================================================================
 // Helper: Mock DOM Environment for Testing app.js Layout Orientation Logic

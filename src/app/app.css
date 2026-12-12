@@ -17,7 +17,7 @@
   min-height: 48px;
   align-items: center;
   gap: 10px;
-  color: #e6f2eb;
+  color: var(--app-ink);
   text-decoration: none;
 }
 
@@ -28,13 +28,27 @@
 
 .brand small,
 .preview-label {
-  color: #8ea89a;
+  color: var(--app-muted);
   font-size: 0.82rem;
 }
 
 .preview-label {
   margin: 0;
   text-align: end;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-actions a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--app-accent);
+  text-decoration: none;
 }
 
 @media (max-width: 520px) {
@@ -47,7 +61,12 @@
   }
 
   .preview-label {
-    padding-inline-start: 44px;
     text-align: start;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-inline-start: 44px;
   }
 }

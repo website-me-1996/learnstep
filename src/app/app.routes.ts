@@ -12,6 +12,11 @@ export const routes: Routes = [
       import("./features/learning-paths/learning-path.routes").then(module => module.LEARNING_PATH_ROUTES)
   },
   {
+    path: "settings",
+    loadComponent: () =>
+      import("./features/settings/settings-page.component").then(module => module.SettingsPageComponent)
+  },
+  {
     path: "**",
     loadComponent: () =>
       import("./features/not-found/not-found-page.component").then(module => module.NotFoundPageComponent)

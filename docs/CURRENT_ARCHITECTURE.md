@@ -9,7 +9,8 @@ This document records the legacy application and the current independent Angular
 - `vite.config.js` emits selected classic scripts as versioned assets and configures cross-origin isolation headers needed by browser tooling.
 - `learning-shell.js` implements hash-based navigation and view switching. The nine primary sections are `home`, `progress`, `settings`, `lesson`, `practice`, `practice-lab`, `build-page`, `project`, and `courses`. Special `#angular` and `#csharp` paths open their course modules in the lesson view.
 - The main application logic remains distributed across legacy scripts, including a large `app.js`; feature-specific ES modules coexist with it. The current structure is not yet the proposed Angular `core/shared/features` architecture.
-- The Angular preview has standalone, strict TypeScript components, lazy routes for curriculum browsing and lesson reading, a typed curriculum data service, and an explicit not-found route. The reader is read-only; progress, practice, hints, settings, editors, AI, and persistence remain in the legacy app.
+- The Angular preview has standalone, strict TypeScript components, lazy routes for curriculum browsing, lesson reading, appearance settings, and explicit not-found feedback. Curriculum content is read-only; the appearance page preserves the current settings key but does not migrate progress, practice, hints, editors, or AI.
+- Angular uses the checked-in English track packs and the same lesson-text hash as the legacy localization code. The build-time catalog includes validated English course titles and descriptions; selected track packs load lazily for lesson pages.
 
 ## Curriculum and course data
 
@@ -46,6 +47,7 @@ The Cloudflare account was inspected read-only. The remote D1 database `learnste
 - Progress linking uses `/api/progress/v1`. The client encrypts progress with AES-GCM; `sync-worker.js` stores the sealed envelope and revision in a Cloudflare Durable Object. The current `wrangler.json` defines that Durable Object and static assets; it does not define a D1 binding.
 - No migration may rename, clear, or reinterpret these records without a tested, reversible compatibility path.
 - The Angular preview has a read-only `LearnerStorageService` for the legacy learner registry, active profile, and profile-scoped `state`/`growth`/`profile` JSON keys. It returns explicit storage/parse errors and does not write or migrate records; the rest of the learner data layer is not yet migrated.
+- `AppearancePreferencesService` preserves and updates the six existing settings fields at `learnstep-preferences-v1`, including theme/font unlock thresholds from the active learner's existing star ledger. It does not modify learner progress or other records.
 - `AngularWorkspaceStorageService` now implements the existing Angular editor persistence contract: IndexedDB `khotwa-angular-workspaces-v1` version 1 / object store `profiles` keyed by `learnerId`, with fallback key prefix `khotwa-angular-workspace-v1:`. It preserves the full stored record and only removes a fallback after an IndexedDB write succeeds. The adapter is not yet connected to an Angular feature UI.
 
 ## Build, hosting, and deployment evidence
@@ -66,7 +68,7 @@ The Cloudflare account was inspected read-only. The remote D1 database `learnste
 
 ## Known baseline risks
 
-- The full Node test suite had 17 failures in the 1,402-test baseline run (1,385 passed); failures included stale layout-marker expectations and a responsive touch-target check. Re-run and classify them against this baseline before claiming parity.
+- The initial full Node baseline run had 17 failures among 1,402 tests. They were reproduced as Windows CRLF-sensitive test markers and a touch-target browser check measuring controls inside the hidden lesson section. The test harness now normalizes line endings and reveals that section for its measurement; the current full suite passes.
 - The dependency security update passed `npm audit` with zero reported vulnerabilities and the production Vite build. It increased generated WASM assets to roughly 26.8 MB and 28.35 MB; measure and optimize before any deployment decision.
 - Angular CLI 22 requires a newer Node version than the current Netlify configuration's Node 20. Use a separate preview configuration and verify the actual provider before changing build settings.
 - The current production host, live deployment identifier, and remote preview mechanism remain unverified.

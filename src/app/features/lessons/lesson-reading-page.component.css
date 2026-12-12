@@ -7,7 +7,7 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: #bbf268;
+  color: var(--app-accent);
   line-height: 1.5;
   text-decoration: none;
 }
@@ -17,7 +17,7 @@
 }
 
 .eyebrow {
-  color: #bbf268;
+  color: var(--app-accent);
   font-weight: 750;
 }
 
@@ -30,19 +30,19 @@ h1 {
 section {
   margin-block: 24px;
   padding: clamp(16px, 3vw, 24px);
-  border: 1px solid #203328;
+  border: 1px solid var(--app-line);
   border-radius: 14px;
-  background: #14201a;
+  background: var(--app-surface);
 }
 
 h2 {
-  color: #bbf268;
+  color: var(--app-accent);
   font-size: 1.1rem;
 }
 
 section p {
   margin-block-end: 0;
-  color: #d0ded5;
+  color: var(--app-ink);
   line-height: 1.9;
   white-space: pre-line;
 }
@@ -52,10 +52,10 @@ pre {
   overflow: auto;
   margin: 0;
   padding: 16px;
-  border: 1px solid #294335;
+  border: 1px solid var(--app-line);
   border-radius: 9px;
-  background: #0d1410;
-  color: #d5ffa4;
+  background: var(--app-bg);
+  color: var(--app-accent);
   font-size: 0.9rem;
   line-height: 1.7;
   white-space: pre-wrap;
@@ -69,7 +69,7 @@ pre {
 }
 
 .step-list li::marker {
-  color: #bbf268;
+  color: var(--app-accent);
 }
 
 .step-list h3 {
@@ -79,9 +79,9 @@ pre {
 .migration-note {
   margin-block-start: 24px;
   padding: 14px;
-  border-inline-start: 3px solid #bbf268;
-  background: #1a2a22;
-  color: #c8dcd0;
+  border-inline-start: 3px solid var(--app-accent);
+  background: var(--app-raised);
+  color: var(--app-ink);
   line-height: 1.8;
 }
 
@@ -89,9 +89,9 @@ pre {
 .error-message {
   margin-block-start: 24px;
   padding: 18px;
-  border: 1px solid #375747;
+  border: 1px solid var(--app-line);
   border-radius: 12px;
-  background: #14201a;
+  background: var(--app-surface);
 }
 
 .error-message {

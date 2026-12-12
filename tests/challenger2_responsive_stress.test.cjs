@@ -15,7 +15,7 @@ const { spawn } = require("node:child_process");
 const root = path.resolve(__dirname, "..");
 const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const stylesCss = fs.readFileSync(path.join(root, "styles.css"), "utf8");
-const appJs = fs.readFileSync(path.join(root, "app.js"), "utf8");
+const appJs = fs.readFileSync(path.join(root, "app.js"), "utf8").replace(/\r\n/g, "\n");
 
 const edgePath = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
 const hasEdge = fs.existsSync(edgePath);
@@ -640,39 +640,51 @@ test("Challenger 2 Suite 6: Headless Edge Empirical Layout & Overflow Verificati
       }
     });
 
-    await t.test("Empirically verify touch targets >= 44px on tablet/desktop viewports", async () => {
-      await sendCommand("Emulation.setDeviceMetricsOverride", {
-        width: 1024,
-        height: 768,
-        deviceScaleFactor: 1,
-        mobile: false
-      });
-
+    await t.test("Empirically verify visible touch targets at tablet and desktop breakpoints", async () => {
       await sendCommand("Runtime.evaluate", {
-        expression: `window.setLayoutOrientation && window.setLayoutOrientation('side');`
-      });
-      await new Promise(r => setTimeout(r, 50));
-
-      const boxes = await sendCommand("Runtime.evaluate", {
-        expression: `(function() {
-          const getBox = el => {
-            const rect = el.getBoundingClientRect();
-            return { width: rect.width, height: rect.height };
-          };
-          return {
-            toggleBtn: getBox(document.getElementById('layoutToggleBtn')),
-            runBtn: getBox(document.getElementById('run')),
-            downloadBtn: getBox(document.getElementById('downloadLessonFile'))
-          };
-        })()`,
-        returnByValue: true
+        expression: `document.getElementById('lesson').hidden = false;`
       });
 
-      const targets = boxes.result.value;
-      assert.ok(targets.toggleBtn.height >= 44, `Toggle button height ${targets.toggleBtn.height} must be >= 44`);
-      assert.ok(targets.toggleBtn.width >= 44, `Toggle button width ${targets.toggleBtn.width} must be >= 44`);
-      assert.ok(targets.runBtn.height >= 44, `Run button height ${targets.runBtn.height} must be >= 44`);
-      assert.ok(targets.downloadBtn.height >= 44, `Download button height ${targets.downloadBtn.height} must be >= 44`);
+      for (const width of [1024, 1440]) {
+        await sendCommand("Emulation.setDeviceMetricsOverride", {
+          width,
+          height: 768,
+          deviceScaleFactor: 1,
+          mobile: false
+        });
+
+        await sendCommand("Runtime.evaluate", {
+          expression: `window.setLayoutOrientation && window.setLayoutOrientation('side');`
+        });
+        await new Promise(r => setTimeout(r, 50));
+
+        const boxes = await sendCommand("Runtime.evaluate", {
+          expression: `(function() {
+            const getBox = el => {
+              const rect = el.getBoundingClientRect();
+              return { width: rect.width, height: rect.height };
+            };
+            const toggleBtn = document.getElementById('layoutToggleBtn');
+            return {
+              toggleBtn: { ...getBox(toggleBtn), display: window.getComputedStyle(toggleBtn).display },
+              runBtn: getBox(document.getElementById('run')),
+              downloadBtn: getBox(document.getElementById('downloadLessonFile'))
+            };
+          })()`,
+          returnByValue: true
+        });
+
+        const targets = boxes.result.value;
+        if (width >= 1200) {
+          assert.notEqual(targets.toggleBtn.display, "none", "Orientation toggle is visible in the side-by-side desktop layout");
+        }
+        if (targets.toggleBtn.display !== "none") {
+          assert.ok(targets.toggleBtn.height >= 44, `Toggle button height ${targets.toggleBtn.height} must be >= 44`);
+          assert.ok(targets.toggleBtn.width >= 44, `Toggle button width ${targets.toggleBtn.width} must be >= 44`);
+        }
+        assert.ok(targets.runBtn.height >= 44, `Run button height ${targets.runBtn.height} must be >= 44`);
+        assert.ok(targets.downloadBtn.height >= 44, `Download button height ${targets.downloadBtn.height} must be >= 44`);
+      }
     });
 
     ws.close();

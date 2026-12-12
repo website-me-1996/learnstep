@@ -2,8 +2,9 @@ import { Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { RouterLink } from "@angular/router";
 import { EMPTY, catchError } from "rxjs";
+import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
-import { CourseSummary } from "../../shared/models/curriculum";
+import { CourseCatalogEntry } from "../../shared/models/curriculum";
 
 @Component({
   imports: [RouterLink],
@@ -14,8 +15,9 @@ import { CourseSummary } from "../../shared/models/curriculum";
 export class LearningPathsPageComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly curriculum = inject(CurriculumDataService);
+  readonly appearance = inject(AppearancePreferencesService);
 
-  readonly courses = signal<readonly CourseSummary[]>([]);
+  readonly courses = signal<readonly CourseCatalogEntry[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal(false);
 
@@ -40,6 +42,14 @@ export class LearningPathsPageComponent implements OnInit {
   }
 
   formatCount(value: number): string {
-    return new Intl.NumberFormat("ar-EG").format(value);
+    return new Intl.NumberFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG").format(value);
+  }
+
+  courseTitle(course: CourseCatalogEntry): string {
+    return this.appearance.locale() === "en" ? course.titleEn : course.title;
+  }
+
+  courseDescription(course: CourseCatalogEntry): string {
+    return this.appearance.locale() === "en" ? course.descriptionEn : course.description;
   }
 }

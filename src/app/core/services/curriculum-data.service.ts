@@ -3,7 +3,7 @@ import { inject, Injectable } from "@angular/core";
 import { Observable, map, throwError } from "rxjs";
 import {
   CourseDocument,
-  CourseSummary,
+  CourseCatalogEntry,
   isCourseTrack,
   parseCourseCatalog,
   parseCourseDocument
@@ -13,7 +13,7 @@ import {
 export class CurriculumDataService {
   private readonly http = inject(HttpClient);
 
-  loadCatalog(): Observable<readonly CourseSummary[]> {
+  loadCatalog(): Observable<readonly CourseCatalogEntry[]> {
     return this.http.get<unknown>("/assets/course-catalog.json").pipe(map(parseCourseCatalog));
   }
 

@@ -54,6 +54,11 @@ Exit: all old records and 614 lessons load correctly, profile-isolated writes re
 
 Migrate one real feature slice at a time, keeping route parity and source behavior. Start with low-risk read-only catalog/home data, then progress/settings and lesson workflows. Keep editor/runtime slices separate because they have distinct security and storage boundaries.
 
+Completed sub-slices:
+
+- [x] Migrate and visually apply the six-field appearance preference contract, including active-profile star-gated theme/font choices and existing English curriculum translations.
+- [ ] Migrate sound playback, AI/model settings, and progress-sync controls separately; the current settings route only retains the existing sound preference.
+
 For each slice:
 
 - [ ] Record its existing selectors, user-visible behavior, storage keys, and entry routes.

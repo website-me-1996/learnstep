@@ -3,7 +3,7 @@
 ## Source of truth and current state
 
 - Read `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, and `docs/ROLLBACK.md` before migration work.
-- The production-capable application is still Vite + JavaScript/HTML/CSS. The independent Angular 22 preview is under `src/`; it currently implements read-only curriculum browsing and lesson reading only.
+- The production-capable application is still Vite + JavaScript/HTML/CSS. The independent Angular 22 preview is under `src/`; it provides curriculum browsing/reading and a settings route for existing appearance preferences. It does not replace the interactive learning shell.
 - Do migration work only on `feature/angular-migration`. Keep the original application runnable until verified Angular feature slices replace it.
 
 ## Target architecture
@@ -24,7 +24,9 @@ The preview uses lazy routes for `learning-paths`, track lesson lists, lesson re
 - Root and `public/` copies of `*-lessons.json` must stay identical while the current build expects both. `npm run build` and `npm run courses:export` validate this source relationship.
 - Keep existing localStorage keys, profile separation, IndexedDB database/store names, and the `/api/progress/v1` contract compatible. Read `docs/CURRENT_ARCHITECTURE.md` for current key families.
 - `LearnerStorageService` currently reads the legacy profile registry and opaque learner records only. It must not be changed to write or migrate values without focused compatibility tests and an explicit recovery path.
+- `AppearancePreferencesService` reads and writes only the existing `learnstep-preferences-v1` key, preserves its six-field contract, and applies appearance state to the Angular document. Do not write learner progress through this service.
 - `AngularWorkspaceStorageService` preserves the Angular editor's IndexedDB database/store/version and localStorage fallback key. Its writes are not yet wired to Angular UI; keep that separation until workspace restoration and save behavior have parity tests.
+- English curriculum strings must use the existing `public/i18n/en/<track>.json` packs and the legacy `lessonLocaleKey` algorithm. The catalog generator validates required translated metadata; never invent replacement translations.
 - Do not replace real data with fixtures or placeholders in application code. Tests must use isolated fixtures and must not mutate user data or remote production databases.
 - Never change the D1 or Durable Object schema without a reviewed migration, backup, verification, and recovery plan.
 

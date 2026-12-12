@@ -5,7 +5,7 @@ Working branch: `feature/angular-migration`
 
 ## Current status
 
-**Status: Angular foundation complete; shared data-access phase in progress.** The production-capable application remains Vite/JavaScript. Angular currently supports read-only curriculum catalog, track lesson lists, lesson reading, a read-only learner profile adapter, and an isolated adapter for the existing Angular workspace storage contract. Workspace persistence is not yet wired to the Angular UI. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
+**Status: Angular foundation complete; vertical feature migration in progress.** The production-capable application remains Vite/JavaScript. Angular now supports bilingual curriculum catalog/reading and a settings route that reads and writes only the existing appearance preferences key. Learner profiles remain read-only, and workspace persistence is not yet wired to the Angular UI. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
 
 ## Completed
 
@@ -25,6 +25,9 @@ Working branch: `feature/angular-migration`
 - [x] Updated the README and migration documents to distinguish the Angular preview from the current Vite app.
 - [x] Added a read-only Angular adapter for legacy learner profiles and profile-scoped state/growth/profile records; malformed and blocked storage return explicit errors, and the adapter cannot write.
 - [x] Added an isolated Angular workspace persistence adapter matching IndexedDB database `khotwa-angular-workspaces-v1` (version 1, store `profiles`) and localStorage fallback prefix `khotwa-angular-workspace-v1:`. The service is not connected to UI yet.
+- [x] Migrated the existing six-field appearance settings contract, including applying theme, font, size, line spacing, language direction, and sound preference without touching learner progress.
+- [x] Added the Angular settings route with the legacy star-based theme/font unlock thresholds and persistence to `learnstep-preferences-v1`.
+- [x] Reused the published English curriculum translation packs and original text-key algorithm for course titles, lesson lists, and reading pages. Translation failures remain visible while original curriculum content stays available.
 
 ## Verification baseline
 
@@ -33,23 +36,25 @@ Historical results on the branch before this documentation change:
 - `npm run build`: passed; course data validation covered 614 lessons.
 - `npm audit`: zero reported vulnerabilities after the dependency update.
 - Targeted test subset: 21/21 passed in the prior checkpoint.
-- Full baseline test run on `main` before the dependency update: 1,385/1,402 passed and 17 failed. Failures included legacy layout-marker assertions and a responsive touch-target check. This is a baseline to investigate, not a current full-suite pass.
+- Historical baseline run on `main` before the dependency update: 1,385/1,402 passed and 17 failed. These were test-harness portability/fixture issues; see the current verification results below.
 - The dependency update increased two generated WASM files to approximately 26.8 MB and 28.35 MB. Re-measure after Angular build splitting and before any deployment.
 
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 11/11 tests across the curriculum parser, learner-storage adapter, and workspace persistence adapter.
+- `npm run test:angular`: passed, 18/18 tests across curriculum parsing/localization, learner storage, workspace persistence, and appearance settings.
 - `npm run typecheck:angular`: passed with strict templates and lazy feature chunks.
-- `npm run build:angular`: passed; initial production bundle 241.02 kB raw / 65.81 kB estimated transfer. The not-found, track, catalog, and lesson features are separate lazy chunks. Output is `build/angular-app`.
+- `npm run build:angular`: passed; initial production bundle 257.27 kB raw / 69.33 kB estimated transfer. Settings, not-found, track, catalog, and lesson features are separate lazy chunks. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
 - `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The legacy build still warns about a 788.35 kB chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
-- `npm test`: 1,385/1,402 passed and 17 failed, matching the recorded baseline count. Failures are in legacy layout-marker/responsive stress tests (including the touch-target assertion). The aggregate count matches; an exact per-failure comparison against the historical run is still pending.
+- Browser settings/localization check on an isolated local origin: persisted preferences loaded as English/LTR, Ocean theme, system font, and large text; the HTML catalog title, first lesson, and lesson content rendered from existing English packs. Reset restored Arabic/RTL and the classic theme. At 300 CSS pixels, document width remained 300 pixels. Test-origin preference data was cleared afterward.
+- `npm test`: passed, 1,444/1,444 tests. The formerly failing layout tests now normalize Windows CRLF before extracting JavaScript and unhide the lesson region before measuring responsive controls; production application behavior was not changed by this test-harness fix.
 - Learner-storage tests use an in-memory read-only fixture and cover default/profile keys, malformed data, and storage exceptions.
-- After adding workspace persistence, `npm run test:angular` passed 11/11 tests; `npm run typecheck:angular` and `npm run build:angular` passed. Tests verify IndexedDB-first reads, fallback reads/writes, profile-key isolation, preservation of full workspace records, fallback cleanup ordering, malformed data, and storage/quota errors.
+- Workspace storage tests verify IndexedDB-first reads, fallback reads/writes, profile-key isolation, full record preservation, fallback cleanup ordering, malformed data, and storage/quota errors.
+- Appearance tests cover legacy field normalization, active-profile star thresholds, fallback for locked saved choices without discarding the stored selection, root theme/language application, persistence, and quota failures.
 
-Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nvmrc` and Netlify Node 20 settings are intentionally unchanged. The full legacy test suite remains a known blocker for claiming overall migration parity.
+Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nvmrc` and Netlify Node 20 settings are intentionally unchanged. Passing the test suite does not establish feature parity or deployment readiness.
 
 ## Unverified / blocked facts
 
@@ -58,7 +63,7 @@ Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nv
 - [ ] A verified preview/staging deployment target with isolated environment variables.
 - [ ] Legacy learner-storage write compatibility and end-to-end migration; the general learner-state adapter remains read-only.
 - [ ] Wire workspace storage to a UI feature after browser-level IndexedDB restore/save checks.
-- [ ] Parity for interactive learning, progress, practice, projects, settings, editors, AI, and offline behavior.
+- [ ] Parity for interactive learning, progress, practice, projects, complete settings (including sound/AI/sync), editors, AI, and offline behavior.
 - [ ] Automated end-to-end, accessibility, and visual-regression suites for Angular features.
 - [ ] Full test suite baseline failures classified against the current branch.
 

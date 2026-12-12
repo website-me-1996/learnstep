@@ -1,0 +1,96 @@
+<main class="settings-main">
+  <a class="back-link" routerLink="/learning-paths">{{ preferences.text('← مسارات التعلّم', 'Learning paths →') }}</a>
+  <header class="section-heading">
+    <p class="eyebrow">{{ preferences.text('التخصيص', 'Personalization') }}</p>
+    <h1>{{ preferences.text('إعدادات الموقع', 'Site settings') }}</h1>
+    <p>{{ preferences.text('اضبط شكل مساحة التعلّم بما يناسبك. تظل الإعدادات محفوظة في المفتاح المحلي نفسه.', 'Adjust the learning space to your preference. Settings remain in the existing local storage key.') }}</p>
+  </header>
+
+  @if (preferences.loadError()) {
+    <p class="settings-warning" role="status">{{ preferences.text('تعذّرت قراءة الإعدادات المحفوظة؛ عُرضت القيم الافتراضية دون تعديل بيانات التعلّم.', 'Saved preferences could not be read; defaults are shown without changing learning data.') }}</p>
+  }
+
+  <section class="settings-grid" [attr.aria-label]="preferences.text('إعدادات المظهر', 'Appearance settings')">
+    <fieldset class="settings-panel theme-panel">
+      <legend>{{ preferences.text('الثيم', 'Theme') }}</legend>
+      <div class="theme-options">
+        @for (theme of themes; track theme.id) {
+          <label class="theme-option" [attr.data-locked]="theme.stars > preferences.stars() ? 'true' : null" [attr.data-theme-option]="theme.id">
+            <input
+              type="radio"
+              name="theme"
+              [value]="theme.id"
+              [checked]="preferences.preferences().theme === theme.id"
+              [disabled]="theme.stars > preferences.stars()"
+              (change)="setTheme(theme.id)">
+            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b>{{ preferences.themeLabel(theme) }}</b>
+            @if (theme.stars > preferences.stars()) {
+              <small>{{ lockedLabel(theme.stars) }}</small>
+            }
+          </label>
+        }
+      </div>
+      <p class="settings-note">{{ preferences.text('تُفتح بعض الثيمات بعد جمع النجوم من التمارين.', 'Some themes unlock as you earn stars from practice.') }}</p>
+    </fieldset>
+
+    <fieldset class="settings-panel">
+      <legend>{{ preferences.text('الخط والقراءة', 'Typography and reading') }}</legend>
+      <div class="settings-fields">
+        <label>
+          <span>{{ preferences.text('نوع الخط', 'Font') }}</span>
+          <select [value]="preferences.preferences().font" (change)="setFont($event)">
+            @for (font of fonts; track font.id) {
+              <option [value]="font.id" [disabled]="font.stars > preferences.stars()">
+                {{ preferences.fontLabel(font) }}{{ font.stars > preferences.stars() ? ' · ' + lockedLabel(font.stars) : '' }}
+              </option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>{{ preferences.text('حجم النص', 'Text size') }}</span>
+          <select [value]="preferences.preferences().size" (change)="setSize($event)">
+            <option value="small">{{ preferences.text('صغير', 'Small') }}</option>
+            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="large">{{ preferences.text('كبير', 'Large') }}</option>
+            <option value="extra-large">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
+          </select>
+        </label>
+        <label>
+          <span>{{ preferences.text('تباعد السطور', 'Line spacing') }}</span>
+          <select [value]="preferences.preferences().spacing" (change)="setSpacing($event)">
+            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="roomy">{{ preferences.text('مريح', 'Comfortable') }}</option>
+          </select>
+        </label>
+      </div>
+      <p class="type-preview">{{ preferences.text('فكرة واحدة. جرّبها وشاهد أثرها.', 'One idea. Try it and see the effect.') }}</p>
+    </fieldset>
+
+    <fieldset class="settings-panel">
+      <legend>{{ preferences.text('اللغة', 'Language') }}</legend>
+      <label class="field-label">
+        <span>{{ preferences.text('لغة الواجهة', 'Interface language') }}</span>
+        <select [value]="preferences.preferences().language" (change)="setLanguage($event)">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <p class="settings-note">{{ preferences.text('تُعرض الدروس باللغة الإنجليزية عند توفر ترجمتها؛ وتبقى الشيفرة باتجاهها الأصلي.', 'Lessons use their published English translation when available; code keeps its original direction.') }}</p>
+    </fieldset>
+
+    <fieldset class="settings-panel">
+      <legend>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</legend>
+      <label class="sound-switch">
+        <span>{{ preferences.text('تشغيل النغمة عند الإجابة الصحيحة', 'Play a chime after a correct answer') }}</span>
+        <input type="checkbox" [checked]="preferences.preferences().sound" (change)="setSound($event)">
+      </label>
+      <p class="settings-note">{{ preferences.text('يُحفظ هذا الخيار مع إعداداتك الحالية، ويُستخدم عند نقل أنشطة التفاعل.', 'This preference is retained and will be used as interactive activities are migrated.') }}</p>
+    </fieldset>
+  </section>
+
+  <footer class="settings-footer">
+    <p role="status" aria-live="polite">{{ status() }}</p>
+    <button type="button" class="secondary-button" (click)="reset()">{{ preferences.text('استرجاع الإعدادات الأصلية', 'Restore defaults') }}</button>
+  </footer>
+</main>

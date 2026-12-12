@@ -1,12 +1,90 @@
 @import "@fontsource-variable/noto-sans-arabic";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/source-serif-4";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+@import "@fontsource/ibm-plex-sans-arabic/arabic-700.css";
+@import "@fontsource/amiri/arabic-400.css";
+@import "@fontsource/amiri/arabic-700.css";
+
+@font-face {
+  font-family: Cairo;
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/cairo-arabic-wght-normal.woff2") format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF;
+}
+
+@font-face {
+  font-family: Cairo;
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/fonts/cairo-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F;
+}
 
 :root {
   color-scheme: dark;
-  font-family: "Noto Sans Arabic", system-ui, sans-serif;
-  background: #0d1410;
-  color: #e6f2eb;
+  --app-bg: #0d1410;
+  --app-surface: #14201a;
+  --app-raised: #1a2a22;
+  --app-ink: #e6f2eb;
+  --app-muted: #8ea89a;
+  --app-line: #203328;
+  --app-green: #2bb07f;
+  --app-accent: #bbf268;
+  --app-focus: #60dba4;
+  --app-soft: #1a2e24;
+  --app-font-sans: "Cairo", system-ui, sans-serif;
+  --app-reading-line: 1.55;
+  font-family: var(--app-font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  font-size: calc(100% * var(--app-font-scale, 1));
+}
+
+:root[data-site-font="noto"] { --app-font-sans: "Noto Sans Arabic Variable", "Cairo", system-ui, sans-serif; }
+:root[data-site-font="system"] { --app-font-sans: system-ui, "Noto Sans Arabic", Tahoma, "Cairo", sans-serif; }
+:root[data-site-font="plex"] { --app-font-sans: "IBM Plex Sans Arabic", "Inter Variable", system-ui, sans-serif; }
+:root[lang="en"][data-site-font="plex"] { --app-font-sans: "Inter Variable", "IBM Plex Sans Arabic", system-ui, sans-serif; }
+:root[data-site-font="editorial"] { --app-font-sans: "Amiri", "Source Serif 4 Variable", Georgia, serif; }
+:root[lang="en"][data-site-font="editorial"] { --app-font-sans: "Source Serif 4 Variable", "Amiri", Georgia, serif; }
+:root[data-site-size="small"] { --app-font-scale: .92; }
+:root[data-site-size="normal"] { --app-font-scale: 1; }
+:root[data-site-size="large"] { --app-font-scale: 1.12; }
+:root[data-site-size="extra-large"] { --app-font-scale: 1.25; }
+:root[data-site-spacing="roomy"] { --app-reading-line: 1.85; }
+
+:root[data-theme="emerald"] {
+  color-scheme: dark;
+  --app-bg: #061b14; --app-surface: #0d382b; --app-raised: #1b503c;
+  --app-ink: #e8fff1; --app-muted: #acd2bb; --app-line: #3c8060;
+  --app-green: #37d78e; --app-accent: #adffa2; --app-focus: #79efb5; --app-soft: #184b36;
+}
+:root[data-theme="ocean"] {
+  color-scheme: dark;
+  --app-bg: #0b1422; --app-surface: #111f31; --app-raised: #192b42;
+  --app-ink: #e8f3ff; --app-muted: #a9bdd5; --app-line: #324760;
+  --app-green: #69b9ff; --app-accent: #b8dbff; --app-focus: #8cc6ff; --app-soft: #1b324d;
+}
+:root[data-theme="violet"] {
+  color-scheme: dark;
+  --app-bg: #161121; --app-surface: #21192f; --app-raised: #302340;
+  --app-ink: #f5ecff; --app-muted: #c8b5da; --app-line: #4d3a60;
+  --app-green: #c7a1ff; --app-accent: #edd3ff; --app-focus: #dabbff; --app-soft: #3a2851;
+}
+:root[data-theme="paper"] {
+  color-scheme: light;
+  --app-bg: #f5f3ee; --app-surface: #fffcf7; --app-raised: #ebe7de;
+  --app-ink: #282b25; --app-muted: #565c50; --app-line: #cdc9bb;
+  --app-green: #197347; --app-accent: #155a3b; --app-focus: #176745; --app-soft: #e1ebdf;
+}
+:root[data-theme="graphite"] {
+  color-scheme: dark;
+  --app-bg: #101113; --app-surface: #1a1c20; --app-raised: #272a31;
+  --app-ink: #fbfbfd; --app-muted: #c9ced8; --app-line: #535963;
+  --app-green: #79edd6; --app-accent: #c9fff3; --app-focus: #a6ffea; --app-soft: #2a3c3a;
 }
 
 * {
@@ -16,7 +94,10 @@
 body {
   min-height: 100vh;
   margin: 0;
-  background: #0d1410;
+  background: var(--app-bg);
+  color: var(--app-ink);
+  font-family: var(--app-font-sans);
+  line-height: var(--app-reading-line);
 }
 
 button,
@@ -25,12 +106,12 @@ a {
 }
 
 a {
-  color: #bbf268;
+  color: var(--app-accent);
 }
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid #bbf268;
+  outline: 2px solid var(--app-focus);
   outline-offset: 3px;
 }
 
@@ -39,6 +120,6 @@ button {
 }
 
 ::selection {
-  color: #0d1410;
-  background: #bbf268;
+  color: var(--app-bg);
+  background: var(--app-accent);
 }

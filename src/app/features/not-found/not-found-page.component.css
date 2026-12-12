@@ -6,7 +6,7 @@
 }
 
 .eyebrow {
-  color: #bbf268;
+  color: var(--app-accent);
   font-weight: 750;
 }
 
@@ -15,7 +15,7 @@ h1 {
 }
 
 .not-found > p:not(.eyebrow) {
-  color: #b7c8bd;
+  color: var(--app-muted);
   line-height: 1.8;
 }
 
@@ -24,10 +24,10 @@ a {
   min-height: 46px;
   align-items: center;
   padding: 8px 14px;
-  border: 1px solid #638048;
+  border: 1px solid var(--app-focus);
   border-radius: 9px;
-  background: #263c2e;
-  color: #d5ffa4;
+  background: var(--app-raised);
+  color: var(--app-accent);
   font-weight: 750;
   text-decoration: none;
 }

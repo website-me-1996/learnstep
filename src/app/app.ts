@@ -1,5 +1,6 @@
 import { Component } from "@angular/core";
 import { RouterLink, RouterOutlet } from "@angular/router";
+import { AppearancePreferencesService } from "./core/services/appearance-preferences.service";
 
 @Component({
   imports: [RouterLink, RouterOutlet],
@@ -7,4 +8,6 @@ import { RouterLink, RouterOutlet } from "@angular/router";
   styleUrl: "./app.css",
   templateUrl: "./app.html"
 })
-export class App {}
+export class App {
+  constructor(readonly appearance: AppearancePreferencesService) {}
+}

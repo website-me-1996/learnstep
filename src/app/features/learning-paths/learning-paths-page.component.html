@@ -1,26 +1,26 @@
-<main class="learning-main" dir="rtl">
+<main class="learning-main" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   <header class="section-heading">
-    <p class="eyebrow">مساحة التعلّم · Learning paths</p>
-    <h1>مسارات التعلّم</h1>
-    <p>استعرض المناهج المنشورة مباشرة من ملفات الدروس الحالية. هذه المعاينة مستقلة ولا تستبدل التطبيق القائم.</p>
+    <p class="eyebrow">{{ appearance.text('مساحة التعلّم · مسارات التعلّم', 'Learning space · Learning paths') }}</p>
+    <h1>{{ appearance.text('مسارات التعلّم', 'Learning paths') }}</h1>
+    <p>{{ appearance.text('استعرض المناهج المنشورة مباشرة من ملفات الدروس الحالية. هذه المعاينة مستقلة ولا تستبدل التطبيق القائم.', 'Browse published curricula directly from the current lesson files. This independent preview does not replace the existing application.') }}</p>
   </header>
 
   @if (loading()) {
-    <p class="status-message" role="status">جارٍ تحميل المسارات…</p>
+    <p class="status-message" role="status">{{ appearance.text('جارٍ تحميل المسارات…', 'Loading learning paths…') }}</p>
   } @else if (loadError()) {
     <div class="error-message" role="alert">
-      <p>تعذّر تحميل بيانات المسارات. لم يتم استبدالها ببيانات تجريبية.</p>
-      <button type="button" class="secondary-button" (click)="loadCatalog()">حاول مرة أخرى</button>
+      <p>{{ appearance.text('تعذّر تحميل بيانات المسارات. لم يتم استبدالها ببيانات تجريبية.', 'Learning paths could not be loaded. No sample content was substituted.') }}</p>
+      <button type="button" class="secondary-button" (click)="loadCatalog()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
     </div>
   } @else {
-    <section class="course-grid" aria-label="مسارات التعلّم">
+    <section class="course-grid" [attr.aria-label]="appearance.text('مسارات التعلّم', 'Learning paths')">
       @for (course of courses(); track course.track) {
         <article class="course-card">
           <p class="track-label">{{ course.track }}</p>
-          <h2>{{ course.title }}</h2>
-          <p class="course-description">{{ course.description }}</p>
-          <p class="course-count"><strong>{{ formatCount(course.totalLessons) }}</strong> درسًا</p>
-          <a class="course-link" [routerLink]="[course.track]">استعرض دروس المسار <span aria-hidden="true">←</span></a>
+          <h2>{{ courseTitle(course) }}</h2>
+          <p class="course-description">{{ courseDescription(course) }}</p>
+          <p class="course-count"><strong>{{ formatCount(course.totalLessons) }}</strong> {{ appearance.text('درسًا', 'lessons') }}</p>
+          <a class="course-link" [routerLink]="[course.track]">{{ appearance.text('استعرض دروس المسار', 'Browse lessons') }} <span aria-hidden="true">←</span></a>
         </article>
       }
     </section>

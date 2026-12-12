@@ -9,6 +9,11 @@ export interface CourseSummary {
   totalLessons: number;
 }
 
+export interface CourseCatalogEntry extends CourseSummary {
+  titleEn: string;
+  descriptionEn: string;
+}
+
 export interface CourseStep {
   id: string;
   title: string;
@@ -54,14 +59,15 @@ export function isCourseTrack(value: unknown): value is CourseTrack {
   return typeof value === "string" && COURSE_TRACKS.some(track => track === value);
 }
 
-export function parseCourseCatalog(value: unknown): readonly CourseSummary[] {
+export function parseCourseCatalog(value: unknown): readonly CourseCatalogEntry[] {
   if (!isRecord(value) || value["version"] !== 1 || !Array.isArray(value["tracks"])) {
     throw new Error("Invalid course catalog.");
   }
 
-  const parsed = value["tracks"].map((item: unknown): CourseSummary => {
+  const parsed = value["tracks"].map((item: unknown): CourseCatalogEntry => {
     if (!isRecord(item) || !isCourseTrack(item["track"]) ||
         !requiredText(item["title"]) || !requiredText(item["description"]) ||
+        !requiredText(item["titleEn"]) || !requiredText(item["descriptionEn"]) ||
         !positiveInteger(item["totalLessons"])) {
       throw new Error("Invalid course catalog entry.");
     }
@@ -69,11 +75,13 @@ export function parseCourseCatalog(value: unknown): readonly CourseSummary[] {
       track: item["track"],
       title: item["title"],
       description: item["description"],
+      titleEn: item["titleEn"],
+      descriptionEn: item["descriptionEn"],
       totalLessons: item["totalLessons"]
     };
   });
 
-  const byTrack = new Map<CourseTrack, CourseSummary>();
+  const byTrack = new Map<CourseTrack, CourseCatalogEntry>();
   for (const course of parsed) {
     if (byTrack.has(course.track)) throw new Error("Duplicate course track in catalog.");
     byTrack.set(course.track, course);

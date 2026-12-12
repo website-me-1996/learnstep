@@ -1,6 +1,6 @@
-<main class="not-found" dir="rtl">
-  <p class="eyebrow">404 · الصفحة غير موجودة</p>
-  <h1>لم نعثر على هذه الصفحة</h1>
-  <p>تحقق من الرابط أو ارجع إلى مسارات التعلّم.</p>
-  <a routerLink="/learning-paths">العودة إلى مسارات التعلّم</a>
+<main class="not-found" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
+  <p class="eyebrow">404 · {{ appearance.text('الصفحة غير موجودة', 'Page not found') }}</p>
+  <h1>{{ appearance.text('لم نعثر على هذه الصفحة', 'We could not find this page') }}</h1>
+  <p>{{ appearance.text('تحقق من الرابط أو ارجع إلى مسارات التعلّم.', 'Check the address or return to the learning paths.') }}</p>
+  <a routerLink="/learning-paths">{{ appearance.text('العودة إلى مسارات التعلّم', 'Back to learning paths') }}</a>
 </main>

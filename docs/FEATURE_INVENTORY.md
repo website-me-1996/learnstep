@@ -2,17 +2,19 @@
 
 The checkboxes below track migration and parity work, not whether a feature exists today. A box may be marked complete only after the Angular implementation and a focused regression test demonstrate the behavior. Preserve the legacy implementation until its replacement passes the relevant checks.
 
-## Angular preview implemented (not yet a parity migration)
+## Angular slices implemented (not yet a parity migration)
 
-- The independent Angular app provides a course catalog, per-track lesson lists, and read-only lesson pages using the existing curriculum JSON.
-- Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies remain identical.
-- No learner progress, practice checking, hints, settings, editors, local AI, persistence, or network integrations have moved into Angular. These remain uncompleted checklist items below.
+- The independent Angular app provides a course catalog, per-track lesson lists, and read-only lesson pages using the existing curriculum JSON and checked-in English translation packs.
+- Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies and requires English catalog title/description translations.
+- An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. Sound playback is not migrated yet; the stored preference is retained for later interaction slices.
+- Learner profile records are currently read-only in Angular. The Angular editor IndexedDB adapter is not yet connected to a page. Progress sync, practice checking, hints, editors, local AI, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
 
 - [ ] Home dashboard and resume-learning entry points (`#home`).
 - [ ] Learner progress dashboard, weekly review, analytics, and weakness-remediation suggestions (`#progress`).
-- [ ] Site settings, external AI configuration, local model settings, and appearance controls (`#settings`).
+- [x] Appearance preference controls and persistence (`#settings`, six existing fields only).
+- [ ] Remaining settings: external AI configuration, local model settings, sound playback, and progress-sync controls (`#settings`).
 - [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
 - [ ] Lesson reader, step navigation, saved drafts, and track-specific course modules (`#lesson`, `#angular`, `#csharp`).
 - [ ] Practice entry, guided exercises, and focused practice lab routes (`#practice`, `#practice/...`).

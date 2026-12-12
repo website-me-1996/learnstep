@@ -6,7 +6,7 @@
   display: inline-flex;
   min-height: 44px;
   align-items: center;
-  color: #bbf268;
+  color: var(--app-accent);
   text-decoration: none;
 }
 
@@ -15,7 +15,7 @@
 }
 
 .eyebrow {
-  color: #bbf268;
+  color: var(--app-accent);
   font-weight: 750;
   text-transform: uppercase;
 }
@@ -28,12 +28,12 @@ h1 {
 
 .section-heading > p:not(.eyebrow) {
   max-width: 75ch;
-  color: #b7c8bd;
+  color: var(--app-muted);
   line-height: 1.8;
 }
 
 .section-heading > span {
-  color: #8ea89a;
+  color: var(--app-muted);
 }
 
 .lesson-list {
@@ -51,20 +51,20 @@ h1 {
   align-items: center;
   gap: 12px;
   padding: 10px 14px;
-  border: 1px solid #203328;
+  border: 1px solid var(--app-line);
   border-radius: 10px;
-  background: #14201a;
-  color: #e6f2eb;
+  background: var(--app-surface);
+  color: var(--app-ink);
   text-decoration: none;
 }
 
 .lesson-list a:hover {
-  border-color: #638048;
-  background: #1a2a22;
+  border-color: var(--app-focus);
+  background: var(--app-raised);
 }
 
 .lesson-order {
-  color: #bbf268;
+  color: var(--app-accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -73,7 +73,7 @@ h1 {
 }
 
 .lesson-id {
-  color: #8ea89a;
+  color: var(--app-muted);
   font-size: 0.78rem;
 }
 
@@ -81,9 +81,9 @@ h1 {
 .error-message {
   margin-block-start: 24px;
   padding: 18px;
-  border: 1px solid #375747;
+  border: 1px solid var(--app-line);
   border-radius: 12px;
-  background: #14201a;
+  background: var(--app-surface);
 }
 
 .error-message {
