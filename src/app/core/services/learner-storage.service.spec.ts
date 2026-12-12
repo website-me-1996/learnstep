@@ -12,13 +12,17 @@ describe("learner storage compatibility reader", () => {
   it("reads legacy default records without writing or renaming them", () => {
     const storage = memoryStorage({
       "khotwa-v1": JSON.stringify({ lessons: 7 }),
-      "khotwa-growth-v1": JSON.stringify({ stars: 4 })
+      "khotwa-growth-v1": JSON.stringify({ stars: 4 }),
+      "learnstep-stars-v1:default": JSON.stringify(["attempt"]),
+      "learnstep-weekly-v1:default": JSON.stringify([])
     });
     const reader = new LearnerStorageService(storage);
 
     expect(reader.profiles()).toEqual({ ok: true, value: [{ id: "default", name: "المتعلم الحالي" }] });
     expect(reader.read("state")).toEqual({ ok: true, value: { lessons: 7 } });
     expect(reader.read("growth")).toEqual({ ok: true, value: { stars: 4 } });
+    expect(reader.read("stars")).toEqual({ ok: true, value: ["attempt"] });
+    expect(reader.read("weekly")).toEqual({ ok: true, value: [] });
   });
 
   it("resolves only registered profiles and preserves profile-specific keys", () => {
@@ -42,7 +46,9 @@ describe("learner storage compatibility reader", () => {
         keys: {
           state: "khotwa-learner:learner-abc-123:state",
           growth: "khotwa-learner:learner-abc-123:growth",
-          profile: "khotwa-learner:learner-abc-123:profile"
+          profile: "khotwa-learner:learner-abc-123:profile",
+          stars: "learnstep-stars-v1:learner-abc-123",
+          weekly: "learnstep-weekly-v1:learner-abc-123"
         }
       }
     });

@@ -1,0 +1,48 @@
+<main class="progress-main">
+  <a class="back-link" routerLink="/learning-paths">{{ appearance.text('← مسارات التعلّم', 'Learning paths →') }}</a>
+  <header class="progress-heading">
+    <p class="eyebrow">{{ appearance.text('تقدم محفوظ على هذا الجهاز', 'Progress saved on this device') }}</p>
+    <h1>{{ appearance.text('رحلة التعلّم', 'Learning progress') }}</h1>
+    @if (snapshot(); as data) {
+      <p>{{ appearance.text('ملف المتعلم الحالي: ', 'Active learner: ') }}<strong>{{ data.profile.name }}</strong></p>
+    } @else {
+      <p>{{ appearance.text('ملخص للبيانات المسجلة فعليًا دون تعديل سجلاتك.', 'A read-only summary of recorded activity; your records are not changed.') }}</p>
+    }
+  </header>
+
+  @if (error()) {
+    <p class="progress-error" role="alert">{{ errorCopy() }}</p>
+  } @else if (snapshot(); as data) {
+    <section class="progress-grid" [attr.aria-label]="appearance.text('ملخص تقدم المتعلم', 'Learner progress summary')">
+      <article class="progress-card">
+        <span>{{ appearance.text('دروس اكتملت', 'Lessons completed') }}</span>
+        <strong>{{ formatCount(data.completedLessons) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('أمثلة شُغّلت', 'Examples run') }}</span>
+        <strong>{{ formatCount(data.examplesRun) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('أخطاء تم تصحيحها', 'Corrections made') }}</span>
+        <strong>{{ formatCount(data.corrections) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('دقائق تركيز', 'Focus minutes') }}</span>
+        <strong>{{ formatCount(data.focusMinutes) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('نجوم مكتسبة', 'Stars earned') }}</span>
+        <strong>{{ formatCount(data.earnedStars) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('محاولات آخر ٧ أيام', 'Attempts in the last 7 days') }}</span>
+        <strong>{{ formatCount(data.weeklyAttempts) }}</strong>
+      </article>
+    </section>
+
+    @if (data.unavailableSources.length) {
+      <p class="progress-warning" role="status">{{ unavailableCopy() }}</p>
+    }
+    <p class="progress-note">{{ appearance.text('هذه المعاينة تقرأ السجلات الحالية فقط. التحليلات الأسبوعية وخطة معالجة نقاط الضعف ستُنقلان بعد اختبار توافقهما.', 'This preview only reads existing records. Weekly analytics and weakness-remediation plans remain in the legacy app until migrated and verified.') }}</p>
+  }
+</main>

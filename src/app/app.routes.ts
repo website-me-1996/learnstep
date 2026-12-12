@@ -17,6 +17,11 @@ export const routes: Routes = [
       import("./features/settings/settings-page.component").then(module => module.SettingsPageComponent)
   },
   {
+    path: "progress",
+    loadComponent: () =>
+      import("./features/progress/progress-page.component").then(module => module.ProgressPageComponent)
+  },
+  {
     path: "**",
     loadComponent: () =>
       import("./features/not-found/not-found-page.component").then(module => module.NotFoundPageComponent)

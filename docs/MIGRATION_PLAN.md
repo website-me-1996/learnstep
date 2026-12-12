@@ -57,6 +57,7 @@ Migrate one real feature slice at a time, keeping route parity and source behavi
 Completed sub-slices:
 
 - [x] Migrate and visually apply the six-field appearance preference contract, including active-profile star-gated theme/font choices and existing English curriculum translations.
+- [x] Add a read-only progress summary from the active profile's existing counters, star ledger, and weekly attempts, filtering known seeded counters.
 - [ ] Migrate sound playback, AI/model settings, and progress-sync controls separately; the current settings route only retains the existing sound preference.
 
 For each slice:

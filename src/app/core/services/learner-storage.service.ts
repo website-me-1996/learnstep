@@ -14,7 +14,9 @@ const DEFAULT_PROFILE: LearnerProfile = { id: "default", name: "المتعلم �
 const DEFAULT_KEYS: LearnerStorageKeys = {
   state: "khotwa-v1",
   growth: "khotwa-growth-v1",
-  profile: "khotwa-profile-card-v1"
+  profile: "khotwa-profile-card-v1",
+  stars: "learnstep-stars-v1:default",
+  weekly: "learnstep-weekly-v1:default"
 };
 
 export const LEARNER_STORAGE = new InjectionToken<ReadonlyStorage | null>("LEARNER_STORAGE", {
@@ -35,7 +37,13 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function profileKeys(profileId: string): LearnerStorageKeys {
   if (profileId === "default") return { ...DEFAULT_KEYS };
   const prefix = `khotwa-learner:${profileId}:`;
-  return { state: `${prefix}state`, growth: `${prefix}growth`, profile: `${prefix}profile` };
+  return {
+    state: `${prefix}state`,
+    growth: `${prefix}growth`,
+    profile: `${prefix}profile`,
+    stars: `learnstep-stars-v1:${profileId}`,
+    weekly: `learnstep-weekly-v1:${profileId}`
+  };
 }
 
 @Injectable({ providedIn: "root" })

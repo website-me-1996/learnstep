@@ -11,6 +11,7 @@ This document records the legacy application and the current independent Angular
 - The main application logic remains distributed across legacy scripts, including a large `app.js`; feature-specific ES modules coexist with it. The current structure is not yet the proposed Angular `core/shared/features` architecture.
 - The Angular preview has standalone, strict TypeScript components, lazy routes for curriculum browsing, lesson reading, appearance settings, and explicit not-found feedback. Curriculum content is read-only; the appearance page preserves the current settings key but does not migrate progress, practice, hints, editors, or AI.
 - Angular uses the checked-in English track packs and the same lesson-text hash as the legacy localization code. The build-time catalog includes validated English course titles and descriptions; selected track packs load lazily for lesson pages.
+- The Angular progress route reads the active profile's existing counters, star ledger, and weekly-attempt log. It filters legacy seeded counter values and reports unavailable records without writing any learner data; the legacy growth dashboard and weekly coaching logic remain unmigrated.
 
 ## Curriculum and course data
 
@@ -48,6 +49,7 @@ The Cloudflare account was inspected read-only. The remote D1 database `learnste
 - No migration may rename, clear, or reinterpret these records without a tested, reversible compatibility path.
 - The Angular preview has a read-only `LearnerStorageService` for the legacy learner registry, active profile, and profile-scoped `state`/`growth`/`profile` JSON keys. It returns explicit storage/parse errors and does not write or migrate records; the rest of the learner data layer is not yet migrated.
 - `AppearancePreferencesService` preserves and updates the six existing settings fields at `learnstep-preferences-v1`, including theme/font unlock thresholds from the active learner's existing star ledger. It does not modify learner progress or other records.
+- `LearnerProgressService` reads only the existing profile-scoped state, star, and weekly keys, validates the supported fields, and returns displayable errors for malformed core progress. It does not change legacy storage.
 - `AngularWorkspaceStorageService` now implements the existing Angular editor persistence contract: IndexedDB `khotwa-angular-workspaces-v1` version 1 / object store `profiles` keyed by `learnerId`, with fallback key prefix `khotwa-angular-workspace-v1:`. It preserves the full stored record and only removes a fallback after an IndexedDB write succeeds. The adapter is not yet connected to an Angular feature UI.
 
 ## Build, hosting, and deployment evidence
