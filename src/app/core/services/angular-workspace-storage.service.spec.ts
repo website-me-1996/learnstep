@@ -124,7 +124,7 @@ describe("Angular workspace storage compatibility", () => {
     });
   });
 
-  it("surfaces malformed, blocked, and unavailable storage without manufacturing records", async () => {
+  it("surfaces malformed, failed, and quota-limited storage without manufacturing records", async () => {
     const invalidFallback = memoryStorage({ [`${FALLBACK_PREFIX}default`]: "{" });
     const invalid = new AngularWorkspaceStorageService(null, invalidFallback);
     expect(await invalid.read("default")).toEqual({ ok: false, error: "invalid-json" });
@@ -139,10 +139,14 @@ describe("Angular workspace storage compatibility", () => {
     expect(await unavailable.write("default", { version: 1 })).toEqual({ ok: false, error: "storage-unavailable" });
     expect(await unavailable.read("")).toEqual({ ok: false, error: "invalid-profile-id" });
 
-    const quotaLimited = new AngularWorkspaceStorageService(null, {
+    const quotaDatabase = new MemoryWorkspaceDatabase();
+    quotaDatabase.failWrites = true;
+    const quotaLimited = new AngularWorkspaceStorageService(quotaDatabase, {
       getItem: () => null,
       setItem: () => {
-        throw new Error("QuotaExceededError");
+        const error = new Error("Storage quota exceeded.");
+        error.name = "QuotaExceededError";
+        throw error;
       },
       removeItem: () => undefined
     });
