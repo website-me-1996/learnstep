@@ -35,6 +35,7 @@ Working branch: `feature/angular-migration`
 - [x] Connected `/build-page` and legacy `#build-page` links to the existing guided web-project engine through the same compatibility host. The engine is loaded only when requested, keeps its existing guided-build storage key and checking logic, and can navigate back to web practice.
 - [x] Added a lazy `/home` dashboard backed by the actual six-track catalog and the existing read-only learner progress service. The root route and Angular brand now open it; it shows explicit loading/error states and adds no writes or sample curriculum.
 - [x] Added a typed, read-only resume adapter for legacy profile state. HTML/CSS/JavaScript/database positions resolve only through an exact curriculum `legacyId`; completed positions advance to the next real lesson, final completion opens the track list, and malformed/out-of-range/unmatched records show explicit errors. Angular/C# positions open only their track list because `resumeSpecial` stores a title/step but no stable lesson ID. The destination is clearly marked read-only and no learner data is written.
+- [x] Added typed `ProgressSyncPayload`/result models and an Angular `ProgressSyncService` facade over the existing AES-GCM client. Creating a session performs no network request and stores no link code; callers must explicitly invoke `session.sync`. Encryption, merging, and revision retries remain in the tested legacy client. The adapter is not wired to UI.
 
 ## Verification baseline
 
@@ -60,9 +61,10 @@ Baseline refresh on 2026-12-13, starting from clean commit `9a5a12f` on `feature
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 36/36 tests after adding profile-scoped resume parsing and exact lesson resolution cases.
-- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the resume slice.
+- `npm run test:angular`: passed, 38/38 tests across 9 files after adding the typed sync adapter. The test stubs `CompressionStream` because the Angular test DOM lacks `Blob.stream()`; the existing Node sync suite separately tests the compressed/encrypted flow.
+- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the sync adapter.
 - `npm run build:angular`: passed; latest initial production bundle 287.65 kB raw / 76.26 kB estimated transfer. Home is a separate lazy 20.05 kB chunk (5.27 kB estimated transfer); progress is 12.58 kB / 3.21 kB, practice is 428.58 kB / 115.75 kB, guided web builder 9.97 kB / 3.75 kB, a shared chunk 108.56 kB / 34.72 kB, and the SQLite worker 59.20 kB / 18.38 kB. The 688,280-byte SQLite WASM is copied to `assets/sql-wasm-browser.wasm`. Angular reports the existing `sql.js` CommonJS optimization warning; there is no build error. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
+- `npm run test:sync`: passed, 4/4 legacy sync tests covering encrypted bytes at rest, revision conflict retries, merge behavior, and preservation of local drafts. Node printed its existing experimental localStorage warning; there were no test failures.
 - `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The latest baseline is 788.45 kB for the largest chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
@@ -86,8 +88,8 @@ Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nv
 - [ ] Whether the repository's Netlify or Vercel configuration matches the active production project.
 - [ ] A verified preview/staging deployment target with isolated environment variables.
 - [ ] Legacy learner-storage write compatibility and end-to-end migration; the general learner-state adapter remains read-only.
-- [ ] Full growth dashboard, progress synchronization, skill-growth analytics, optional local-AI coaching, and expanded weakness-remediation parity. The deterministic weekly summary and evidence-based practice plan now reuse the existing coach logic through a typed Angular adapter.
-- [ ] Wire workspace storage to a UI feature after browser-level IndexedDB restore/save checks.
+- [ ] Full growth dashboard, progress-sync UI/consent/import flow, skill-growth analytics, optional local-AI coaching, and expanded weakness-remediation parity. `ProgressSyncService` currently provides only an unconnected typed facade; the deterministic weekly summary and evidence-based plan reuse the existing coach logic.
+- [ ] Verify IndexedDB browser open/upgrade/restore/save and quota behavior; then wire workspace storage to a UI feature without changing its schema or fallback contract.
 - [ ] Complete daily-challenge and curiosity integrations; restore exact Angular/C# lesson and step positions only after a stable ID mapping is verified. The current saved-position bridge is read-only and the lesson reader does not restore editor drafts or write progress.
 - [ ] Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete. Current practice routes still use legacy engines.
 - [ ] Parity for interactive learning, progress, practice, projects, complete settings (including sound/AI/sync), editors, AI, and offline behavior.
@@ -99,7 +101,7 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 
 - Earlier documentation checkpoint: `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, `docs/ROLLBACK.md`.
 - Added `docs/ANGULAR_MIGRATION_HANDOFF.md` as an ordered implementation checklist for a future agent; `AGENTS.md` now points contributors to it before migration work.
-- Current implementation slices: `src/app/core/services/learner-resume.service.ts` and tests, `src/app/shared/models/learner-resume.ts`, curriculum `legacyId` parsing/tests, and `src/app/features/home/` resume UI/tests/styles; earlier practice, progress, and home slices remain as listed above.
+- Current implementation slices: `progress-sync-client.d.ts`, `src/app/shared/models/progress-sync.ts`, and `src/app/core/services/progress-sync.service.ts` with isolated tests; previous resume slice includes `src/app/core/services/learner-resume.service.ts`, `src/app/shared/models/learner-resume.ts`, curriculum `legacyId` parsing/tests, and `src/app/features/home/` resume UI/tests/styles. Earlier practice, progress, and home slices remain as listed above.
 
 ## Angular migration implementation on the development branch
 
@@ -114,9 +116,10 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 ## Next actions
 
 1. Keep the historical 17 baseline failures documented as historical; the current full suite passes.
-2. Extend data access to the existing Angular workspace IndexedDB contract and progress-sync read path; keep all writes isolated until compatibility tests exist.
-3. Migrate the daily challenge and curiosity queue from their real profile-scoped records; preserve their action semantics and add focused tests before wiring them to `/home`.
-4. Establish stable Angular/C# lesson identifiers before attempting exact legacy resume; keep the existing track-list fallback until verified.
-5. Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete.
-6. Add and verify remaining interactive features in small vertical slices before marking any inventory item complete.
-7. Keep all external publication and production changes behind an explicit approval gate.
+2. Define and validate typed local learner records; add browser-level IndexedDB open/upgrade/restore/save/quota tests before connecting workspace storage to UI.
+3. Add profile-scoped sync snapshot/import compatibility tests, then connect `ProgressSyncService` only through explicit user consent; preserve existing encryption and revision handling.
+4. Migrate the daily challenge and curiosity queue from their real profile-scoped records; preserve their action semantics and add focused tests before wiring them to `/home`.
+5. Establish stable Angular/C# lesson identifiers before attempting exact legacy resume; keep the existing track-list fallback until verified.
+6. Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete.
+7. Add and verify remaining interactive features in small vertical slices before marking any inventory item complete.
+8. Keep all external publication and production changes behind an explicit approval gate.
