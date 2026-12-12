@@ -2,7 +2,7 @@
 
 ## Source of truth and current state
 
-- Read `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, and `docs/ROLLBACK.md` before migration work.
+- Read `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, `docs/ANGULAR_MIGRATION_HANDOFF.md`, and `docs/ROLLBACK.md` before migration work. The handoff file gives the ordered execution checklist and merge gate.
 - The production-capable application is still Vite + JavaScript/HTML/CSS. The independent Angular 22 preview is under `src/`; it provides curriculum browsing/reading and a settings route for existing appearance preferences. It does not replace the interactive learning shell.
 - Do migration work only on `feature/angular-migration`. Keep the original application runnable until verified Angular feature slices replace it.
 

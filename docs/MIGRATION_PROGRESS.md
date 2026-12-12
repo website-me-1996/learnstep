@@ -88,6 +88,7 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 ## Files changed in the documentation checkpoint
 
 - Earlier documentation checkpoint: `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, `docs/ROLLBACK.md`.
+- Added `docs/ANGULAR_MIGRATION_HANDOFF.md` as an ordered implementation checklist for a future agent; `AGENTS.md` now points contributors to it before migration work.
 - Current implementation slices: `src/app/core/services/learner-resume.service.ts` and tests, `src/app/shared/models/learner-resume.ts`, curriculum `legacyId` parsing/tests, and `src/app/features/home/` resume UI/tests/styles; earlier practice, progress, and home slices remain as listed above.
 
 ## Angular migration implementation on the development branch
