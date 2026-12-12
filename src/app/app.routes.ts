@@ -22,6 +22,21 @@ export const routes: Routes = [
       import("./features/progress/progress-page.component").then(module => module.ProgressPageComponent)
   },
   {
+    path: "practice/:track/:labId",
+    loadComponent: () =>
+      import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
+  },
+  {
+    path: "practice/:track",
+    loadComponent: () =>
+      import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
+  },
+  {
+    path: "practice",
+    loadComponent: () =>
+      import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
+  },
+  {
     path: "**",
     loadComponent: () =>
       import("./features/not-found/not-found-page.component").then(module => module.NotFoundPageComponent)

@@ -124,7 +124,7 @@ function installPractice() {
     const percent = /(\d+)[٪%]/.exec(message)?.[1];
     feedback(percent ? uiText("تحميل .NET " + percent + "٪", "Loading .NET " + percent + "%") :
       uiText("جاري تجهيز مترجم .NET وتشغيل الخطوة…", "Preparing the .NET compiler and running the step…"));
-  });
+  }, window.LearnStepPracticeWorkerFactory);
 
   for (const element of document.querySelectorAll("[data-practice-ui]")) {
     element.textContent = localized(labels[element.dataset.practiceUi]);

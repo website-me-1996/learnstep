@@ -1,8 +1,12 @@
 class SqliteLabRunner {
+  constructor(createWorker) {
+    this.createWorker = createWorker;
+  }
+
   run(request) {
     if (this.pending) throw new Error("SQLite is busy.");
     if (!this.worker) {
-      this.worker = new Worker(new URL("./practice-sqlite-worker.js", import.meta.url), { type: "module" });
+      this.worker = this.createWorker();
       this.worker.onmessage = event => {
         if (event.data.id !== this.pending?.id) return;
         if (event.data.fatal) return this.stop(event.data.error);
@@ -32,8 +36,11 @@ class SqliteLabRunner {
   }
 }
 
-export function createPracticeRunners(onDotnetStatus) {
-  const sqlite = new SqliteLabRunner();
+export function createPracticeRunners(
+  onDotnetStatus,
+  createSqliteWorker = () => new Worker(new URL("./practice-sqlite-worker.js", import.meta.url), { type: "module" })
+) {
+  const sqlite = new SqliteLabRunner(createSqliteWorker);
   let dotnet;
   return {
     sql: request => sqlite.run(request),

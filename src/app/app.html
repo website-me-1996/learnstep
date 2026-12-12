@@ -7,8 +7,10 @@
     <div class="header-actions">
       <a routerLink="/progress">{{ appearance.text('التقدم', 'Progress') }}</a>
       <a routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
+      <a routerLink="/practice/web" data-nav-view="practice">{{ appearance.text('التطبيق', 'Practice') }}</a>
       <p class="preview-label">{{ appearance.text('معاينة مستقلة للهجرة إلى Angular', 'Independent Angular migration preview') }}</p>
     </div>
   </header>
   <router-outlet></router-outlet>
+  <learnstep-practice-host></learnstep-practice-host>
 </div>

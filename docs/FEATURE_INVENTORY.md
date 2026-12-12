@@ -8,7 +8,8 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies and requires English catalog title/description translations.
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. Sound playback is not migrated yet; the stored preference is retained for later interaction slices.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. The growth dashboard, coach's optional local-AI interaction, and broader weakness-remediation parity remain pending.
-- Learner profile records remain read-only in Angular. The Angular editor IndexedDB adapter is not yet connected to a page. Progress sync, practice checking, hints, editors, local AI, and remaining settings integrations stay uncompleted below.
+- Angular practice routes currently host the legacy exercise list and guided practice engine through a compatibility bridge. SQL worker/WASM execution has been verified in dev and production builds, but this is not Angular-native feature parity; the practice checklist below remains open.
+- Learner profile records remain read-only in Angular. The Angular editor IndexedDB adapter is not yet connected to a page. Progress sync, Angular-native practice checking/hints, editors, local AI, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
 

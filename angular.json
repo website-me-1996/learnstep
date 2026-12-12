@@ -45,6 +45,11 @@
                 "glob": "course-catalog.json",
                 "input": "build/angular-assets",
                 "output": "assets"
+              },
+              {
+                "glob": "sql-wasm-browser.wasm",
+                "input": "node_modules/sql.js/dist",
+                "output": "assets"
               }
             ],
             "styles": [
