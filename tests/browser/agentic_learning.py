@@ -253,8 +253,11 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         expect(feedback).to_be_visible()
         expect(feedback).not_to_be_empty()
         expect(feedback).not_to_contain_text("<!DOCTYPE html>")
-
+        expect(feedback).to_contain_text("السطر")
+        expect(feedback).to_contain_text("<body>")
         code.fill("<!DOCTYPE html>")
+        expect(feedback).not_to_contain_text("<body>")
+
         run.click()
         expect(progress).to_have_attribute("aria-valuenow", "3")
         page.reload()
@@ -341,6 +344,7 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         page.keyboard.press("Escape")
         run.click()
         expect(feedback).to_contain_text("تلميح النموذج المحلي")
+        expect(feedback).to_contain_text("draft-held-on-device")
         expect(progress).to_have_attribute("aria-valuenow", "2")
         self.assertEqual(len(worker_requests), 1)
         self.assertEqual(external_requests, [])

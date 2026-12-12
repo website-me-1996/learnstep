@@ -4644,7 +4644,7 @@
           tier: Math.min(4, jsAttempts),
           runtimeError: error
         }) : null;
-        var coaching = reportWebAgent(model, step, false, jsDiag?.kind || "syntax", jsDiag?.lineNumber, code);
+        var coaching = reportWebAgent(model, step, false, jsDiag?.kind || "syntax", jsDiag?.lineNumber, code, jsDiag);
         hint.textContent = coaching ? "توقف التنفيذ. راجع تلميح الخطوة." :
           (jsDiag && jsDiag.detected && jsDiag.message) || "توقف التنفيذ عند خطأ صياغة — راجع الأقواس وعلامات التنصيص ثم جرّب تاني.";
       }
@@ -4680,7 +4680,7 @@
           step: step, model: model, tier: 1
         });
         var errorType = diagnostic?.detected ? diagnostic.kind : step.build ? "missing" : "output";
-        hint.textContent = reportWebAgent(model, step, false, errorType, diagnostic?.lineNumber, code)
+        hint.textContent = reportWebAgent(model, step, false, errorType, diagnostic?.lineNumber, code, diagnostic)
           ? "راجع تلميح الخطوة." : validation.message;
         document.getElementById("code").focus();
         return;
@@ -4764,9 +4764,12 @@
     celebrateGrowth(step.type === "edit" ? "نجحت تجربتك وعملت كما ينبغي." : step.type === "experiment" ? "هذه لمستك الخاصة." : step.type === "repair" ? "أصبح الخطأ تجربة مفيدة." : step.build ? "كتبت هذا الجزء بيدك بنجاح." : "تتبعت المثال خطوة بخطوة.", "#lesson");
   }
 
-  function reportWebAgent(model, step, passed, errorType, line, submission) {
+  function reportWebAgent(model, step, passed, errorType, line, submission, diagnostic) {
     if (typeof window === "undefined") return;
-    return window.StepLearnAgents?.report("web", webAgentContext(model, step), { passed: passed, errorType: errorType, line: line, submission: submission });
+    // Keep the checked line/snippet available to both native and local-model
+    // guidance without passing the complete answer as a hint.
+    var detail = !passed && diagnostic?.detected ? { line: diagnostic.lineNumber } : null;
+    return window.StepLearnAgents?.report("web", webAgentContext(model, step), { passed: passed, errorType: errorType, line: line, submission: submission, detail: detail });
   }
 
   function runGrowthLesson() {

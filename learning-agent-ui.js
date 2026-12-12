@@ -8,6 +8,43 @@ import { uiText } from "./site-preferences.js";
 
 const agents = createLearningAgents();
 const sessions = new Map();
+// Persist only the line and a draft fingerprint for profile changes, which
+// reload the page. The excerpt is read from the existing learner draft.
+const diagnosticStorageKey = "learnstep-agent-diagnostic-lines-v1";
+const recentDiagnostics = new Map();
+try {
+  const entries = JSON.parse(sessionStorage.getItem(diagnosticStorageKey) || "[]");
+  if (Array.isArray(entries)) for (const [key, value] of entries.slice(-120)) {
+    if (typeof key === "string" && Number.isInteger(value?.line) && typeof value?.fingerprint === "string") recentDiagnostics.set(key, value);
+  }
+} catch {}
+const diagnosticKey = session => JSON.stringify([activeLearner(), session.key]);
+function fingerprint(source) {
+  let hash = 2166136261;
+  for (let i = 0; i < source.length; i++) hash = Math.imul(hash ^ source.charCodeAt(i), 16777619);
+  return source.length + ":" + (hash >>> 0);
+}
+function rememberDiagnostic(session, detail) {
+  const key = diagnosticKey(session);
+  recentDiagnostics.delete(key);
+  if (Number.isInteger(detail?.line) && detail.line > 0) {
+    const source = String(session.context.getSubmission?.() || "");
+    recentDiagnostics.set(key, { line: detail.line, fingerprint: fingerprint(source) });
+    if (recentDiagnostics.size > 120) recentDiagnostics.delete(recentDiagnostics.keys().next().value);
+  }
+  try { sessionStorage.setItem(diagnosticStorageKey, JSON.stringify([...recentDiagnostics])); } catch {}
+}
+function restoredDiagnostic(session) {
+  const detail = recentDiagnostics.get(diagnosticKey(session));
+  if (!detail) return null;
+  const source = String(session.context.getSubmission?.() || "");
+  if (fingerprint(source) !== detail.fingerprint) return null;
+  return { line: detail.line, snippet: (source.split("\n")[detail.line - 1] || "").trim().slice(0, 100) };
+}
+function formatDiagnostic(detail) {
+  return detail ? uiText(`راجع السطر ${detail.line.toLocaleString("ar-EG")}${detail.snippet ? ": «" + detail.snippet + "»" : ""}.`,
+    `Check line ${detail.line}${detail.snippet ? ': "' + detail.snippet + '"' : ""}.`) : "";
+}
 let modelRuntime;
 
 const focusOptions = {
@@ -61,11 +98,11 @@ function clearLocalFeedback(session) {
   paintFeedback(session);
 }
 
-function requestLocalFeedback(session, evaluation, submission, line) {
+function requestLocalFeedback(session, evaluation, submission, line, evidence = "") {
   if (!localTutor.enabled || localTutor.state === "failed") return;
   const request = {};
   session.request = request;
-  session.localStatus = "جارٍ تحليل محاولتك على جهازك…";
+  session.localStatus = [evidence, uiText("جارٍ تحليل محاولتك على جهازك…", "Analyzing your attempt on your device…")].filter(Boolean).join(" ");
   paintFeedback(session);
 
   const { track, publicConcept, concept } = session.context;
@@ -79,7 +116,7 @@ function requestLocalFeedback(session, evaluation, submission, line) {
     purpose: "hint",
     track,
     concept: String(publicConcept || concept || "").slice(0, 130),
-    diagnostic: kind,
+    diagnostic: evidence ? kind + ". " + evidence : kind,
     stage: evaluation.hintStage,
     excerpt: nearby.slice(0, 440),
     options: candidates.map(([description]) => description),
@@ -94,8 +131,9 @@ function requestLocalFeedback(session, evaluation, submission, line) {
       ? `راجع السطر ${line.toLocaleString("ar-EG")}. ` : "";
     const hint = candidates[choice][1];
     const englishLocation = location ? `Check line ${line}. ` : "";
-    session.localStatus = uiText(`تلميح النموذج المحلي. ${evaluation.category}. ${location}${hint}`,
+    const advice = uiText(`تلميح النموذج المحلي. ${evaluation.category}. ${location}${hint}`,
       `On-device model hint. ${englishLocation}${candidates[choice][0]}.`);
+    session.localStatus = [evidence, advice].filter(Boolean).join(" ");
     paintFeedback(session);
   });
 }
@@ -119,8 +157,10 @@ function requestExplicitHint(kind, context, { target, hintText, stage, submissio
     ? [specific[0], ...focusOptions[categoryFocus[error] || error].slice(0, 2)] : specific;
   const selected = candidates[Math.min(2, tier - 1)];
   const localizedHint = hintText && window.translateLearningText?.(hintText);
-  const fallback = uiText(hintText || selected[1],
+  const evidence = reveal ? "" : session.attemptEvidence || "";
+  const advice = uiText(hintText || selected[1],
     reveal ? hintText || selected[0] : localizedHint && !/\p{Script=Arabic}/u.test(localizedHint) ? localizedHint : selected[0] + ".");
+  const fallback = [evidence, advice].filter(Boolean).join(" ");
   clearLocalFeedback(session);
   const request = {};
   session.request = request;
@@ -156,8 +196,9 @@ function requestExplicitHint(kind, context, { target, hintText, stage, submissio
     if (!current()) return;
     session.pendingHintTarget = undefined;
     session.pendingHintFallback = undefined;
-    display(choice === null ? fallback : uiText(`تلميح النموذج المحلي. ${candidates[choice][1]}`,
-      `On-device model hint. ${candidates[choice][0]}.`), choice !== null);
+    const local = choice === null ? fallback : [evidence, uiText(`تلميح النموذج المحلي. ${candidates[choice][1]}`,
+      `On-device model hint. ${candidates[choice][0]}.`)].filter(Boolean).join(" ");
+    display(local, choice !== null);
   });
 }
 
@@ -239,8 +280,10 @@ function paint(session, plan, verified = session?.context.verified) {
   session.level.textContent = levelLabel;
   session.approach.textContent = exercise.approach;
   session.visual.textContent = exercise.visual;
+  session.attemptEvidence = evaluation?.passed === false
+    ? formatDiagnostic(restoredDiagnostic(session)) : "";
   session.baseFeedback = evaluation && !evaluation.passed
-    ? `${evaluation.category}. ${evaluation.hint}`
+    ? [session.attemptEvidence, `${evaluation.category}. ${evaluation.hint}`].filter(Boolean).join(" ")
     : evaluation?.passed && verified !== false ? next.label : "";
   paintFeedback(session);
   session.followup.hidden = !session.context.retry || !evaluation || evaluation.passed;
@@ -268,6 +311,9 @@ window.StepLearnAgents = {
     const session = sessions.get(kind);
     if (!session) return;
     if (session.followup.hidden) session.baseFeedback = "";
+    else if (session.attemptEvidence && session.evaluation) session.baseFeedback = session.evaluation.category + ". " + session.evaluation.hint;
+    rememberDiagnostic(session, null);
+    session.attemptEvidence = "";
     clearLocalFeedback(session);
     if (kind === "csharp") {
       const hint = document.getElementById("csharpHint");
@@ -286,8 +332,11 @@ window.StepLearnAgents = {
     if (sessions.get(kind)?.key === JSON.stringify([context.track, context.lessonId, context.stepId])) {
       const session = currentStep(kind, context);
       clearLocalFeedback(session);
+      rememberDiagnostic(session, result.passed === false ? result.detail : null);
       paint(session, plan, result.passed);
-      if (plan.evaluation?.passed === false) requestLocalFeedback(session, plan.evaluation, result.submission, result.line);
+      if (plan.evaluation?.passed === false) {
+        requestLocalFeedback(session, plan.evaluation, result.submission, result.line, session.attemptEvidence);
+      }
     }
     return plan.evaluation?.hint;
   },
