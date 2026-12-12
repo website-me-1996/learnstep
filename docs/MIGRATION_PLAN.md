@@ -41,7 +41,7 @@ Exit: all Angular checks and the existing Vite build pass without changing the e
 
 - [x] Define typed models for curriculum documents and course lessons from the actual JSON schema.
 - [ ] Complete typed learner state/growth/profile models from the existing runtime. Read-only projections now cover progress counters, resume completion, and profile-card fields while preserving raw records; the generic localStorage reader still returns unvalidated records as `unknown`.
-- [x] Add a read-only typed projection for the existing daily challenge, curiosity idea queue, and tinker snapshots, preserving raw growth fields and the legacy limits without writing or connecting UI.
+- [x] Add read-only typed projections for the existing daily challenge, curiosity idea queue, tinker snapshots, project parts, and local project data, preserving raw growth fields and legacy limits without writing or connecting UI.
 - [x] Add a read-only typed adapter for the existing C# progress key and version-1 local record, preserving the original payload and curriculum-revision rules without writing or connecting UI.
 - [x] Add curriculum JSON access and a read-only adapter for legacy profile registry and profile-scoped localStorage keys.
 - [x] Add a persistence adapter for the existing Angular workspace IndexedDB and localStorage fallback contracts without changing their names or record contents.

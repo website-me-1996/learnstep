@@ -26,11 +26,39 @@ export interface LearnerTinkerSnapshot {
   createdAt: string;
 }
 
+export interface LearnerGrowthProjectPart {
+  id: string;
+  label: string;
+  course: "html" | "css" | "js" | "database" | "";
+  objective: string;
+  code: string;
+  note: string;
+}
+
+export interface LearnerProjectPhoto {
+  id: string;
+  src: string;
+  alt: string;
+  caption: string;
+}
+
+export interface LearnerProjectData {
+  todos: readonly string[];
+  note: string;
+  gallery: readonly LearnerProjectPhoto[];
+  pageSection: {
+    title: string;
+    description: string;
+  };
+}
+
 export interface LearnerGrowthReadModel {
   raw: Readonly<Record<string, unknown>>;
   daily: LearnerDailyChallengeRecord;
   ideaQueue: readonly LearnerCuriosityIdea[];
   tinkerSnapshots: readonly LearnerTinkerSnapshot[];
+  projectParts: readonly LearnerGrowthProjectPart[];
+  projectData: LearnerProjectData;
 }
 
 export type LearnerGrowthParseResult =
@@ -38,7 +66,12 @@ export type LearnerGrowthParseResult =
   | { ok: false };
 
 const COURSES = new Set<string>(["html", "css", "js", "database", "angular", "csharp"]);
+const PROJECT_COURSES = new Set<string>(["html", "css", "js", "database"]);
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+const DEFAULT_PAGE_SECTION = {
+  title: "ما أتعلمه الآن",
+  description: "أبني صفحة شخصية خطوة خطوة."
+} as const;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -52,8 +85,16 @@ function isCourse(value: unknown): value is LearnerGrowthCourse {
   return typeof value === "string" && COURSES.has(value);
 }
 
+function isProjectCourse(value: unknown): value is Exclude<LearnerGrowthProjectPart["course"], ""> {
+  return typeof value === "string" && PROJECT_COURSES.has(value);
+}
+
 function course(value: unknown): LearnerGrowthCourse {
   return isCourse(value) ? value : "html";
+}
+
+function projectCourse(value: unknown): LearnerGrowthProjectPart["course"] {
+  return isProjectCourse(value) ? value : "";
 }
 
 function isIdea(value: unknown): value is Record<string, unknown> & { text: string } {
@@ -107,6 +148,49 @@ function parseSnapshots(value: unknown): LearnerTinkerSnapshot[] {
   }));
 }
 
+function parseProjectParts(value: unknown): LearnerGrowthProjectPart[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter((item): item is Record<string, unknown> & { id: string; label: string } =>
+    isRecord(item) && typeof item["id"] === "string" && typeof item["label"] === "string"
+  ).slice(-600).map(item => ({
+    id: item.id.slice(0, 120),
+    label: item.label.slice(0, 100),
+    course: projectCourse(item["course"]),
+    objective: boundedString(item["objective"], 240),
+    code: boundedString(item["code"], 1200),
+    note: boundedString(item["note"], 180)
+  }));
+}
+
+function parseProjectData(value: unknown): LearnerProjectData {
+  const stored = isRecord(value) ? value : {};
+  const page = isRecord(stored["pageSection"]) ? stored["pageSection"] : {};
+  const gallery = Array.isArray(stored["gallery"]) ? stored["gallery"] : [];
+  const validPhotos = gallery.filter((photo): photo is Record<string, unknown> & { src: string } =>
+    isRecord(photo) && typeof photo["src"] === "string" && photo["src"].length <= 80_000 &&
+    /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo["src"])
+  ).slice(-4).map(photo => ({
+    id: boundedString(photo["id"], 100),
+    src: photo.src,
+    alt: boundedString(photo["alt"], 100),
+    caption: boundedString(photo["caption"], 60)
+  }));
+
+  return {
+    todos: Array.isArray(stored["todos"])
+      ? stored["todos"].filter((item): item is string => typeof item === "string").slice(-60).map(item => item.slice(0, 80))
+      : [],
+    note: boundedString(stored["note"], 500),
+    gallery: validPhotos,
+    pageSection: isRecord(stored["pageSection"])
+      ? {
+          title: typeof page["title"] === "string" ? page["title"].slice(0, 60) : DEFAULT_PAGE_SECTION.title,
+          description: typeof page["description"] === "string" ? page["description"].slice(0, 240) : DEFAULT_PAGE_SECTION.description
+        }
+      : { ...DEFAULT_PAGE_SECTION }
+  };
+}
+
 export function parseLearnerGrowth(value: unknown): LearnerGrowthParseResult {
   if (!isRecord(value)) return { ok: false };
   return {
@@ -115,7 +199,9 @@ export function parseLearnerGrowth(value: unknown): LearnerGrowthParseResult {
       raw: value,
       daily: parseDaily(value["daily"]),
       ideaQueue: parseIdeas(value["ideaQueue"]),
-      tinkerSnapshots: parseSnapshots(value["tinkerSnapshots"])
+      tinkerSnapshots: parseSnapshots(value["tinkerSnapshots"]),
+      projectParts: parseProjectParts(value["projectParts"]),
+      projectData: parseProjectData(value["projectData"])
     }
   };
 }

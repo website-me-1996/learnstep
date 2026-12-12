@@ -71,4 +71,84 @@ describe("legacy learner growth projection", () => {
       }
     });
   });
+
+  it("applies legacy limits to project parts, todos, and valid gallery images", () => {
+    const raw = {
+      projectParts: Array.from({ length: 601 }, (_, index) => ({
+        id: `part-${index}`,
+        label: "L".repeat(110),
+        course: index === 600 ? "angular" : "css",
+        objective: "O".repeat(250),
+        code: "C".repeat(1300),
+        note: "N".repeat(190)
+      })),
+      projectData: {
+        todos: [...Array.from({ length: 61 }, (_, index) => `T${index}`), 42],
+        note: "M".repeat(510),
+        gallery: [
+          ...Array.from({ length: 5 }, (_, index) => ({
+            id: `photo-${index}`,
+            src: `data:image/jpeg;base64,${index}`,
+            alt: "A".repeat(110),
+            caption: "C".repeat(70)
+          })),
+          { id: "too-large", src: `data:image/jpeg;base64,${"x".repeat(80_001)}` },
+          { id: "wrong-type", src: "data:image/png;base64,YQ==" }
+        ],
+        pageSection: { title: "P".repeat(70), description: "D".repeat(250) }
+      }
+    };
+    const result = parseLearnerGrowth(raw);
+
+    expect(result).toMatchObject({
+      ok: true,
+      value: {
+        projectParts: Array.from({ length: 600 }, (_, index) => ({
+          id: `part-${index + 1}`,
+          label: "L".repeat(100),
+          course: index === 599 ? "" : "css",
+          objective: "O".repeat(240),
+          code: "C".repeat(1200),
+          note: "N".repeat(180)
+        })),
+        projectData: {
+          todos: Array.from({ length: 60 }, (_, index) => `T${index + 1}`),
+          note: "M".repeat(500),
+          gallery: Array.from({ length: 4 }, (_, index) => ({
+            id: `photo-${index + 1}`,
+            src: `data:image/jpeg;base64,${index + 1}`,
+            alt: "A".repeat(100),
+            caption: "C".repeat(60)
+          })),
+          pageSection: { title: "P".repeat(60), description: "D".repeat(240) }
+        }
+      }
+    });
+    expect(raw.projectParts).toHaveLength(601);
+  });
+
+  it("uses the legacy project defaults when nested project data is malformed", () => {
+    expect(parseLearnerGrowth({
+      projectData: {
+        todos: "not-an-array",
+        note: 12,
+        gallery: [{ src: "invalid" }],
+        pageSection: []
+      }
+    })).toMatchObject({
+      ok: true,
+      value: {
+        projectParts: [],
+        projectData: {
+          todos: [],
+          note: "",
+          gallery: [],
+          pageSection: {
+            title: "ما أتعلمه الآن",
+            description: "أبني صفحة شخصية خطوة خطوة."
+          }
+        }
+      }
+    });
+  });
 });
