@@ -137,3 +137,164 @@ html[data-theme] .editor-preview-split .studio-full { border-radius: 0; backgrou
   border-radius: 10px;
 }
 #modelSuggestion { display: block; color: var(--muted); line-height: 1.7; }
+
+/* Learn Step • Stitch 213041682943583082. Scope the pine palette to the default theme. */
+:root[data-theme="classic"] {
+  --bg: #071610;
+  --surface: #13231c;
+  --surface-raised: #1d2d27;
+  --soft: #142e28;
+  --ink: #eaf9f2;
+  --muted: #b6c9c2;
+  --line: #3c4946;
+  --green: #73db9a;
+  --lime: #b5fff0;
+  --site-focus: #5eead4;
+  --pine-action: #5eead4;
+  --pine-on-action: #00382f;
+}
+[data-theme-option="classic"] {
+  --swatch-bg: linear-gradient(130deg,#1d4138,#071610);
+  --swatch-accent: #5eead4;
+}
+html[data-theme=classic] .side {
+  background: #0d1d17;
+  border-inline-end: 1px solid #263b33;
+}
+html[data-theme=classic] .nav a.active {
+  color: var(--lime);
+  background: #153a32;
+  box-shadow: inset 0 -2px var(--pine-action);
+}
+html[data-theme=classic] .nav a:hover { color: var(--lime); background: var(--surface-raised); }
+html[data-theme=classic] :is(.cta, .run, #practiceRun, .cs-primary) {
+  background: var(--pine-action);
+  color: var(--pine-on-action);
+  border-radius: 12px;
+  font-weight: 800;
+  min-height: 44px;
+}
+html[data-theme=classic] :is(.cta, .run, #practiceRun, .cs-primary):enabled:hover { background: var(--lime); }
+html[data-theme=classic] :is(.settings-panel,.practice-card,.study-plan,.learner-status-link,.learning-disclosure,.utility-panel,.guided-panel,.railcard) {
+  border-color: #30453d;
+  border-radius: 16px;
+  background: var(--surface);
+}
+html[data-theme=classic] :is(.practice-card,.learner-status-link,.theme-option:not([data-locked=true])):hover {
+  background: var(--surface-raised);
+  border-color: var(--site-focus);
+}
+html[data-theme=classic] .next-lesson-hero {
+  background: radial-gradient(ellipse at 24% 60%,#164339,transparent 57%),linear-gradient(120deg,#0f2722,#13231c);
+  border: 1px solid #31584e;
+  border-radius: 24px;
+  padding: clamp(20px,4vw,52px);
+  color: var(--ink);
+}
+html[dir=ltr][data-theme=classic] .next-lesson-hero { background-position: right; background-size: 140% 100%; }
+html[data-theme=classic] .next-lesson-hero h1 { color: var(--pine-action); font-size: 1rem; }
+html[data-theme=classic] .next-lesson-hero h2 { font-size: clamp(1.65rem,3.5vw,2.5rem); line-height: 1.3; }
+html[data-theme=classic] .next-lesson-hero p { color: var(--muted); font-size: 1rem; line-height: 1.75; }
+html[data-theme=classic] .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+html[data-theme=classic] .hero-actions :is(.cta,.guided-entry) { margin: 0; min-height: 48px; padding: 10px 20px; }
+html[data-theme=classic] .hero-actions .guided-entry { background: transparent; border: 1px solid #588076; color: var(--lime); border-radius: 12px; }
+html[data-theme=classic] .step-diagram {
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 420/308;
+  background: url('/learn-stairs.svg') center/contain no-repeat;
+}
+html[data-theme=classic] .step-diagram-card { display: none; }
+html[data-theme=classic] :is(.editorhead,.preview-toolbar,.editorfoot,.viewport-ruler,.practice-filters,.settings-type-preview) {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-theme=classic] .viewport-ruler input { accent-color: var(--pine-action); }
+html[data-theme=classic] .viewport-ruler { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+html[data-theme=classic] .settings-panel legend { color: var(--lime); font-weight: 750; }
+html[data-theme=classic] .theme-option:has(input:checked) { background: #173f35; }
+html[data-theme=classic] .settings-heading h2 { font-size: 1.75rem; line-height: 1.36; }
+html[data-theme=classic] :is(.settings-panel,.practice-card,.studio-expand,.settings-shortcuts) :focus-visible {
+  outline: 2px solid var(--pine-action);
+  outline-offset: 3px;
+}
+@media (min-width: 901px) {
+  html[data-theme=classic] .next-lesson-hero { grid-template-columns: minmax(0, 1.2fr) minmax(0,1fr); }
+  html[data-theme=classic] .nav a { min-height: 46px; border-radius: 12px; }
+  html[data-theme=classic] .nav a.active { box-shadow: none; border-inline-start: 3px solid var(--pine-action); }
+  html[data-theme=classic] .settings-panel { padding: 24px; }
+}
+@media (max-width: 640px) {
+  html[data-theme=classic] .next-lesson-hero { border-radius: 16px; }
+  html[data-theme=classic] .hero-actions :is(.cta,.guided-entry) { padding-inline: 12px; }
+}
+
+.studio-abilities {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  max-width: 24rem;
+  margin-block-start: 16px;
+  color: var(--muted);
+  font-size: .85rem;
+}
+.studio-abilities bdi { color: var(--lime); font-family: var(--font-mono); }
+.studio-abilities progress {
+  grid-column: 1/-1;
+  width: 100%;
+  height: 6px;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--line);
+  accent-color: var(--site-focus);
+}
+.studio-abilities progress::-webkit-progress-bar { background: var(--line); }
+.studio-abilities progress::-webkit-progress-value { background: var(--site-focus); }
+.studio-paths { margin: 20px 0; }
+.studio-paths header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.studio-paths h2 { font-size: 1.25rem; margin: 0; }
+.studio-paths a { color: var(--lime); padding-block: 10px; }
+.studio-paths > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(6px,1vw,16px); margin-top: 10px; }
+.studio-paths button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--studio-radius,16px);
+  color: var(--ink);
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+.studio-paths button:hover { background: var(--surface-raised); border-color: var(--site-focus); }
+.studio-paths span {
+  font: bold 1rem var(--font-mono);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--soft);
+  color: var(--lime);
+}
+html[data-theme=classic] .studio-paths button:nth-child(2) span { background: #163240; color: #a2dcff; }
+html[data-theme=classic] .studio-paths button:nth-child(3) span { background: #193b27; color: #73db9a; }
+@media (max-width: 760px) {
+  .studio-paths button { flex-direction: column; padding: 12px 3px; gap: 6px; font-size: .85rem; }
+}
+
+/* Reserve space for the mark and keep the coach accessible on narrow screens. */
+@media (max-width: 520px) {
+  #learningMain .mobile-brand-tag { flex: none; }
+  #learningMain .mobile-brand-tag b, #learningMain .utility-label { display: none; }
+  #learningMain .utility-label-short { display: inline; }
+  #learningMain .top-actions { justify-content: flex-end; }
+}
+@media (max-width: 370px) {
+  #learningMain .mobile-brand-tag { display: none; }
+  #learningMain .top-actions { justify-content: space-between; }
+}

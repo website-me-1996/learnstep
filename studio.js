@@ -128,3 +128,65 @@ guide.addEventListener("toggle", () => {
     } else location.hash = "lesson";
   };
 });
+
+// Reuse the live learner meter and the normal course selection flow.
+const homeHero = document.querySelector("#home .next-lesson-hero");
+const abilityMeter = byId("meter");
+const abilityLabel = byId("progressLabel");
+if (homeHero && abilityMeter && abilityLabel) {
+  const summary = document.createElement("div");
+  summary.className = "studio-abilities";
+  const label = document.createElement("label");
+  const bar = document.createElement("progress");
+  bar.max = 100;
+  bar.id = "studioAbilities";
+  label.htmlFor = bar.id;
+  const value = document.createElement("bdi");
+  summary.append(label, value, bar);
+  homeHero.querySelector(".hero-actions").before(summary);
+  function refreshAbilities() {
+    label.textContent = uiText("قدرات اكتسبتها", "Skills gained");
+    bar.value = parseFloat(abilityMeter.style.width) || 0;
+    value.textContent = bar.value + "%";
+  }
+  const watcher = new MutationObserver(refreshAbilities);
+  watcher.observe(abilityMeter, { attributes: true, attributeFilter: ["style"] });
+  watcher.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  refreshAbilities();
+}
+
+if (homeHero) {
+  const paths = document.createElement("section");
+  paths.className = "studio-paths";
+  const link = document.createElement("a");
+  link.href = "#courses";
+  const title = document.createElement("h2");
+  const head = document.createElement("header");
+  head.append(title, link);
+  paths.append(head);
+  const cards = document.createElement("div");
+  for (const [key, name, symbol] of [["html","HTML","</>"],["css","CSS","{ }"],["js","JavaScript","JS"]]) {
+    const target = document.querySelector('#courses [data-course="' + key + '"]');
+    if (!target) continue;
+    const card = document.createElement("button");
+    card.type = "button";
+    const icon = document.createElement("span");
+    icon.dir = "ltr";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = symbol;
+    card.append(icon, name);
+    card.addEventListener("click", () => {
+      target.click();
+      location.hash = "lesson";
+    });
+    cards.append(card);
+  }
+  function localizePaths() {
+    title.textContent = uiText("مسارات الويب", "Web paths");
+    link.textContent = uiText("كل المسارات", "All paths");
+  }
+  localizePaths();
+  new MutationObserver(localizePaths).observe(document.documentElement, {attributes:true, attributeFilter:["lang"]});
+  paths.append(cards);
+  homeHero.after(paths);
+}
