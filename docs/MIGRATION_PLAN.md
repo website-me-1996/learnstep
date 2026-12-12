@@ -40,7 +40,7 @@ Exit: all Angular checks and the existing Vite build pass without changing the e
 ### Phase 2 — Shared contracts and data access (in progress)
 
 - [x] Define typed models for curriculum documents and course lessons from the actual JSON schema.
-- [ ] Complete typed learner state/growth/profile models from the existing runtime; the sync payload types now exist, but the generic localStorage reader still returns unvalidated records as `unknown`.
+- [ ] Complete typed learner state/growth/profile models from the existing runtime. Read-only projections now cover progress counters, resume completion, and profile-card fields while preserving raw records; the generic localStorage reader still returns unvalidated records as `unknown`.
 - [x] Add curriculum JSON access and a read-only adapter for legacy profile registry and profile-scoped localStorage keys.
 - [x] Add a persistence adapter for the existing Angular workspace IndexedDB and localStorage fallback contracts without changing their names or record contents.
 - [x] Model the verified Angular workspace v1 envelope fields (`progress`, `workspaces`, file maps, and learner ID) while preserving unknown extension fields; keep raw IndexedDB reads as `unknown` until validated.

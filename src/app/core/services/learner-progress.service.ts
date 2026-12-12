@@ -5,28 +5,12 @@ import {
   LearnerProgressSnapshot,
   ProgressDataSource
 } from "../../shared/models/learner-progress";
+import { parseLearnerState } from "../../shared/models/learner-records";
 import { LearnerStorageService } from "./learner-storage.service";
 import { WeeklyAnalyticsService } from "./weekly-analytics.service";
 
 const TRACKS = new Set(["html", "css", "js", "database", "angular", "csharp"]);
-const SEEDED_COUNTERS: Readonly<Record<string, number>> = {
-  lessons: 4,
-  examples: 12,
-  fixes: 3,
-  minutes: 18
-};
 const MAX_STARS = 16_000;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return value !== null && typeof value === "object" && !Array.isArray(value);
-}
-
-function counter(state: Record<string, unknown>, key: string): number {
-  const value = state[key];
-  if (!Number.isSafeInteger(value) || typeof value !== "number" || value < 0) return 0;
-  if (state["statsVersion"] !== 2 && value === SEEDED_COUNTERS[key]) return 0;
-  return Math.min(value, 1_000_000);
-}
 
 function isStarReward(value: unknown): value is string {
   if (typeof value !== "string" || value.length > 480) return false;
@@ -77,8 +61,8 @@ export class LearnerProgressService {
     const profileId = active.value.profile.id;
     const stateResult = this.learnerStorage.read("state", profileId);
     if (!stateResult.ok) return stateResult;
-    const state = stateResult.value === null ? {} : stateResult.value;
-    if (!isRecord(state)) return { ok: false, error: "invalid-progress-state" };
+    const state = parseLearnerState(stateResult.value ?? {});
+    if (!state) return { ok: false, error: "invalid-progress-state" };
 
     const starsResult = this.learnerStorage.read("stars", profileId);
     const weeklyResult = this.learnerStorage.read("weekly", profileId);
@@ -113,10 +97,10 @@ export class LearnerProgressService {
 
     const value: LearnerProgressSnapshot = {
       profile: active.value.profile,
-      completedLessons: counter(state, "lessons"),
-      examplesRun: counter(state, "examples"),
-      corrections: counter(state, "fixes"),
-      focusMinutes: counter(state, "minutes"),
+      completedLessons: state.counters.lessons,
+      examplesRun: state.counters.examples,
+      corrections: state.counters.fixes,
+      focusMinutes: state.counters.minutes,
       earnedStars,
       weeklyAttempts,
       weeklyActivity: weeklyActivityDays,
