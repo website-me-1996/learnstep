@@ -7204,20 +7204,6 @@
 
   initLayoutOrientation();
 
-  function setPreviewDevice(size) {
-    var mode = size === "mobile" ? "mobile" : "wide",
-        stage = document.getElementById("previewStage");
-    if (stage) stage.setAttribute("data-preview-size", mode);
-    document.querySelectorAll(".preview-device-btn").forEach(function(button) {
-      var active = button.getAttribute("data-preview-size") === mode;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
-
-  document.querySelectorAll(".preview-device-btn").forEach(function(button) {
-    button.onclick = function() { setPreviewDevice(button.getAttribute("data-preview-size")); };
-  });
   document.getElementById("refreshPreview").onclick = function() {
     growthPreview(document.getElementById("code").value, activePreviewCourse);
   };

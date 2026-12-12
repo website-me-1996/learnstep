@@ -867,6 +867,31 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         self.nav(page, "practice").click()
         expect(page.locator("#practiceList a[href$='/reading-card']")).to_contain_text("تم")
 
+    def test_studio_uses_real_breakpoints_without_reloading_preview(self):
+        page = self.open_page(path="/#lesson")
+        page.locator(".lesson-tools > summary").click()
+        page.locator("#tinkerModeBtn").click()
+        page.locator("#expandCode").click()
+        editor = page.locator("#code")
+        editor.fill('<style>main{display:flex}@media(max-width:600px){main{flex-direction:column}}</style>'
+                    '<main><button>A</button><input></main>')
+        page.keyboard.press("Escape")
+        frame = page.frame_locator("#preview")
+        row = frame.locator("main")
+        page.locator("#expandResult").click()
+        expect(row).to_have_css("flex-direction", "row")
+        frame.locator("input").fill("keep me")
+        for width, direction in [(600, "column"), (601, "row"), (1440, "row")]:
+            page.locator("#viewportPixels").fill(str(width))
+            expect(row).to_have_css("flex-direction", direction)
+            expect(page.locator("#preview")).to_have_css("width", f"{width}px")
+        page.locator('[data-preview-size="mobile"].preview-device-btn').click()
+        expect(row).to_have_css("flex-direction", "column")
+        page.locator("#expandResult").click()
+        expect(frame.locator("input")).to_have_value("keep me")
+        expect(editor).to_have_value(re.compile("display:flex"))
+        self.assert_no_page_overflow(page)
+
     def test_practice_html_accepts_safe_class_and_rejects_missing_close(self):
         page = self.open_page((390, 844), "/#practice/web/faq")
         editor = page.locator("#practiceCode")

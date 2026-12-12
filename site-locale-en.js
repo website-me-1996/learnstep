@@ -17,6 +17,13 @@ Learn Step — تعلّم البرمجة بالتجربة|Learn Step — learn p
 طي القائمة الجانبية|Collapse navigation
 توسيع القائمة الجانبية|Expand navigation
 ملف التعلّم · المتعلم الحالي|Learner profile · Current learner
+مرشد المذاكرة|Study guide
+مرشدي|Guide
+تقييمي الأسبوعي|My weekly review
+أقسام الإعدادات|Settings sections
+المظهر والخط|Appearance and type
+اللغة والصوت|Language and audio
+اختيار النموذج المحلي|Choose on-device model
 أدوات التعلّم|Learning tools
 أدوات|Tools
 فكرة صغيرة اليوم|An idea for today
