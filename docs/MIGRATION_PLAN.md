@@ -46,7 +46,8 @@ Exit: all Angular checks and the existing Vite build pass without changing the e
 - [x] Add a typed Angular facade for `/api/progress/v1` that reuses the existing encrypted client and revision behavior without changing either contract. The facade is not wired to UI.
 - [x] Use isolated in-memory storage fixtures for adapter tests; they never access a real learner profile or remote production database.
 - [x] Test workspace fallback precedence, profile-specific keys, fallback retention on IndexedDB failures, malformed JSON, and unavailable storage using isolated in-memory test doubles.
-- [ ] Test IndexedDB browser upgrade/open behavior, quota-limited storage, workspace restoration, and full legacy learner read/write compatibility before connecting persistence to an Angular feature.
+- [x] Verify the actual IndexedDB adapter in a real browser on an isolated origin: initial v1 open/store creation, `learnerId` key path, full-record save/read, restore through a second adapter, profile isolation, IndexedDB precedence, and fallback cleanup after a successful write.
+- [ ] Verify quota-limited browser storage and full legacy learner read/write compatibility before connecting persistence to an Angular feature.
 
 Exit: all old records and 614 lessons load correctly, profile-isolated writes remain compatible, and unavailable/quota-limited storage is surfaced without data loss. The new workspace adapter is not yet wired to the Angular UI.
 

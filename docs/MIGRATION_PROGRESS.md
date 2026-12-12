@@ -65,6 +65,7 @@ Current results after the Angular preview changes:
 - `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the sync adapter.
 - `npm run build:angular`: passed; latest initial production bundle 287.65 kB raw / 76.26 kB estimated transfer. Home is a separate lazy 20.05 kB chunk (5.27 kB estimated transfer); progress is 12.58 kB / 3.21 kB, practice is 428.58 kB / 115.75 kB, guided web builder 9.97 kB / 3.75 kB, a shared chunk 108.56 kB / 34.72 kB, and the SQLite worker 59.20 kB / 18.38 kB. The 688,280-byte SQLite WASM is copied to `assets/sql-wasm-browser.wasm`. Angular reports the existing `sql.js` CommonJS optimization warning; there is no build error. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
 - `npm run test:sync`: passed, 4/4 legacy sync tests covering encrypted bytes at rest, revision conflict retries, merge behavior, and preservation of local drafts. Node printed its existing experimental localStorage warning; there were no test failures.
+- Real-browser workspace storage check: bundled the actual `IndexedDbWorkspaceDatabase` source and ran it on an isolated `127.0.0.1:4337` origin. Initial version-1 open/store creation, `learnerId` key path, complete record save/read, restore through a second adapter, profile isolation, IndexedDB precedence, and fallback removal after a successful write all passed; the temporary database was deleted. This did not test real quota exhaustion or legacy learner-record writes.
 - `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The latest baseline is 788.45 kB for the largest chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
@@ -89,7 +90,7 @@ Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nv
 - [ ] A verified preview/staging deployment target with isolated environment variables.
 - [ ] Legacy learner-storage write compatibility and end-to-end migration; the general learner-state adapter remains read-only.
 - [ ] Full growth dashboard, progress-sync UI/consent/import flow, skill-growth analytics, optional local-AI coaching, and expanded weakness-remediation parity. `ProgressSyncService` currently provides only an unconnected typed facade; the deterministic weekly summary and evidence-based plan reuse the existing coach logic.
-- [ ] Verify IndexedDB browser open/upgrade/restore/save and quota behavior; then wire workspace storage to a UI feature without changing its schema or fallback contract.
+- [ ] Verify quota-limited browser behavior and any required IndexedDB version upgrades; then wire workspace storage to a UI feature without changing its schema or fallback contract.
 - [ ] Complete daily-challenge and curiosity integrations; restore exact Angular/C# lesson and step positions only after a stable ID mapping is verified. The current saved-position bridge is read-only and the lesson reader does not restore editor drafts or write progress.
 - [ ] Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete. Current practice routes still use legacy engines.
 - [ ] Parity for interactive learning, progress, practice, projects, complete settings (including sound/AI/sync), editors, AI, and offline behavior.
@@ -116,7 +117,7 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 ## Next actions
 
 1. Keep the historical 17 baseline failures documented as historical; the current full suite passes.
-2. Define and validate typed local learner records; add browser-level IndexedDB open/upgrade/restore/save/quota tests before connecting workspace storage to UI.
+2. Define and validate typed local learner records and preserve unknown legacy fields; verify real quota failure behavior before connecting workspace storage to UI.
 3. Add profile-scoped sync snapshot/import compatibility tests, then connect `ProgressSyncService` only through explicit user consent; preserve existing encryption and revision handling.
 4. Migrate the daily challenge and curiosity queue from their real profile-scoped records; preserve their action semantics and add focused tests before wiring them to `/home`.
 5. Establish stable Angular/C# lesson identifiers before attempting exact legacy resume; keep the existing track-list fallback until verified.
