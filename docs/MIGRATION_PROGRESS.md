@@ -38,6 +38,7 @@ Working branch: `feature/angular-migration`
 - [x] Added a typed, read-only resume adapter for legacy profile state. HTML/CSS/JavaScript/database positions resolve only through an exact curriculum `legacyId`; completed positions advance to the next real lesson, final completion opens the track list, and malformed/out-of-range/unmatched records show explicit errors. Angular/C# positions open only their track list because `resumeSpecial` stores a title/step but no stable lesson ID. The destination is clearly marked read-only and no learner data is written.
 - [x] Added read-only typed projections for legacy state counters/lesson positions, growth completion IDs used by resume, and profile-card fields using limits from the old runtime. Raw unknown fields remain attached to the projections; the generic storage reader and unconsumed growth/state fields remain `unknown`.
 - [x] Added `LearnerCsharpProgressService` and a typed local v1 record parser for `steplearn-csharp-v1:${profileId}`. It scopes reads through the registered learner, honors the current lesson revisions, retains eligible local code/input drafts, and exposes the untouched raw record; it performs no writes and is not connected to the Angular UI.
+- [x] Added `LearnerGrowthService` read-only projections for the existing daily challenge, curiosity idea queue, and tinker snapshots. It preserves the raw growth record and applies the old runtime's supported courses, item counts, and field limits; it does not migrate or connect those interactions to Angular.
 - [x] Added typed `ProgressSyncPayload`/result models and an Angular `ProgressSyncService` facade over the existing AES-GCM client. Creating a session performs no network request and stores no link code; callers must explicitly invoke `session.sync`. Encryption, merging, and revision retries remain in the tested legacy client. The adapter is not wired to UI.
 
 ## Verification baseline
@@ -64,9 +65,9 @@ Baseline refresh on 2026-12-13, starting from clean commit `9a5a12f` on `feature
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 46/46 tests across 12 files after adding the C# record reader and parser.
+- `npm run test:angular`: passed, 51/51 tests across 14 files after adding the C# record reader and growth projections.
 - `npm run test:csharp`: passed, 809/809 focused curriculum, progress-storage, runtime, and coaching tests; all 117 C# lessons passed strict validation.
-- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the C# record reader.
+- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the growth projections.
 - `npm run build:angular`: passed; latest initial production bundle 287.75 kB raw / 76.34 kB estimated transfer. Home is a separate lazy 19.78 kB chunk (5.18 kB estimated transfer); progress is 12.57 kB / 3.21 kB, practice is 428.58 kB / 115.71 kB, guided web builder 9.97 kB / 3.76 kB, a shared chunk 108.56 kB / 34.75 kB, and the SQLite worker 59.20 kB / 18.38 kB. The 688,280-byte SQLite WASM is copied to `assets/sql-wasm-browser.wasm`. Angular reports the existing `sql.js` CommonJS optimization warning; there is no build error. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
 - `npm run test:sync`: passed, 4/4 legacy sync tests covering encrypted bytes at rest, revision conflict retries, merge behavior, and preservation of local drafts. Node printed its existing experimental localStorage warning; there were no test failures.
 - Real-browser workspace storage check: bundled the actual `IndexedDbWorkspaceDatabase` source and ran it on an isolated `127.0.0.1:4337` origin. Initial version-1 open/store creation, `learnerId` key path, complete record save/read, restore through a second adapter, profile isolation, IndexedDB precedence, and fallback removal after a successful write all passed; the temporary database was deleted. This did not test real quota exhaustion or legacy learner-record writes.
@@ -107,7 +108,7 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 
 - Earlier documentation checkpoint: `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, `docs/ROLLBACK.md`.
 - Added `docs/ANGULAR_MIGRATION_HANDOFF.md` as an ordered implementation checklist for a future agent; `AGENTS.md` now points contributors to it before migration work.
-- Current implementation slices: `src/app/shared/models/learner-csharp-progress.ts` and `src/app/core/services/learner-csharp-progress.service.ts` with parser/adapter tests; `src/app/shared/models/learner-records.ts` and tests, consumed by `src/app/core/services/learner-progress.service.ts` and `src/app/core/services/learner-resume.service.ts`; `src/app/shared/models/angular-workspace.ts` and `src/app/core/services/angular-workspace-storage.service.ts` with preservation tests; `progress-sync-client.d.ts`, `src/app/shared/models/progress-sync.ts`, and `src/app/core/services/progress-sync.service.ts` with isolated tests; earlier practice, progress, home, and resume slices remain as listed above.
+- Current implementation slices: `src/app/shared/models/learner-growth.ts` and `src/app/core/services/learner-growth.service.ts` with read-only parser/adapter tests; `src/app/shared/models/learner-csharp-progress.ts` and `src/app/core/services/learner-csharp-progress.service.ts` with parser/adapter tests; `src/app/shared/models/learner-records.ts` and tests, consumed by `src/app/core/services/learner-progress.service.ts` and `src/app/core/services/learner-resume.service.ts`; `src/app/shared/models/angular-workspace.ts` and `src/app/core/services/angular-workspace-storage.service.ts` with preservation tests; `progress-sync-client.d.ts`, `src/app/shared/models/progress-sync.ts`, and `src/app/core/services/progress-sync.service.ts` with isolated tests; earlier practice, progress, home, and resume slices remain as listed above.
 
 ## Angular migration implementation on the development branch
 
@@ -122,9 +123,9 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 ## Next actions
 
 1. Keep the historical 17 baseline failures documented as historical; the current full suite passes.
-2. Complete typed projections for remaining state/growth/profile fields and other local progress records without dropping unknown fields; connect neither C# nor workspace persistence to UI until data-preservation and error handling are verified.
+2. Complete typed projections for remaining state/growth/profile fields and other local progress records without dropping unknown fields; connect neither growth nor C# readers nor workspace persistence to UI until data-preservation and error handling are verified.
 3. Add profile-scoped sync snapshot/import compatibility tests, then connect `ProgressSyncService` only through explicit user consent; preserve existing encryption and revision handling.
-4. Migrate the daily challenge and curiosity queue from their real profile-scoped records; preserve their action semantics and add focused tests before wiring them to `/home`.
+4. Migrate the daily challenge and curiosity interactions from their real profile-scoped records; the data reader is typed and tested, but actions still need to preserve their legacy semantics before wiring them to `/home`.
 5. Establish stable Angular/C# lesson identifiers before attempting exact legacy resume; keep the existing track-list fallback until verified.
 6. Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete.
 7. Add and verify remaining interactive features in small vertical slices before marking any inventory item complete.
