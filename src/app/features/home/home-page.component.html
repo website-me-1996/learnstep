@@ -30,6 +30,29 @@
     </aside>
   </section>
 
+  <section class="home-resume" [attr.aria-label]="appearance.text('موضع التعلم المحفوظ', 'Saved learning position')">
+    <h2>{{ appearance.text('واصل من موضعك المحفوظ', 'Continue from your saved position') }}</h2>
+    @if (resumeLoading()) {
+      <p role="status">{{ appearance.text('جارٍ التحقق من موضع التعلم…', 'Checking your saved learning position…') }}</p>
+    } @else if (resumeError()) {
+      <p class="home-error" role="alert">{{ resumeErrorCopy() }}</p>
+      <button class="home-secondary" type="button" (click)="loadResume()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
+    } @else if (resume(); as saved) {
+      <p class="home-resume-path">{{ resumeCourseTitle() }}</p>
+      @if (saved.kind === 'lesson') {
+        <p>{{ appearance.text('الدرس المحفوظ', 'Saved lesson') }} · {{ formatCount(saved.lessonNumber ?? 0) }}</p>
+      } @else if (saved.kind === 'complete') {
+        <p>{{ appearance.text('اكتملت دروس هذا المسار', 'All lessons in this track are complete') }}</p>
+      } @else {
+        <p>{{ appearance.text('المسار المحفوظ', 'Saved track') }}</p>
+      }
+      <p class="home-resume-note">{{ resumeDescription() }}</p>
+      <a class="home-resume-link" [routerLink]="saved.route">{{ resumeAction() }}</a>
+    } @else {
+      <p>{{ appearance.text('لا يوجد موضع تعلم قديم محفوظ لهذا الملف.', 'No legacy learning position is saved for this profile.') }}</p>
+    }
+  </section>
+
   <section class="home-courses" aria-labelledby="homeCoursesTitle">
     <header class="home-section-heading">
       <div>

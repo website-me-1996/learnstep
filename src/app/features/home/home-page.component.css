@@ -12,6 +12,7 @@
 
 .home-intro,
 .home-progress,
+.home-resume,
 .home-course-card,
 .home-message {
   border: 1px solid var(--app-line);
@@ -94,6 +95,47 @@
 
 .home-progress {
   padding: clamp(20px, 3vw, 30px);
+}
+
+.home-resume {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: clamp(20px, 3vw, 30px);
+}
+
+.home-resume h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.home-resume p {
+  margin: 0;
+  line-height: 1.7;
+}
+
+.home-resume-path {
+  color: var(--app-accent);
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.home-resume-note {
+  color: var(--app-muted);
+}
+
+.home-resume-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 4px;
+  padding: 8px 14px;
+  border: 1px solid var(--app-focus);
+  border-radius: 10px;
+  color: var(--app-accent);
+  font-weight: 750;
+  text-decoration: none;
 }
 
 .home-progress h2,

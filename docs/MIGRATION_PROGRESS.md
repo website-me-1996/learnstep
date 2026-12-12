@@ -1,11 +1,11 @@
 # Angular Migration Progress
 
-Last updated: 2026-12-12
+Last updated: 2026-12-13
 Working branch: `feature/angular-migration`
 
 ## Current status
 
-**Status: Angular foundation complete; vertical feature migration in progress.** The production-capable application remains Vite/JavaScript. Angular supports a bilingual home/catalog/reading flow, a read-only active-profile progress summary with the existing deterministic weekly assessment/practice-plan logic, an appearance settings route, and practice/build-page routes that temporarily host existing exercise engines. The home now summarizes real curriculum and read-only learner data, but the original resume-learning, curiosity, and daily-challenge interactions are not migrated. The practice/build bridges preserve existing exercise data and checking behavior but are not Angular-native migrations or full parity completion. Learner records remain read-only, and workspace persistence is not yet wired to the Angular UI. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
+**Status: Angular foundation complete; vertical feature migration in progress.** The production-capable application remains Vite/JavaScript. Angular supports a bilingual home/catalog/reading flow, a read-only active-profile progress summary with the existing deterministic weekly assessment/practice-plan logic, an appearance settings route, and practice/build-page routes that temporarily host existing exercise engines. The home now resolves saved lesson positions against real legacy IDs for HTML/CSS/JavaScript/database and moves to the next listed lesson after completion; Angular/C# can only open their track lists because their legacy resume records contain no stable lesson ID. Lesson reading remains read-only, and the original editor, daily challenge, curiosity queue, and progress writes are not migrated. The practice/build bridges preserve existing exercise data and checking behavior but are not Angular-native migrations or full parity completion. Learner records remain read-only, and workspace persistence is not yet wired to the Angular UI. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
 
 ## Completed
 
@@ -34,6 +34,7 @@ Working branch: `feature/angular-migration`
 - [x] Added lazy Angular practice routes and a compatibility host for the existing bilingual exercise list and guided practice engine. Legacy `#practice/...` links are translated to Angular paths, and an Angular-specific SQLite worker/WASM asset path keeps SQL exercises functional without changing the existing Vite worker default; this remains a transitional bridge, not Angular-native feature parity.
 - [x] Connected `/build-page` and legacy `#build-page` links to the existing guided web-project engine through the same compatibility host. The engine is loaded only when requested, keeps its existing guided-build storage key and checking logic, and can navigate back to web practice.
 - [x] Added a lazy `/home` dashboard backed by the actual six-track catalog and the existing read-only learner progress service. The root route and Angular brand now open it; it shows explicit loading/error states and adds no writes or sample curriculum.
+- [x] Added a typed, read-only resume adapter for legacy profile state. HTML/CSS/JavaScript/database positions resolve only through an exact curriculum `legacyId`; completed positions advance to the next real lesson, final completion opens the track list, and malformed/out-of-range/unmatched records show explicit errors. Angular/C# positions open only their track list because `resumeSpecial` stores a title/step but no stable lesson ID. The destination is clearly marked read-only and no learner data is written.
 
 ## Verification baseline
 
@@ -48,17 +49,19 @@ Historical results on the branch before this documentation change:
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 28/28 tests across curriculum parsing/localization, learner storage, workspace persistence, appearance settings, weekly coach parity, progress summary, and the home page's actual-data/error states.
-- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks.
-- `npm run build:angular`: passed; latest initial production bundle 287.65 kB raw / 76.33 kB estimated transfer. Home is a separate lazy 11.58 kB chunk (3.21 kB estimated transfer); progress is 12.58 kB / 3.21 kB, practice is 428.58 kB / 115.71 kB, guided web builder 9.97 kB / 3.75 kB, a shared chunk 108.56 kB / 34.71 kB, and the SQLite worker 59.20 kB / 18.38 kB. The 688,280-byte SQLite WASM is copied to `assets/sql-wasm-browser.wasm`. Angular reports the existing `sql.js` CommonJS optimization warning; there is no build error. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
+- `npm run test:angular`: passed, 36/36 tests after adding profile-scoped resume parsing and exact lesson resolution cases.
+- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the resume slice.
+- `npm run build:angular`: passed; latest initial production bundle 287.65 kB raw / 76.26 kB estimated transfer. Home is a separate lazy 20.05 kB chunk (5.27 kB estimated transfer); progress is 12.58 kB / 3.21 kB, practice is 428.58 kB / 115.75 kB, guided web builder 9.97 kB / 3.75 kB, a shared chunk 108.56 kB / 34.72 kB, and the SQLite worker 59.20 kB / 18.38 kB. The 688,280-byte SQLite WASM is copied to `assets/sql-wasm-browser.wasm`. Angular reports the existing `sql.js` CommonJS optimization warning; there is no build error. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
 - `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The legacy build still warns about a 788.35 kB chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
 - Browser settings/localization check on an isolated local origin: persisted preferences loaded as English/LTR, Ocean theme, system font, and large text; the HTML catalog title, first lesson, and lesson content rendered from existing English packs. Reset restored Arabic/RTL and the classic theme. At 300 CSS pixels, document width remained 300 pixels. Test-origin preference data was cleared afterward.
 - Browser progress check on an isolated local origin: temporary profile records rendered the expected counters and activity. Synthetic attempts exercised the existing weekly coach in Arabic and English, including repeated-error analysis and a deterministic five-minute plan; the 320-pixel viewport had no horizontal overflow in either direction. Temporary records and preferences were restored afterward.
 - `npm test`: passed, 1,445/1,445 tests. The formerly failing layout tests now normalize Windows CRLF before extracting JavaScript and unhide the lesson region before measuring responsive controls; production application behavior was not changed by this test-harness fix.
+- Latest `npm test`: passed, 1,445/1,445 existing tests after the resume implementation.
 - `npm run test:csharp`: passed, 809/809 focused curriculum, runner, and coaching tests.
 - Home browser checks: production configuration loaded six real courses totaling 614 lessons and the active-profile summary; selecting English rendered the published English titles and LTR layout. At a 320 CSS-pixel viewport, document and viewport widths both measured 305 pixels. A before/after comparison confirmed the home view did not write localStorage, and temporary language preferences were restored. Legacy `/#build-page` and `/#practice/web` links continued to resolve after changing the root route.
+- Resume browser check on isolated `localhost:4210`: a real saved `html:0` position opened `/learning-paths/html/html-01-introduction`; marking it complete selected the actual next lesson `/learning-paths/html/html-02-editors`. The saved state remained unchanged, and the temporary test-origin keys were removed afterward.
 - Practice bridge checks: `npm run test:angular` passed (28/28), `npm run typecheck:angular` passed, and the full suite includes a test for platform-specific SQLite worker injection. Direct `/practice/sql/student-filter` browser checks against both dev and production configurations confirmed the WASM asset is served, a valid query returns six rows and advances, and malformed SQL produces targeted feedback without advancing. Temporary test-origin localStorage was restored after the production browser checks.
 - Guided project bridge checks: production-configured browser tests opened `/build-page` directly and via legacy `/#build-page`, followed the real practice-catalog link into the builder and returned to practice, and completed its actual first planning choice. Existing build state and progress records were restored after the test.
 - Learner-storage tests use an in-memory read-only fixture and cover default/profile keys, malformed data, and storage exceptions.
@@ -75,7 +78,8 @@ Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nv
 - [ ] Legacy learner-storage write compatibility and end-to-end migration; the general learner-state adapter remains read-only.
 - [ ] Full growth dashboard, progress synchronization, skill-growth analytics, optional local-AI coaching, and expanded weakness-remediation parity. The deterministic weekly summary and evidence-based practice plan now reuse the existing coach logic through a typed Angular adapter.
 - [ ] Wire workspace storage to a UI feature after browser-level IndexedDB restore/save checks.
-- [ ] Complete the legacy home resume/daily-challenge integrations and Angular-native practice/guided-project implementations, including all tracks, labs, runners, history, and navigation; the current practice routes still use legacy engines.
+- [ ] Complete daily-challenge and curiosity integrations; restore exact Angular/C# lesson and step positions only after a stable ID mapping is verified. The current saved-position bridge is read-only and the lesson reader does not restore editor drafts or write progress.
+- [ ] Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete. Current practice routes still use legacy engines.
 - [ ] Parity for interactive learning, progress, practice, projects, complete settings (including sound/AI/sync), editors, AI, and offline behavior.
 - [ ] Automated end-to-end, accessibility, and visual-regression suites for Angular features.
 
@@ -84,7 +88,7 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 ## Files changed in the documentation checkpoint
 
 - Earlier documentation checkpoint: `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, `docs/ROLLBACK.md`.
-- Current implementation slices: `angular.json`, `practice-runners.js`, `practice-ui.js`, `src/app/app.html`, `src/app/app.routes.ts`, `src/app/app.ts`, `src/app/features/home/`, `src/app/features/practice/`, `src/app/features/progress/progress-page.component.ts`, `src/app/shared/utils/learner-progress-error.ts`, `tests/practice.test.mjs`.
+- Current implementation slices: `src/app/core/services/learner-resume.service.ts` and tests, `src/app/shared/models/learner-resume.ts`, curriculum `legacyId` parsing/tests, and `src/app/features/home/` resume UI/tests/styles; earlier practice, progress, and home slices remain as listed above.
 
 ## Angular migration implementation on the development branch
 
@@ -100,7 +104,8 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 
 1. Keep the historical 17 baseline failures documented as historical; the current full suite passes.
 2. Extend data access to the existing Angular workspace IndexedDB contract and progress-sync read path; keep all writes isolated until compatibility tests exist.
-3. Migrate the original home resume state, daily challenge, and curiosity queue using their real profile-scoped records.
-4. Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete.
-5. Add and verify remaining interactive features in small vertical slices before marking any inventory item complete.
-6. Keep all external publication and production changes behind an explicit approval gate.
+3. Migrate the daily challenge and curiosity queue from their real profile-scoped records; preserve their action semantics and add focused tests before wiring them to `/home`.
+4. Establish stable Angular/C# lesson identifiers before attempting exact legacy resume; keep the existing track-list fallback until verified.
+5. Replace the practice/build compatibility host incrementally with Angular-native data, editor, runner, hint, and progress components; verify each track before marking parity complete.
+6. Add and verify remaining interactive features in small vertical slices before marking any inventory item complete.
+7. Keep all external publication and production changes behind an explicit approval gate.

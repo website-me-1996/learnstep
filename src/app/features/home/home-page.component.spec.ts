@@ -4,8 +4,10 @@ import { of, throwError } from "rxjs";
 import { describe, expect, it } from "vitest";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
+import { LearnerResumeService } from "../../core/services/learner-resume.service";
 import { LearnerProgressService } from "../../core/services/learner-progress.service";
 import { CourseCatalogEntry } from "../../shared/models/curriculum";
+import { LearnerResumeResult } from "../../shared/models/learner-resume";
 import { LearnerProgressResult, LearnerProgressSnapshot } from "../../shared/models/learner-progress";
 import { HomePageComponent } from "./home-page.component";
 
@@ -31,17 +33,30 @@ const progress: LearnerProgressSnapshot = {
   unavailableSources: []
 };
 
+const htmlCourse = {
+  track: "html" as const,
+  title: "مسار HTML",
+  description: "منهج HTML",
+  totalLessons: 2,
+  lessons: [
+    { id: "html-01-introduction", legacyId: "html:0", title: "Document structure", steps: [] },
+    { id: "html-02-elements", legacyId: "html:1", title: "HTML elements", steps: [] }
+  ]
+};
+
 async function createPage(
   loadCatalog: () => ReturnType<CurriculumDataService["loadCatalog"]>,
-  snapshot: LearnerProgressResult
+  snapshot: LearnerProgressResult,
+  resume: LearnerResumeResult = { ok: true, value: null }
 ) {
   await TestBed.configureTestingModule({
     imports: [HomePageComponent],
     providers: [
       provideRouter([]),
       { provide: AppearancePreferencesService, useValue: { locale: () => "en", text: (_ar: string, en: string) => en } },
-      { provide: CurriculumDataService, useValue: { loadCatalog } },
-      { provide: LearnerProgressService, useValue: { snapshot: () => snapshot } }
+      { provide: CurriculumDataService, useValue: { loadCatalog, loadCourse: () => of(htmlCourse) } },
+      { provide: LearnerProgressService, useValue: { snapshot: () => snapshot } },
+      { provide: LearnerResumeService, useValue: { selection: () => resume } }
     ]
   }).compileComponents();
   const fixture = TestBed.createComponent(HomePageComponent);
@@ -74,5 +89,41 @@ describe("Angular home page", () => {
     expect(text).toContain("Curriculum files could not be loaded");
     expect(text).toContain("Browser storage is unavailable");
     expect(fixture.nativeElement.querySelectorAll(".home-course-card")).toHaveLength(0);
+  });
+
+  it("opens the exact saved lesson after matching its legacy ID, and marks the page read-only", async () => {
+    const fixture = await createPage(
+      () => of([course]),
+      { ok: true, value: progress },
+      { ok: true, value: { kind: "lesson", track: "html", legacyId: "html:0", completed: false } }
+    );
+    const link = fixture.nativeElement.querySelector(".home-resume-link") as HTMLAnchorElement;
+
+    expect(link.getAttribute("href")).toBe("/learning-paths/html/html-01-introduction");
+    expect(fixture.nativeElement.textContent).toContain("read-only mode");
+    expect(fixture.nativeElement.textContent).toContain("Open lesson 1");
+  });
+
+  it("moves to the next real lesson when the saved lesson is complete", async () => {
+    const fixture = await createPage(
+      () => of([course]),
+      { ok: true, value: progress },
+      { ok: true, value: { kind: "lesson", track: "html", legacyId: "html:0", completed: true } }
+    );
+    const link = fixture.nativeElement.querySelector(".home-resume-link") as HTMLAnchorElement;
+
+    expect(link.getAttribute("href")).toBe("/learning-paths/html/html-02-elements");
+    expect(fixture.nativeElement.textContent).toContain("Open lesson 2");
+  });
+
+  it("does not construct a lesson link when its legacy ID does not match the current course", async () => {
+    const fixture = await createPage(
+      () => of([course]),
+      { ok: true, value: progress },
+      { ok: true, value: { kind: "lesson", track: "html", legacyId: "html:99", completed: false } }
+    );
+
+    expect(fixture.nativeElement.querySelector(".home-resume-link")).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain("did not match exactly one lesson");
   });
 });

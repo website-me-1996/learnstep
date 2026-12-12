@@ -24,6 +24,7 @@ export interface CourseStep {
 
 export interface CourseLesson {
   id: string;
+  legacyId?: string;
   title: string;
   skill?: string;
   concept?: string;
@@ -135,6 +136,7 @@ export function parseCourseDocument(value: unknown, expectedTrack: CourseTrack):
     lessonIds.add(id);
     return {
       id,
+      legacyId: optionalText(item["legacyId"], "lesson.legacyId"),
       title: item["title"],
       skill: optionalText(item["skill"], "lesson.skill"),
       concept: optionalText(item["concept"], "lesson.concept"),

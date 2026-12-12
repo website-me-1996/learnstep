@@ -42,6 +42,7 @@ describe("curriculum data parsing", () => {
       totalLessons: 1,
       lessons: [{
         id: "html-01",
+        legacyId: "html:0",
         title: "Document structure",
         concept: "A real concept.",
         whyUse: "A real reason.",
@@ -57,6 +58,7 @@ describe("curriculum data parsing", () => {
     }, "html");
 
     expect(course.lessons[0]?.id).toBe("html-01");
+    expect(course.lessons[0]?.legacyId).toBe("html:0");
     expect(course.lessons[0]?.concept).toBe("A real concept.");
     expect(course.lessons[0]?.steps[0]?.task).toBe("Write the element.");
   });
