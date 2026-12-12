@@ -10,6 +10,7 @@ import { CourseCatalogEntry, CourseTrack } from "../../shared/models/curriculum"
 import { LearnerResumeError, LearnerResumeSelection } from "../../shared/models/learner-resume";
 import { LearnerProgressResult, LearnerProgressSnapshot } from "../../shared/models/learner-progress";
 import { learnerProgressErrorText } from "../../shared/utils/learner-progress-error";
+import { SavedProjectDataComponent } from "./components/saved-project-data.component";
 
 interface ResumeCard {
   kind: "lesson" | "track" | "complete";
@@ -19,7 +20,7 @@ interface ResumeCard {
 }
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, SavedProjectDataComponent],
   selector: "learnstep-home-page",
   styleUrl: "./home-page.component.css",
   templateUrl: "./home-page.component.html"

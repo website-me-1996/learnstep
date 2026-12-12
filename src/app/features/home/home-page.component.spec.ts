@@ -4,6 +4,7 @@ import { of, throwError } from "rxjs";
 import { describe, expect, it } from "vitest";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
+import { LearnerGrowthService } from "../../core/services/learner-growth.service";
 import { LearnerResumeService } from "../../core/services/learner-resume.service";
 import { LearnerProgressService } from "../../core/services/learner-progress.service";
 import { CourseCatalogEntry } from "../../shared/models/curriculum";
@@ -55,6 +56,7 @@ async function createPage(
       provideRouter([]),
       { provide: AppearancePreferencesService, useValue: { locale: () => "en", text: (_ar: string, en: string) => en } },
       { provide: CurriculumDataService, useValue: { loadCatalog, loadCourse: () => of(htmlCourse) } },
+      { provide: LearnerGrowthService, useValue: { read: () => ({ ok: true, value: null }) } },
       { provide: LearnerProgressService, useValue: { snapshot: () => snapshot } },
       { provide: LearnerResumeService, useValue: { selection: () => resume } }
     ]
@@ -126,4 +128,5 @@ describe("Angular home page", () => {
     expect(fixture.nativeElement.querySelector(".home-resume-link")).toBeNull();
     expect(fixture.nativeElement.textContent).toContain("did not match exactly one lesson");
   });
+
 });
