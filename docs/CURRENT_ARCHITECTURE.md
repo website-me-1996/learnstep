@@ -11,7 +11,7 @@ This document records the legacy application and the current independent Angular
 - The main application logic remains distributed across legacy scripts, including a large `app.js`; feature-specific ES modules coexist with it. The current structure is not yet the proposed Angular `core/shared/features` architecture.
 - The Angular preview has standalone, strict TypeScript components, lazy routes for curriculum browsing, lesson reading, appearance settings, and explicit not-found feedback. Curriculum content is read-only; the appearance page preserves the current settings key but does not migrate progress, practice, hints, editors, or AI.
 - Angular uses the checked-in English track packs and the same lesson-text hash as the legacy localization code. The build-time catalog includes validated English course titles and descriptions; selected track packs load lazily for lesson pages.
-- The Angular progress route reads the active profile's existing counters, star ledger, and weekly-attempt log, including a seven-day local-date activity chart. It filters legacy seeded counter values and reports unavailable records without writing any learner data; the legacy growth dashboard and weekly coaching logic remain unmigrated.
+- The Angular progress route reads the active profile's existing counters, star ledger, and weekly-attempt log, including a seven-day local-date activity chart. A typed adapter reuses the existing deterministic weekly assessment and practice-plan logic without writing learner data; the growth dashboard, synchronization, and local AI assessment remain unmigrated.
 
 ## Curriculum and course data
 

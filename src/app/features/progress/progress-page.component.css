@@ -95,6 +95,95 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.weekly-coaching {
+  margin-block-start: 16px;
+  padding: clamp(14px, 2.5vw, 22px);
+  border: 1px solid var(--app-line);
+  border-radius: 14px;
+  background: var(--app-surface);
+  color: var(--app-ink);
+}
+
+.weekly-coaching h2,
+.weekly-recommendation h3 {
+  margin-block: 0 12px;
+  font-size: 1.1rem;
+}
+
+.weekly-insight,
+.weekly-strength,
+.weekly-recommendation p,
+.weekly-source {
+  line-height: 1.8;
+}
+
+.weekly-insight {
+  font-weight: 700;
+}
+
+.weekly-strength,
+.weekly-source {
+  color: var(--app-muted);
+}
+
+.weekly-coaching-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-block: 16px;
+}
+
+.weekly-coaching-stats > div {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--app-line);
+  border-radius: 10px;
+  color: var(--app-muted);
+}
+
+.weekly-coaching-stats strong {
+  color: var(--app-ink);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.weekly-recommendation {
+  margin-block-start: 16px;
+  padding: 14px;
+  border-inline-start: 3px solid var(--app-accent);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--app-accent) 8%, var(--app-surface));
+}
+
+.weekly-error-details {
+  margin-block-start: 14px;
+  color: var(--app-muted);
+}
+
+.weekly-error-details summary {
+  min-height: 44px;
+  align-content: center;
+  cursor: pointer;
+}
+
+.weekly-error-details ul {
+  display: grid;
+  gap: 8px;
+  padding-inline-start: 22px;
+}
+
+.weekly-error-details li {
+  padding-inline-start: 2px;
+}
+
+.weekly-error-details li strong {
+  margin-inline-start: 8px;
+  color: var(--app-ink);
+  font-variant-numeric: tabular-nums;
+}
+
 .progress-warning,
 .progress-error {
   padding: 12px;
@@ -113,6 +202,10 @@ h1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .weekly-coaching-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .progress-card {
     min-height: 112px;
   }
@@ -120,6 +213,10 @@ h1 {
 
 @media (max-width: 360px) {
   .progress-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .weekly-coaching-stats {
     grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -7,14 +7,15 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - The independent Angular app provides a course catalog, per-track lesson lists, and read-only lesson pages using the existing curriculum JSON and checked-in English translation packs.
 - Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies and requires English catalog title/description translations.
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. Sound playback is not migrated yet; the stored preference is retained for later interaction slices.
-- An Angular progress route presents read-only per-profile counters, valid earned stars, and a seven-day chart of recorded practice attempts. The full growth dashboard, weekly coach, and weakness-remediation plan are not migrated yet.
+- An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. The growth dashboard, coach's optional local-AI interaction, and broader weakness-remediation parity remain pending.
 - Learner profile records remain read-only in Angular. The Angular editor IndexedDB adapter is not yet connected to a page. Progress sync, practice checking, hints, editors, local AI, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
 
 - [ ] Home dashboard and resume-learning entry points (`#home`).
 - [x] Read-only learner counter, star, and recent-attempt summary from the active profile (`/progress`).
-- [ ] Full learner dashboard, weekly coaching, skill-growth analytics, and weakness-remediation suggestions (`#progress`).
+- [x] Deterministic weekly assessment and evidence-based practice plan from the active learner's recorded journal (`/progress`).
+- [ ] Full learner dashboard, skill-growth analytics, optional local-AI coaching, and broader weakness-remediation suggestions (`#progress`).
 - [x] Appearance preference controls and persistence (`#settings`, six existing fields only).
 - [ ] Remaining settings: external AI configuration, local model settings, sound playback, and progress-sync controls (`#settings`).
 - [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
@@ -31,7 +32,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [ ] Preserve gradual hints tied to the learner's actual failed attempt, including error category, relevant line, and hint progression.
 - [ ] Preserve quiz predictions, answer evaluation, progression locks, completion state, and resume position.
 - [ ] Preserve learning-agent placement, exercise selection, evaluation, and next-step guidance.
-- [ ] Preserve weekly assessment journal, bounded history, trend/weakness analysis, and evidence-based review plans.
+- [ ] Preserve full weekly assessment journal UI, bounded-history management, growth trends, optional local-AI analysis, and weakness-remediation parity.
 - [ ] Preserve rewards, stars, celebration effects, sound preference, and all current achievement/unlock behavior.
 
 ## Editors, execution, and projects

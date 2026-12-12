@@ -1,10 +1,12 @@
 import { Injectable } from "@angular/core";
 import {
+  LearnerWeeklyEvent,
   LearnerProgressResult,
   LearnerProgressSnapshot,
   ProgressDataSource
 } from "../../shared/models/learner-progress";
 import { LearnerStorageService } from "./learner-storage.service";
+import { WeeklyAnalyticsService } from "./weekly-analytics.service";
 
 const TRACKS = new Set(["html", "css", "js", "database", "angular", "csharp"]);
 const SEEDED_COUNTERS: Readonly<Record<string, number>> = {
@@ -40,26 +42,18 @@ function isStarReward(value: unknown): value is string {
   }
 }
 
-function weeklyActivity(value: unknown, now: number): { attempts: number; days: { at: number; attempts: number }[] } | null {
-  if (!Array.isArray(value)) return null;
+function weeklyActivity(events: readonly LearnerWeeklyEvent[], now: number): { attempts: number; days: { at: number; attempts: number }[] } {
   const days = Array.from({ length: 7 }, (_, index) => {
     const date = new Date(now);
     date.setHours(0, 0, 0, 0);
     date.setDate(date.getDate() + index - 6);
     return { at: date.getTime(), attempts: 0 };
   });
-  for (const event of value.slice(-600)) {
-    if (!isRecord(event) || event["kind"] !== "attempt" || typeof event["passed"] !== "boolean") continue;
-    const timestamp = event["at"];
-    if (typeof timestamp !== "number" || !Number.isFinite(timestamp) || timestamp > now ||
-      typeof event["track"] !== "string" || !TRACKS.has(event["track"]) ||
-      typeof event["lessonId"] !== "string" || event["lessonId"].length === 0 || event["lessonId"].length > 160 ||
-      typeof event["stepId"] !== "string" || event["stepId"].length === 0 || event["stepId"].length > 120) {
-      continue;
-    }
+  for (const event of events) {
+    if (event.kind !== "attempt" || event.at > now) continue;
     let day = -1;
     for (let index = days.length - 1; index >= 0; index--) {
-      if (days[index].at <= timestamp) {
+      if (days[index].at <= event.at) {
         day = index;
         break;
       }
@@ -71,7 +65,10 @@ function weeklyActivity(value: unknown, now: number): { attempts: number; days: 
 
 @Injectable({ providedIn: "root" })
 export class LearnerProgressService {
-  constructor(private readonly learnerStorage: LearnerStorageService) {}
+  constructor(
+    private readonly learnerStorage: LearnerStorageService,
+    private readonly weeklyAnalytics: WeeklyAnalyticsService
+  ) {}
 
   snapshot(now = Date.now()): LearnerProgressResult {
     const active = this.learnerStorage.activeProfile();
@@ -97,14 +94,21 @@ export class LearnerProgressService {
 
     let weeklyAttempts: number | null = 0;
     let weeklyActivityDays: LearnerProgressSnapshot["weeklyActivity"] = [];
+    let weeklyCoaching: LearnerProgressSnapshot["weeklyCoaching"] = null;
     if (!weeklyResult.ok) {
       weeklyAttempts = null;
       unavailableSources.push("weekly");
     } else {
-      const activity = weeklyActivity(weeklyResult.value ?? [], now);
-      weeklyAttempts = activity?.attempts ?? null;
-      weeklyActivityDays = activity?.days ?? [];
-      if (activity === null) unavailableSources.push("weekly");
+      const analytics = this.weeklyAnalytics.read(weeklyResult.value ?? [], now);
+      if (analytics === null) {
+        weeklyAttempts = null;
+        unavailableSources.push("weekly");
+      } else {
+        weeklyCoaching = analytics.summary;
+        const activity = weeklyActivity(analytics.events, now);
+        weeklyAttempts = activity.attempts;
+        weeklyActivityDays = activity.days;
+      }
     }
 
     const value: LearnerProgressSnapshot = {
@@ -116,6 +120,7 @@ export class LearnerProgressService {
       earnedStars,
       weeklyAttempts,
       weeklyActivity: weeklyActivityDays,
+      weeklyCoaching,
       unavailableSources
     };
     return { ok: true, value };

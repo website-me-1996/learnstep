@@ -5,7 +5,7 @@ Working branch: `feature/angular-migration`
 
 ## Current status
 
-**Status: Angular foundation complete; vertical feature migration in progress.** The production-capable application remains Vite/JavaScript. Angular now supports bilingual curriculum catalog/reading, a read-only active-profile progress summary, and a settings route that reads and writes only the existing appearance preferences key. Learner records remain read-only, and workspace persistence is not yet wired to the Angular UI. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
+**Status: Angular foundation complete; vertical feature migration in progress.** The production-capable application remains Vite/JavaScript. Angular now supports bilingual curriculum catalog/reading, a read-only active-profile progress summary with the existing deterministic weekly assessment/practice-plan logic, and a settings route that reads and writes only the existing appearance preferences key. Learner records remain read-only, and workspace persistence is not yet wired to the Angular UI. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
 
 ## Completed
 
@@ -30,6 +30,7 @@ Working branch: `feature/angular-migration`
 - [x] Reused the published English curriculum translation packs and original text-key algorithm for course titles, lesson lists, and reading pages. Translation failures remain visible while original curriculum content stays available.
 - [x] Extended the read-only learner data adapter to expose profile-specific star and weekly records without changing their keys.
 - [x] Added a lazy `/progress` view for recorded lesson/example/correction/minute counters, deduplicated valid stars, and a seven-day local-date activity chart. Empty days show zero; known seeded counters are suppressed and malformed/unavailable records are reported.
+- [x] Added a typed Angular bridge to the current weekly coach for its validated event cleanup, evidence-based assessment, and deterministic practice plan. It does not duplicate the recommendation rules, alter learner records, or expose the coach's local-only fingerprint.
 
 ## Verification baseline
 
@@ -44,14 +45,14 @@ Historical results on the branch before this documentation change:
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 23/23 tests across curriculum parsing/localization, learner storage, workspace persistence, appearance settings, and progress summary.
+- `npm run test:angular`: passed, 26/26 tests across curriculum parsing/localization, learner storage, workspace persistence, appearance settings, weekly coach parity, and progress summary.
 - `npm run typecheck:angular`: passed with strict templates and lazy feature chunks.
-- `npm run build:angular`: passed; initial production bundle 257.47 kB raw / 69.40 kB estimated transfer. Progress, settings, not-found, track, catalog, and lesson features are separate lazy chunks. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
+- `npm run build:angular`: passed; initial production bundle 257.48 kB raw / 69.39 kB estimated transfer. The progress/weekly-coach feature is a 63.76 kB lazy chunk (18.24 kB estimated transfer); settings, not-found, track, catalog, and lesson features are separate lazy chunks. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
 - `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The legacy build still warns about a 788.35 kB chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
 - Browser settings/localization check on an isolated local origin: persisted preferences loaded as English/LTR, Ocean theme, system font, and large text; the HTML catalog title, first lesson, and lesson content rendered from existing English packs. Reset restored Arabic/RTL and the classic theme. At 300 CSS pixels, document width remained 300 pixels. Test-origin preference data was cleared afterward.
-- Browser progress check on an isolated local origin: injected temporary profile counters rendered as 8 lessons, 14 examples, 3 corrections, 25 minutes, 1 valid star, and 2 valid attempts in the correct day bins. The direct `/progress` route loaded; measured document client and scroll widths both remained 276 pixels. Temporary records were cleared afterward.
+- Browser progress check on an isolated local origin: temporary profile records rendered the expected counters and activity. Synthetic attempts exercised the existing weekly coach in Arabic and English, including repeated-error analysis and a deterministic five-minute plan; the 320-pixel viewport had no horizontal overflow in either direction. Temporary records and preferences were restored afterward.
 - `npm test`: passed, 1,444/1,444 tests. The formerly failing layout tests now normalize Windows CRLF before extracting JavaScript and unhide the lesson region before measuring responsive controls; production application behavior was not changed by this test-harness fix.
 - Learner-storage tests use an in-memory read-only fixture and cover default/profile keys, malformed data, and storage exceptions.
 - Workspace storage tests verify IndexedDB-first reads, fallback reads/writes, profile-key isolation, full record preservation, fallback cleanup ordering, malformed data, and storage/quota errors.
@@ -65,7 +66,7 @@ Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nv
 - [ ] Whether the repository's Netlify or Vercel configuration matches the active production project.
 - [ ] A verified preview/staging deployment target with isolated environment variables.
 - [ ] Legacy learner-storage write compatibility and end-to-end migration; the general learner-state adapter remains read-only.
-- [ ] Full weekly coach, growth dashboard, progress synchronization, skill-growth analytics, and weakness-remediation parity.
+- [ ] Full growth dashboard, progress synchronization, skill-growth analytics, optional local-AI coaching, and expanded weakness-remediation parity. The deterministic weekly summary and evidence-based practice plan now reuse the existing coach logic through a typed Angular adapter.
 - [ ] Wire workspace storage to a UI feature after browser-level IndexedDB restore/save checks.
 - [ ] Parity for interactive learning, progress, practice, projects, complete settings (including sound/AI/sync), editors, AI, and offline behavior.
 - [ ] Automated end-to-end, accessibility, and visual-regression suites for Angular features.

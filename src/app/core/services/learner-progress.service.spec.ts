@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { LearnerProgressService } from "./learner-progress.service";
 import { LearnerStorageService } from "./learner-storage.service";
+import { WeeklyAnalyticsService } from "./weekly-analytics.service";
 
 function memoryStorage(entries: Record<string, string> = {}) {
   const values = new Map(Object.entries(entries));
@@ -11,6 +12,10 @@ function memoryStorage(entries: Record<string, string> = {}) {
 
 function reward(kind: string, track: string, lessonId: string, stepId: string): string {
   return JSON.stringify([kind, track, lessonId, stepId]);
+}
+
+function progressService(storage: ReturnType<typeof memoryStorage> | { getItem(key: string): string | null }): LearnerProgressService {
+  return new LearnerProgressService(new LearnerStorageService(storage), new WeeklyAnalyticsService());
 }
 
 describe("learner progress read model", () => {
@@ -30,7 +35,7 @@ describe("learner progress read model", () => {
         { kind: "prediction", at: now, track: "js", lessonId: "js-01", stepId: "step-1", passed: true }
       ])
     });
-    const snapshot = new LearnerProgressService(new LearnerStorageService(storage)).snapshot(now);
+    const snapshot = progressService(storage).snapshot(now);
 
     expect(snapshot).toMatchObject({
       ok: true,
@@ -58,7 +63,7 @@ describe("learner progress read model", () => {
     const storage = memoryStorage({
       "khotwa-v1": JSON.stringify({ lessons: 4, examples: 12, fixes: 3, minutes: 18 })
     });
-    const snapshot = new LearnerProgressService(new LearnerStorageService(storage)).snapshot();
+    const snapshot = progressService(storage).snapshot();
 
     expect(snapshot.ok).toBe(true);
     if (snapshot.ok) {
@@ -84,7 +89,7 @@ describe("learner progress read model", () => {
         { kind: "attempt", at: now - 60_000, track: "css", lessonId: "css-03", stepId: "step-2", passed: false }
       ])
     });
-    const snapshot = new LearnerProgressService(new LearnerStorageService(storage)).snapshot(now);
+    const snapshot = progressService(storage).snapshot(now);
 
     expect(snapshot).toMatchObject({
       ok: true,
@@ -112,7 +117,7 @@ describe("learner progress read model", () => {
         return values.get(key) ?? null;
       }
     };
-    const snapshot = new LearnerProgressService(new LearnerStorageService(storage)).snapshot();
+    const snapshot = progressService(storage).snapshot();
 
     expect(snapshot).toEqual({
       ok: true,
@@ -125,6 +130,7 @@ describe("learner progress read model", () => {
         earnedStars: null,
         weeklyAttempts: null,
         weeklyActivity: [],
+        weeklyCoaching: null,
         unavailableSources: ["stars", "weekly"]
       }
     });
@@ -132,9 +138,71 @@ describe("learner progress read model", () => {
 
   it("surfaces malformed saved progress instead of displaying invented metrics", () => {
     const storage = memoryStorage({ "khotwa-v1": JSON.stringify(["not", "an", "object"]) });
-    expect(new LearnerProgressService(new LearnerStorageService(storage)).snapshot()).toEqual({
+    expect(progressService(storage).snapshot()).toEqual({
       ok: false,
       error: "invalid-progress-state"
     });
+  });
+
+  it("uses the existing weekly coach to derive a plan from recorded attempts", () => {
+    const now = 1_800_000_000_000;
+    const events = [
+      { kind: "attempt", at: now - 60_000, track: "js", lessonId: "js-01", stepId: "one", concept: "المتغيرات", passed: false, error: "syntax" },
+      { kind: "attempt", at: now - 50_000, track: "js", lessonId: "js-01", stepId: "one", concept: "المتغيرات", passed: true },
+      { kind: "attempt", at: now - 40_000, track: "js", lessonId: "js-01", stepId: "two", concept: "المتغيرات", passed: false, error: "syntax" },
+      { kind: "attempt", at: now - 30_000, track: "js", lessonId: "js-01", stepId: "three", concept: "المتغيرات", passed: true }
+    ];
+    const snapshot = progressService(memoryStorage({
+      "learnstep-weekly-v1:default": JSON.stringify(events)
+    })).snapshot(now);
+
+    expect(snapshot.ok).toBe(true);
+    if (!snapshot.ok) return;
+    expect(snapshot.value.weeklyCoaching).toMatchObject({
+      attempts: 4,
+      tasks: 3,
+      firstPass: 1,
+      passedTasks: 2,
+      recovered: 1,
+      enough: true,
+      repeatedWeakness: true,
+      focus: { track: "js", lessonId: "js-01", family: "syntax" }
+    });
+    expect(snapshot.value.weeklyCoaching?.plan).toHaveLength(3);
+    expect(snapshot.value.weeklyCoaching?.plan[0]).toMatchObject({
+      label: "Inspect one delimiter pair and run a tiny example",
+      minutes: 5
+    });
+    expect(snapshot.value.weeklyCoaching?.weaknessEnglish).toContain("statement syntax");
+  });
+
+  it("does not fabricate a weekly recommendation without sufficient attempt evidence", () => {
+    const snapshot = progressService(memoryStorage()).snapshot(1_800_000_000_000);
+
+    expect(snapshot.ok).toBe(true);
+    if (!snapshot.ok) return;
+    expect(snapshot.value.weeklyCoaching).toMatchObject({
+      tasks: 0,
+      enough: false,
+      focus: null,
+      plan: [],
+      weaknessEnglish: "Complete at least three different steps to identify a recurring difficulty."
+    });
+  });
+
+  it("keeps the calendar-day chart separate from the coach's rolling seven-day window", () => {
+    const now = new Date(2026, 0, 15, 0, 15).getTime();
+    const eventAt = new Date(2026, 0, 8, 23, 30).getTime();
+    const snapshot = progressService(memoryStorage({
+      "learnstep-weekly-v1:default": JSON.stringify([
+        { kind: "attempt", at: eventAt, track: "html", lessonId: "html-01", stepId: "step-1", passed: true }
+      ])
+    })).snapshot(now);
+
+    expect(snapshot.ok).toBe(true);
+    if (!snapshot.ok) return;
+    expect(snapshot.value.weeklyAttempts).toBe(0);
+    expect(snapshot.value.weeklyActivity.every(day => day.attempts === 0)).toBe(true);
+    expect(snapshot.value.weeklyCoaching?.attempts).toBe(1);
   });
 });
