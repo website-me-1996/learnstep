@@ -154,7 +154,7 @@ export class AngularWorkspaceStorageService {
     return { ok: true, value: null, source: "none" };
   }
 
-  async write(learnerId: string, value: unknown): Promise<WorkspaceWriteResult> {
+  async write(learnerId: string, value: AngularWorkspaceRecord): Promise<WorkspaceWriteResult> {
     if (!this.isValidLearnerId(learnerId)) return { ok: false, error: "invalid-profile-id" };
     if (!isRecord(value)) return { ok: false, error: "storage-unavailable" };
     const record = { ...value, learnerId };

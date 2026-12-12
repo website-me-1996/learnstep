@@ -43,6 +43,7 @@ Exit: all Angular checks and the existing Vite build pass without changing the e
 - [ ] Complete typed learner state/growth/profile models from the existing runtime; the sync payload types now exist, but the generic localStorage reader still returns unvalidated records as `unknown`.
 - [x] Add curriculum JSON access and a read-only adapter for legacy profile registry and profile-scoped localStorage keys.
 - [x] Add a persistence adapter for the existing Angular workspace IndexedDB and localStorage fallback contracts without changing their names or record contents.
+- [x] Model the verified Angular workspace v1 envelope fields (`progress`, `workspaces`, file maps, and learner ID) while preserving unknown extension fields; keep raw IndexedDB reads as `unknown` until validated.
 - [x] Add a typed Angular facade for `/api/progress/v1` that reuses the existing encrypted client and revision behavior without changing either contract. The facade is not wired to UI.
 - [x] Use isolated in-memory storage fixtures for adapter tests; they never access a real learner profile or remote production database.
 - [x] Test workspace fallback precedence, profile-specific keys, fallback retention on IndexedDB failures, malformed JSON, and unavailable storage using isolated in-memory test doubles.

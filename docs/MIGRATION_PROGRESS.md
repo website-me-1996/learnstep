@@ -25,6 +25,7 @@ Working branch: `feature/angular-migration`
 - [x] Updated the README and migration documents to distinguish the Angular preview from the current Vite app.
 - [x] Added a read-only Angular adapter for legacy learner profiles and profile-scoped state/growth/profile records; malformed and blocked storage return explicit errors, and the adapter cannot write.
 - [x] Added an isolated Angular workspace persistence adapter matching IndexedDB database `khotwa-angular-workspaces-v1` (version 1, store `profiles`) and localStorage fallback prefix `khotwa-angular-workspace-v1:`. The service is not connected to UI yet.
+- [x] Added typed models for the verified Angular workspace v1 envelope, progress fields, and file collections. Unknown extension fields remain permitted and database reads remain `unknown` pending runtime validation; tests assert the complete envelope and extension fields survive writes.
 - [x] Migrated the existing six-field appearance settings contract, including applying theme, font, size, line spacing, language direction, and sound preference without touching learner progress.
 - [x] Added the Angular settings route with the legacy star-based theme/font unlock thresholds and persistence to `learnstep-preferences-v1`.
 - [x] Reused the published English curriculum translation packs and original text-key algorithm for course titles, lesson lists, and reading pages. Translation failures remain visible while original curriculum content stays available.
@@ -61,8 +62,8 @@ Baseline refresh on 2026-12-13, starting from clean commit `9a5a12f` on `feature
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 38/38 tests across 9 files after adding the typed sync adapter. The test stubs `CompressionStream` because the Angular test DOM lacks `Blob.stream()`; the existing Node sync suite separately tests the compressed/encrypted flow.
-- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the sync adapter.
+- `npm run test:angular`: passed, 38/38 tests across 9 files after adding the typed sync adapter and workspace envelope contract. The sync test stubs `CompressionStream` because the Angular test DOM lacks `Blob.stream()`; the existing Node sync suite separately tests the compressed/encrypted flow.
+- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the workspace envelope contract.
 - `npm run build:angular`: passed; latest initial production bundle 287.65 kB raw / 76.26 kB estimated transfer. Home is a separate lazy 20.05 kB chunk (5.27 kB estimated transfer); progress is 12.58 kB / 3.21 kB, practice is 428.58 kB / 115.75 kB, guided web builder 9.97 kB / 3.75 kB, a shared chunk 108.56 kB / 34.72 kB, and the SQLite worker 59.20 kB / 18.38 kB. The 688,280-byte SQLite WASM is copied to `assets/sql-wasm-browser.wasm`. Angular reports the existing `sql.js` CommonJS optimization warning; there is no build error. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
 - `npm run test:sync`: passed, 4/4 legacy sync tests covering encrypted bytes at rest, revision conflict retries, merge behavior, and preservation of local drafts. Node printed its existing experimental localStorage warning; there were no test failures.
 - Real-browser workspace storage check: bundled the actual `IndexedDbWorkspaceDatabase` source and ran it on an isolated `127.0.0.1:4337` origin. Initial version-1 open/store creation, `learnerId` key path, complete record save/read, restore through a second adapter, profile isolation, IndexedDB precedence, and fallback removal after a successful write all passed; the temporary database was deleted. This did not test real quota exhaustion or legacy learner-record writes.
@@ -102,7 +103,7 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 
 - Earlier documentation checkpoint: `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, `docs/ROLLBACK.md`.
 - Added `docs/ANGULAR_MIGRATION_HANDOFF.md` as an ordered implementation checklist for a future agent; `AGENTS.md` now points contributors to it before migration work.
-- Current implementation slices: `progress-sync-client.d.ts`, `src/app/shared/models/progress-sync.ts`, and `src/app/core/services/progress-sync.service.ts` with isolated tests; previous resume slice includes `src/app/core/services/learner-resume.service.ts`, `src/app/shared/models/learner-resume.ts`, curriculum `legacyId` parsing/tests, and `src/app/features/home/` resume UI/tests/styles. Earlier practice, progress, and home slices remain as listed above.
+- Current implementation slices: `src/app/shared/models/angular-workspace.ts` and `src/app/core/services/angular-workspace-storage.service.ts` with preservation tests; `progress-sync-client.d.ts`, `src/app/shared/models/progress-sync.ts`, and `src/app/core/services/progress-sync.service.ts` with isolated tests; previous resume slice includes `src/app/core/services/learner-resume.service.ts`, `src/app/shared/models/learner-resume.ts`, curriculum `legacyId` parsing/tests, and `src/app/features/home/` resume UI/tests/styles. Earlier practice, progress, and home slices remain as listed above.
 
 ## Angular migration implementation on the development branch
 

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { AngularWorkspaceRecord } from "../../shared/models/angular-workspace";
 import {
   AngularWorkspaceStorageService,
   WorkspaceDatabase
@@ -60,10 +61,22 @@ describe("Angular workspace storage compatibility", () => {
     database.failWrites = true;
     const fallback = memoryStorage();
     const service = new AngularWorkspaceStorageService(database, fallback);
-    const original = {
+    const original: AngularWorkspaceRecord = {
       version: 1,
-      progress: { lessonIndex: 5, completed: ["ts-intro"] },
-      workspaces: { project: { "src/app.ts": "const value = 1;" } }
+      progress: {
+        lessonIndex: 5,
+        completed: ["ts-intro"],
+        mode: "project",
+        stepAttempts: { "ts-intro": { "setup": 2 } },
+        stepByLesson: { "ts-intro": "setup" },
+        predictions: { "ts-intro:setup": { guessedIndex: 2, revealed: true } }
+      },
+      workspaces: {
+        project: { "src/app.ts": "const value = 1;" },
+        playground: { "ts-intro": { "src/app.ts": "const baseline = true;" } },
+        playgroundBaseline: { "ts-intro": { "src/app.ts": "const baseline = true;" } }
+      },
+      preservedExtension: { flag: true, entries: [1, "kept"] }
     };
 
     expect(await service.write("learner-one", original)).toEqual({
