@@ -42,11 +42,13 @@ Exit: all Angular checks and the existing Vite build pass without changing the e
 - [x] Define typed models for curriculum documents and course lessons from the actual JSON schema.
 - [ ] Define typed learner progress models from the existing runtime and sync payloads; the current localStorage adapter intentionally exposes unvalidated records as `unknown`.
 - [x] Add curriculum JSON access and a read-only adapter for legacy profile registry and profile-scoped localStorage keys.
-- [ ] Add adapters for Angular workspace IndexedDB and `/api/progress/v1` without changing their contracts.
+- [x] Add a persistence adapter for the existing Angular workspace IndexedDB and localStorage fallback contracts without changing their names or record contents.
+- [ ] Add an adapter for `/api/progress/v1` without changing its encryption or revision contract.
 - [x] Use isolated in-memory storage fixtures for adapter tests; they never access a real learner profile or remote production database.
-- [ ] Test full legacy read/write compatibility, malformed records, unavailable/quota-limited storage, and profile isolation before any Angular feature writes learner data.
+- [x] Test workspace fallback precedence, profile-specific keys, fallback retention on IndexedDB failures, malformed JSON, and unavailable storage using isolated in-memory test doubles.
+- [ ] Test IndexedDB browser upgrade/open behavior, quota-limited storage, workspace restoration, and full legacy learner read/write compatibility before connecting persistence to an Angular feature.
 
-Exit: all old records and 614 lessons load correctly, profile-isolated writes remain compatible, and unavailable/quota-limited storage is surfaced without data loss.
+Exit: all old records and 614 lessons load correctly, profile-isolated writes remain compatible, and unavailable/quota-limited storage is surfaced without data loss. The new workspace adapter is not yet wired to the Angular UI.
 
 ### Phase 3 — Vertical feature migration
 

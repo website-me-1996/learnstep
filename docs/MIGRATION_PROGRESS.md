@@ -5,7 +5,7 @@ Working branch: `feature/angular-migration`
 
 ## Current status
 
-**Status: Angular foundation complete; shared data-access phase in progress.** The production-capable application remains Vite/JavaScript. Angular currently supports read-only curriculum catalog, track lesson lists, lesson reading, and a read-only adapter for legacy learner profiles. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
+**Status: Angular foundation complete; shared data-access phase in progress.** The production-capable application remains Vite/JavaScript. Angular currently supports read-only curriculum catalog, track lesson lists, lesson reading, a read-only learner profile adapter, and an isolated adapter for the existing Angular workspace storage contract. Workspace persistence is not yet wired to the Angular UI. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
 
 ## Completed
 
@@ -24,6 +24,7 @@ Working branch: `feature/angular-migration`
 - [x] Added an explicit not-found route instead of silently redirecting unknown paths.
 - [x] Updated the README and migration documents to distinguish the Angular preview from the current Vite app.
 - [x] Added a read-only Angular adapter for legacy learner profiles and profile-scoped state/growth/profile records; malformed and blocked storage return explicit errors, and the adapter cannot write.
+- [x] Added an isolated Angular workspace persistence adapter matching IndexedDB database `khotwa-angular-workspaces-v1` (version 1, store `profiles`) and localStorage fallback prefix `khotwa-angular-workspace-v1:`. The service is not connected to UI yet.
 
 ## Verification baseline
 
@@ -38,7 +39,7 @@ Historical results on the branch before this documentation change:
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 6/6 tests across the curriculum parser and learner-storage adapter.
+- `npm run test:angular`: passed, 11/11 tests across the curriculum parser, learner-storage adapter, and workspace persistence adapter.
 - `npm run typecheck:angular`: passed with strict templates and lazy feature chunks.
 - `npm run build:angular`: passed; initial production bundle 241.02 kB raw / 65.81 kB estimated transfer. The not-found, track, catalog, and lesson features are separate lazy chunks. Output is `build/angular-app`.
 - `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The legacy build still warns about a 788.35 kB chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
@@ -46,6 +47,7 @@ Current results after the Angular preview changes:
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
 - `npm test`: 1,385/1,402 passed and 17 failed, matching the recorded baseline count. Failures are in legacy layout-marker/responsive stress tests (including the touch-target assertion). The aggregate count matches; an exact per-failure comparison against the historical run is still pending.
 - Learner-storage tests use an in-memory read-only fixture and cover default/profile keys, malformed data, and storage exceptions.
+- After adding workspace persistence, `npm run test:angular` passed 11/11 tests; `npm run typecheck:angular` and `npm run build:angular` passed. Tests verify IndexedDB-first reads, fallback reads/writes, profile-key isolation, preservation of full workspace records, fallback cleanup ordering, malformed data, and storage/quota errors.
 
 Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nvmrc` and Netlify Node 20 settings are intentionally unchanged. The full legacy test suite remains a known blocker for claiming overall migration parity.
 
@@ -54,7 +56,8 @@ Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nv
 - [ ] Authoritative production host and current live deployment commit.
 - [ ] Whether the repository's Netlify or Vercel configuration matches the active production project.
 - [ ] A verified preview/staging deployment target with isolated environment variables.
-- [ ] Legacy learner-storage write compatibility and end-to-end migration.
+- [ ] Legacy learner-storage write compatibility and end-to-end migration; the general learner-state adapter remains read-only.
+- [ ] Wire workspace storage to a UI feature after browser-level IndexedDB restore/save checks.
 - [ ] Parity for interactive learning, progress, practice, projects, settings, editors, AI, and offline behavior.
 - [ ] Automated end-to-end, accessibility, and visual-regression suites for Angular features.
 - [ ] Full test suite baseline failures classified against the current branch.
@@ -78,6 +81,7 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 - `scripts/generate-angular-catalog.mjs`
 - `src/` Angular app, curriculum models/data service, lazy routes, read-only pages, and focused tests
 - `src/app/core/services/learner-storage.service.ts` and isolated adapter tests
+- `src/app/core/services/angular-workspace-storage.service.ts` and isolated persistence tests
 - `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`
 
 ## Next actions
