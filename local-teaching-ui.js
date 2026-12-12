@@ -204,7 +204,7 @@ export function showBenefit(kind, box, context, run = {}) {
 let weeklyKey;
 let weeklyRequest;
 
-async function openReview(target) {
+export async function openReview(target) {
   if (!Number.isInteger(target.lessonIndex)) return false;
   if (target.track === "csharp") {
     window.dispatchEvent(new CustomEvent("steplearn:open-csharp-curiosity", { detail: { index: target.lessonIndex, tinker: false } }));

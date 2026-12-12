@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 308" fill="none">
+ <defs>
+  <radialGradient id="glow"><stop stop-color="#5eead4" stop-opacity=".36"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="glass" x2=".8" y2="1"><stop stop-color="#b5fff0" stop-opacity=".92"/><stop offset=".54" stop-color="#5eead4" stop-opacity=".23"/><stop offset="1" stop-color="#73db9a" stop-opacity=".65"/></linearGradient>
+  <linearGradient id="edge"><stop stop-color="#5eead4"/><stop offset=".12" stop-color="#00786d"/><stop offset=".76" stop-color="#143f39"/><stop offset=".79" stop-color="#95ffde"/><stop offset="1" stop-color="#006b5e"/></linearGradient>
+  <pattern id="grid" width="60" height="30" patternUnits="userSpaceOnUse"><path d="M0 15 30 0 60 15 30 30Z" stroke="#5eead4" stroke-opacity=".12"/></pattern>
+  <g id="step" stroke-linejoin="round">
+   <path d="M0 0v24l128 64 66-33V31L128 64Z" fill="url(#edge)" fill-opacity=".8" stroke="#64c8b7"/>
+   <path d="M0 0 66-33 194 31 128 64Z" stroke="#cefffa" stroke-width="1.7" fill="url(#glass)"/>
+   <path d="M3 20 128 82 191 51M128 64V87" stroke="#b5fff0" opacity=".7"/>
+  </g>
+ </defs>
+ <ellipse cx="210" cy="166" rx="205" ry="140" fill="url(#glow)"/>
+ <path d="M0 179 210 74 420 179 210 284Z" fill="url(#grid)"/>
+ <use href="#step" x="201" y="84"/>
+ <use href="#step" x="116" y="142"/>
+ <use href="#step" x="31" y="200"/>
+ <g stroke="#b5fff0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="m276 42-12 12 12 12m36-24 12 12-12 12m-13-32-10 40"/>
+ </g>
+ <path d="M95 67v18m-9-9h18m243 136v14m-7-7h14M201 23v10m-5-5h10" stroke="#b5fff0" stroke-width="2"/>
+</svg>

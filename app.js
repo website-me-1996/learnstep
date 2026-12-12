@@ -4349,6 +4349,9 @@
       concept: step.title,
       publicConcept: model.topic,
       task: step.task,
+      missingPart: step.build ? function() {
+        return missingBuildLine(document.getElementById("code").value, step.build);
+      } : undefined,
       lessonIndex: model.index,
       explanation: step.explanation,
       lessonFact: model.concept,
@@ -4676,7 +4679,7 @@
         var coach = typeof window !== "undefined" && window.SmartCodeCoach;
         var diagnostic = coach && coach.evaluate({
           language: previewCourse, userCode: code, beforeCode: step.before || model.code,
-          targetCode: step.after || step.build?.line || step.to || model.fixedCode,
+          targetCode: step.after || step.build?.code || step.to || model.fixedCode,
           step: step, model: model, tier: 1
         });
         var errorType = diagnostic?.detected ? diagnostic.kind : step.build ? "missing" : "output";
@@ -7204,20 +7207,6 @@
 
   initLayoutOrientation();
 
-  function setPreviewDevice(size) {
-    var mode = size === "mobile" ? "mobile" : "wide",
-        stage = document.getElementById("previewStage");
-    if (stage) stage.setAttribute("data-preview-size", mode);
-    document.querySelectorAll(".preview-device-btn").forEach(function(button) {
-      var active = button.getAttribute("data-preview-size") === mode;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-  }
-
-  document.querySelectorAll(".preview-device-btn").forEach(function(button) {
-    button.onclick = function() { setPreviewDevice(button.getAttribute("data-preview-size")); };
-  });
   document.getElementById("refreshPreview").onclick = function() {
     growthPreview(document.getElementById("code").value, activePreviewCourse);
   };
@@ -7339,6 +7328,7 @@
   function scheduleLivePreview(code) {
     if (livePreviewTimer) clearTimeout(livePreviewTimer);
     livePreviewTimer = setTimeout(function() {
+      if (document.getElementById("code").value !== code) return;
       var previewCourse = activePreviewCourse || course;
       growthPreview(code, previewCourse);
       if (typeof inspectGentleDomTree === "function") inspectGentleDomTree(code, previewCourse);
@@ -7358,7 +7348,7 @@
           state = growthLessonFlowState(model, steps),
           step = steps[state.current];
       if (!step || (step.type !== "edit" && step.type !== "repair" && !step.build)) return;
-      var target = step.type === "repair" ? (model.fixedCode || "") : (step.after || (step.build && step.build.line) || step.to || "");
+      var target = step.type === "repair" ? (model.fixedCode || "") : (step.after || (step.build && step.build.code) || step.to || "");
       var before = step.type === "repair" ? (model.brokenCode || "") : (step.before || "");
       var pred = coach.livePredict({
         language: model.key || "html",

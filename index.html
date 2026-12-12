@@ -227,8 +227,16 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <span class="learner-switch-icon" data-site-icon="person"></span><span id="learnerProfileButtonLabel" data-learner-text>ملف التعلّم · المتعلم الحالي</span>
       </button>
       <details class="utility-menu" id="learningUtilities">
-        <summary aria-label="أدوات التعلّم"><span class="utility-label">أدوات التعلّم</span><span class="utility-label-short" aria-hidden="true">أدوات</span></summary>
+        <summary aria-label="مرشد المذاكرة"><span class="utility-label">مرشد المذاكرة</span><span class="utility-label-short" aria-hidden="true">مرشدي</span></summary>
         <div class="utility-panel">
+          <section class="study-plan">
+            <strong id="studyFocus"></strong>
+            <p id="studyTask" dir="auto"></p>
+            <div class="study-actions">
+              <button type="button" class="settings-secondary" id="studyGo"></button>
+              <a href="#progress" id="studyWeek">تقييمي الأسبوعي</a>
+            </div>
+          </section>
           <div class="utility-heading"><span class="date" id="date"></span><button class="quiet" id="tip" type="button">فكرة صغيرة اليوم</button></div>
           <div id="open-agentic-web"></div>
           <div class="utility-cards" id="rightRail">
@@ -442,8 +450,14 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
       <span class="settings-heading-icon" data-site-icon="settings"></span>
       <div><h2 id="settingsViewTitle" tabindex="-1">إعدادات الموقع</h2><p>اضبط شكل مساحة التعلّم على طريقتك.</p></div>
     </header>
+    <nav class="settings-shortcuts" aria-label="أقسام الإعدادات">
+      <button type="button" data-setting="lookPanel">المظهر والخط</button>
+      <button type="button" data-setting="languagePanel">اللغة والصوت</button>
+      <button type="button" data-setting="coachPanel">الذكاء الاصطناعي</button>
+      <button type="button" data-setting="syncProgress">مزامنة الإنجاز</button>
+    </nav>
     <form id="sitePreferencesForm" class="settings-grid">
-      <fieldset class="settings-panel theme-panel">
+      <fieldset class="settings-panel theme-panel" id="lookPanel">
         <legend><span data-site-icon="palette"></span> الثيم</legend>
         <div class="theme-options" id="siteThemeChoices"></div>
         <p class="settings-note" id="themeUnlockHelp">الثيمات الإضافية بتتفتح بنجومك من التمارين.</p>
@@ -458,7 +472,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         </div>
         <div class="settings-type-preview"><strong>معاينة الخط</strong><p>فكرة واحدة. جرّبها وشوف أثرها.</p></div>
       </fieldset>
-      <fieldset class="settings-panel">
+      <fieldset class="settings-panel" id="languagePanel">
         <legend><span data-site-icon="globe"></span> اللغة</legend>
         <div class="settings-fields"><label><span>لغة التعلّم</span><select id="siteLanguage" name="language"><option lang="ar" value="ar">العربية</option><option lang="en" value="en">English</option></select></label></div>
         <p class="settings-note">بتغيّر لغة الواجهة والدروس والخطوات. الكود بيتعرض بلغته الأصلية.</p>
@@ -468,8 +482,9 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <label class="settings-switch"><span>شغّل نغمة عند الإجابة الصحيحة</span><input id="siteSuccessSound" name="sound" type="checkbox" checked></label>
         <button type="button" class="settings-secondary" id="previewSuccessSound"><span data-site-icon="play"></span> جرّب النغمة</button>
       </fieldset>
-      <fieldset class="settings-panel">
+      <fieldset class="settings-panel" id="coachPanel">
         <legend><span data-site-icon="brain"></span> الذكاء الاصطناعي</legend>
+        <button type="button" class="settings-secondary" id="coachSettings" aria-haspopup="dialog">اختيار النموذج المحلي</button>
         <p class="settings-note">اضبط عنوان المزوّد واسم النموذج والمفتاح لتجربة شبكة الوكلاء.</p>
         <button type="button" class="settings-secondary" id="siteModelSettings" aria-haspopup="dialog" aria-controls="oaw-dialog">إعداد المزوّد الخارجي</button>
       </fieldset>
@@ -589,7 +604,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
         <div class="editor-preview-split" data-layout-orientation="side">
           <div class="editor">
             <div class="editorhead">
-              <span>● ● ●</span>
+              <button type="button" class="studio-expand" id="expandCode">تكبير المحرر</button>
                 <bdi dir="ltr" id="filename">script.js</bdi>
             </div>
             <div class="tinker-toolbar" id="tinkerToolbar" hidden>
@@ -627,8 +642,14 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
                     <button type="button" class="preview-device-btn active" data-preview-size="wide" aria-pressed="true">واسع</button>
                     <button type="button" class="preview-device-btn" data-preview-size="mobile" aria-pressed="false">هاتف</button>
                   </div>
+                  <button type="button" class="studio-expand" id="expandResult">ملء النافذة</button>
                   <button type="button" class="preview-tool-button" id="refreshPreview" aria-label="تحديث المعاينة" title="تحديث المعاينة">↻</button>
                 </div>
+              </div>
+              <div class="viewport-ruler" dir="ltr">
+                <input type="range" min="280" max="1920" step="1" id="viewportSlider" aria-label="عرض الصفحة بالبكسل">
+                <input type="number" min="280" max="1920" id="viewportPixels" aria-label="العرض الدقيق بالبكسل">
+                <span>px</span><output id="viewportScale"></output>
               </div>
               <section class="step-benefit" id="stepBenefit" aria-label="شرح نتيجة التشغيل" hidden></section>
               <div class="preview-stage" id="previewStage" data-preview-size="wide">
@@ -1276,6 +1297,8 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
     <form method="dialog"><button type="submit" class="settings-secondary" aria-label="إغلاق">×</button></form>
   </header>
   <p id="localTutorIntro">حمّل النموذج علشان يقترح تلميحات ويشرح نتائج الكود على جهازك.</p>
+  <label class="model-picker"><span id="modelLabel"></span><select id="modelChoice" dir="ltr"></select></label>
+  <small id="modelSuggestion"></small>
   <p id="localTutorStatus" role="status">التحميل الأول حوالي ١٦٠ ميجابايت.</p>
   <progress id="localTutorDownload" max="100" aria-label="تقدّم تحميل النموذج" hidden></progress>
   <div class="local-tutor-dialog-actions">
@@ -1323,6 +1346,7 @@ main{grid-column:2;min-width:0;padding:20px 24px 38px;width:100%}
 <script type="module" src="/learning-agent-ui.js"></script>
 <script type="module" src="/oaw-ui.js?v=2"></script>
 <script type="module" src="/site-personalization.js"></script>
+<script type="module" src="/studio.js"></script>
 <script type="module" src="/guided-web.js"></script>
 <script type="module" src="/practice-ui.js"></script>
 <script type="module" src="/database-lesson-ui.js"></script>

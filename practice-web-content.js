@@ -149,7 +149,7 @@ export const webLabs = [
       },
       {
         id: "toggle", kind: "js", canonical: "answer.hidden = !answer.hidden;",
-        title: ["اقلب حالة ظهور الإجابة", "Flip the answer's visibility"],
+        title: ["بدّل بين إظهار الإجابة وإخفائها", "Toggle answer visibility"],
         task: ["داخل حدث الضغط، خلّي answer.hidden تاخد عكس قيمتها الحالية.", "Inside the click handler, set answer.hidden to the opposite of its current value."],
         hint: ["علامة ! بتقلب true وfalse. احفظ عكس الحالة في نفس الخاصية.", "The ! operator flips true and false. Save the opposite in the same property."],
         example: ["answer.hidden = !answer.hidden;", "answer.hidden = !answer.hidden;"]

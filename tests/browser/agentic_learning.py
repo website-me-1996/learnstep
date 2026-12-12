@@ -345,6 +345,7 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         run.click()
         expect(feedback).to_contain_text("تلميح النموذج المحلي")
         expect(feedback).to_contain_text("draft-held-on-device")
+        expect(feedback).to_contain_text("إعلان نوع المستند")
         expect(progress).to_have_attribute("aria-valuenow", "2")
         self.assertEqual(len(worker_requests), 1)
         self.assertEqual(external_requests, [])
@@ -866,6 +867,50 @@ class AgenticLearningBrowserTests(unittest.TestCase):
         expect(page.locator("#practiceNextLab")).to_have_attribute("href", "#practice/web/form-label")
         self.nav(page, "practice").click()
         expect(page.locator("#practiceList a[href$='/reading-card']")).to_contain_text("تم")
+
+    def test_study_guide_and_local_choices_do_not_start_downloads(self):
+        page = self.open_page((390, 844), "/#settings")
+        requests = []
+        page.on("request", lambda request: requests.append(request.url) if "huggingface.co" in request.url else None)
+        page.locator('[data-setting="coachPanel"]').click()
+        page.locator("#coachSettings").click()
+        page.locator("#modelChoice").select_option("balanced")
+        expect(page.locator("#localTutorStatus")).to_contain_text("٥٢٥")
+        page.keyboard.press("Escape")
+        page.reload()
+        expect(page.locator("#modelChoice")).to_have_value("balanced")
+        self.assertEqual(requests, [])
+        page.goto(BASE_URL + "/#practice/web/faq")
+        page.locator("#learningUtilities > summary").click()
+        expect(page.locator("#studyTask")).to_have_text(page.locator("#practiceTask").inner_text())
+        page.locator("#studyGo").click()
+        expect(page.locator("#learningUtilities")).to_have_js_property("open", False)
+        self.assert_no_page_overflow(page)
+
+    def test_studio_uses_real_breakpoints_without_reloading_preview(self):
+        page = self.open_page(path="/#lesson")
+        page.locator(".lesson-tools > summary").click()
+        page.locator("#tinkerModeBtn").click()
+        page.locator("#expandCode").click()
+        editor = page.locator("#code")
+        editor.fill('<style>main{display:flex}@media(max-width:600px){main{flex-direction:column}}</style>'
+                    '<main><button>A</button><input></main>')
+        page.keyboard.press("Escape")
+        frame = page.frame_locator("#preview")
+        row = frame.locator("main")
+        page.locator("#expandResult").click()
+        expect(row).to_have_css("flex-direction", "row")
+        frame.locator("input").fill("keep me")
+        for width, direction in [(600, "column"), (601, "row"), (1440, "row")]:
+            page.locator("#viewportPixels").fill(str(width))
+            expect(row).to_have_css("flex-direction", direction)
+            expect(page.locator("#preview")).to_have_css("width", f"{width}px")
+        page.locator('[data-preview-size="mobile"].preview-device-btn').click()
+        expect(row).to_have_css("flex-direction", "column")
+        page.locator("#expandResult").click()
+        expect(frame.locator("input")).to_have_value("keep me")
+        expect(editor).to_have_value(re.compile("display:flex"))
+        self.assert_no_page_overflow(page)
 
     def test_practice_html_accepts_safe_class_and_rejects_missing_close(self):
         page = self.open_page((390, 844), "/#practice/web/faq")
