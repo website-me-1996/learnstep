@@ -38,14 +38,14 @@ Historical results on the branch before this documentation change:
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
-- `npm run test:angular`: passed, 3/3 tests.
+- `npm run test:angular`: passed, 6/6 tests across the curriculum parser and learner-storage adapter.
 - `npm run typecheck:angular`: passed with strict templates and lazy feature chunks.
 - `npm run build:angular`: passed; initial production bundle 241.02 kB raw / 65.81 kB estimated transfer. The not-found, track, catalog, and lesson features are separate lazy chunks. Output is `build/angular-app`.
 - `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The legacy build still warns about a 788.35 kB chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
 - `npm test`: 1,385/1,402 passed and 17 failed, matching the recorded baseline count. Failures are in legacy layout-marker/responsive stress tests (including the touch-target assertion). The aggregate count matches; an exact per-failure comparison against the historical run is still pending.
-- After adding the learner-storage adapter, `npm run test:angular` passed 6/6 tests and `npm run typecheck:angular` passed. Tests use an in-memory read-only storage fixture and cover default/profile keys, malformed data, and storage exceptions.
+- Learner-storage tests use an in-memory read-only fixture and cover default/profile keys, malformed data, and storage exceptions.
 
 Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nvmrc` and Netlify Node 20 settings are intentionally unchanged. The full legacy test suite remains a known blocker for claiming overall migration parity.
 
@@ -54,7 +54,7 @@ Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nv
 - [ ] Authoritative production host and current live deployment commit.
 - [ ] Whether the repository's Netlify or Vercel configuration matches the active production project.
 - [ ] A verified preview/staging deployment target with isolated environment variables.
-- [ ] Legacy learner-storage compatibility and migration.
+- [ ] Legacy learner-storage write compatibility and end-to-end migration.
 - [ ] Parity for interactive learning, progress, practice, projects, settings, editors, AI, and offline behavior.
 - [ ] Automated end-to-end, accessibility, and visual-regression suites for Angular features.
 - [ ] Full test suite baseline failures classified against the current branch.
@@ -71,13 +71,13 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 - `docs/MIGRATION_PROGRESS.md`
 - `docs/ROLLBACK.md`
 
-## Angular preview changes in the current uncommitted phase
+## Angular migration implementation on the development branch
 
 - `.gitignore`, `package.json`, `package-lock.json`
 - `angular.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.spec.json`
 - `scripts/generate-angular-catalog.mjs`
 - `src/` Angular app, curriculum models/data service, lazy routes, read-only pages, and focused tests
-- `src/app/core/services/learner-storage.service.ts` and isolated adapter tests (current uncommitted follow-up)
+- `src/app/core/services/learner-storage.service.ts` and isolated adapter tests
 - `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`
 
 ## Next actions
