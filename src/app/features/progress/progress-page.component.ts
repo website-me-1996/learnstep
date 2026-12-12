@@ -2,7 +2,11 @@ import { Component, OnInit, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerProgressService } from "../../core/services/learner-progress.service";
-import { LearnerProgressResult, LearnerProgressSnapshot } from "../../shared/models/learner-progress";
+import {
+  LearnerProgressResult,
+  LearnerProgressSnapshot,
+  WeeklyActivityDay
+} from "../../shared/models/learner-progress";
 
 @Component({
   imports: [RouterLink],
@@ -25,6 +29,16 @@ export class ProgressPageComponent implements OnInit {
   formatCount(value: number | null): string {
     if (value === null) return this.appearance.text("غير متاح", "Unavailable");
     return new Intl.NumberFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG").format(value);
+  }
+
+  formatDay(day: WeeklyActivityDay): string {
+    return new Intl.DateTimeFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG", {
+      weekday: "short"
+    }).format(day.at);
+  }
+
+  activityMax(data: LearnerProgressSnapshot): number {
+    return Math.max(1, ...data.weeklyActivity.map(day => day.attempts));
   }
 
   unavailableCopy(): string {

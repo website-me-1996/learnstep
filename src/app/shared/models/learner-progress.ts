@@ -2,6 +2,11 @@ import { LearnerProfile, StorageReadError } from "./learner-storage";
 
 export type ProgressDataSource = "stars" | "weekly";
 
+export interface WeeklyActivityDay {
+  at: number;
+  attempts: number;
+}
+
 export interface LearnerProgressSnapshot {
   profile: LearnerProfile;
   completedLessons: number;
@@ -10,6 +15,7 @@ export interface LearnerProgressSnapshot {
   focusMinutes: number;
   earnedStars: number | null;
   weeklyAttempts: number | null;
+  weeklyActivity: readonly WeeklyActivityDay[];
   unavailableSources: readonly ProgressDataSource[];
 }
 

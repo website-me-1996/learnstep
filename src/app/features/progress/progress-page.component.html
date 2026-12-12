@@ -40,9 +40,23 @@
       </article>
     </section>
 
+    <section class="weekly-activity" [attr.aria-label]="appearance.text('محاولات آخر ٧ أيام', 'Attempts over the last 7 days')">
+      <h2>{{ appearance.text('محاولات آخر ٧ أيام', 'Attempts over the last 7 days') }}</h2>
+      <div class="weekly-chart">
+        @for (day of data.weeklyActivity; track day.at) {
+          <div class="weekly-day">
+            <span>{{ formatDay(day) }}</span>
+            <meter min="0" [max]="activityMax(data)" [value]="day.attempts"
+              [attr.aria-label]="appearance.text('محاولات يوم ', 'Attempts on ') + formatDay(day)"></meter>
+            <strong>{{ formatCount(day.attempts) }}</strong>
+          </div>
+        }
+      </div>
+    </section>
+
     @if (data.unavailableSources.length) {
       <p class="progress-warning" role="status">{{ unavailableCopy() }}</p>
     }
-    <p class="progress-note">{{ appearance.text('هذه المعاينة تقرأ السجلات الحالية فقط. التحليلات الأسبوعية وخطة معالجة نقاط الضعف ستُنقلان بعد اختبار توافقهما.', 'This preview only reads existing records. Weekly analytics and weakness-remediation plans remain in the legacy app until migrated and verified.') }}</p>
+    <p class="progress-note">{{ appearance.text('هذا الملخص يرسم المحاولات المسجلة فقط. التقييم الأسبوعي الذكي وخطة معالجة نقاط الضعف سيُنقلان بعد اختبار توافقهما.', 'This summary charts recorded attempts only. Weekly coaching and weakness-remediation plans remain in the legacy app until migrated and verified.') }}</p>
   }
 </main>

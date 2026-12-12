@@ -14,7 +14,6 @@ const SEEDED_COUNTERS: Readonly<Record<string, number>> = {
   minutes: 18
 };
 const MAX_STARS = 16_000;
-const WEEK = 7 * 24 * 60 * 60 * 1000;
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
@@ -41,17 +40,33 @@ function isStarReward(value: unknown): value is string {
   }
 }
 
-function weeklyAttemptCount(value: unknown, now: number): number | null {
+function weeklyActivity(value: unknown, now: number): { attempts: number; days: { at: number; attempts: number }[] } | null {
   if (!Array.isArray(value)) return null;
-  return value.slice(-600).filter(event => {
-    if (!isRecord(event) || event["kind"] !== "attempt" || typeof event["passed"] !== "boolean") return false;
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(now);
+    date.setHours(0, 0, 0, 0);
+    date.setDate(date.getDate() + index - 6);
+    return { at: date.getTime(), attempts: 0 };
+  });
+  for (const event of value.slice(-600)) {
+    if (!isRecord(event) || event["kind"] !== "attempt" || typeof event["passed"] !== "boolean") continue;
     const timestamp = event["at"];
-    return typeof timestamp === "number" && Number.isFinite(timestamp) &&
-      timestamp > now - WEEK && timestamp <= now &&
-      typeof event["track"] === "string" && TRACKS.has(event["track"]) &&
-      typeof event["lessonId"] === "string" && event["lessonId"].length > 0 && event["lessonId"].length <= 160 &&
-      typeof event["stepId"] === "string" && event["stepId"].length > 0 && event["stepId"].length <= 120;
-  }).length;
+    if (typeof timestamp !== "number" || !Number.isFinite(timestamp) || timestamp > now ||
+      typeof event["track"] !== "string" || !TRACKS.has(event["track"]) ||
+      typeof event["lessonId"] !== "string" || event["lessonId"].length === 0 || event["lessonId"].length > 160 ||
+      typeof event["stepId"] !== "string" || event["stepId"].length === 0 || event["stepId"].length > 120) {
+      continue;
+    }
+    let day = -1;
+    for (let index = days.length - 1; index >= 0; index--) {
+      if (days[index].at <= timestamp) {
+        day = index;
+        break;
+      }
+    }
+    if (day >= 0) days[day].attempts++;
+  }
+  return { attempts: days.reduce((total, day) => total + day.attempts, 0), days };
 }
 
 @Injectable({ providedIn: "root" })
@@ -81,12 +96,15 @@ export class LearnerProgressService {
     }
 
     let weeklyAttempts: number | null = 0;
+    let weeklyActivityDays: LearnerProgressSnapshot["weeklyActivity"] = [];
     if (!weeklyResult.ok) {
       weeklyAttempts = null;
       unavailableSources.push("weekly");
-    } else if (weeklyResult.value !== null) {
-      weeklyAttempts = weeklyAttemptCount(weeklyResult.value, now);
-      if (weeklyAttempts === null) unavailableSources.push("weekly");
+    } else {
+      const activity = weeklyActivity(weeklyResult.value ?? [], now);
+      weeklyAttempts = activity?.attempts ?? null;
+      weeklyActivityDays = activity?.days ?? [];
+      if (activity === null) unavailableSources.push("weekly");
     }
 
     const value: LearnerProgressSnapshot = {
@@ -97,6 +115,7 @@ export class LearnerProgressService {
       focusMinutes: counter(state, "minutes"),
       earnedStars,
       weeklyAttempts,
+      weeklyActivity: weeklyActivityDays,
       unavailableSources
     };
     return { ok: true, value };

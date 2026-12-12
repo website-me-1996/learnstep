@@ -32,7 +32,7 @@ describe("learner progress read model", () => {
     });
     const snapshot = new LearnerProgressService(new LearnerStorageService(storage)).snapshot(now);
 
-    expect(snapshot).toEqual({
+    expect(snapshot).toMatchObject({
       ok: true,
       value: {
         profile: { id: "default", name: "المتعلم الحالي" },
@@ -45,6 +45,12 @@ describe("learner progress read model", () => {
         unavailableSources: []
       }
     });
+    if (snapshot.ok) {
+      const expectedDay = new Date(now - 86_400_000);
+      expectedDay.setHours(0, 0, 0, 0);
+      expect(snapshot.value.weeklyActivity).toHaveLength(7);
+      expect(snapshot.value.weeklyActivity.find(day => day.at === expectedDay.getTime())?.attempts).toBe(1);
+    }
     expect(Object.keys(storage)).toEqual(["getItem"]);
   });
 
@@ -62,6 +68,8 @@ describe("learner progress read model", () => {
         corrections: 0,
         focusMinutes: 0
       });
+      expect(snapshot.value.weeklyActivity).toHaveLength(7);
+      expect(snapshot.value.weeklyActivity.every(day => day.attempts === 0)).toBe(true);
     }
   });
 
@@ -78,7 +86,7 @@ describe("learner progress read model", () => {
     });
     const snapshot = new LearnerProgressService(new LearnerStorageService(storage)).snapshot(now);
 
-    expect(snapshot).toEqual({
+    expect(snapshot).toMatchObject({
       ok: true,
       value: {
         profile: { id: "learner-abc-123", name: "Learner One" },
@@ -91,6 +99,7 @@ describe("learner progress read model", () => {
         unavailableSources: []
       }
     });
+    if (snapshot.ok) expect(snapshot.value.weeklyActivity.reduce((sum, day) => sum + day.attempts, 0)).toBe(1);
   });
 
   it("keeps usable counters visible and identifies unavailable auxiliary records", () => {
@@ -115,6 +124,7 @@ describe("learner progress read model", () => {
         focusMinutes: 0,
         earnedStars: null,
         weeklyAttempts: null,
+        weeklyActivity: [],
         unavailableSources: ["stars", "weekly"]
       }
     });
