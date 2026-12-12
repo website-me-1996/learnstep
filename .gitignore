@@ -12,6 +12,7 @@ old-v1/
 # 3. Dependencies
 node_modules/
 jspm_packages/
+.angular/
 
 # 4. Production Build Artifacts (Built on Netlify via 'npm run build')
 dist/

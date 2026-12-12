@@ -1,0 +1,99 @@
+.learning-main {
+  max-width: 850px;
+  padding-block: clamp(24px, 5vw, 54px);
+}
+
+.back-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #bbf268;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.lesson-content {
+  padding-block: 18px 48px;
+}
+
+.eyebrow {
+  color: #bbf268;
+  font-weight: 750;
+}
+
+h1 {
+  margin-block: 0 28px;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  line-height: 1.45;
+}
+
+section {
+  margin-block: 24px;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid #203328;
+  border-radius: 14px;
+  background: #14201a;
+}
+
+h2 {
+  color: #bbf268;
+  font-size: 1.1rem;
+}
+
+section p {
+  margin-block-end: 0;
+  color: #d0ded5;
+  line-height: 1.9;
+  white-space: pre-line;
+}
+
+pre {
+  max-height: 420px;
+  overflow: auto;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #294335;
+  border-radius: 9px;
+  background: #0d1410;
+  color: #d5ffa4;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.step-list {
+  display: grid;
+  gap: 14px;
+  padding-inline-start: 24px;
+}
+
+.step-list li::marker {
+  color: #bbf268;
+}
+
+.step-list h3 {
+  margin-block: 0 6px;
+}
+
+.migration-note {
+  margin-block-start: 24px;
+  padding: 14px;
+  border-inline-start: 3px solid #bbf268;
+  background: #1a2a22;
+  color: #c8dcd0;
+  line-height: 1.8;
+}
+
+.status-message,
+.error-message {
+  margin-block-start: 24px;
+  padding: 18px;
+  border: 1px solid #375747;
+  border-radius: 12px;
+  background: #14201a;
+}
+
+.error-message {
+  border-color: #9c564e;
+}

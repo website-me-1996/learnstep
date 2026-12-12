@@ -2,6 +2,12 @@
 
 The checkboxes below track migration and parity work, not whether a feature exists today. A box may be marked complete only after the Angular implementation and a focused regression test demonstrate the behavior. Preserve the legacy implementation until its replacement passes the relevant checks.
 
+## Angular preview implemented (not yet a parity migration)
+
+- The independent Angular app provides a course catalog, per-track lesson lists, and read-only lesson pages using the existing curriculum JSON.
+- Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies remain identical.
+- No learner progress, practice checking, hints, settings, editors, local AI, persistence, or network integrations have moved into Angular. These remain uncompleted checklist items below.
+
 ## Routes and views
 
 - [ ] Home dashboard and resume-learning entry points (`#home`).

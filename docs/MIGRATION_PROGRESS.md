@@ -5,7 +5,7 @@ Working branch: `feature/angular-migration`
 
 ## Current status
 
-**Status: baseline secured and documented; Angular application migration has not started.** The current production-capable application remains the Vite/JavaScript application. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
+**Status: Angular foundation phase complete; feature migration remains partial.** The production-capable application remains Vite/JavaScript. Angular currently supports read-only curriculum catalog, track lesson lists, and lesson reading only. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
 
 ## Completed
 
@@ -18,6 +18,11 @@ Working branch: `feature/angular-migration`
 - [x] Backed up the remote course D1 database and deployment settings outside the repository. The D1 export restored and verified the expected six track counts.
 - [x] Recorded the actual architecture, feature inventory, migration plan, and rollback safeguards in `docs/`.
 - [x] Corrected the README's claim that the production application is already Angular.
+- [x] Added an isolated Angular 22 CLI application using standalone components, strict TypeScript, lazy routes, and a separate output directory.
+- [x] Added typed curriculum parsing/data access and build-time validation for all six mirrored curriculum files; lesson content remains in the original JSON files.
+- [x] Implemented read-only course catalog, track lesson lists, and lesson pages with explicit loading/error states; no legacy progress, editor, practice, or AI behavior was replaced.
+- [x] Added an explicit not-found route instead of silently redirecting unknown paths.
+- [x] Updated the README and migration documents to distinguish the Angular preview from the current Vite app.
 
 ## Verification baseline
 
@@ -29,14 +34,27 @@ Historical results on the branch before this documentation change:
 - Full baseline test run on `main` before the dependency update: 1,385/1,402 passed and 17 failed. Failures included legacy layout-marker assertions and a responsive touch-target check. This is a baseline to investigate, not a current full-suite pass.
 - The dependency update increased two generated WASM files to approximately 26.8 MB and 28.35 MB. Re-measure after Angular build splitting and before any deployment.
 
-No commands in this documentation-only checkpoint are represented as newly run. Re-run the production build and relevant checks after any source or dependency change.
+Current results after the Angular preview changes:
+
+- `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
+- `npm run test:angular`: passed, 3/3 tests.
+- `npm run typecheck:angular`: passed with strict templates and lazy feature chunks.
+- `npm run build:angular`: passed; initial production bundle 241.02 kB raw / 65.81 kB estimated transfer. The not-found, track, catalog, and lesson features are separate lazy chunks. Output is `build/angular-app`.
+- `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The legacy build still warns about a 788.35 kB chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
+- `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
+- Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
+- `npm test`: 1,385/1,402 passed and 17 failed, matching the recorded baseline count. Failures are in legacy layout-marker/responsive stress tests (including the touch-target assertion). The aggregate count matches; an exact per-failure comparison against the historical run is still pending.
+
+Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nvmrc` and Netlify Node 20 settings are intentionally unchanged. The full legacy test suite remains a known blocker for claiming overall migration parity.
 
 ## Unverified / blocked facts
 
 - [ ] Authoritative production host and current live deployment commit.
 - [ ] Whether the repository's Netlify or Vercel configuration matches the active production project.
 - [ ] A verified preview/staging deployment target with isolated environment variables.
-- [ ] Angular migration, old-data compatibility, visual parity, accessibility, and end-to-end coverage.
+- [ ] Legacy learner-storage compatibility and migration.
+- [ ] Parity for interactive learning, progress, practice, projects, settings, editors, AI, and offline behavior.
+- [ ] Automated end-to-end, accessibility, and visual-regression suites for Angular features.
 - [ ] Full test suite baseline failures classified against the current branch.
 
 Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve the site. The Cloudflare account inspection did not identify a matching Pages project or Worker. Do not infer the deployed commit from the backup tag.
@@ -51,10 +69,17 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 - `docs/MIGRATION_PROGRESS.md`
 - `docs/ROLLBACK.md`
 
+## Angular preview changes in the current uncommitted phase
+
+- `.gitignore`, `package.json`, `package-lock.json`
+- `angular.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.spec.json`
+- `scripts/generate-angular-catalog.mjs`
+- `src/` Angular app, curriculum models/data service, lazy routes, read-only pages, and focused tests
+- `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`
+
 ## Next actions
 
-1. Re-run `npm run build` and review the current dependency audit/build output.
-2. Re-run the full test suite and report each baseline failure as unchanged, fixed, or newly introduced.
-3. Confirm Angular and Node/TypeScript compatibility, then create an independent strict Angular build without switching the Vite production build.
-4. Implement a typed data-access layer and verify legacy learner-storage compatibility before moving any views.
-5. Keep all external publication and production changes behind an explicit approval gate.
+1. Compare the 17 full-suite failures with the exact earlier baseline and retain them as blockers until fixed or confirmed unchanged.
+2. Implement learner-storage adapters only with tests for legacy keys, IndexedDB, profile isolation, and unavailable/quota-limited storage.
+3. Add and verify interactive features in small vertical slices before marking any inventory item complete.
+4. Keep all external publication and production changes behind an explicit approval gate.

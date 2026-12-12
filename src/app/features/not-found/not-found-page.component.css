@@ -1,0 +1,33 @@
+.not-found {
+  max-width: 720px;
+  padding-block: clamp(40px, 10vw, 96px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #bbf268;
+  font-weight: 750;
+}
+
+h1 {
+  line-height: 1.4;
+}
+
+.not-found > p:not(.eyebrow) {
+  color: #b7c8bd;
+  line-height: 1.8;
+}
+
+a {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid #638048;
+  border-radius: 9px;
+  background: #263c2e;
+  color: #d5ffa4;
+  font-weight: 750;
+  text-decoration: none;
+}

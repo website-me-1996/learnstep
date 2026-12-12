@@ -3,12 +3,12 @@
 ## Source of truth and current state
 
 - Read `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, and `docs/ROLLBACK.md` before migration work.
-- The current application is Vite + JavaScript/HTML/CSS. The Angular course and editor are existing Learn Step features, not proof that the site shell has already migrated.
+- The production-capable application is still Vite + JavaScript/HTML/CSS. The independent Angular 22 preview is under `src/`; it currently implements read-only curriculum browsing and lesson reading only.
 - Do migration work only on `feature/angular-migration`. Keep the original application runnable until verified Angular feature slices replace it.
 
 ## Target architecture
 
-Once established, place the Angular application under `src/` using standalone components and strict TypeScript:
+Continue the Angular preview under `src/` using standalone components and strict TypeScript:
 
 - `src/app/core/`: cross-feature services, runtime configuration, error handling, and network integrations.
 - `src/app/shared/`: reusable components, typed models, and pure utilities.
@@ -16,7 +16,7 @@ Once established, place the Angular application under `src/` using standalone co
 - `src/environments/`: non-secret environment configuration. Never commit credentials or production values.
 - `src/styles/`: shared tokens and global styles, preserving current themes, typography, and RTL/LTR behavior.
 
-Do not introduce a second pattern for the same concern. Follow the established Angular conventions once the initial scaffold is reviewed and documented.
+The preview uses lazy routes for `learning-paths`, track lesson lists, lesson reading, and explicit not-found feedback. Keep new features lazy-loaded and do not imply that legacy interactions are migrated. Do not introduce a second pattern for the same concern.
 
 ## Data and curriculum rules
 
@@ -38,6 +38,7 @@ Do not introduce a second pattern for the same concern. Follow the established A
 
 - `npm ci` installs the current Vite dependencies.
 - `npm run build` is the existing production build and curriculum integrity check. Do not repoint it to Angular until the migration is approved and parity is demonstrated.
+- Angular CLI 22 preview commands (`dev:angular`, `build:angular`, `test:angular`, `typecheck:angular`) require Node `^22.22.3 || ^24.15.0 || >=26.0.0`; the existing `.nvmrc` and Netlify Node 20 configuration remain unchanged for Vite.
 - `npm test` runs the existing Node suite. The known baseline includes 17 failures in a 1,402-test run; compare new results with `docs/MIGRATION_PROGRESS.md` and classify failures rather than hiding them.
 - `npm run courses:export` writes `build/courses.sql`; it does not upload it. Do not run remote D1 writes during tests.
 - Add independent Angular strict type-check, unit, integration, and build commands. Do not claim test coverage that was not run.

@@ -1,0 +1,108 @@
+.learning-main {
+  padding-block: clamp(28px, 6vw, 64px);
+}
+
+.section-heading {
+  max-width: 760px;
+  margin-block-end: 28px;
+}
+
+.eyebrow,
+.track-label {
+  color: #bbf268;
+  font-size: 0.85rem;
+  font-weight: 750;
+}
+
+h1,
+h2,
+p {
+  margin-block-start: 0;
+}
+
+h1 {
+  margin-block-end: 10px;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.35;
+}
+
+.section-heading > p:last-child,
+.course-description {
+  color: #b7c8bd;
+  line-height: 1.8;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 16px;
+}
+
+.course-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(18px, 3vw, 26px);
+  border: 1px solid #294335;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #1a2e24, #14201a 76%);
+}
+
+.track-label {
+  margin-block-end: 8px;
+  text-transform: uppercase;
+}
+
+.course-card h2 {
+  margin-block-end: 10px;
+  font-size: 1.15rem;
+  line-height: 1.6;
+}
+
+.course-description {
+  flex: 1;
+  margin-block-end: 20px;
+  font-size: 0.93rem;
+}
+
+.course-count {
+  color: #b7c8bd;
+}
+
+.course-count strong {
+  color: #e6f2eb;
+}
+
+.course-link,
+.secondary-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 8px 14px;
+  border: 1px solid #638048;
+  border-radius: 9px;
+  background: #263c2e;
+  color: #d5ffa4;
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.course-link:hover,
+.secondary-button:hover {
+  background: #304c38;
+}
+
+.status-message,
+.error-message {
+  padding: 18px;
+  border: 1px solid #375747;
+  border-radius: 12px;
+  background: #14201a;
+}
+
+.error-message {
+  border-color: #9c564e;
+}

@@ -72,6 +72,7 @@
 - **In-Browser Runtime**: [@webcontainer/api](https://webcontainers.io/)
 - **Archive Generation**: [JSZip](https://stuk.github.io/jszip/)
 - **Testing Engine**: Node.js Built-in Test Runner (`node --test`)
+- **Migration Preview**: Angular 22 standalone app under `src/`, built separately from Vite
 - **Deployment Configuration**: Netlify settings are present in the repository; the active production host has not been independently verified.
 
 ---
@@ -79,7 +80,7 @@
 ## 💻 التشغيل والتطوير المحلي | Local Development & Setup
 
 ### المتطلبات الأساسية (Prerequisites)
-- [Node.js](https://nodejs.org/) الإصدار 20 أو أحدث.
+- [Node.js](https://nodejs.org/) الإصدار 20 أو أحدث لتطبيق Vite الحالي. أوامر معاينة Angular تتطلب Node `^22.22.3 || ^24.15.0 || >=26.0.0`؛ إعداد Node 20 في النشر لم يتغير.
 - [npm](https://www.npmjs.com/) الإصدار 10 أو أحدث.
 
 ### خطوات التثبيت والتشغيل
@@ -100,6 +101,19 @@ npm run build
 # 5. تشغيل حزمة الاختبارات الشاملة (Run automated tests)
 npm test
 ```
+
+### معاينة Angular المعزولة
+
+تعمل هذه المعاينة على مسارات تعلم قراءة فقط، وتحمّل بيانات المناهج الحقيقية. لا تستبدل تطبيق Vite ولا تكتب إلى تخزين المتعلمين.
+
+```bash
+npm run dev:angular
+npm run typecheck:angular
+npm run test:angular
+npm run build:angular
+```
+
+يخرج بناء Angular إلى `build/angular-app`، بينما يبقى بناء Vite المعتاد في `dist`. لا تنشر معاينة Angular ولا تغيّر إعدادات الاستضافة أو أمر البناء الإنتاجي أثناء الهجرة.
 
 ---
 

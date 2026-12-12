@@ -1,0 +1,53 @@
+.preview-shell {
+  width: min(100% - 32px, 1120px);
+  margin-inline: auto;
+}
+
+.preview-header {
+  display: flex;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid #203328;
+}
+
+.brand {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  color: #e6f2eb;
+  text-decoration: none;
+}
+
+.brand span {
+  display: grid;
+  line-height: 1.4;
+}
+
+.brand small,
+.preview-label {
+  color: #8ea89a;
+  font-size: 0.82rem;
+}
+
+.preview-label {
+  margin: 0;
+  text-align: end;
+}
+
+@media (max-width: 520px) {
+  .preview-header {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    padding-block: 10px;
+  }
+
+  .preview-label {
+    padding-inline-start: 44px;
+    text-align: start;
+  }
+}

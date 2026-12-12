@@ -1,0 +1,28 @@
+<main class="learning-main" dir="rtl">
+  <header class="section-heading">
+    <p class="eyebrow">مساحة التعلّم · Learning paths</p>
+    <h1>مسارات التعلّم</h1>
+    <p>استعرض المناهج المنشورة مباشرة من ملفات الدروس الحالية. هذه المعاينة مستقلة ولا تستبدل التطبيق القائم.</p>
+  </header>
+
+  @if (loading()) {
+    <p class="status-message" role="status">جارٍ تحميل المسارات…</p>
+  } @else if (loadError()) {
+    <div class="error-message" role="alert">
+      <p>تعذّر تحميل بيانات المسارات. لم يتم استبدالها ببيانات تجريبية.</p>
+      <button type="button" class="secondary-button" (click)="loadCatalog()">حاول مرة أخرى</button>
+    </div>
+  } @else {
+    <section class="course-grid" aria-label="مسارات التعلّم">
+      @for (course of courses(); track course.track) {
+        <article class="course-card">
+          <p class="track-label">{{ course.track }}</p>
+          <h2>{{ course.title }}</h2>
+          <p class="course-description">{{ course.description }}</p>
+          <p class="course-count"><strong>{{ formatCount(course.totalLessons) }}</strong> درسًا</p>
+          <a class="course-link" [routerLink]="[course.track]">استعرض دروس المسار <span aria-hidden="true">←</span></a>
+        </article>
+      }
+    </section>
+  }
+</main>

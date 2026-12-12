@@ -1,14 +1,15 @@
 # Current Architecture Baseline
 
-This document records the repository state on `feature/angular-migration` before the Angular application migration. It is an evidence-based baseline, not a claim that the live deployment has been identified.
+This document records the legacy application and the current independent Angular preview on `feature/angular-migration`. It is an evidence-based baseline, not a claim that the live deployment has been identified or that the migration is complete.
 
 ## Repository and runtime
 
-- The current application is a Vite 7 single-page web application written in JavaScript, HTML, and CSS. There is no Angular application source tree or Angular CLI configuration yet.
+- The production-capable application remains a Vite 7 single-page web application written in JavaScript, HTML, and CSS. An independent Angular 22 application and Angular CLI configuration now live under `src/`; they do not replace the Vite shell or production build.
 - `index.html` is the current document shell. It loads classic scripts (`lessons-data.js`, `angular-course-data.js`, `learner-profiles.js`, `content-protection.js`, `smart-code-coach.js`, and `app.js`) and ES modules for the learning shell, editor, coaching, settings, guided web projects, practice, database lessons, and studio enhancements.
 - `vite.config.js` emits selected classic scripts as versioned assets and configures cross-origin isolation headers needed by browser tooling.
 - `learning-shell.js` implements hash-based navigation and view switching. The nine primary sections are `home`, `progress`, `settings`, `lesson`, `practice`, `practice-lab`, `build-page`, `project`, and `courses`. Special `#angular` and `#csharp` paths open their course modules in the lesson view.
 - The main application logic remains distributed across legacy scripts, including a large `app.js`; feature-specific ES modules coexist with it. The current structure is not yet the proposed Angular `core/shared/features` architecture.
+- The Angular preview has standalone, strict TypeScript components, lazy routes for curriculum browsing and lesson reading, a typed curriculum data service, and an explicit not-found route. The reader is read-only; progress, practice, hints, settings, editors, AI, and persistence remain in the legacy app.
 
 ## Curriculum and course data
 
@@ -48,6 +49,7 @@ The Cloudflare account was inspected read-only. The remote D1 database `learnste
 ## Build, hosting, and deployment evidence
 
 - `package.json` keeps Vite as the current `dev`, `build`, and `preview` toolchain. `npm run deploy` invokes `wrangler deploy`; it is not an approved migration deployment command.
+- `npm run build:angular` writes to `build/angular-app`; `npm run build` still writes to `dist` and runs the existing curriculum database checks. The Angular catalog generator validates mirrored source JSON and writes only build metadata under `build/`.
 - `netlify.toml` contains a Node 20 build, SPA fallback, security headers, and publish directory `dist`. Vercel configuration is also present. These files show repository configuration only; they do not prove which provider currently serves production.
 - `wrangler.json` names a Worker `1`, serves `dist`, and binds the learner-progress Durable Object. The inspected Cloudflare account did not show a matching Pages project or this Worker. The custom domain resolves through Cloudflare, but that alone does not identify the origin host.
 - No GitHub deployment workflow was found. The live deployment commit and authoritative production provider could not be verified with the available account access.

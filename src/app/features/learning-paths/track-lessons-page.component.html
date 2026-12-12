@@ -1,0 +1,31 @@
+<main class="learning-main" dir="rtl">
+  <a class="back-link" routerLink="/learning-paths">← كل مسارات التعلّم</a>
+
+  @if (loading()) {
+    <p class="status-message" role="status">جارٍ تحميل الدروس…</p>
+  } @else if (loadError()) {
+    <div class="error-message" role="alert">
+      <p>تعذّر تحميل ملف هذا المسار أو أن بياناته غير صالحة.</p>
+      <a class="back-link" routerLink="/learning-paths">العودة إلى المسارات</a>
+    </div>
+  } @else if (course(); as currentCourse) {
+    <header class="section-heading">
+      <p class="eyebrow">{{ currentCourse.track }}</p>
+      <h1>{{ currentCourse.title }}</h1>
+      <p>{{ currentCourse.description }}</p>
+      <span>{{ formatCount(currentCourse.totalLessons) }} درسًا</span>
+    </header>
+
+    <ol class="lesson-list" aria-label="دروس المسار">
+      @for (lesson of currentCourse.lessons; track lesson.id; let index = $index) {
+        <li>
+          <a [routerLink]="[lesson.id]">
+            <span class="lesson-order">{{ formatCount(index + 1) }}</span>
+            <span class="lesson-title">{{ lesson.title }}</span>
+            <span class="lesson-id" dir="ltr">{{ lesson.id }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  }
+</main>

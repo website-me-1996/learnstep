@@ -1,0 +1,44 @@
+@import "@fontsource-variable/noto-sans-arabic";
+
+:root {
+  color-scheme: dark;
+  font-family: "Noto Sans Arabic", system-ui, sans-serif;
+  background: #0d1410;
+  color: #e6f2eb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #0d1410;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: #bbf268;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #bbf268;
+  outline-offset: 3px;
+}
+
+button {
+  min-height: 44px;
+}
+
+::selection {
+  color: #0d1410;
+  background: #bbf268;
+}

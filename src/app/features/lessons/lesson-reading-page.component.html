@@ -1,0 +1,48 @@
+<main class="learning-main" dir="rtl">
+  @if (selection(); as current) {
+    <a class="back-link" [routerLink]="['/learning-paths', current.course.track]">← {{ current.course.title }}</a>
+    <article class="lesson-content">
+      <p class="eyebrow">{{ current.lesson.skill || current.course.track }}</p>
+      <h1>{{ current.lesson.title }}</h1>
+      @if (current.lesson.concept) {
+        <section>
+          <h2>الفكرة</h2>
+          <p>{{ current.lesson.concept }}</p>
+        </section>
+      }
+      @if (current.lesson.whyUse) {
+        <section>
+          <h2>لماذا نستخدمها؟</h2>
+          <p>{{ current.lesson.whyUse }}</p>
+        </section>
+      }
+      @if (current.lesson.code) {
+        <section>
+          <h2>مثال من المنهج</h2>
+          <pre dir="ltr"><code>{{ current.lesson.code }}</code></pre>
+        </section>
+      }
+      @if (current.lesson.steps.length) {
+        <section>
+          <h2>خطوات الدرس</h2>
+          <ol class="step-list">
+            @for (step of current.lesson.steps; track step.id) {
+              <li>
+                <h3>{{ step.title }}</h3>
+                <p>{{ step.instruction }}</p>
+              </li>
+            }
+          </ol>
+        </section>
+      }
+      <p class="migration-note">هذه نسخة قراءة تجريبية. التمارين التفاعلية، التقييم، الحفظ والتلميحات ما زالت في التطبيق الحالي ولم تُنقل بعد.</p>
+    </article>
+  } @else if (loading()) {
+    <p class="status-message" role="status">جارٍ تحميل الدرس…</p>
+  } @else if (loadError()) {
+    <div class="error-message" role="alert">
+      <p>تعذّر تحميل الدرس المطلوب أو لم يعد معرّفه موجودًا في المنهج.</p>
+      <a class="back-link" routerLink="/learning-paths">العودة إلى مسارات التعلّم</a>
+    </div>
+  }
+</main>

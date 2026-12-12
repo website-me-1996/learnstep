@@ -26,17 +26,18 @@ Non-negotiable invariants:
 
 Exit: a reproducible repository snapshot and explicit statement of unknown production facts.
 
-### Phase 1 — Angular foundation (next)
+### Phase 1 — Angular foundation (complete)
 
-- [ ] Confirm a supported Angular release and its Node/TypeScript requirements against the current CI/preview environment.
-- [ ] Generate a strict, standalone Angular application under `src/` with an Angular CLI configuration and a separate build command.
-- [ ] Keep `npm run build`, Vite preview, `netlify.toml`, `wrangler.json`, and current production files unchanged.
-- [ ] Add typed route definitions and lazy-loaded feature boundaries matching existing route semantics.
-- [ ] Add independent Angular build, strict type-check, unit-test, and lint/test entry points; do not report the old app's test results as Angular coverage.
+- [x] Confirm a supported Angular release and its Node/TypeScript requirements; Angular CLI 22 requires a newer Node runtime than the current Node 20 deployment configuration.
+- [x] Create a strict, standalone Angular preview under `src/` with an Angular CLI configuration and separate build command.
+- [x] Keep `npm run build`, Vite preview, `netlify.toml`, `wrangler.json`, and current production files unchanged.
+- [x] Add typed, lazy-loaded routes for the curriculum catalog, track lesson lists, read-only lesson pages, and not-found feedback.
+- [x] Add independent Angular build, strict type-check, and unit-test commands; do not report old-app test results as Angular coverage.
+- [x] Re-run Angular catalog generation, production build, strict type-check, unit tests, and the legacy Vite build after the responsive and not-found route changes.
 
-Exit: the Angular shell builds and tests independently, without changing the existing deployable app.
+Exit: all Angular checks and the existing Vite build pass without changing the existing deployable app. The separate Angular preview does not yet replace any interactive legacy feature.
 
-### Phase 2 — Shared contracts and data access
+### Phase 2 — Shared contracts and data access (not started)
 
 - [ ] Define typed models from the actual lesson and progress schemas.
 - [ ] Add data-access adapters for curriculum JSON, existing localStorage keys, Angular workspace IndexedDB, and the progress sync client.
