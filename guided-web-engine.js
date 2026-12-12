@@ -1,4 +1,5 @@
 import { buildSteps } from "./guided-web-steps.js";
+import { htmlSyntaxError, isSafeExtraHtmlAttribute, matchesHtmlAttribute } from "./html-answer-check.js";
 
 export const maxInputLength = 600;
 const punctuation = { "&": "&amp;", "<": "&lt;", ">": "&gt;" };
@@ -10,6 +11,8 @@ function checkHtml(step, source) {
   const cleaned = source.replace(/<!--[\s\S]*?-->/g, "").trim();
   const tagPattern = new RegExp("^<" + step.tag + "\\b[\\s\\S]*</" + step.tag + "\\s*>$", "i");
   if (!tagPattern.test(cleaned)) return invalid;
+  const syntax = htmlSyntaxError(cleaned);
+  if (syntax) return { error: syntax };
   const template = document.createElement("template");
   template.innerHTML = cleaned;
   const element = template.content.firstElementChild;
@@ -18,12 +21,14 @@ function checkHtml(step, source) {
     || Array.from(element.childNodes).some(node => node.nodeType !== 3)) return invalid;
 
   const [name, value] = step.attribute || [];
-  if (name && (element.getAttribute(name) || "").trim() !== value) {
+  if (name && !matchesHtmlAttribute(name, (element.getAttribute(name) || "").trim(), value)) {
     return { error: ["اكتب " + name + '="' + value + '" في وسم الفتح.', 'Put ' + name + '="' + value + '" in the opening tag.'] };
   }
-  if (Array.from(element.attributes).some(attr => attr.name !== name
-    && !(step.tag === "button" && attr.name === "type" && attr.value.trim().toLowerCase() === "button"))) {
-    return { error: ["استخدم الخصائص المطلوبة في الخطوة الحالية فقط.", "Use just the attributes for this step."] };
+  const extra = Array.from(element.attributes).find(attr => attr.name !== name
+    && !isSafeExtraHtmlAttribute(attr.name)
+    && !(step.tag === "button" && attr.name === "type" && attr.value.trim().toLowerCase() === "button"));
+  if (extra) {
+    return { error: ["راجع الخاصية الإضافية " + extra.name + "؛ مش مناسبة للخطوة دي.", "Check the extra attribute " + extra.name + "; it is not allowed in this step."] };
   }
   const content = element.textContent.trim();
   if (step.text === "required" && !content) {
@@ -32,10 +37,12 @@ function checkHtml(step, source) {
   if (step.text === "empty" && content) {
     return { error: ["سيب المساحة بين الوسمين فاضية دلوقتي.", "Leave the space between the tags empty for now."] };
   }
-  const attribute = name ? ' ' + name + '="' + value + '"' : "";
-  const type = step.tag === "button" ? ' type="button"' : "";
-  // Serialize only the known element, attributes and literal text.
+  // Re-serialize only validated attributes and literal text, escaping both.
   const safeText = content.replace(/[&<>]/g, char => punctuation[char]);
+  const escapeAttribute = value => value.replace(/[&<>"]/g, char => punctuation[char] || "&quot;");
+  const attrs = Array.from(element.attributes).filter(attr => attr.name !== "type" || step.tag !== "button");
+  const attribute = attrs.map(attr => ' ' + attr.name + '="' + escapeAttribute(attr.value) + '"').join("");
+  const type = step.tag === "button" ? ' type="button"' : "";
   return { code: "<" + step.tag + attribute + type + ">" + safeText + "</" + step.tag + ">" };
 }
 
@@ -229,8 +236,8 @@ export function classifyGuidedError(step, errorPair, rawInput = "") {
   if (typeof rawInput === "string" && rawInput.length > maxInputLength) return "limit";
   const errEn = String(errorPair?.[1] || "");
   if (step?.kind === "html") {
-    if (/opening and closing tag/i.test(errEn)) return "delimiter";
-    if (/opening tag|attributes/i.test(errEn)) return "syntax";
+    if (/opening and closing tag|missing closing tag|HTML tags and quotes/i.test(errEn)) return "delimiter";
+    if (/opening tag|attribute/i.test(errEn)) return "syntax";
     return "incomplete";
   }
   if (step?.kind === "css") {

@@ -803,9 +803,23 @@ test('Tier 5.31 [Adversarial Edge] - Slot Builder Regex Boundary with Nested Par
   }, lesson);
   const html = env.getEl('angularSlotBuilder').innerHTML;
   
-  // Document that naive [^)]+ halts at seats(), causing fallback to default tool pill rather than crashing
+  // The current parser preserves the complete header even when it contains a signal call.
   assert.ok(
-    html.includes('عنصر واجهة المستخدم') || !html.includes('تكرار @for (seat of seats(); track seat.id)'),
-    'Empirically documents that [^)]+ in Slot Builder regex safely falls back when inner parentheses exist'
+    html.includes('تكرار @for (seat of seats(); track seat.id)'),
+    'The Slot Builder preserves the nested signal call and track clause'
   );
+});
+
+test('Computed preview distinguishes unsupported callbacks from a legitimate zero', () => {
+  const env = createEditorEnvironment();
+  env.setFiles({
+    'src/app/app.ts': 'export class App {\n count = signal(0);\n zero = computed(() => this.count());\n unsupported = computed(() => { if (true) return 99; return 0; });\n invalid = computed(() => 1 ** 2);\n}',
+    'src/app/app.html': '<p>zero={{zero()}}</p><p>unsupported={{unsupported()}}</p><p>invalid={{invalid()}}</p>'
+  });
+  env.runSimulatedPreview();
+  const doc = env.getPreviewSrcdoc();
+  assert.ok(doc.includes('zero=0'));
+  assert.ok(doc.includes('unsupported=—'));
+  assert.ok(doc.includes('invalid=—'));
+  assert.match(env.getEl('angularPreviewStatus').textContent, /unsupported/);
 });

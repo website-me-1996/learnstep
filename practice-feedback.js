@@ -86,7 +86,12 @@ export function runnerFeedback(kind, diagnostic = "") {
   ];
 }
 
-export function practiceGuidance(lab, step) {
+export function practiceGuidance(lab, step, attempt) {
+  const observed = attempt?.error;
+  if (observed?.length === 2 && observed.every(Boolean) && step.kind !== "choice" && step.kind !== "interact") {
+    const [, detail] = practiceGuidance(lab, step);
+    return [observed, observed.map((message, i) => message + " " + detail[i])];
+  }
   if (step.kind === "choice") {
     if (step.id === "review") return [
       ["ارجع لنتيجة الخطوة اللي نفّذتها وقارنها بالاختيارات.", "Use the result you produced to compare the options."],
@@ -203,7 +208,8 @@ export function classifyPracticeError(step, result = {}, rawInput = "") {
     return "output";
   }
   if (step?.kind === "html") {
-    if (/^Start with /i.test(errEn)) return "syntax";
+    if (/missing closing tag|HTML tags and quotes|opening and closing tag/i.test(errEn)) return "delimiter";
+    if (/^Start with |attribute.*repeated/i.test(errEn)) return "syntax";
     return "output";
   }
   if (step?.kind === "css") {

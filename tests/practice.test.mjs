@@ -342,3 +342,29 @@ test("M3: pure SQL drills reject hardcoded literals on case 2, return expected o
     }
   }
 });
+
+test("HTML source validation identifies unclosed, mismatched and duplicate tags or attributes", async () => {
+  const { htmlSyntaxError } = await import("../html-answer-check.js");
+  assert.match(htmlSyntaxError("<h1>Workshop")[1], /Missing closing tag <\/h1>/);
+  assert.match(htmlSyntaxError('<button id="a" ID="b">A</button>')[1], /attribute id is repeated/);
+  assert.ok(htmlSyntaxError("<div><p>Hello</div>"));
+  assert.ok(htmlSyntaxError("<h1/>"));
+  assert.equal(htmlSyntaxError('<img src="a.jpg" alt="A > B">'), undefined);
+  assert.equal(htmlSyntaxError("<h1>Workshop</h1>"), undefined);
+  for (const lab of practiceLabs) {
+    for (const step of lab.steps || []) {
+      if (step.kind === "html" && step.canonical) assert.equal(htmlSyntaxError(step.canonical), undefined, lab.id);
+    }
+  }
+});
+
+test("practice hints prioritize the current validator error at both levels", () => {
+  const lab = practiceLabs.find(lab => lab.id === "html-heading");
+  const step = lab.steps[1];
+  const error = ["وسم الإغلاق ناقص.", "Missing closing tag </h1>."];
+  const hints = practiceGuidance(lab, step, { error });
+  assert.deepEqual(hints[0], error);
+  assert.match(hints[1][1], /Missing closing tag/);
+  assert.equal(classifyPracticeError(step, { error }, "<h1>Workshop"), "delimiter");
+  assert.notDeepEqual(practiceGuidance(lab, step)[0], error);
+});

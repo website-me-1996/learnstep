@@ -1,5 +1,6 @@
 import { parser as javascriptParser } from "@lezer/javascript";
 import { checkBuildAnswer } from "./guided-web-engine.js";
+import { htmlSyntaxError, isSafeExtraHtmlAttribute, matchesHtmlAttribute } from "./html-answer-check.js";
 
 const typescriptParser = javascriptParser.configure({ dialect: "ts" });
 const words = (input) => input.replace(/\s+/g, " ").trim();
@@ -49,7 +50,41 @@ function htmlNodes(parent) {
   });
 }
 
+function markupDifference(expected, actual, parent = "HTML") {
+  if (expected.length !== actual.length) return [
+    "راجع عدد العناصر أو النص داخل " + parent + ".",
+    "Check the number of elements or text inside " + parent + "."
+  ];
+  for (let i = 0; i < expected.length; i++) {
+    const [tag, attrs, children] = expected[i];
+    const [actualTag, actualAttrs, actualChildren] = actual[i];
+    if (tag !== actualTag) return ["المطلوب " + tag + " في هذا المكان. الموجود " + actualTag + ".", "Expected " + tag + " here, found " + actualTag + "."];
+    if (tag === "text") {
+      if (attrs !== actualAttrs) return ["راجع النص داخل " + parent + ".", "Check the text inside " + parent + "."];
+      continue;
+    }
+    for (const [name, value] of attrs) {
+      const found = actualAttrs.find(attr => attr[0] === name);
+      if (!found || !matchesHtmlAttribute(name, found[1], value)) return [
+        "راجع الخاصية " + name + " في وسم " + tag + ".",
+        "Check the " + name + " attribute on " + tag + "."
+      ];
+    }
+    for (const [name] of actualAttrs) {
+      if (!attrs.some(attr => attr[0] === name) && !isSafeExtraHtmlAttribute(name)) return [
+        "الخاصية الإضافية " + name + " في وسم " + tag + " مش مناسبة للخطوة دي.",
+        "The extra attribute " + name + " on " + tag + " is not allowed in this step."
+      ];
+    }
+    const childError = markupDifference(children, actualChildren, tag);
+    if (childError) return childError;
+  }
+  return null;
+}
+
 function markupCheck(step, input) {
+  const syntax = htmlSyntaxError(input);
+  if (syntax) return { error: syntax };
   const parse = source => {
     const template = document.createElement("template");
     template.innerHTML = source;
@@ -58,15 +93,8 @@ function markupCheck(step, input) {
   const expected = htmlNodes(parse(step.canonical).content);
   const submitted = parse(input);
   const actual = htmlNodes(submitted.content);
-  if (same(actual, expected)) return { code: submitted.innerHTML };
-  const first = expected[0];
-  if (actual[0]?.[0] !== first[0] || actual.length !== expected.length) {
-    return { error: ["ابدأ بعنصر " + first[0] + " واكتب الجزء المطلوب بس.", "Start with " + first[0] + " and include only the requested markup."] };
-  }
-  const missing = first[1].find(attr => !actual[0][1].some(candidate => same(attr, candidate)));
-  return { error: missing
-    ? ["راجع الخاصية " + missing[0] + " في وسم " + first[0] + ".", "Check " + missing[0] + " on the " + first[0] + " tag."]
-    : ["راجع ترتيب العناصر الداخلية والنص داخل " + first[0] + " حسب السؤال.", "Check the inner elements and text inside " + first[0] + " against the task."] };
+  const error = markupDifference(expected, actual);
+  return error ? { error } : { code: submitted.innerHTML };
 }
 
 function normalizeColorToken(token) {

@@ -400,7 +400,7 @@ function isExpressionSafe(expr) {
   return !dangerousTokens.test(expr);
 }
 
-function tokenizeSafeExpression(input) {
+function tokenizeSafeExpression(input, strict = false) {
   const tokens = [];
   let i = 0;
   const len = input.length;
@@ -410,6 +410,7 @@ function tokenizeSafeExpression(input) {
     if (/\d/.test(ch) || (ch === "." && /\d/.test(input[i + 1] || ""))) {
       let numStr = "";
       while (i < len && /[\d.]/.test(input[i])) { numStr += input[i]; i++; }
+      if (strict && !Number.isFinite(Number(numStr))) throw new Error("Invalid number");
       tokens.push({ type: "NUMBER", value: Number(numStr) });
       continue;
     }
@@ -422,6 +423,8 @@ function tokenizeSafeExpression(input) {
         i++;
       }
       if (i < len && input[i] === q) i++;
+      else if (strict) throw new Error("Unclosed string");
+      if (strict && q === "`" && str.includes("${")) throw new Error("Unsupported template literal");
       tokens.push({ type: "STRING", value: str });
       continue;
     }
@@ -446,23 +449,25 @@ function tokenizeSafeExpression(input) {
       else tokens.push({ type: "IDENT", value: id });
       continue;
     }
+    if (strict) throw new Error("Unsupported expression token");
     i++;
   }
   return tokens;
 }
 
-function evaluateSafeExpression(expr, scope = {}) {
+function evaluateSafeExpression(expr, scope = {}, strict = false) {
   if (typeof expr !== "string" || !expr.trim()) return undefined;
   const dangerousTokens = /\b(?:window|document|globalThis|fetch|XMLHttpRequest|localStorage|sessionStorage|indexedDB|eval|Function|import|process|location|cookie)\b/i;
   if (dangerousTokens.test(expr)) return undefined;
 
-  const tokens = tokenizeSafeExpression(expr);
+  const tokens = tokenizeSafeExpression(expr, strict);
   let pos = 0;
 
   function peek() { return tokens[pos]; }
   function consume(expected) {
     const tok = tokens[pos];
     if (expected && (!tok || (tok.value !== expected && tok.type !== expected))) {
+      if (strict) throw new Error("Incomplete expression");
       return null;
     }
     pos++;
@@ -547,7 +552,7 @@ function evaluateSafeExpression(expr, scope = {}) {
       const op = consume().value;
       const right = parseUnary();
       if (op === "*") left = left * right;
-      else if (op === "/") left = right !== 0 ? left / right : 0;
+      else if (op === "/") left = strict ? left / right : right !== 0 ? left / right : 0;
       else if (op === "%") left = left % right;
     }
     return left;
@@ -603,7 +608,14 @@ function evaluateSafeExpression(expr, scope = {}) {
         }
         consume(")");
         if (typeof base === "function") {
+          // The strict computed evaluator only calls pure numeric/conversion
+          // helpers, never functions obtained from student-supplied objects.
+          if (strict && ![Math.round, Math.floor, Math.ceil, Math.abs, Math.min,
+            Math.max, Math.pow, Math.sqrt, Math.trunc, Number, String, Boolean,
+            parseInt, parseFloat].includes(base)) throw new Error("Unsupported call");
           base = base(...args);
+        } else if (strict && (args.length || base === undefined)) {
+          throw new Error("Unsupported call");
         }
       } else {
         break;
@@ -614,7 +626,10 @@ function evaluateSafeExpression(expr, scope = {}) {
 
   function parsePrimary() {
     const tok = peek();
-    if (!tok) return undefined;
+    if (!tok) {
+      if (strict) throw new Error("Missing expression");
+      return undefined;
+    }
 
     if (tok.type === "NUMBER" || tok.type === "STRING" || tok.type === "BOOLEAN") {
       consume();
@@ -677,15 +692,48 @@ function evaluateSafeExpression(expr, scope = {}) {
       if (id === "parseInt") return parseInt;
       if (id === "parseFloat") return parseFloat;
       if (scope && Object.prototype.hasOwnProperty.call(scope, id)) return scope[id];
-      if (scope && id in scope) return scope[id];
+      if (!strict && scope && id in scope) return scope[id];
+      if (strict) throw new Error("Unknown name");
       return undefined;
     }
 
+    if (strict) throw new Error("Unsupported expression");
     consume();
     return undefined;
   }
 
-  return parseExpression();
+  const result = parseExpression();
+  if (strict && pos !== tokens.length) throw new Error("Unparsed expression");
+  return result;
+}
+
+// Evaluate the small subset of computed callbacks that the training simulator
+// supports: expressions or local declarations followed by a return. Never
+// execute learners' JavaScript using eval or Function.
+function evaluateComputedCallback(callback, props) {
+  const arrow = /^(?:\(\s*\)\s*=>|function\s*\(\s*\))\s*/.exec(callback);
+  if (!arrow) throw new Error("Unsupported callback");
+  const body = callback.slice(arrow[0].length).trim();
+  const scope = Object.assign(Object.create(null), props);
+  const evaluate = expr => {
+    if (!isExpressionSafe(expr)) throw new Error("Unsupported expression");
+    const result = evaluateSafeExpression(expr.replace(/\bthis\.([a-zA-Z0-9_$]+)/g, "$1"), scope, true);
+    if (result === undefined || (typeof result === "number" && !Number.isFinite(result))) throw new Error("Unsupported result");
+    return result;
+  };
+  if (!body.startsWith("{")) return evaluate(body);
+  if (!body.endsWith("}")) throw new Error("Incomplete callback");
+  // Split only on semicolons outside quoted strings.
+  const statements = body.slice(1, -1).match(/(?:[^;"'`]|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)+/g) || [];
+  const parts = statements.map(part => part.trim()).filter(Boolean);
+  const returnExpr = /^return\s+([\s\S]+)$/.exec(parts.pop() || "");
+  if (!returnExpr) throw new Error("Missing return");
+  for (const part of parts) {
+    const declaration = /^(?:const|let)\s+([a-zA-Z_$][\w$]*)\s*=\s*([\s\S]+)$/.exec(part);
+    if (!declaration || !isExpressionSafe(declaration[1])) throw new Error("Unsupported statement");
+    scope[declaration[1]] = evaluate(declaration[2]);
+  }
+  return evaluate(returnExpr[1]);
 }
 
 function evalTemplateCondition(condStr, scope) {
@@ -1504,30 +1552,19 @@ function updateAngularSimulatedPreview() {
 
   // Dynamic computed signals extraction: prop = computed(...)
   const compScanRegex = /(?:readonly\s+|public\s+|private\s+)?([a-zA-Z0-9_$]+)\s*=\s*computed(?:<[^>]+>)?\s*\(/g;
+  const unsupportedComputed = new Set();
   let cMatch;
   while ((cMatch = compScanRegex.exec(combinedTs)) !== null) {
     const key = cMatch[1];
     const openParen = compScanRegex.lastIndex - 1;
     const closeParen = findMatchingParen(combinedTs, openParen);
-    if (closeParen === -1) continue;
-
-    let body = combinedTs.slice(openParen + 1, closeParen).trim();
-    body = body.replace(/^(?:\(\)\s*=>|function\s*\([^)]*\)\s*)/, "").trim();
-    if (body.startsWith("{") && body.endsWith("}")) {
-      body = body.slice(1, -1).trim();
-    }
-    body = body.replace(/^return\s+/, "").replace(/;+$/, "").trim();
-
     try {
-      if (!isExpressionSafe(body)) {
-        props[key] = 0;
-        continue;
-      }
-      let evalExpr = body.replace(/this\.([a-zA-Z0-9_$]+)/g, "$1");
-      const val = evaluateSafeExpression(evalExpr, props);
-      props[key] = val !== undefined ? val : 0;
+      if (closeParen === -1) throw new Error("Incomplete callback");
+      props[key] = evaluateComputedCallback(combinedTs.slice(openParen + 1, closeParen).trim(), props);
+      unsupportedComputed.delete(key);
     } catch {
-      props[key] = 0;
+      props[key] = undefined;
+      unsupportedComputed.add(key);
     }
   }
 
@@ -1591,6 +1628,7 @@ function updateAngularSimulatedPreview() {
 
   // 9. Interpolation: {{ prop }} and {{ prop() }}
   renderedHtml = renderedHtml.replace(/\{\{\s*([a-zA-Z0-9_$]+)(?:\(\))?\s*\}\}/g, (_, key) => {
+    if (unsupportedComputed.has(key)) return "—";
     if (props[key] !== undefined) return escapeHtml(String(props[key]));
     return "";
   });
@@ -1658,7 +1696,9 @@ function updateAngularSimulatedPreview() {
 
   preview.sandbox = "allow-scripts allow-forms allow-modals";
   preview.srcdoc = doc;
-  $("angularPreviewStatus").textContent = "معاينة حية لتطبيق Angular";
+  $("angularPreviewStatus").textContent = unsupportedComputed.size
+    ? "المحاكي لا يدعم حساب " + [...unsupportedComputed].join("، ") + ". شغّل التطبيق الكامل للتأكد من الناتج."
+    : "معاينة حية لتطبيق Angular";
   inspectAngularGentleTree();
 }
 

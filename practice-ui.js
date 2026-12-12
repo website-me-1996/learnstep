@@ -448,7 +448,7 @@ function installPractice() {
       $("HintStatus").textContent = "";
     }
     if (!$("Hint").hidden) {
-      const [first, detail] = practiceGuidance(lab, step);
+      const [first, detail] = practiceGuidance(lab, step, attempt);
       $("HintText").textContent = localized(first);
       $("DetailHintText").textContent = localized(detail);
       delete $("HintText").dataset.model;
@@ -764,6 +764,12 @@ function installPractice() {
     if (save()) { renderStep(); return; }
     if (attempt) {
       attempt = null;
+      const [first, detail] = practiceGuidance(lab, currentStep());
+      $("HintText").textContent = localized(first);
+      $("DetailHintText").textContent = localized(detail);
+      delete $("HintText").dataset.model;
+      delete $("DetailHintText").dataset.model;
+      paintHintStatus("pending");
       $("Case").hidden = true;
       paintErrorPinpoint("");
       paintErrorStatus("", true);
@@ -796,18 +802,16 @@ function installPractice() {
           stage
         })
       : null;
-    if (csharpHint) {
-      target.textContent = localized(csharpHint.fallback);
-      delete target.dataset.model;
-    }
+    const [first, detail] = practiceGuidance(lab, step, attempt);
+    const primary = stage === 1 ? first : detail;
+    target.textContent = localized(csharpHint?.fallback || primary);
+    delete target.dataset.model;
     if (!localTutor.enabled || localTutor.state === "failed") {
       pendingHints[stage] = null;
       if (stage === activeStage()) paintHintStatus("pending");
       return;
     }
     const id = ++hintVersions[stage];
-    const [first, detail] = practiceGuidance(lab, step);
-    const primary = stage === 1 ? first : detail;
     const options = csharpHint
       ? csharpHint.options.map(option => localized([option.ar, option.en]))
       : [
