@@ -81,6 +81,21 @@ export function createWeeklyJournal({ storage = browserStorage(), clock = Date.n
   }
   return {
     record,
+    activity(profileId) {
+      const now = clock();
+      const dates = Array.from({ length: 7 }, (_, i) => {
+        const date = new Date(now);
+        date.setHours(0, 0, 0, 0);
+        date.setDate(date.getDate() + i - 6);
+        return { at: date.getTime(), attempts: 0 };
+      });
+      for (const event of read(profileId, now)) {
+        if (event.kind !== "attempt") continue;
+        const day = dates.findLast(item => item.at <= event.at);
+        if (day) day.attempts++;
+      }
+      return dates;
+    },
     summary(profileId) { const now = clock(); return summarizeWeek(read(profileId, now), now); }
   };
 }

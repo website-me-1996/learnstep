@@ -495,6 +495,7 @@ function renderCsharpNextSpark(lesson, r, step) {
 function renderRoadmap() {
   const done = course.lessons.filter(l => progress.lessons[l.id]?.completed).length;
   $("csharpCourseCount").textContent = number(done) + " من " + number(course.lessons.length) + " درسًا";
+  Object.assign($("csharpCourseCard").dataset, { total: course.lessons.length, count: done });
   $("csharpCourseCard").textContent = "C# · " + number(done) + "/" + number(course.lessons.length);
   const list = $("csharpLessonList");
   const scrollPosition = list.scrollTop;

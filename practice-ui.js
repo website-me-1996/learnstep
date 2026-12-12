@@ -194,7 +194,7 @@ function installPractice() {
       state.className = "practice-card-state";
       if (status.done) state.append(siteIcon("check"), localized(["تم", "Done"]));
       else if (status.started) state.textContent = uiText("كمّل", "Resume");
-      else state.append(siteIcon("arrow"));
+      else state.append(uiText("ابدأ التمرين","Start exercise"), siteIcon("arrow"));
       link.append(main, state);
       row.append(link);
       cards.push(row);
@@ -518,7 +518,7 @@ function installPractice() {
     $("NextLab").textContent = next ? uiText("التمرين التالي", "Next exercise") : localized(labels.exercises);
     $("Data").hidden = !item.fixture;
     closeStepHelp();
-    $("Data").open = false;
+    $("Data").open = Boolean(item.fixture) && window.matchMedia?.("(min-width: 1100px)")?.matches === true;
     if (item.fixture) {
       $("DataTables").replaceChildren(...item.fixture.tables.map(table => practiceTable(table.columns, table.rows, table.name)));
     }

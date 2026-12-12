@@ -6884,6 +6884,15 @@
   });
 
   select(course);
+  // Use the same normalized completion records as the lesson roadmap.
+  window.getLearningPathProgress = function(key) {
+    if (!["html", "css", "js", "database"].includes(key)) return null;
+    var total = courseTopics(key).length;
+    var count = growth.completed.filter(function(id) {
+      return id.startsWith(key + ":") && Number(id.split(":")[1]) < total;
+    }).length;
+    return { total: total, count: count };
+  };
   window.getLearningResumeTrack = function() { return s.resumeTrack || course; };
   window.updateLearningResume = function(track, title, step) {
     var previous = s.resumeSpecial;
