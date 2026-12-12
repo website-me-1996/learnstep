@@ -2135,6 +2135,7 @@ function renderRoadmap() {
   const doneCount = done.size;
   $("angularRoadProgress").textContent = formatNumber(Math.round(doneCount * 100 / COURSE.lessons.length)) + "٪";
   $("angularCourseCount").textContent = formatNumber(doneCount) + " من " + formatNumber(COURSE.lessons.length) + " درسًا";
+  if ($("angularCourseCard").dataset) Object.assign($("angularCourseCard").dataset, { total: COURSE.lessons.length, count: doneCount });
   $("angularCourseCard").textContent = "Angular · " + formatNumber(doneCount) + "/" + formatNumber(COURSE.lessons.length);
 }
 
