@@ -1,23 +1,23 @@
 # StepLearn — منصة تعلّم البرمجة بالتجربة
 
-> **Interactive Micro-Learning Platform & Angular 22 Workbench**  
+> **Interactive Micro-Learning Platform & Browser Workbench**
 > **تنفيذ وتصميم:** المهندس أحمد عاشور (Eng. Ahmed Ashour)
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/deploy-status)](https://app.netlify.com)
-[![Build & Test Status](https://img.shields.io/badge/tests-89%20passed-brightgreen.svg)]()
-[![Angular](https://img.shields.io/badge/Angular-22-dd0031.svg)]()
 [![CodeMirror](https://img.shields.io/badge/CodeMirror-6-blue.svg)]()
 [![License](https://img.shields.io/badge/License-Proprietary-red.svg)]()
+
+> **Migration status:** The production-capable application in this repository is currently Vite/JavaScript. Angular 22 is a course track and editor feature, not yet the application shell. See [the migration progress](docs/MIGRATION_PROGRESS.md) before making architecture or deployment assumptions.
 
 ---
 
 ## 🌟 نظرة عامة | Overview
 
 ### بالعربية (Arabic)
-**StepLearn (خطوة للتعلم)** هي منصة ويب تعليمية متقدمة ومبتكرة ترتكز على مبدأ **الممارسة العملية خطوة بخطوة (Learning by Doing)** والتعليم الدقيق (Micro-Learning). تم تصميمها وتطويرها لتوفير تجربة برمجية متكاملة داخل المتصفح تبدأ من الأساسيات وتتدرج بالمتعلم حتى احتراف أحدث تقنيات الويب، وتحديداً مسار **Angular 22** الحديث مع بيئة تطوير حية ومحاكاة فورية.
+**StepLearn (خطوة للتعلم)** هي منصة ويب تعليمية ترتكز على مبدأ **الممارسة العملية خطوة بخطوة (Learning by Doing)** والتعليم الدقيق (Micro-Learning). يعمل التطبيق الحالي باستخدام Vite وJavaScript، ويوفر مسارات تعليمية ومحررات ومحاكاة داخل المتصفح، بما فيها منهج Angular 22.
 
 ### In English
-**StepLearn** is a state-of-the-art interactive micro-learning platform engineered for web development mastery through guided, hands-on experimentation. Designed with an in-browser code editor and simulator, it takes learners from foundational web technologies up through a production-grade 60-lesson curriculum in **Angular 22**, concluding with a full-scale institutional capstone application (*Khotwa Cinema Pro*).
+**StepLearn** is an interactive micro-learning platform for guided, hands-on programming practice. The current application uses Vite and JavaScript and includes browser-based editors and simulators alongside a 60-lesson Angular curriculum. The application shell itself has not yet migrated to Angular.
 
 ---
 
@@ -66,13 +66,13 @@
 
 ## 🛠️ التقنيات المستخدمة | Tech Stack
 
-- **Core Runtime**: Pure Modern JavaScript (ES Modules & Classic Scripts)
+- **Current Core Runtime**: Modern JavaScript (ES Modules & Classic Scripts)
 - **Bundler & Dev Server**: [Vite](https://vitejs.dev/) v7
 - **Code Editor**: [CodeMirror 6](https://codemirror.net/)
 - **In-Browser Runtime**: [@webcontainer/api](https://webcontainers.io/)
 - **Archive Generation**: [JSZip](https://stuk.github.io/jszip/)
 - **Testing Engine**: Node.js Built-in Test Runner (`node --test`)
-- **Hosting & CI/CD**: [Netlify](https://www.netlify.com/)
+- **Deployment Configuration**: Netlify settings are present in the repository; the active production host has not been independently verified.
 
 ---
 
@@ -88,8 +88,8 @@
 git clone https://github.com/website-me-1996/learnstep.git
 cd learnstep
 
-# 2. تثبيت الاعتماديات (Install dependencies)
-npm install
+# 2. تثبيت الاعتماديات المقفلة (Install locked dependencies)
+npm ci
 
 # 3. تشغيل خادم التطوير المحلي (Start development server)
 npm run dev
@@ -105,24 +105,19 @@ npm test
 
 ## 🧪 حزمة الاختبارات وضمان الجودة | Automated Testing & QA
 
-تغطي الاختبارات المؤتمتة في Node.js المناهج وسلوك المنصة، وتشمل
-
-- التحقق من تكامل كافة مسارات ومراحل منهج Angular 22 الـ 60.
-- التحقق من ترويسات العزل الأمني (`COEP`/`COOP`) وتوافقية استضافة Netlify.
-- اختبارات أمان المحتوى والحماية من الهندسة العكسية والتجريف الآلي.
-- محاكاة دقة واستجابة واجهات الهواتف المحمولة وتعدد ملفات تعريف المتعلمين.
+يستخدم المشروع مشغّل اختبارات Node.js للتحقق من المناهج والسلوك ومكونات المنصة. نجاح البناء لا يعني اجتياز جميع الاختبارات أو اكتمال نقل التطبيق إلى Angular. يحتوي خط الأساس المسجل في [تقرير التقدم](docs/MIGRATION_PROGRESS.md) على إخفاقات اختبارات معروفة تحتاج إلى تصنيف.
 
 لتشغيل الاختبارات:
 ```bash
 npm test
 ```
-يتحقق الأمر أيضًا من مسار التعلّم الموجّه وتوافق شبكة الوكلاء. توجد تفاصيل التشغيل والإعداد في [دليل Open Agentic Web](docs/open-agentic-web.md).
+يتحقق الأمر من ملفات المناهج ويشغّل الاختبارات الموجودة، بما فيها اختبارات مسارات التعلّم والوكلاء. راجع نتيجة التنفيذ الفعلية عند كل تغيير. توجد تفاصيل Open Agentic Web في [الدليل](docs/open-agentic-web.md).
 
 ---
 
-## 🌐 النشر والاستضافة عبر Netlify | Netlify Deployment
+## 🌐 إعدادات النشر الموجودة في المستودع | Repository Deployment Configuration
 
-المشروع مُهيأ بالكامل للنشر الآلي المباشر بمجرد ربطه مع هذا المستودع على **Netlify**:
+يحتوي المستودع على إعدادات Netlify التالية، لكن وجودها لا يثبت أن Netlify هو مضيف الإنتاج الحالي:
 
 - **Build Command**: `npm run build`
 - **Publish Directory**: `dist`
@@ -141,6 +136,8 @@ npm test
   - `X-Frame-Options: SAMEORIGIN`
   - `X-Content-Type-Options: nosniff`
   - `Referrer-Policy: strict-origin-when-cross-origin`
+
+لا تشغّل `npm run deploy` ولا تغيّر إعدادات الإنتاج أثناء الهجرة. يجب أولًا تحديد المضيف الحي، وإعداد Preview معزول، واجتياز الاختبارات والحصول على موافقة المالك. راجع [الخطة](docs/MIGRATION_PLAN.md) و[تعليمات الرجوع](docs/ROLLBACK.md).
 
 ---
 

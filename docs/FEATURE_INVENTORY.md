@@ -1,0 +1,73 @@
+# Feature Inventory and Migration Parity Checklist
+
+The checkboxes below track migration and parity work, not whether a feature exists today. A box may be marked complete only after the Angular implementation and a focused regression test demonstrate the behavior. Preserve the legacy implementation until its replacement passes the relevant checks.
+
+## Routes and views
+
+- [ ] Home dashboard and resume-learning entry points (`#home`).
+- [ ] Learner progress dashboard, weekly review, analytics, and weakness-remediation suggestions (`#progress`).
+- [ ] Site settings, external AI configuration, local model settings, and appearance controls (`#settings`).
+- [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
+- [ ] Lesson reader, step navigation, saved drafts, and track-specific course modules (`#lesson`, `#angular`, `#csharp`).
+- [ ] Practice entry, guided exercises, and focused practice lab routes (`#practice`, `#practice/...`).
+- [ ] Guided build-page/project workspace and saved project artifacts (`#build-page`, `#project`).
+- [ ] Hash deep links, browser history, refresh on nested paths, focus management, breadcrumbs, and active navigation parity.
+
+## Curriculum and learning behavior
+
+- [ ] Preserve all 614 current lessons, all six track counts, lesson IDs, order, metadata, revisions, and Arabic/English content.
+- [ ] Preserve the mirrored root and `public/` lesson JSON files and their build-time equality check.
+- [ ] Preserve lesson state, examples, progress, exercises, projects, and correct equivalent answers for every track.
+- [ ] Preserve gradual hints tied to the learner's actual failed attempt, including error category, relevant line, and hint progression.
+- [ ] Preserve quiz predictions, answer evaluation, progression locks, completion state, and resume position.
+- [ ] Preserve learning-agent placement, exercise selection, evaluation, and next-step guidance.
+- [ ] Preserve weekly assessment journal, bounded history, trend/weakness analysis, and evidence-based review plans.
+- [ ] Preserve rewards, stars, celebration effects, sound preference, and all current achievement/unlock behavior.
+
+## Editors, execution, and projects
+
+- [ ] Preserve CodeMirror editing, language modes, completion, editor settings, mobile controls, and saved drafts.
+- [ ] Preserve live HTML/CSS/JavaScript previews and the current iframe sandbox restrictions.
+- [ ] Preserve guided web build steps, validation, snapshots, project ideas, saved project artifacts, and ZIP export.
+- [ ] Preserve SQLite practice worker, query limits, result/error presentation, and database lesson visualization state.
+- [ ] Preserve C# simulator, input handling, progressive coaching, WebAssembly runtime, cancellation, timeouts, and isolation.
+- [ ] Preserve Angular course playground, workspace files, project/playground modes, progress, ZIP/manual fallback, and WebContainers capability.
+- [ ] Confirm user-authored code cannot access the Angular application's DOM, storage, credentials, or runtime outside the existing intentional capabilities.
+
+## AI and external networks
+
+- [ ] Preserve deterministic/rule-based coach and network-independent hints when optional models are disabled or unavailable.
+- [ ] Preserve local Transformers model selection, download progress, cache state, worker cancellation, bounded queue, and on-device inference.
+- [ ] Preserve user-configured OpenAI-compatible model endpoint behavior, key handling, consent, request limits, cancellation, and model output validation.
+- [ ] Preserve Open Agentic Web discovery metadata, peer-network resolution, per-contact consent, execution logs, and credential isolation.
+- [ ] Preserve local model feedback and external network feedback as separate providers; never silently send student code or progress to external services.
+
+## Data and settings
+
+- [ ] Preserve the legacy default learner's localStorage keys and migrate them without data loss.
+- [ ] Preserve learner profile registry, active profile, per-profile records, profile isolation, and profile switching.
+- [ ] Preserve IndexedDB Angular workspace schema and localStorage fallback; test fallback and quota failures.
+- [ ] Preserve site language, RTL/LTR, theme, font, size, spacing, and sound settings.
+- [ ] Preserve stars, weekly assessments, C# progress, learning-agent evidence, guided-web state, database visualization state, and learner drafts.
+- [ ] Preserve the encrypted progress-linking protocol at `/api/progress/v1` and its revision/merge semantics.
+- [ ] Preserve D1 course data and the existing schema; do not make a cloud schema change without a separate reviewed migration and recovery path.
+- [ ] Test old local records with the new Angular app and verify both successful load and continued writes under the same learner profile.
+
+## Design, accessibility, and device support
+
+- [ ] Preserve color themes, fonts, iconography, layout, motion, reward effects, and current brand identity.
+- [ ] Preserve Arabic-first RTL and English LTR behavior, including UI numbers and text direction.
+- [ ] Verify keyboard-only navigation, focus restoration, dialog behavior, semantic landmarks, accessible names, and status announcements.
+- [ ] Compare mobile, tablet, and desktop layouts at the same viewport and device scale as the baseline.
+- [ ] Run responsive and visual regression checks for the learning shell, editor/preview, practice, progress, and settings views.
+- [ ] Verify browser storage restrictions, low-resource devices, offline behavior where currently supported, and reduced-motion behavior.
+
+## Build, deployment, and operations
+
+- [ ] Keep the existing Vite application and production build deployable while the Angular implementation is isolated.
+- [ ] Add independent Angular type-check/build/test commands before considering any build switch.
+- [ ] Verify route-level lazy loading and measured bundle sizes; include model/WASM assets in performance accounting.
+- [ ] Identify and document the authoritative live host and production deployment before configuring an isolated preview.
+- [ ] Verify current API routes, Worker/Durable Object configuration, D1 access, headers, CSP, and environment variables without changing production.
+- [ ] Pass targeted unit, integration, end-to-end, accessibility, responsive, performance, and data-compatibility checks.
+- [ ] Obtain explicit owner approval before any production deployment, domain/DNS change, production configuration change, or database mutation.

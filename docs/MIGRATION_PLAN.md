@@ -1,0 +1,93 @@
+# Angular Migration Plan
+
+## Objectives and invariants
+
+Move the Learn Step application to Angular incrementally while preserving its current behavior, visual identity, course data, learner records, code isolation, and public services. The migration is not complete because an Angular curriculum or editor exists; the current site shell and application runtime are still Vite/JavaScript.
+
+Non-negotiable invariants:
+
+1. Work only on `feature/angular-migration`; keep the pre-migration branch and tag intact.
+2. Keep the current Vite application runnable until each replacement slice has passed its parity checks.
+3. Keep all lesson IDs and source data. Preserve both root and `public/` JSON copies while current build scripts depend on them.
+4. Do not change production hosting, domain/DNS, Cloudflare Worker, D1, or secrets. Do not deploy without tests and explicit owner approval.
+5. Preserve every local-storage and IndexedDB contract. Any storage change requires a tested migration, backup, and recovery path.
+6. Treat content entered into editors, saved progress, model keys, and learner identity as private. External requests must remain explicit and consent-gated.
+
+## Phases and exit criteria
+
+### Phase 0 — Safety and evidence baseline
+
+- [x] Clone the repository separately; retain the original non-Git directory.
+- [x] Verify GitHub access and preserve backup branch/tag at `967336032c8a1c77ce088db600d72ce616a04cf8`.
+- [x] Create and publish `feature/angular-migration`; carry forward the reviewed dependency fix.
+- [x] Archive local-only edits and a read-only D1 export outside the repository.
+- [x] Record that the backup commit is not proven to be the live deployment commit.
+- [x] Record the current Vite architecture, features, deployment evidence, and test baseline.
+
+Exit: a reproducible repository snapshot and explicit statement of unknown production facts.
+
+### Phase 1 — Angular foundation (next)
+
+- [ ] Confirm a supported Angular release and its Node/TypeScript requirements against the current CI/preview environment.
+- [ ] Generate a strict, standalone Angular application under `src/` with an Angular CLI configuration and a separate build command.
+- [ ] Keep `npm run build`, Vite preview, `netlify.toml`, `wrangler.json`, and current production files unchanged.
+- [ ] Add typed route definitions and lazy-loaded feature boundaries matching existing route semantics.
+- [ ] Add independent Angular build, strict type-check, unit-test, and lint/test entry points; do not report the old app's test results as Angular coverage.
+
+Exit: the Angular shell builds and tests independently, without changing the existing deployable app.
+
+### Phase 2 — Shared contracts and data access
+
+- [ ] Define typed models from the actual lesson and progress schemas.
+- [ ] Add data-access adapters for curriculum JSON, existing localStorage keys, Angular workspace IndexedDB, and the progress sync client.
+- [ ] Use fixture copies and synthetic browser storage in tests; never point tests at a real learner profile or remote production database.
+- [ ] Test legacy read/write compatibility, malformed records, unavailable storage, and profile isolation.
+
+Exit: old records and all 614 lessons load correctly in the Angular test environment without destructive writes.
+
+### Phase 3 — Vertical feature migration
+
+Migrate one real feature slice at a time, keeping route parity and source behavior. Start with low-risk read-only catalog/home data, then progress/settings and lesson workflows. Keep editor/runtime slices separate because they have distinct security and storage boundaries.
+
+For each slice:
+
+- [ ] Record its existing selectors, user-visible behavior, storage keys, and entry routes.
+- [ ] Implement a typed Angular feature with a focused unit/integration test.
+- [ ] Compare interaction and responsive behavior against the legacy application.
+- [ ] Confirm persistence and existing drafts/progress survive reloads and profile changes.
+- [ ] Update `FEATURE_INVENTORY.md` and this file only after verification.
+
+Do not delete or disable the legacy equivalent until every dependent behavior and route passes parity checks.
+
+### Phase 4 — Editors, execution, and AI integrations
+
+- [ ] Migrate CodeMirror and preview integration while retaining sandbox attributes and the existing execution boundaries.
+- [ ] Migrate SQL worker and .NET iframe runners with timeout, cancellation, cleanup, and failure tests.
+- [ ] Migrate WebContainers/manual fallback without breaking COEP/COOP or project ZIP export.
+- [ ] Migrate deterministic coaching, local-model worker/cache, and Open Agentic Web integration separately.
+- [ ] Verify no unintended credential, learner-progress, or submitted-code exposure.
+
+Exit: all runtime and network-specific tests pass and execution remains isolated from the application.
+
+### Phase 5 — Parity, performance, and deployment readiness
+
+- [ ] Run the complete test suite and classify the 17 failures from the recorded baseline as fixed, unchanged, or newly introduced.
+- [ ] Run production builds, strict checks, accessibility, E2E, responsive/visual comparisons, and course data integrity checks.
+- [ ] Compare bundle sizes, route-level chunks, load performance, and model/WASM downloads against measured baseline conditions.
+- [ ] Identify and verify the actual production host and establish a separate preview/staging target without touching production.
+- [ ] Validate SPA route fallback and API paths in that preview; verify environment variables and service bindings without exposing values.
+
+Exit: all migration inventory items are verified or explicitly listed as blockers, and a staging deployment is approved.
+
+### Phase 6 — Owner review and release
+
+- [ ] Prepare a PR with tests, feature parity, performance comparison, known issues, preview URL, backup reference, and rollback steps.
+- [ ] Wait for explicit owner approval after the PR and preview have been reviewed.
+- [ ] Deploy only after the approval gate and preserve the existing production rollback target.
+- [ ] Smoke-test critical routes, lesson loading, progress persistence, practice runners, local model fallback, language/theme switching, and API routes.
+
+Production deployment, domain changes, database changes, and production configuration updates are out of scope until the owner explicitly approves them.
+
+## Required release evidence
+
+The release record must include the exact tested commit, commands and outcomes, curriculum counts, storage compatibility results, responsive/visual comparison, accessibility/performance results, actual preview URL, verified live-host/deployment identifiers, unresolved risks, backup commit, and a tested rollback procedure. Build success alone is not sufficient.

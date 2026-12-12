@@ -1,0 +1,50 @@
+# Agent Guide
+
+## Source of truth and current state
+
+- Read `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`, and `docs/ROLLBACK.md` before migration work.
+- The current application is Vite + JavaScript/HTML/CSS. The Angular course and editor are existing Learn Step features, not proof that the site shell has already migrated.
+- Do migration work only on `feature/angular-migration`. Keep the original application runnable until verified Angular feature slices replace it.
+
+## Target architecture
+
+Once established, place the Angular application under `src/` using standalone components and strict TypeScript:
+
+- `src/app/core/`: cross-feature services, runtime configuration, error handling, and network integrations.
+- `src/app/shared/`: reusable components, typed models, and pure utilities.
+- `src/app/features/<feature>/`: lazy-loaded routes, components, services, and focused tests for each user-facing feature.
+- `src/environments/`: non-secret environment configuration. Never commit credentials or production values.
+- `src/styles/`: shared tokens and global styles, preserving current themes, typography, and RTL/LTR behavior.
+
+Do not introduce a second pattern for the same concern. Follow the established Angular conventions once the initial scaffold is reviewed and documented.
+
+## Data and curriculum rules
+
+- Preserve all six curriculum tracks, every lesson ID, order, revision, and current lesson content.
+- Root and `public/` copies of `*-lessons.json` must stay identical while the current build expects both. `npm run build` and `npm run courses:export` validate this source relationship.
+- Keep existing localStorage keys, profile separation, IndexedDB database/store names, and the `/api/progress/v1` contract compatible. Read `docs/CURRENT_ARCHITECTURE.md` for current key families.
+- Do not replace real data with fixtures or placeholders in application code. Tests must use isolated fixtures and must not mutate user data or remote production databases.
+- Never change the D1 or Durable Object schema without a reviewed migration, backup, verification, and recovery plan.
+
+## Feature, code execution, and security rules
+
+- Migrate one real feature at a time. Update the inventory only after behavior and data parity tests pass.
+- Keep user code isolated in its existing sandbox/worker/iframe boundaries. Do not weaken iframe sandbox attributes, timeouts, cancellation, content security, COEP/COOP, or external-contact consent.
+- Do not send learner code, progress, profile data, or model keys to external services unless the existing explicit user flow requires it and the data contract is preserved.
+- Treat user-generated content as untrusted. Do not render it as unsanitized HTML.
+- Surface runtime and build failures; do not add broad catches, silent success defaults, or placeholder fallbacks.
+
+## Tests and build
+
+- `npm ci` installs the current Vite dependencies.
+- `npm run build` is the existing production build and curriculum integrity check. Do not repoint it to Angular until the migration is approved and parity is demonstrated.
+- `npm test` runs the existing Node suite. The known baseline includes 17 failures in a 1,402-test run; compare new results with `docs/MIGRATION_PROGRESS.md` and classify failures rather than hiding them.
+- `npm run courses:export` writes `build/courses.sql`; it does not upload it. Do not run remote D1 writes during tests.
+- Add independent Angular strict type-check, unit, integration, and build commands. Do not claim test coverage that was not run.
+
+## Deployment and rollback
+
+- Never deploy to production, change domain/DNS, alter shared Cloudflare/Netlify/Vercel configuration, or mutate remote databases without explicit owner approval.
+- Identify and verify the active host and deployment before creating a preview. Do not assume the backup tag is the live commit.
+- Keep the backup branch/tag and local archives intact. Do not force-push or rewrite history.
+- Follow `docs/ROLLBACK.md` for recovery. Update migration progress with exact commands, outcomes, changed files, and unresolved issues after each completed phase.
