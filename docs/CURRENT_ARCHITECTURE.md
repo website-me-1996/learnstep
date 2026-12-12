@@ -45,6 +45,7 @@ The Cloudflare account was inspected read-only. The remote D1 database `learnste
 - Angular workspace files and progress use IndexedDB database `khotwa-angular-workspaces-v1`, object store `profiles`, with a local-storage fallback prefix `khotwa-angular-workspace-v1:`.
 - Progress linking uses `/api/progress/v1`. The client encrypts progress with AES-GCM; `sync-worker.js` stores the sealed envelope and revision in a Cloudflare Durable Object. The current `wrangler.json` defines that Durable Object and static assets; it does not define a D1 binding.
 - No migration may rename, clear, or reinterpret these records without a tested, reversible compatibility path.
+- The Angular preview has a read-only `LearnerStorageService` for the legacy learner registry, active profile, and profile-scoped `state`/`growth`/`profile` JSON keys. It returns explicit storage/parse errors and does not write or migrate records; the rest of the learner data layer is not yet migrated.
 
 ## Build, hosting, and deployment evidence
 

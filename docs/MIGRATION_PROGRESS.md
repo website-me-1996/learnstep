@@ -5,7 +5,7 @@ Working branch: `feature/angular-migration`
 
 ## Current status
 
-**Status: Angular foundation phase complete; feature migration remains partial.** The production-capable application remains Vite/JavaScript. Angular currently supports read-only curriculum catalog, track lesson lists, and lesson reading only. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
+**Status: Angular foundation complete; shared data-access phase in progress.** The production-capable application remains Vite/JavaScript. Angular currently supports read-only curriculum catalog, track lesson lists, lesson reading, and a read-only adapter for legacy learner profiles. No production deployment, D1 mutation, domain change, PR, or Cloudflare configuration change has been performed.
 
 ## Completed
 
@@ -23,6 +23,7 @@ Working branch: `feature/angular-migration`
 - [x] Implemented read-only course catalog, track lesson lists, and lesson pages with explicit loading/error states; no legacy progress, editor, practice, or AI behavior was replaced.
 - [x] Added an explicit not-found route instead of silently redirecting unknown paths.
 - [x] Updated the README and migration documents to distinguish the Angular preview from the current Vite app.
+- [x] Added a read-only Angular adapter for legacy learner profiles and profile-scoped state/growth/profile records; malformed and blocked storage return explicit errors, and the adapter cannot write.
 
 ## Verification baseline
 
@@ -44,6 +45,7 @@ Current results after the Angular preview changes:
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
 - `npm test`: 1,385/1,402 passed and 17 failed, matching the recorded baseline count. Failures are in legacy layout-marker/responsive stress tests (including the touch-target assertion). The aggregate count matches; an exact per-failure comparison against the historical run is still pending.
+- After adding the learner-storage adapter, `npm run test:angular` passed 6/6 tests and `npm run typecheck:angular` passed. Tests use an in-memory read-only storage fixture and cover default/profile keys, malformed data, and storage exceptions.
 
 Angular CLI 22 requires Node `^22.22.3 || ^24.15.0 || >=26.0.0`; repository `.nvmrc` and Netlify Node 20 settings are intentionally unchanged. The full legacy test suite remains a known blocker for claiming overall migration parity.
 
@@ -75,11 +77,12 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 - `angular.json`, `tsconfig.json`, `tsconfig.app.json`, `tsconfig.spec.json`
 - `scripts/generate-angular-catalog.mjs`
 - `src/` Angular app, curriculum models/data service, lazy routes, read-only pages, and focused tests
+- `src/app/core/services/learner-storage.service.ts` and isolated adapter tests (current uncommitted follow-up)
 - `README.md`, `AGENTS.md`, `docs/CURRENT_ARCHITECTURE.md`, `docs/FEATURE_INVENTORY.md`, `docs/MIGRATION_PLAN.md`, `docs/MIGRATION_PROGRESS.md`
 
 ## Next actions
 
 1. Compare the 17 full-suite failures with the exact earlier baseline and retain them as blockers until fixed or confirmed unchanged.
-2. Implement learner-storage adapters only with tests for legacy keys, IndexedDB, profile isolation, and unavailable/quota-limited storage.
+2. Extend data access to the existing Angular workspace IndexedDB contract and progress-sync read path; keep all writes isolated until compatibility tests exist.
 3. Add and verify interactive features in small vertical slices before marking any inventory item complete.
 4. Keep all external publication and production changes behind an explicit approval gate.

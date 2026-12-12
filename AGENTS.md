@@ -23,6 +23,7 @@ The preview uses lazy routes for `learning-paths`, track lesson lists, lesson re
 - Preserve all six curriculum tracks, every lesson ID, order, revision, and current lesson content.
 - Root and `public/` copies of `*-lessons.json` must stay identical while the current build expects both. `npm run build` and `npm run courses:export` validate this source relationship.
 - Keep existing localStorage keys, profile separation, IndexedDB database/store names, and the `/api/progress/v1` contract compatible. Read `docs/CURRENT_ARCHITECTURE.md` for current key families.
+- `LearnerStorageService` currently reads the legacy profile registry and opaque learner records only. It must not be changed to write or migrate values without focused compatibility tests and an explicit recovery path.
 - Do not replace real data with fixtures or placeholders in application code. Tests must use isolated fixtures and must not mutate user data or remote production databases.
 - Never change the D1 or Durable Object schema without a reviewed migration, backup, verification, and recovery plan.
 

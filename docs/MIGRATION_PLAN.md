@@ -37,14 +37,16 @@ Exit: a reproducible repository snapshot and explicit statement of unknown produ
 
 Exit: all Angular checks and the existing Vite build pass without changing the existing deployable app. The separate Angular preview does not yet replace any interactive legacy feature.
 
-### Phase 2 — Shared contracts and data access (not started)
+### Phase 2 — Shared contracts and data access (in progress)
 
-- [ ] Define typed models from the actual lesson and progress schemas.
-- [ ] Add data-access adapters for curriculum JSON, existing localStorage keys, Angular workspace IndexedDB, and the progress sync client.
-- [ ] Use fixture copies and synthetic browser storage in tests; never point tests at a real learner profile or remote production database.
-- [ ] Test legacy read/write compatibility, malformed records, unavailable storage, and profile isolation.
+- [x] Define typed models for curriculum documents and course lessons from the actual JSON schema.
+- [ ] Define typed learner progress models from the existing runtime and sync payloads; the current localStorage adapter intentionally exposes unvalidated records as `unknown`.
+- [x] Add curriculum JSON access and a read-only adapter for legacy profile registry and profile-scoped localStorage keys.
+- [ ] Add adapters for Angular workspace IndexedDB and `/api/progress/v1` without changing their contracts.
+- [x] Use isolated in-memory storage fixtures for adapter tests; they never access a real learner profile or remote production database.
+- [ ] Test full legacy read/write compatibility, malformed records, unavailable/quota-limited storage, and profile isolation before any Angular feature writes learner data.
 
-Exit: old records and all 614 lessons load correctly in the Angular test environment without destructive writes.
+Exit: all old records and 614 lessons load correctly, profile-isolated writes remain compatible, and unavailable/quota-limited storage is surfaced without data loss.
 
 ### Phase 3 — Vertical feature migration
 
