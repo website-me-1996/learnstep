@@ -1,4 +1,5 @@
 declare module "*practice-ui.js" {}
+declare module "*guided-web.js" {}
 
 interface Window {
   LearnerProfiles?: {

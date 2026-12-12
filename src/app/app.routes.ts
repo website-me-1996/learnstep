@@ -37,6 +37,11 @@ export const routes: Routes = [
       import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
   },
   {
+    path: "build-page",
+    loadComponent: () =>
+      import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
+  },
+  {
     path: "**",
     loadComponent: () =>
       import("./features/not-found/not-found-page.component").then(module => module.NotFoundPageComponent)

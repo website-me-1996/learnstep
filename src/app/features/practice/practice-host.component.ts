@@ -5,7 +5,8 @@ import { filter } from "rxjs";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 
-type PracticeView = "practice" | "practice-lab";
+type PracticeView = "practice" | "practice-lab" | "build-page";
+type PracticeEngine = "practice" | "build-page";
 
 @Component({
   selector: "learnstep-practice-host",
@@ -23,7 +24,9 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
   readonly loaded = signal(false);
   readonly error = signal<string | null>(null);
   @ViewChild("host") private host?: ElementRef<HTMLElement>;
-  private loadStarted = false;
+  private readonly loadedEngines = new Set<PracticeEngine>();
+  private readonly loadingEngines = new Set<PracticeEngine>();
+  private readonly failedEngines = new Set<PracticeEngine>();
 
   private readonly onHashChange = () => this.syncLocation();
 
@@ -36,7 +39,9 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
     this.destroyRef.onDestroy(() => window.removeEventListener("hashchange", this.onHashChange));
 
     const initialHash = window.location.hash.slice(1);
-    if (window.location.pathname === "/" && (initialHash === "practice" || initialHash.startsWith("practice/"))) {
+    if (window.location.pathname === "/" && (
+      initialHash === "build-page" || initialHash === "practice" || initialHash.startsWith("practice/")
+    )) {
       void this.router.navigateByUrl("/" + initialHash);
     } else {
       this.syncLocation();
@@ -44,9 +49,10 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
   }
 
   ngAfterViewChecked(): void {
-    if (!this.mounted() || !this.host || this.loadStarted) return;
-    this.loadStarted = true;
-    this.loadLegacyPractice();
+    if (!this.mounted() || !this.host) return;
+    const engine = this.engineFor(this.view());
+    if (this.loadedEngines.has(engine) || this.loadingEngines.has(engine) || this.failedEngines.has(engine)) return;
+    void this.loadLegacyEngine(engine);
   }
 
   reload(): void {
@@ -55,22 +61,32 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
 
   private syncLocation(): void {
     const pathname = this.router.url.split(/[?#]/)[0];
-    if (!/^\/practice(?:\/|$)/.test(pathname)) {
+    const isPracticePath = /^\/practice(?:\/|$)/.test(pathname);
+    const isBuildPath = pathname === "/build-page";
+    if (!isPracticePath && !isBuildPath) {
       this.visible.set(false);
-      if (this.loaded()) this.dispatchView("other", "");
+      if (this.loadedEngines.size) this.dispatchView("other", "");
       return;
     }
 
     this.mounted.set(true);
     this.visible.set(true);
     const hash = window.location.hash.slice(1);
-    const fragment = hash === "practice" || hash.startsWith("practice/")
+    const fragment = hash === "build-page" || hash === "practice" || hash.startsWith("practice/")
       ? hash
-      : pathname.slice(1);
-    const view: PracticeView = fragment.split("/").length >= 3 ? "practice-lab" : "practice";
+      : isBuildPath ? "build-page" : pathname.slice(1);
+    const view: PracticeView = fragment === "build-page"
+      ? "build-page"
+      : fragment.split("/").length >= 3 ? "practice-lab" : "practice";
     this.view.set(view);
-    document.documentElement.dataset["learningView"] = this.loaded() ? view : "practice";
-    if (this.loaded()) this.dispatchView(view, fragment);
+    const loaded = this.loadedEngines.has(this.engineFor(view));
+    this.loaded.set(loaded);
+    document.documentElement.dataset["learningView"] = loaded ? view : "practice";
+    if (loaded) this.dispatchView(view, fragment);
+  }
+
+  private engineFor(view: PracticeView): PracticeEngine {
+    return view === "build-page" ? "build-page" : "practice";
   }
 
   private dispatchView(view: string, fragment: string): void {
@@ -78,13 +94,16 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
     window.dispatchEvent(new CustomEvent("steplearn:viewchange", { detail: { view, fragment } }));
   }
 
-  private loadLegacyPractice(): void {
+  private async loadLegacyEngine(engine: PracticeEngine): Promise<void> {
+    this.loadingEngines.add(engine);
     const active = this.learnerStorage.activeProfile();
     if (!active.ok) {
       this.error.set(this.appearance.text(
         "تعذرت قراءة ملف المتعلم؛ لم نحمّل التدريب حتى لا تختلط سجلاته.",
         "The learner profile could not be read, so practice was not loaded to avoid mixing records."
       ));
+      this.failedEngines.add(engine);
+      this.loadingEngines.delete(engine);
       return;
     }
 
@@ -94,22 +113,28 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
     }
     if (!window.navigateLearningView) {
       window.navigateLearningView = view => {
-        void this.router.navigateByUrl(view === "practice" ? "/practice" : "/learning-paths");
+        const path = view === "practice" ? "/practice" : view === "build-page" ? "/build-page" : "/learning-paths";
+        void this.router.navigateByUrl(path);
       };
     }
     window.LearnStepPracticeWorkerFactory = () =>
       new Worker(new URL("./practice-sqlite-worker.angular.js", import.meta.url), { type: "module" });
 
-    document.documentElement.dataset["learningView"] = "practice";
-    void import("../../../../practice-ui.js").then(() => {
-      this.loaded.set(true);
+    document.documentElement.dataset["learningView"] = engine === "build-page" ? "build-page" : "practice";
+    try {
+      if (engine === "build-page") await import("../../../../guided-web.js");
+      else await import("../../../../practice-ui.js");
+      this.loadedEngines.add(engine);
       this.error.set(null);
       this.syncLocation();
-    }).catch(() => {
+    } catch {
+      this.failedEngines.add(engine);
       this.error.set(this.appearance.text(
-        "تعذر تحميل مشغّل التمارين الحالي. أعد تحميل صفحة المعاينة وحاول مجددًا.",
-        "The current exercise runner could not be loaded. Reload the preview page and try again."
+        "تعذر تحميل النشاط الحالي. أعد تحميل صفحة المعاينة وحاول مجددًا.",
+        "The current activity could not be loaded. Reload the preview page and try again."
       ));
-    });
+    } finally {
+      this.loadingEngines.delete(engine);
+    }
   }
 }
