@@ -38,7 +38,7 @@ Working branch: `feature/angular-migration`
 
 ## Verification baseline
 
-Historical results on the branch before this documentation change:
+Historical earlier results and baselines:
 
 - `npm run build`: passed; course data validation covered 614 lessons.
 - `npm audit`: zero reported vulnerabilities after the dependency update.
@@ -46,19 +46,29 @@ Historical results on the branch before this documentation change:
 - Historical baseline run on `main` before the dependency update: 1,385/1,402 passed and 17 failed. These were test-harness portability/fixture issues; see the current verification results below.
 - The dependency update increased two generated WASM files to approximately 26.8 MB and 28.35 MB. Re-measure after Angular build splitting and before any deployment.
 
+Baseline refresh on 2026-12-13, starting from clean commit `9a5a12f` on `feature/angular-migration`:
+
+- Toolchain: Node `v26.12.1`, npm `11.20.0`, Vite `7.3.7`. The local Node version satisfies Angular CLI 22; `.nvmrc` and deployment Node 20 configuration were not changed.
+- `npm test`: passed, 1,445/1,445.
+- `npm run test:csharp`: passed, 809/809.
+- `npm run test:angular`: passed, 36/36 across 8 test files.
+- `npm run typecheck:angular`: passed.
+- `npm run build:angular`: passed; initial production bundle 287.65 kB raw / 76.26 kB estimated transfer. The existing CommonJS warning for `sql.js` remains.
+- `npm run build`: passed; Vite verified all 614 lessons in six tracks (`9,863,381` to `8,044,237` bytes before compression). Existing warnings remain for the 788.45 kB chunk and optional model WASM assets of 26,861.78 kB and 28,352.89 kB.
+- Build outputs were generated in ignored output directories; the tracked worktree remained clean. No deployment, D1 write, or production setting was changed.
+
 Current results after the Angular preview changes:
 
 - `npm run angular:catalog`: passed; all six source tracks were validated and catalog metadata generated.
 - `npm run test:angular`: passed, 36/36 tests after adding profile-scoped resume parsing and exact lesson resolution cases.
 - `npm run typecheck:angular`: passed with strict templates and lazy feature chunks after the resume slice.
 - `npm run build:angular`: passed; latest initial production bundle 287.65 kB raw / 76.26 kB estimated transfer. Home is a separate lazy 20.05 kB chunk (5.27 kB estimated transfer); progress is 12.58 kB / 3.21 kB, practice is 428.58 kB / 115.75 kB, guided web builder 9.97 kB / 3.75 kB, a shared chunk 108.56 kB / 34.72 kB, and the SQLite worker 59.20 kB / 18.38 kB. The 688,280-byte SQLite WASM is copied to `assets/sql-wasm-browser.wasm`. Angular reports the existing `sql.js` CommonJS optimization warning; there is no build error. Translation packs are copied as static assets and loaded for selected tracks. Output is `build/angular-app`.
-- `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The legacy build still warns about a 788.35 kB chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
+- `npm run build`: passed; Vite production output and curriculum publication completed, verifying all 614 lessons in six tracks. The latest baseline is 788.45 kB for the largest chunk and includes two large optional model WASM assets (26,861.78 kB and 28,352.89 kB).
 - `npm audit`: zero reported vulnerabilities after updating Vitest to 5.1.2.
 - Browser smoke check: all six tracks displayed the expected lesson counts; the HTML track listed 54 lessons and its first lesson opened from the real JSON. An invalid URL produced an explicit 404 page. At the measured 312 CSS-pixel viewport, document width also remained 312 pixels (no horizontal overflow). This verifies the Angular preview only, not the legacy application.
 - Browser settings/localization check on an isolated local origin: persisted preferences loaded as English/LTR, Ocean theme, system font, and large text; the HTML catalog title, first lesson, and lesson content rendered from existing English packs. Reset restored Arabic/RTL and the classic theme. At 300 CSS pixels, document width remained 300 pixels. Test-origin preference data was cleared afterward.
 - Browser progress check on an isolated local origin: temporary profile records rendered the expected counters and activity. Synthetic attempts exercised the existing weekly coach in Arabic and English, including repeated-error analysis and a deterministic five-minute plan; the 320-pixel viewport had no horizontal overflow in either direction. Temporary records and preferences were restored afterward.
-- `npm test`: passed, 1,445/1,445 tests. The formerly failing layout tests now normalize Windows CRLF before extracting JavaScript and unhide the lesson region before measuring responsive controls; production application behavior was not changed by this test-harness fix.
-- Latest `npm test`: passed, 1,445/1,445 existing tests after the resume implementation.
+- `npm test`: passed, 1,445/1,445 tests. The formerly failing layout tests now normalize Windows CRLF before extracting JavaScript and unhide the lesson region before measuring responsive controls; production application behavior was not changed by this test-harness fix. Repeated as part of the 2026-12-13 baseline refresh above.
 - `npm run test:csharp`: passed, 809/809 focused curriculum, runner, and coaching tests.
 - Home browser checks: production configuration loaded six real courses totaling 614 lessons and the active-profile summary; selecting English rendered the published English titles and LTR layout. At a 320 CSS-pixel viewport, document and viewport widths both measured 305 pixels. A before/after comparison confirmed the home view did not write localStorage, and temporary language preferences were restored. Legacy `/#build-page` and `/#practice/web` links continued to resolve after changing the root route.
 - Resume browser check on isolated `localhost:4210`: a real saved `html:0` position opened `/learning-paths/html/html-01-introduction`; marking it complete selected the actual next lesson `/learning-paths/html/html-02-editors`. The saved state remained unchanged, and the temporary test-origin keys were removed afterward.

@@ -43,7 +43,7 @@ The preview uses lazy routes for `learning-paths`, track lesson lists, lesson re
 - `npm ci` installs the current Vite dependencies.
 - `npm run build` is the existing production build and curriculum integrity check. Do not repoint it to Angular until the migration is approved and parity is demonstrated.
 - Angular CLI 22 preview commands (`dev:angular`, `build:angular`, `test:angular`, `typecheck:angular`) require Node `^22.22.3 || ^24.15.0 || >=26.0.0`; the existing `.nvmrc` and Netlify Node 20 configuration remain unchanged for Vite.
-- `npm test` runs the existing Node suite. The known baseline includes 17 failures in a 1,402-test run; compare new results with `docs/MIGRATION_PROGRESS.md` and classify failures rather than hiding them.
+- `npm test` runs the existing Node suite. The latest baseline on `feature/angular-migration` passes 1,445/1,445; an older 1,402-test run with 17 failures is historical only. Compare new results with `docs/MIGRATION_PROGRESS.md` and classify failures rather than hiding them.
 - `npm run courses:export` writes `build/courses.sql`; it does not upload it. Do not run remote D1 writes during tests.
 - Add independent Angular strict type-check, unit, integration, and build commands. Do not claim test coverage that was not run.
 
