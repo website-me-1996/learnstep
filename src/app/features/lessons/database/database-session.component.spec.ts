@@ -64,4 +64,31 @@ describe("Database lesson sessions", () => {
     await db.check(0);
     expect(JSON.parse(values.get(key)!)).toMatchObject({meta:2,answers:{decision:{future:4},other:{x:1}}});
   });
+  it("only credits a verified session and restores completion once",async()=>{
+    const fixture=await load();
+    const db=fixture.componentInstance;
+    await db.finish();
+    expect(values.has("khotwa-v1")).toBe(false);
+    await db.check(0);
+    await db.finish();
+    expect(db.completed()).toBe(true);
+    fixture.destroy();
+    const next=(await load()).componentInstance;
+    expect(next.completed()).toBe(true);
+    await next.finish();
+    expect(JSON.parse(values.get("khotwa-v1")!)).toMatchObject({course:"database",databaseLesson:0,lessons:1,progress:2});
+    expect(JSON.parse(values.get("khotwa-growth-v1")!).completed).toEqual(["database:0"]);
+  });
+
+  it("does not credit a revealed solution or stale data",async()=>{
+    values.set(key,'{"revision":1,"answers":{"decision":{"state":"solution"}}}');
+    const db=(await load()).componentInstance;
+    await db.finish();
+    expect(db.completed()).toBe(false);
+    await db.check(0);
+    values.set(key,'{"revision":1,"answers":{}}');
+    await db.finish();
+    expect(db.completed()).toBe(false);
+    expect(values.has("khotwa-v1")).toBe(false);
+  });
 });

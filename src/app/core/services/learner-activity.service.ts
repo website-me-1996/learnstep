@@ -1,5 +1,5 @@
 import { Injectable, inject } from "@angular/core";
-import { webPosition } from "../../shared/models/web-progress";
+import { lessonComplete, webPosition } from "../../shared/models/web-progress";
 import { CourseLesson, CourseTrack } from "../../shared/models/curriculum";
 import { LearnerStorageService, LEARNER_STORAGE } from "./learner-storage.service";
 
@@ -114,6 +114,30 @@ export class LearnerActivityService {
     try {
       return navigator.locks ? await navigator.locks.request("learnstep-activity-" + id, run) : run();
     } catch { return "failed"; }
+  }
+
+  completeDatabase(profile:string, lesson:CourseLesson, revision:number, sceneIds:string[], snapshot:string) {
+    return this.edit(profile,get=>{
+      const id=lesson.legacyId!;
+      if (!/^database:\d{1,3}$/.test(id) || !sceneIds.length) throw new Error("Invalid lesson");
+      const growth=get("growth");
+      if (lessonComplete(growth,id)) return "duplicate";
+      const stored=this.storage?.getItem("learnstep-db-visual-v1:"+profile+":"+lesson.id);
+      if (!stored || stored!==snapshot) throw new Error("Stale visual exercise");
+      const session=object(JSON.parse(stored));
+      const answers=object(session["answers"]);
+      if (session["revision"]!==revision || sceneIds.some(key=>object(answers[key])["state"]!=="correct")) {
+        throw new Error("Unverified scene");
+      }
+      const state=get("state");
+      resumeLesson(state,id);
+      const last=1+(lesson.detailCount ?? 0)+lesson.steps.length+3;
+      const flow=mapField(growth,"lessonFlow");
+      flow[id]={...(flow[id]===undefined ? {} : object(flow[id])),current:last,unlocked:last};
+      const query=object(answers[sceneIds[sceneIds.length-1]])["draft"];
+      finishLesson(growth,state,lesson,sceneIds.at(-1)==="write" && typeof query==="string" && query ? query : lesson.code ?? "");
+      return "save";
+    });
   }
 
   advanceWeb(profile:string,lesson:CourseLesson,index:number,previous:string|undefined,code:string) {

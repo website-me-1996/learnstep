@@ -14,6 +14,7 @@ declare module "*database-lesson-plan.js" {
 declare module "*database-lesson-answer.js" {
   type Scene = import("./database-types").Scene;
   type Answer = import("./database-types").Answer;
+  export function databaseLessonVerification(plan:import("./database-types").Plan, session:import("./database-types").Session): {verified:boolean; firstUnverifiedIndex:number};
   export function databaseVisualRecord(plan: import("./database-types").Plan, saved: unknown): import("./database-types").Session;
   export function databaseResultDraft(scene: Scene, answer: Answer): import("./database-types").Table | null;
   export function evaluateDatabaseAnswer(scene: Scene, value: string | number, answer: Answer): import("./database-types").Outcome;

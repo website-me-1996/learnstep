@@ -63,8 +63,17 @@
     @if (done) {
       @if (scene.after; as after) { <ng-container *ngTemplateOutlet="grid; context: {$implicit:after}" /> }
       <p>{{ label(scene.effect) }}</p>
-      @if (session.cursor === p.scenes.length-1 && p.recap) {
+      @if (session.cursor === p.scenes.length-1 && verification.verified && p.recap) {
         <h3>{{ a.text('ملخص المثال','Example recap') }}</h3><p>{{ label(p.recap) }}</p>
+      }
+    }
+    @if (completed()) {
+      <strong class="completion">{{ a.text('الدرس مكتمل','Lesson complete') }}</strong>
+    } @else if (session.cursor === p.scenes.length-1 && done) {
+      @if (verification.verified) {
+        <button type="button" class="finish submit" [disabled]="busy() || storageError()" (click)="finish()">{{ a.text('أضف لمشروعي وأكمل الدرس','Add to project and finish') }}</button>
+      } @else {
+        <button type="button" (click)="review()">{{ a.text('ارجع لأول خطوة محتاجة حل','Review the first unverified step') }}</button>
       }
     }
     @if (session.cursor > 0) { <button [disabled]="busy()" (click)="move(-1)">{{ a.text('السابق','Previous') }}</button> }

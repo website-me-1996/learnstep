@@ -88,7 +88,7 @@
         </section>
       }
       @if (current.course.track === 'database') {
-        <p class="migration-note">{{ appearance.text('التدريب يحفظ خطوات المثال محليًا. إكمال الدرس بالكامل لم يتم ربطه بعد.', 'Example steps are saved locally. Overall lesson completion is not connected yet.') }}</p>
+        <p class="migration-note">{{ appearance.text('بعد حل كل الخطوات اضغط على «أضف لمشروعي وأكمل الدرس» لتسجيل تقدمك.', 'After solving all scenes, use “Add to project and finish” to record completion.') }}</p>
       } @else if (web()) {
         <p class="migration-note">{{ appearance.text('التشغيل للمعاينة. استخدم زر التحقق لحفظ الخطوة الصحيحة. التنقل بين خطوات القراءة لا يغيّر تقدم التدريب.', 'Use Run for previews and Check to save correct steps. Reading links do not change exercise progress.') }}</p>
       } @else {

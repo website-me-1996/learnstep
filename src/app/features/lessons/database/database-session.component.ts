@@ -1,3 +1,5 @@
+import { LearnerActivityService } from "../../../core/services/learner-activity.service";
+import { lessonComplete } from "../../../shared/models/web-progress";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
@@ -6,7 +8,7 @@ import { LearnerStorageService, LEARNER_STORAGE } from "../../../core/services/l
 import { CourseLesson } from "../../../shared/models/curriculum";
 import { createPracticeRunners } from "../../../../../practice-runners.js";
 import { prepareDatabaseLesson, evaluateDatabaseSql } from "../../../../../database-lesson-plan.js";
-import { databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer } from "../../../../../database-lesson-answer.js";
+import { databaseLessonVerification, databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer } from "../../../../../database-lesson-answer.js";
 import { Label, Outcome, Plan, Session, Table } from "./database-types";
 
 @Component({
@@ -20,6 +22,8 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   readonly order = input.required<number>();
   readonly a = inject(AppearancePreferencesService);
   private readonly rewards = inject(LearningFeedbackService);
+  private readonly actions = inject(LearnerActivityService);
+  readonly completed = signal(false);
   readonly rewardError = signal(false);
   private readonly profiles = inject(LearnerStorageService);
   private readonly store = inject(LEARNER_STORAGE) as Storage | null;
@@ -56,9 +60,36 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
           this.raw = saved;
         }
       } catch { this.storageError.set(true); }
+      const growth=this.profiles.read("growth",this.learner);
+      if (growth.ok && growth.value && typeof growth.value==="object") {
+        this.completed.set(lessonComplete(growth.value as Record<string,unknown>,this.lesson().legacyId!));
+      }
       this.session = databaseVisualRecord(plan,this.raw);
       this.plan.set(plan);
     } catch { if (!this.disposed) this.failed.set(true); }
+  }
+
+  get verification() { return databaseLessonVerification(this.plan()!,this.session); }
+
+  review() {
+    const first=this.verification.firstUnverifiedIndex;
+    if (first>=0 && first<this.session.cursor) this.move(first-this.session.cursor);
+  }
+
+  async finish() {
+    const plan=this.plan();
+    if (!plan || this.busy() || this.storageError() || this.completed() || !this.verification.verified ||
+        this.session.cursor!==plan.scenes.length-1 || !this.prior) return;
+    this.busy.set(true);
+    const result=await this.actions.completeDatabase(this.learner,this.lesson(),plan.revision,plan.scenes.map(s=>s.id),this.prior);
+    this.busy.set(false);
+    if (result==="saved" || result==="duplicate") {
+      this.completed.set(true);
+      this.feedback.set(this.a.text("اكتمل الدرس واتسجّل في تقدمك","Lesson completion recorded"));
+    } else {
+      this.feedback.set(result==="partial" ? this.a.text("الحفظ غير مكتمل. راجع سجلك.","Partial save. Check progress.") :
+        this.a.text("تعذّر تسجيل الإكمال. راجع التخزين والملف النشط.","Could not save completion. Check storage and the active profile."));
+    }
   }
 
   save() {
