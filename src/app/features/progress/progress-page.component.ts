@@ -1,3 +1,7 @@
+import { LocalTutorService } from "../../core/services/local-tutor.service";
+import { LearnerStorageService } from "../../core/services/learner-storage.service";
+import { DestroyRef } from "@angular/core";
+import { WeeklyPlanOption } from "../../shared/models/learner-progress";
 import { Component, OnInit, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
@@ -16,6 +20,29 @@ import { learnerProgressErrorText } from "../../shared/utils/learner-progress-er
   templateUrl: "./progress-page.component.html"
 })
 export class ProgressPageComponent implements OnInit {
+  readonly tutor = inject(LocalTutorService);
+  private readonly reader = inject(LearnerStorageService);
+  private readonly ref = inject(DestroyRef);
+  readonly thinking = signal(false);
+  readonly recommendation = signal<WeeklyPlanOption | null>(null);
+  readonly fallback = signal(false);
+
+  async askTutor() {
+    const data = this.snapshot();
+    if (!data?.weeklyCoaching || this.thinking()) return;
+    const current = () => {
+      const active = this.reader.activeProfile();
+      return !this.ref.destroyed && active.ok && active.value.profile.id === data.profile.id;
+    };
+    this.thinking.set(true);
+    this.recommendation.set(null);
+    this.fallback.set(false);
+    try {
+      const plan = await this.tutor.choose(data.weeklyCoaching, current);
+      if (current()) this.recommendation.set(plan);
+      this.fallback.set(!plan || !current());
+    } finally { this.thinking.set(false); }
+  }
   readonly appearance = inject(AppearancePreferencesService);
   private readonly progress = inject(LearnerProgressService);
   readonly snapshot = signal<LearnerProgressSnapshot | null>(null);

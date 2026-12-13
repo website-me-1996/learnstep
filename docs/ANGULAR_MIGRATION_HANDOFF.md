@@ -183,3 +183,7 @@ Angular tests 98/98, typecheck and local production build passed. The C# curricu
 The lazy course editor supports per-profile playground and project files, explicit save, step persistence, hints, snippet checks, experiment changes, quiz credit and local ZIP export. Final review requests a comment and an export. The CLI lesson provides manual instructions without awarding build credit. The editors for C# and Angular use textareas. Live WebContainers, semantic experiment checks, complete coaching and visual parity are open.
 
 Node 24 workspace check covered 105 reference snippets and one manual build lesson. Angular 101/101 and C# 809/809 passed. Angular typecheck and production build passed with CommonJS warnings for jszip and sql.js. Local 375px Chromium checked comment rejection, quiz retry, reload, profile switching, mode separation, ZIP contents, manual build and final review with IndexedDB unavailable. No production changes.
+
+## تحديث المدرّب المحلي 13 ديسمبر 2026
+
+استخدم npm run build:angular أو npm run dev:angular لتجهيز العامل وملفات WASM. أُضيف اختيار النموذج وإيقافه في الإعدادات واختيار تدريب اختياري من الخطة الأسبوعية. اختبرنا فشل الاتصال مع العامل الحقيقي ونجاح الاختيار بمحاكاة العامل. ما زال يلزم اختبار تنزيل الأوزان والاستدلال الفعلي والعمل دون اتصال. لم تتغير إعدادات الإنتاج أو المزامنة.

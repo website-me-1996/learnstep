@@ -1,3 +1,4 @@
+import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
 import { ProfileManagerService, ProfileResult } from "../../core/services/profile-manager.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
@@ -31,6 +32,8 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
   templateUrl: "./settings-page.component.html"
 })
 export class SettingsPageComponent {
+  readonly tutor = inject(LocalTutorService);
+  constructor() { void this.tutor.recommend(); }
   readonly preferences = inject(AppearancePreferencesService);
   private readonly feedback = inject(LearningFeedbackService);
   readonly soundNotice = signal("");

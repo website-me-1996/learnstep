@@ -82,6 +82,26 @@
           <div class="weekly-recommendation">
             <h3>{{ appearance.text('تدريب مقترح · ٥ دقائق', 'Suggested 5-minute practice') }}</h3>
             <p>{{ appearance.text(coach.plan[0].instruction, coach.plan[0].label + '.') }}</p>
+            @if (coach.plan.length === 3) {
+              @if (tutor.status().enabled) {
+                <button class="ask-local" [disabled]="thinking()" (click)="askTutor()">
+                  {{ appearance.text('اختيار تدريب بالمدرّب المحلي', 'Ask the local tutor to choose a workout') }}
+                </button>
+                @if(thinking()){
+                  <button class="ask-local" (click)="tutor.toggle(false)">{{appearance.text('إيقاف وتعطيل النموذج','Stop and disable model')}}</button>
+                }
+              } @else {
+                <a routerLink="/settings">{{appearance.text('تفعيل المدرّب المحلي من الإعدادات','Enable the on-device tutor in settings')}}</a>
+              }
+              <div role="status">
+                @if(thinking()){ {{appearance.text('جارٍ الاختيار على الجهاز…','Choosing on your device…')}} }
+                @else if(fallback()){ {{appearance.text('تعذّر الاختيار المحلي. استخدم التدريب المقترح أعلاه.','Local choice unavailable. Use the suggestion above.')}} }
+                @else if(recommendation(); as plan){
+                  <strong>{{appearance.text('اختيار المدرّب المحلي','Local tutor choice')}}</strong>
+                  <p>{{appearance.text(plan.instruction,plan.label)}}</p>
+                }
+              </div>
+            }
           </div>
         }
 

@@ -8,9 +8,9 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies and requires English catalog title/description translations.
 - The lazy `/home` landing page displays all six current tracks, their real lesson counts, and a read-only summary from the active learner profile. It resolves saved lesson indexes against real `legacyId` values for HTML/CSS/JavaScript/database and advances to the next listed lesson when complete. Legacy special records without stable IDs open track lists. New records resume by validated lesson ID. `SavedProjectDataComponent` displays actual profile-scoped project parts, todos, notes, page sections, and validated gallery images without writing. Web lessons have manual previews and draft saves, and database exercises have local scene state. Web lessons have explicit project completion. Database completion requires every visual scene to be verified.
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. The sound toggle controls the Settings sample, new daily completions and correct visual database answers.
-- An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. The growth dashboard, coach's optional local-AI interaction, and broader weakness-remediation parity remain pending.
+- An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. An optional local model can choose a five-minute workout. Growth analytics and broader remediation remain pending.
 - Angular practice routes currently host the legacy exercise list and guided practice engine, and `/build-page` hosts the existing guided web-project engine through the same compatibility bridge. SQL worker/WASM execution and guided-project navigation have been verified in production configuration, but these are not Angular-native feature parity; the practice/project checklist below remains open.
-- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Progress sync, Angular-native practice checking/hints, editors, local AI, and remaining settings integrations stay uncompleted below.
+- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Progress sync, Angular-native practice checking/hints, full editor parity, lesson-specific AI, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
 - [x] Catalog and per-track filters, stable lesson order, focused step reading, all-steps option and reloadable step links (no completion credit).
@@ -22,7 +22,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [x] Deterministic weekly assessment and evidence-based practice plan from the active learner's recorded journal (`/progress`).
 - [ ] Full learner dashboard, skill-growth analytics, optional local-AI coaching, and broader weakness-remediation suggestions (`#progress`).
 - [x] Appearance preference controls and persistence (`#settings`, six existing fields only).
-- [ ] Remaining settings: external AI configuration, local model settings, full reward coverage, and progress-sync controls (`#settings`).
+- [ ] Remaining settings: external AI configuration, full reward coverage, and progress-sync controls (`#settings`).
 - [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
 - [ ] Lesson reader, step navigation, saved drafts, and track-specific course modules (`#lesson`, `#angular`, `#csharp`).
 - [ ] Practice entry, guided exercises, and focused practice lab routes (`#practice`, `#practice/...`).
@@ -106,3 +106,8 @@ Angular tests 98/98, typecheck and local production build passed. The C# curricu
 The lazy course editor supports per-profile playground and project files, explicit save, step persistence, hints, snippet checks, experiment changes, quiz credit and local ZIP export. Final review requests a comment and an export. The CLI lesson provides manual instructions without awarding build credit. The editors for C# and Angular use textareas. Live WebContainers, semantic experiment checks, complete coaching and visual parity are open.
 
 Node 24 workspace check covered 105 reference snippets and one manual build lesson. Angular 101/101 and C# 809/809 passed. Angular typecheck and production build passed with CommonJS warnings for jszip and sql.js. Local 375px Chromium checked comment rejection, quiz retry, reload, profile switching, mode separation, ZIP contents, manual build and final review with IndexedDB unavailable. No production changes.
+
+## 2026-12-13 · Optional tutor
+
+- [x] Device-level model selection, download progress, cancellation, previous-download marker, and weekly choice from three curated exercises. Tested controlled worker responses and real worker network failure.
+- [ ] Verify actual weights, offline cache reuse, inference quality, resource limits and lesson-specific coaching across devices. A previous download marker cannot guarantee the browser retained cache entries.

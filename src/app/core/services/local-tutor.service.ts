@@ -1,0 +1,67 @@
+import { DestroyRef, Injectable, inject, signal } from "@angular/core";
+import { localTutor } from "../../../../local-tutor.js";
+import { recommendTutor, tutorModels } from "../../../../tutor-models.js";
+import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
+
+function snapshot() {
+  return {
+    profile: localTutor.profile, enabled: localTutor.enabled, state: localTutor.state,
+    downloaded: localTutor.downloaded, percent: localTutor.progress === undefined ? undefined :
+      Math.max(0, Math.min(100, Math.round(localTutor.progress)))
+  };
+}
+
+// Use only aggregate counts and the three curated descriptions. The model
+// selects an index locally and cannot introduce a new exercise or URL.
+export function weeklyInput(summary: WeeklyCoachingSummary) {
+  if (!summary.focus || summary.plan.length !== 3) return null;
+  const {attempts, tasks, recovered, unresolved, hints} = summary;
+  return {
+    purpose: "weekly", track: summary.focus.track, diagnostic: summary.focus.family,
+    concept: "Weekly practice", stage: 1,
+    evidence: {attempts, tasks, recovered, unresolved, hints},
+    options: summary.plan.map(option => option.label)
+  };
+}
+
+@Injectable({providedIn:"root"})
+export class LocalTutorService {
+  readonly status = signal(snapshot());
+  readonly models = tutorModels;
+  readonly suggested = signal<"light"|"balanced">("light");
+  readonly unsaved = signal(false);
+
+  constructor() {
+    inject(DestroyRef).onDestroy(localTutor.subscribe(() => this.status.set(snapshot())));
+  }
+
+  async recommend() {
+    let free = 0;
+    try {
+      const estimate = await navigator.storage?.estimate();
+      free = (estimate?.quota ?? 0) - (estimate?.usage ?? 0);
+    } catch { /* The light model is recommended when storage estimates are unavailable. */ }
+    this.suggested.set(recommendTutor(navigator, free));
+  }
+
+  select(value: string) {
+    this.unsaved.set(!localTutor.selectModel(value));
+  }
+
+  toggle(on: boolean) {
+    if (on) void localTutor.enable();
+    else localTutor.disable();
+    try {
+      this.unsaved.set(localStorage.getItem("learnstep-local-tutor") !== (on ? "on" : "off") ||
+        (localStorage.getItem("learnstep-tutor-profile") ?? "light") !== localTutor.profile);
+    } catch { this.unsaved.set(true); }
+  }
+
+  async choose(summary: WeeklyCoachingSummary, current: () => boolean) {
+    const input = weeklyInput(summary);
+    if (!input || !localTutor.enabled || !current()) return null;
+    const index = await localTutor.assess(input, {current});
+    return current() && index !== null && Number.isInteger(index) && index >= 0 &&
+      index < summary.plan.length ? summary.plan[index] : null;
+  }
+}

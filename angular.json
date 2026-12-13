@@ -23,6 +23,11 @@
             "assets": [
               {
                 "glob": "**/*",
+                "input": "build/angular-tutor",
+                "output": "/"
+              },
+              {
+                "glob": "**/*",
                 "input": "public/csharp-dotnet",
                 "output": "csharp-dotnet"
               },
