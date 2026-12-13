@@ -193,12 +193,30 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
           ".cm-activeLine": {backgroundColor:"#fff", boxShadow:"inset 3px 0 #176745"}
         }),
         EditorView.updateListener.of(update => { if (update.docChanged) {
+          if(this.live()){
+            clearTimeout(this.previewTimer);
+            this.previewTimer=setTimeout(()=>this.run(),300);
+          }
           this.error.set(null); this.failedAttempt.set(null);
           this.feedback.set(this.a.text("تغييرات غير محفوظة","Unsaved changes"));
         } })]
     });
   }
 
+  readonly live=signal(false);
+  private previewTimer?:ReturnType<typeof setTimeout>;
+  readonly symbols=computed(()=>this.track()==="html" ? ["<",">","/","=",'"'] :
+    this.track()==="css" ? ["{","}",":",";","#","."] : ["(",")","{","}","=",";",'"']);
+  insert(symbol:string) {
+    if(this.checking() || this.saving()) return;
+    this.editor.dispatch(this.editor.state.replaceSelection(symbol));
+    this.editor.focus();
+  }
+  setLive(value:boolean){
+    clearTimeout(this.previewTimer);
+    this.live.set(value && this.track()!=="js");
+    if(this.live()) this.run();
+  }
   run() {
     const code = this.editor.state.doc.toString();
     if (code.length > 30000) { this.feedback.set(this.a.text("الحد ٣٠ ألف حرف","Limit: 30,000 characters")); return; }
@@ -218,5 +236,5 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       if (this.editor.state.doc.toString() === code) this.feedback.set(this.a.text("تم حفظ المسودة على الجهاز","Draft saved locally"));
     } else this.feedback.set(this.a.text("تعذّر الحفظ. انسخ تعديلاتك وراجع الملف والتخزين.","Save failed. Copy your edits and check profile and storage."));
   }
-  ngOnDestroy() { this.destroyed=true; this.editor?.destroy(); }
+  ngOnDestroy() { this.destroyed=true; clearTimeout(this.previewTimer); this.editor?.destroy(); }
 }

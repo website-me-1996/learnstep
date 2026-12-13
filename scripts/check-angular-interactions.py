@@ -1,0 +1,53 @@
+"""Local checks for mobile preview, saved experiments and explicit provider consent."""
+import os
+from angular_preview import preview
+from playwright.sync_api import sync_playwright
+with preview() as base,sync_playwright() as pw:
+ b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
+ p=b.new_page(viewport={'width':390,'height':844})
+ p.set_default_timeout(6000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ requests=[]
+ def mock(r):
+  requests.append(r.request.post_data)
+  r.fulfill(status=200,json={'choices':[{'message':{'content':'Read the first heading.'}}]},headers={'Access-Control-Allow-Origin':'*','Cross-Origin-Resource-Policy':'cross-origin'})
+ p.route('https://example.org/**',mock)
+ p.goto(base+'/settings')
+ panel=p.locator('learnstep-model-panel')
+ panel.locator('summary').click()
+ panel.locator('input').nth(0).fill('https://example.org/v1')
+ panel.locator('[type=password]').fill('test-only')
+ panel.locator('button').first.click()
+ assert not requests
+ assert 'test-only' not in p.evaluate('JSON.stringify(localStorage)')
+ p.locator('a[href="/learning-paths"]').first.click()
+ p.locator('a.course-link[href="/learning-paths/html"]').click()
+ p.locator('.lesson-list a').first.click()
+ p.locator('.tokens button').first.wait_for()
+ p.locator('learnstep-web-editor input[type=checkbox]').check()
+ p.locator('learnstep-web-editor iframe').wait_for()
+ h=p.locator('learnstep-public-hint')
+ h.locator('summary').click()
+ assert not requests
+ h.locator('button').click()
+ h.get_by_text("Read the first heading.").wait_for()
+ assert len(requests)==1 and 'test-only' not in requests[0]
+ print('Mobile keyboard, preview, provider consent, mock response OK')
+ p.goto(base+'/home')
+ p.locator('#idea').fill('Sample')
+ p.locator('#idea').press('Enter')
+ item=p.locator('learnstep-home-activity details').first
+ item.locator('summary').click()
+ item.locator('textarea').fill('<p>preview</p>')
+ item.locator('button').first.click()
+ item.locator('button').last.click()
+ p.wait_for_timeout(400)
+ assert item.locator('iframe').get_attribute('sandbox')==''
+ assert '<p>preview</p>' in item.locator('iframe').get_attribute('srcdoc')
+ p.reload()
+ item.locator('summary').click()
+ assert item.locator('textarea').input_value()=='<p>preview</p>'
+ print('Idea preview and saved experiment OK')
+ assert not errors,errors
+ b.close()

@@ -32,6 +32,7 @@ export function adviceFor(attempt:Attempt) {
     input:["راجع ترتيب قيم الإدخال. كل قراءة بتاخد القيمة التالية.","Check the input order. Each read consumes the next value."],
     order:["قارن ترتيب أول صفين بالترتيب المطلوب.","Compare the order of the first two rows to the target."],
     extra:["حدّد أول صف زائد وراجع شرط ظهوره.","Find the first extra row and review the condition that included it."],
+    incomplete:["راجع اسم الحقل المطلوب ونوعه داخل التعريف وأكمل جسم الدالة قبل التحقق.","Check required field names and types in the declaration and finish the method body."],
     snippet:["قارن الجزء المطلوب بمحتوى الملف المحدد خارج التعليقات.","Compare the required snippet with active code in the target file."]
   };
   const specific=Object.hasOwn(byError,kind) ? byError[kind] : byError["output"];

@@ -1,3 +1,5 @@
+import { answerIssue } from "./angular-answer.js";
+window.angularAnswerIssue = answerIssue;
 import "./learning-shell.css";
 
 const views = new Map(

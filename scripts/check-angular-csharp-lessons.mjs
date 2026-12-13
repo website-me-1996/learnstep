@@ -11,6 +11,7 @@ for (const lesson of course.lessons) {
     if (!step.challenge) continue;
     const stdin = step.challenge.stdin ?? step.stdin ?? "";
     const check = input => checkChallenge(step.solution, step.challenge, baseline, input);
+    assert.equal(checkChallenge("",step.challenge,baseline,stdin).passed,false,lesson.id);
     assert.ok(check(stdin).passed, lesson.id + "/" + step.id);
     if (stdin !== (step.stdin ?? "") && !check(step.stdin ?? "").passed) changedInputs++;
     checks++;

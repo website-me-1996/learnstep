@@ -28,6 +28,15 @@ describe("Learner activity writes", () => {
     service = TestBed.inject(LearnerActivityService);
   });
 
+  it("saves ideas without overwriting a newer edit or marking a lesson complete",async()=>{
+    await add("Button");
+    const id=read().ideaQueue[0].id;
+    expect(await service.saveIdeaCode("default",id,"","alert(1)")).toBe("saved");
+    expect(await service.saveIdeaCode("default",id,"","outdated")).toBe("failed");
+    expect(read().ideaQueue[0]).toMatchObject({starterCode:"alert(1)",tried:false});
+    expect(values.has(state)).toBe(false);
+  });
+
   it("completes once per local day and preserves unknown fields", async () => {
     values.set(key, JSON.stringify({ projectData: { todos: ["old"], custom: 1 }, drafts: { x: "private" } }));
     values.set(state, '{"progress":99,"level":9}');

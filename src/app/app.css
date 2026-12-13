@@ -93,3 +93,13 @@
   .preview-label {max-width:none;text-align:start}
   .header-actions {gap:.25rem 1rem;padding:0}
 }
+
+.star-toast {
+  position:fixed; inset-block-start:1rem; inset-inline-end:1rem; z-index:10;
+  background:var(--app-raised); color:var(--app-accent); border:1px solid currentColor;
+  padding:.65rem 1rem; border-radius:2rem; font-weight:700; pointer-events:none;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .star-toast {animation:award .28s ease-out}
+  @keyframes award {from{opacity:0;transform:translateY(-.7rem)}to{opacity:1;transform:none}}
+}

@@ -34,6 +34,9 @@ describe("Web lesson checks",()=>{
     expect(experimentValid("js","const a = 1;","const a=1;","")).toBe(false);
     expect(experimentValid("js","const a = ;","const a=1;","")).toBe(false);
     expect(compareWeb("js","a\nb","a\nb","a\nc")).toMatchObject({kind:"unchanged",line:2});
+    expect(experimentValid("js","const a=1;","const a=1; alert(a);","")).toBe(false);
+    expect(experimentValid("css","p{}","p{color:red}","")).toBe(false);
+    expect(experimentValid("html","<p></p>","<p>Book</p>","")).toBe(false);
     expect(experimentValid("js","const a=2;","const a=1;","")).toBe(true);
   });
 });

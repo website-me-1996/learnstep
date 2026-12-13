@@ -28,9 +28,26 @@
         <input id="idea" #idea dir="auto" required pattern=".*\S.*" maxlength="160">
         <button [disabled]="busy()">{{ a.text('احفظ الفكرة', 'Save idea') }}</button>
       </form>
-      @for (item of record.value?.ideaQueue; track $index) {
+      @for (item of record.value?.ideaQueue; track item.id) {
         <div>
           <bdi>{{ item.text }}</bdi>
+          @if(['html','css','js'].includes(item.course)){
+            <details>
+              <summary>{{a.text('جرّب الفكرة','Try idea')}} · {{item.course}}</summary>
+              <label>{{a.text('اكتب الكود','Write code')}}
+                <textarea #code dir="ltr" rows="5" maxlength="2000" [value]="item.starterCode"></textarea>
+              </label>
+
+              <button [disabled]="busy()" (click)="saveIdea(item,code.value)">{{a.text('حفظ التجربة','Save experiment')}}</button>
+              @if(item.course==='js'){
+                <button (click)="previewIdea(item,code.value,scriptFrame)">{{a.text('تشغيل','Run')}}</button>
+                <iframe #scriptFrame sandbox="allow-scripts" referrerpolicy="no-referrer" [title]="a.text('تجربة الفكرة','Idea preview')"></iframe>
+              }@else{
+                <button (click)="previewIdea(item,code.value,staticFrame)">{{a.text('تشغيل','Run')}}</button>
+                <iframe #staticFrame sandbox="" referrerpolicy="no-referrer" [title]="a.text('تجربة الفكرة','Idea preview')"></iframe>
+              }
+            </details>
+          }
           @if (item.tried) { <strong>{{ a.text('جرّبتها', 'Tried') }}</strong> }
           @else { <button [disabled]="busy()" (click)="submit('tried', item.id)">{{ a.text('جرّبتها', 'Mark tried') }}</button> }
           <button [disabled]="busy()" (click)="submit('remove', item.id)">{{ a.text('حذف', 'Remove') }}</button>

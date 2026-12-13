@@ -1,4 +1,4 @@
-import { Injectable, inject } from "@angular/core";
+import { Injectable, inject, signal, DestroyRef } from "@angular/core";
 import { createWeeklyJournal } from "../../../../weekly-coach.js";
 import { AppearancePreferencesService } from "./appearance-preferences.service";
 import { LEARNER_STORAGE, LearnerStorageService } from "./learner-storage.service";
@@ -17,6 +17,19 @@ export class LearningFeedbackService {
   private readonly storage = inject(LEARNER_STORAGE) as Storage | null;
   private readonly appearance = inject(AppearancePreferencesService);
   private audio?: AudioContext;
+  private timeout?:ReturnType<typeof setTimeout>;
+  readonly celebrating=signal(false);
+  constructor(){
+    inject(DestroyRef).onDestroy(()=>{
+      clearTimeout(this.timeout);
+      if(this.audio && this.audio.state!=="closed") void this.audio.close();
+    });
+  }
+  private celebrate(){
+    clearTimeout(this.timeout);
+    this.celebrating.set(true);
+    this.timeout=setTimeout(()=>this.celebrating.set(false),1800);
+  }
 
   async chime(): Promise<boolean> {
     if (!this.appearance.preferences().sound || !window.AudioContext) return false;
@@ -74,6 +87,7 @@ export class LearningFeedbackService {
           store.setItem(stars,JSON.stringify([...ledger,key]));
           earned = true;
           this.appearance.refreshStars();
+          this.celebrate();
         }
         void this.chime();
       }

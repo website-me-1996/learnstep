@@ -1,5 +1,5 @@
 import { TestBed } from "@angular/core/testing";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import { LearningFeedbackService } from "./learning-feedback.service";
 import { LEARNER_STORAGE } from "./learner-storage.service";
 import { AppearancePreferencesService } from "./appearance-preferences.service";
@@ -22,6 +22,21 @@ describe("Database feedback",()=>{
     expect(service.database("default",task,true)).toBe("recorded");
     expect(JSON.parse(values.get("learnstep-stars-v1:default")!)).toHaveLength(1);
     expect(JSON.parse(values.get("learnstep-weekly-v1:default")!)[0]).toMatchObject({kind:"hint",stage:1});
+  });
+  it("celebrates a new award once across all six tracks",()=>{
+    vi.useFakeTimers();
+    try {
+      const {service}=init();
+      for(const track of ["html","css","js","database","csharp","angular"]){
+        expect(service.record("default",track,task,false)).toBe("recorded");
+        expect(service.celebrating()).toBe(false);
+        expect(service.record("default",track,task,true)).toBe("star");
+        expect(service.celebrating()).toBe(true);
+        vi.advanceTimersByTime(1900);
+        expect(service.record("default",track,task,true)).toBe("recorded");
+        expect(service.celebrating()).toBe(false);
+      }
+    } finally {vi.useRealTimers();}
   });
   it("refuses stale profiles and unreadable journals",()=>{
     const {service,values}=init();

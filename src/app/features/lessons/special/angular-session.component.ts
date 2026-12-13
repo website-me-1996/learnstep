@@ -1,3 +1,4 @@
+import { answerIssue } from "../../../../../angular-answer.js";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
@@ -33,6 +34,39 @@ export class AngularSessionComponent implements OnInit {
   readonly done=signal(false);
   readonly hints=signal(0);
   private exported="";
+  readonly building=signal(false);
+  readonly terminal=signal("");
+  private buildController?:AbortController;
+  private verifiedBuild="";
+  constructor(){ this.ref.onDestroy(()=>this.cancelBuild()); }
+  cancelBuild(){this.buildController?.abort();}
+
+  async runBuild(){
+    if(this.busy() || this.building() || this.lesson().command!=="npm run build") return;
+    this.warning.set(""); this.terminal.set(""); this.verifiedBuild="";
+    if(!window.crossOriginIsolated || !window.isSecureContext){
+      this.warning.set(this.a.text("التشغيل يحتاج متصفحًا يدعم العزل. نزّل ZIP وشغّل البناء محليًا.","Browser isolation required. Export ZIP and build locally."));
+      return;
+    }
+    const controller=this.buildController=new AbortController();
+    const snapshot=JSON.stringify(this.files);
+    this.building.set(true);
+    this.message.set(this.a.text("جارٍ تثبيت الحزم وبناء المشروع…","Installing packages and building…"));
+    try{
+      const {buildCourse}=await import("./course-build");
+      await buildCourse(this.files,this.course().starterFiles!,controller.signal,
+        text=>this.terminal.update(old=>(old+text).slice(-12000)));
+      if(this.ref.destroyed || controller.signal.aborted || snapshot!==JSON.stringify(this.files)) return;
+      this.verifiedBuild=snapshot;
+      this.message.set(this.a.text("نجح البناء. تابع إلى الخطوة التالية.","Build succeeded. Continue to the next step."));
+    }catch(error){
+      this.message.set("");
+      const reason=error instanceof Error?error.message:"";
+      this.warning.set(controller.signal.aborted ? this.a.text("توقف البناء.","Build cancelled.") :
+        reason==="config"?this.a.text("تغيّرت ملفات إعداد المشروع. راجعها وشغّل البناء محليًا.","Modified configuration. Review it and build locally.") :
+        this.a.text("تعذر تأكيد البناء. راجع السجل أو نزّل ZIP للتجربة محليًا.","Build unverified. Check the log or export ZIP to build locally."));
+    }finally{this.building.set(false);}
+  }
   readonly dirty=signal(false);
   mode:Mode="playground";
   index=0;
@@ -60,7 +94,7 @@ export class AngularSessionComponent implements OnInit {
       this.files[this.target]??="";
       const id=p.stepByLesson?.[lesson.id];
       this.index=Math.max(0,lesson.steps.findIndex(s=>s.id===id));
-      if(this.index>2 && typeof this.session.snapshots[this.key]!=="string") this.index=2;
+      if(this.index>2 && (lesson.command || typeof this.session.snapshots[this.key]!=="string")) this.index=2;
       this.done.set(p.completed?.includes(lesson.id)??false);
       this.ready.set(true);
     } catch {
@@ -69,13 +103,14 @@ export class AngularSessionComponent implements OnInit {
   }
 
   edit(code:string){
+    this.verifiedBuild="";
     this.files[this.path]=code;
     this.message.set(""); this.failedAttempt.set(null);
     this.dirty.set(true);
   }
 
   async save(index=this.index,mode=this.mode,finish=false,practice=false){
-    if(this.busy()) return false;
+    if(this.busy() || this.building()) return false;
     this.busy.set(true);
     this.warning.set("");
     this.message.set(""); this.failedAttempt.set(null);
@@ -122,7 +157,7 @@ export class AngularSessionComponent implements OnInit {
   }
 
   async advance(answer?:number){
-    if(this.busy()) return;
+    if(this.busy() || this.building()) return;
     this.failedAttempt.set(null);
     const step=this.step;
     const quiz=step.id==="quiz";
@@ -134,18 +169,38 @@ export class AngularSessionComponent implements OnInit {
       await this.save(this.index+1);
       return;
     }
-    const log=(pass:boolean)=>{
+    const log=(pass:boolean,line?:number,kind?:string)=>{
       if(!pass) this.failedAttempt.set({
-        profile:this.store.profile,track:"angular",kind:quiz?"concept":"snippet",
-        task:step.instruction,excerpt:quiz?"":code
+        profile:this.store.profile,track:"angular",line,kind:kind??(quiz?"concept":"snippet"),
+        task:step.instruction,excerpt:quiz?"":line?code.split("\n")[line-1]:code
       });
       const result=this.rewards.record(this.store.profile,"angular",{
         lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id
-      },pass,quiz?"concept":"output");
+      },pass,kind??(quiz?"concept":"output"));
       if(result==="failed") this.warning.set(this.a.text("تعذر حفظ التقييم","Feedback save failed"));
       if(result==="star") this.message.update(v=>v+this.a.text(" · نجمة جديدة"," · Star earned"));
     };
+    if(lesson.command){
+      if(this.verifiedBuild!==JSON.stringify(this.files)){
+        this.message.set(this.a.text("شغّل البناء بنجاح بعد آخر تعديل أولًا.","Build successfully after your last edit first."));
+        return;
+      }
+      if(quiz && answer!==step.correct){
+        this.message.set(this.a.text("راجع نتيجة البناء وحاول مجددًا.","Review the build output and retry."));
+        log(false); return;
+      }
+      if(await this.save(quiz?this.index:this.index+1,this.mode,quiz,practice) && (quiz || practice)) log(true);
+      return;
+    }
     if(!lesson.file || !lesson.expected) return;
+    const issue=answerIssue(code,lesson);
+    if(issue){
+      const where=issue.line ? this.a.text(" · السطر "," · line ")+issue.line : "";
+      const detail=issue.field ? " · "+issue.field : "";
+      this.message.set(this.a.text("راجع الصياغة وأكمل الجزء المطلوب في ","Check syntax and complete the required part in ")+this.target+where+detail);
+      log(false,issue.line,issue.kind);
+      return;
+    }
     if(!matchesExpectedSnippet(code,lesson.expected)){
       this.message.set(this.a.text("راجع الصيغة المطلوبة في ","Check the required snippet in ")+this.target);
       log(false);

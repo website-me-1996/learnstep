@@ -1,3 +1,4 @@
+import {ModelPanelComponent} from "./model-panel.component";
 import { SyncPanelComponent } from "./sync-panel.component";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
@@ -27,7 +28,7 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
 }
 
 @Component({
-  imports: [RouterLink, SyncPanelComponent],
+  imports: [RouterLink, SyncPanelComponent, ModelPanelComponent],
   selector: "learnstep-settings-page",
   styleUrl: "./settings-page.component.css",
   templateUrl: "./settings-page.component.html"

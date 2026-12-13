@@ -2088,6 +2088,7 @@ function supportedTask(lesson) {
   return checks.every((check) => {
     if (!check.expected) return true;
     const content = currentFiles[check.file] || "";
+    if (window.angularAnswerIssue?.(content, lesson)) return false;
     const list = Array.isArray(check.expected) ? check.expected : [check.expected];
     return list.every((expected) => matchesExpectedSnippet(content, expected));
   });
@@ -2187,6 +2188,7 @@ function isStepCompleted(step, lesson, files) {
   const expected = step.expected || step.code || (lesson && lesson.expected);
   if (!expected || !targetFile) return true;
   const content = (files || currentFiles)[targetFile] || "";
+  if (window.angularAnswerIssue?.(content, lesson)) return false;
   const list = Array.isArray(expected) ? expected : [expected];
   return list.every((item) => matchesExpectedSnippet(content, item));
 }

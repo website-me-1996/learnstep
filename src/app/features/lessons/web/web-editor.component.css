@@ -9,3 +9,8 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--app-soft); 
 .check { background:var(--app-accent); color:var(--app-surface) }
 .diagnosis { display:block; text-align:start; width:100%; overflow-wrap:anywhere }
 .diagnostic { border-inline-start:4px solid #cb782b; padding:.75rem; background:var(--app-soft); overflow-wrap:anywhere }
+.tokens { display:none }
+@media (max-width:760px), (pointer:coarse) {
+  .tokens { display:flex; flex-wrap:wrap; gap:.3rem; margin-block:.6rem }
+  .tokens button { margin:0; min-width:44px; padding:.45rem; font:1rem monospace }
+}

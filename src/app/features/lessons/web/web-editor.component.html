@@ -31,6 +31,16 @@
       }
     </div>
   }
+  @if(phase!=="diagnose"){
+    <div dir="ltr" class="tokens" role="group" [attr.aria-label]="a.text('رموز الكود','Coding shortcuts')">
+      @for(symbol of symbols();track symbol){
+        <button type="button" [disabled]="checking() || saving()" (click)="insert(symbol)">{{symbol}}</button>
+      }
+    </div>
+    @if(track()!=="js"){
+      <label><input type="checkbox" #auto [checked]="live()" (change)="setLive(auto.checked)"> {{a.text('معاينة أثناء الكتابة','Live preview')}}</label>
+    }
+  }
   <div dir="ltr" #host class="editor" [hidden]="phase==='diagnose'" [attr.inert]="checking() ? '' : null"></div>
   @if (available() && phase!=='diagnose' && phase!=='complete') {
     <button class="check" [disabled]="blocked() || checking() || saving()" (click)="check()">

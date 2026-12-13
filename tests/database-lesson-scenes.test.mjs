@@ -40,6 +40,7 @@ test("every lesson prepares with bilingual guidance and a recap, and SQL lessons
         assert.equal(evaluateDatabaseAnswer(scene, scene.correct).status, "correct", lesson.id);
       } else if (scene.kind === "sql") {
         assert.ok(plan.binding.task?.every(Boolean), lesson.id);
+        assert.ok((await evaluateDatabaseSql(plan, scene, "", execute)).error, lesson.id);
         assert.ok((await evaluateDatabaseSql(plan, scene, scene.solution, execute)).code, lesson.id);
       }
     }

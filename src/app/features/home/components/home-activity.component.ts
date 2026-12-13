@@ -1,3 +1,5 @@
+import { previewDocument } from "../../lessons/web/web-preview";
+import type {LearnerCuriosityIdea} from "../../../shared/models/learner-growth";
 import { ConfirmationService } from "../../../core/services/confirmation.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { Component, inject, input, output, signal } from "@angular/core";
@@ -30,6 +32,19 @@ export class HomeActivityComponent {
   readonly choices = colors.filter(c => c !== this.currentColor());
   readonly names = { forest: "أخضر", ocean: "أزرق", plum: "بنفسجي", sunset: "برتقالي" };
   readonly swatches = { forest: "#286b56", ocean: "#35658f", plum: "#79527e", sunset: "#a65d32" };
+
+  previewIdea(item:LearnerCuriosityIdea,code:string,frame:HTMLIFrameElement){
+    if(code.length<=2000) frame.srcdoc=previewDocument(item.course,code,this.a.locale()==="en");
+  }
+  async saveIdea(item:LearnerCuriosityIdea,code:string){
+    if(this.busy()) return;
+    this.busy.set(true);
+    const result=await this.actions.saveIdeaCode(this.profile,item.id,item.starterCode,code);
+    this.busy.set(false);
+    if(result==="saved") this.data.set(this.growth.read(this.profile));
+    this.message.set(result==="saved"?this.a.text("حُفظت التجربة.","Experiment saved."):
+      this.a.text("تعذر الحفظ. انسخ التعديلات وراجع الملف.","Save failed. Copy your edits and check your profile."));
+  }
 
   private currentColor() {
     const card = this.card.ok ? this.card.value : null;

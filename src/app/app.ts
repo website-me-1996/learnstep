@@ -1,3 +1,5 @@
+import {LearningFeedbackService} from "./core/services/learning-feedback.service";
+import {LinkedProgressService} from "./features/settings/linked-progress.service";
 import { ConfirmationComponent } from "./shared/confirmation.component";
 import { ConfirmationService } from "./core/services/confirmation.service";
 import { afterEveryRender, Component, DestroyRef, inject } from "@angular/core";
@@ -14,6 +16,7 @@ import { PracticeHostComponent } from "./features/practice/practice-host.compone
   templateUrl: "./app.html"
 })
 export class App {
+  readonly rewards=inject(LearningFeedbackService);
   readonly confirmation = inject(ConfirmationService);
   readonly appearance = inject(AppearancePreferencesService);
   private path = "";
@@ -26,7 +29,23 @@ export class App {
       const title = name ? name + " · Learn Step" : "Learn Step";
       if (document.title !== title) document.title = title;
     });
-    inject(DestroyRef).onDestroy(() => this.cancel());
+    const ref=inject(DestroyRef);
+    const sync=inject(LinkedProgressService);
+    // Do not replace stored progress while an editor or exercise is open.
+    const available=()=>!ref.destroyed && !document.hidden && navigator.onLine &&
+      ["/home","/learning-paths","/progress"].includes(this.path);
+    const refresh=()=>{void sync.background(available).then(changed=>{
+      if(changed && !ref.destroyed) this.appearance.refreshStars();
+    });};
+    const timer=window.setInterval(refresh,60000);
+    window.addEventListener("online",refresh);
+    document.addEventListener("visibilitychange",refresh);
+    ref.onDestroy(()=>{
+      this.cancel();
+      clearInterval(timer);
+      window.removeEventListener("online",refresh);
+      document.removeEventListener("visibilitychange",refresh);
+    });
     inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
       if (event instanceof NavigationStart) {
         this.cancel();
@@ -35,6 +54,7 @@ export class App {
       if (!(event instanceof NavigationEnd)) return;
       const previous = this.path;
       this.path = event.urlAfterRedirects.split(/[?#]/)[0];
+      if(previous!==this.path) refresh();
       // Query-only step and filter changes must not steal keyboard focus.
       if (previous && previous !== this.path) this.focusPage(previous);
     });
