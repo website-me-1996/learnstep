@@ -1,15 +1,6 @@
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
+import "./register-css.mjs";
 import test from "node:test";
-
-registerHooks({
-  load(url, context, nextLoad) {
-    if (url.endsWith(".css")) {
-      return { format: "module", shortCircuit: true, source: "export default {};" };
-    }
-    return nextLoad(url, context);
-  }
-});
 
 class FakeClassList {
   constructor() { this.classes = new Set(); }

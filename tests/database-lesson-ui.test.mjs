@@ -1,19 +1,10 @@
 import assert from "node:assert/strict";
-import { registerHooks } from "node:module";
+import "./register-css.mjs";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 import initSqlJs from "sql.js";
 import { runSqliteLab } from "../practice-sqlite.js";
 import { prepareDatabaseLesson } from "../database-lesson-plan.js";
-
-registerHooks({
-  load(url, context, nextLoad) {
-    if (url.endsWith(".css")) {
-      return { format: "module", shortCircuit: true, source: "export default {};" };
-    }
-    return nextLoad(url, context);
-  }
-});
 
 class FakeClassList {
   constructor() { this.classes = new Set(); }

@@ -1,28 +1,8 @@
 """Run after npm run build:angular with Python Playwright and its browsers installed."""
 import os
 import sys
-import threading
-from functools import partial
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
-
+from angular_preview import preview
 from playwright.sync_api import expect, sync_playwright
-
-ROOT = Path(__file__).resolve().parents[1] / "build/angular-app/browser"
-
-
-class Preview(SimpleHTTPRequestHandler):
-    def do_GET(self):
-        if not Path(self.translate_path(self.path)).exists():
-            self.path = "/index.html"
-        try:
-            super().do_GET()
-        except (BrokenPipeError, ConnectionResetError):
-            # A navigation can cancel in-flight catalog requests.
-            pass
-
-    def log_message(self, *args):
-        pass
 
 
 def exercise(browser, base, language):
@@ -158,14 +138,10 @@ def exercise(browser, base, language):
 
 
 if __name__ == "__main__":
-    if not (ROOT / "index.html").is_file():
-        raise SystemExit("Build Angular first")
-    with ThreadingHTTPServer(("127.0.0.1", 0), partial(Preview, directory=str(ROOT))) as server, sync_playwright() as pw:
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    with preview() as base, sync_playwright() as pw:
         for name in sys.argv[1:] or ["chromium", "firefox", "webkit"]:
             browser = getattr(pw, name).launch(executable_path=os.getenv(name.upper() + "_PATH"))
             for lang in ["ar", "en"]:
-                exercise(browser, "http://127.0.0.1:" + str(server.server_port), lang)
+                exercise(browser, base, lang)
                 print(name, browser.version, lang, "passed", flush=True)
             browser.close()
-        server.shutdown()

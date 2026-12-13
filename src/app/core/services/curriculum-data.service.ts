@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Injectable } from "@angular/core";
-import { Observable, map, throwError } from "rxjs";
+import { Observable, map, throwError, shareReplay } from "rxjs";
 import {
   CourseDocument,
   CourseCatalogEntry,
@@ -13,14 +13,22 @@ import {
 export class CurriculumDataService {
   private readonly http = inject(HttpClient);
 
+  // Keep at most one validated track between its list and reader. RxJS resets
+  // on errors and cancels an unfinished request when its last subscriber leaves.
+  private current?: {track: string; request: Observable<CourseDocument>};
+
   loadCatalog(): Observable<readonly CourseCatalogEntry[]> {
     return this.http.get<unknown>("/assets/course-catalog.json").pipe(map(parseCourseCatalog));
   }
 
   loadCourse(track: string): Observable<CourseDocument> {
     if (!isCourseTrack(track)) return throwError(() => new Error("Unknown course track."));
-    return this.http.get<unknown>(`/curriculum/${track}-lessons.json`).pipe(
-      map(data => parseCourseDocument(data, track))
+    if (this.current?.track === track) return this.current.request;
+    const request = this.http.get<unknown>(`/curriculum/${track}-lessons.json`).pipe(
+      map(data => parseCourseDocument(data, track)),
+      shareReplay({bufferSize: 1, refCount: true})
     );
+    this.current = {track, request};
+    return request;
   }
 }

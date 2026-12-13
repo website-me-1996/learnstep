@@ -42,8 +42,9 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 - [x] Database visual scene attempts, predictions and requested hints use the legacy local weekly journal. Correct scene answers award deduplicated stars and use the sound setting. Other courses and full achievement parity remain open.
 
+- [x] Verify built curriculum files and all six English packs against tracked inputs. Open every lesson and practice entry in Chromium in both languages.
 - [ ] Preserve all 614 current lessons, all six track counts, lesson IDs, order, metadata, revisions, and Arabic/English content.
-- [ ] Preserve the mirrored root and `public/` lesson JSON files and their build-time equality check.
+- [x] Preserve the mirrored root and `public/` lesson JSON files and their build-time equality check.
 - [ ] Preserve lesson state, examples, progress, exercises, projects, and correct equivalent answers for every track.
 - [ ] Preserve gradual hints tied to the learner's actual failed attempt, including error category, relevant line, and hint progression.
 - [ ] Preserve quiz predictions, answer evaluation, progression locks, completion state, and resume position.
@@ -97,7 +98,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 ## Build, deployment, and operations
 
 - [ ] Keep the existing Vite application and production build deployable while the Angular implementation is isolated.
-- [ ] Add independent Angular type-check/build/test commands before considering any build switch.
+- [x] Add independent Angular type-check/build/test commands before considering any build switch.
 - [ ] Verify route-level lazy loading and measured bundle sizes; include model/WASM assets in performance accounting.
 - [ ] Identify and document the authoritative live host and production deployment before configuring an isolated preview.
 - [ ] Verify current API routes, Worker/Durable Object configuration, D1 access, headers, CSP, and environment variables without changing production.

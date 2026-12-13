@@ -17,8 +17,8 @@ const indexHtml = fs.readFileSync(path.join(root, "index.html"), "utf8");
 const stylesCss = fs.readFileSync(path.join(root, "styles.css"), "utf8");
 const appJs = fs.readFileSync(path.join(root, "app.js"), "utf8").replace(/\r\n/g, "\n");
 
-const edgePath = "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
-const hasEdge = fs.existsSync(edgePath);
+const browserPath = process.env.CHROMIUM_PATH || "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe";
+const hasBrowser = Boolean(process.env.CHROMIUM_PATH) || fs.existsSync(browserPath);
 
 // =============================================================================
 // Helper: Extract Media Query Block from CSS
@@ -454,7 +454,7 @@ test("Challenger 2 Suite 5: Adversarial State Mutation & Resilience", async (t) 
 // =============================================================================
 // Suite 6: Empirical Headless Browser CDP Verification (Edge Chromium Engine)
 // =============================================================================
-test("Challenger 2 Suite 6: Headless Edge Empirical Layout & Overflow Verification", { skip: !hasEdge }, async (t) => {
+test("Challenger 2 Suite 6: Headless Chromium Empirical Layout & Overflow Verification", { skip: !hasBrowser }, async (t) => {
   const server = http.createServer((req, res) => {
     let reqPath = req.url === "/" ? "/index.html" : req.url.split("?")[0];
     let fullPath = path.join(root, reqPath);
@@ -479,7 +479,7 @@ test("Challenger 2 Suite 6: Headless Edge Empirical Layout & Overflow Verificati
 
   const debugPort = 9224;
   const userDataDir = path.join(os.tmpdir(), ".edge_stress_" + Date.now());
-  const edge = spawn(edgePath, [
+  const edge = spawn(browserPath, [
     "--headless=new",
     "--disable-gpu",
     "--no-sandbox",
@@ -524,7 +524,7 @@ test("Challenger 2 Suite 6: Headless Edge Empirical Layout & Overflow Verificati
       } catch (e) {}
     }
 
-    assert.ok(tabs && tabs.length > 0, "Connected to headless Edge DevTools");
+    assert.ok(tabs && tabs.length > 0, "Connected to headless Chromium DevTools");
     const pageTab = tabs.find(t => t.type === "page") || tabs[0];
     ws = new WebSocket(pageTab.webSocketDebuggerUrl);
     await new Promise((resolve, reject) => {
