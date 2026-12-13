@@ -30,6 +30,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [x] Native exercise catalog with 350 entries, topic and level filters, profile checkpoints and filtered lab navigation.
 - [x] Native guided invitation workspace with validated checkpoints, CSS comparison, sandboxed interaction, final star and HTML download.
 - [ ] Practice entry, guided exercises, and focused practice lab routes (`#practice`, `#practice/...`).
+- [x] Eight lesson-gated tools at /project, including profile-scoped page, gallery, task and note writes, plus static HTML and ZIP downloads with private tasks and notes opt-in.
 - [ ] Guided build-page/project workspace and saved project artifacts (`#build-page`, `#project`).
 - [ ] Hash deep links, browser history, refresh on nested paths, focus management, breadcrumbs, and active navigation parity.
 

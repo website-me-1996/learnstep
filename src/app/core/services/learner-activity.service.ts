@@ -1,3 +1,4 @@
+import { applyProjectEdit, ProjectEdit } from "../../shared/models/project-tools";
 import { Injectable, inject } from "@angular/core";
 import { lessonComplete, webPosition } from "../../shared/models/web-progress";
 import { CourseLesson, CourseTrack } from "../../shared/models/curriculum";
@@ -114,6 +115,13 @@ export class LearnerActivityService {
     try {
       return navigator.locks ? await navigator.locks.request("learnstep-activity-" + id, run) : run();
     } catch { return "failed"; }
+  }
+
+  editProject(profile: string, expected: unknown, edit: ProjectEdit) {
+    return this.edit(profile, get => {
+      applyProjectEdit(get("growth"), expected, edit);
+      return "save";
+    });
   }
 
   completeDatabase(profile:string, lesson:CourseLesson, revision:number, sceneIds:string[], snapshot:string) {

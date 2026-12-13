@@ -1,3 +1,4 @@
+import { LearnerGrowthProjectPart, parseLearnerGrowth } from "../../shared/models/learner-growth";
 import { parseLearnerProfileCard, type LearnerProfileCardRecord as Card } from "../../shared/models/learner-records";
 
 export const colors={forest:"#286b56",ocean:"#35658f",plum:"#79527e",sunset:"#a65d32"};
@@ -16,9 +17,42 @@ export function complete(card:Card){
   return [card.name,card.role,card.about].every(field=>field.trim().length>0);
 }
 
-export function exportCard(input:Card,english:boolean){
+export interface ProjectExport {
+  data: unknown;
+  personal: boolean;
+  snippets?: readonly LearnerGrowthProjectPart[];
+}
+
+export async function projectArchive(html: string, parts: readonly LearnerGrowthProjectPart[]) {
+  const zip = new (await import("jszip")).default();
+  zip.file("index.html", html);
+  // Keep learner-authored code inert. Neither filenames nor paths come from the record.
+  parts.filter(part => part.code.trim()).forEach((part, index) => {
+    zip.file("snippets/" + String(index + 1).padStart(3, "0") + ".txt", part.label + "\n\n" + part.code);
+  });
+  return zip;
+}
+
+export function exportCard(input:Card,english:boolean, project?: ProjectExport){
+
   const card=parseLearnerProfileCard(input);
   const safe=(value:string)=>value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;");
+  let sections = "";
+  if (project) {
+    const parsed = parseLearnerGrowth({ projectData: project.data });
+    if (!parsed.ok) throw new Error("Invalid project");
+    const { pageSection, gallery, todos, note } = parsed.value.projectData;
+    if (pageSection.title || pageSection.description) {
+      sections += `<section><h2 dir="auto">${safe(pageSection.title)}</h2><p dir="auto">${safe(pageSection.description)}</p></section>`;
+    }
+    for (const photo of gallery) {
+      sections += `<figure><img src="${photo.src}" alt="${safe(photo.alt).replaceAll('"',"&quot;")}"><figcaption dir="auto">${safe(photo.caption)}</figcaption></figure>`;
+    }
+    if (project.personal && todos.length) {
+      sections += `<h2>${english ? "Tasks" : "المهام"}</h2><ul>${todos.map(item => '<li dir="auto">' + safe(item) + '</li>').join("")}</ul>`;
+    }
+    if (project.personal && note) sections += `<h2>${english ? "Notes" : "الملاحظات"}</h2><p dir="auto">${safe(note)}</p>`;
+  }
   const image=card.image?'<img alt="" src="'+card.image+'">':"";
   return `<!doctype html><html lang="${english?"en":"ar"}" dir="${english?"ltr":"rtl"}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -27,18 +61,18 @@ export function exportCard(input:Card,english:boolean){
 <style>body{margin:0;background:#eff4f2;font:1.1rem/1.7 system-ui;color:#16312d}
 main{box-sizing:border-box;width:min(92%,32rem);margin:10vh auto;background:white;padding:2rem;
 border-radius:1rem;border-top:8px solid ${colors[card.color]};overflow-wrap:anywhere}
-img{width:6rem;height:6rem;border-radius:50%;object-fit:cover}strong{color:${colors[card.color]}}p{white-space:pre-wrap}</style></head>
-<body><main>${image}<h1 dir="auto">${safe(card.name)}</h1><strong dir="auto">${safe(card.role)}</strong><p dir="auto">${safe(card.about)}</p></main></body></html>`;
+img{width:6rem;height:6rem;border-radius:50%;object-fit:cover}strong{color:${colors[card.color]}}p{white-space:pre-wrap}figure{margin:1rem 0}figure img{width:100%;height:auto;border-radius:.5rem}</style></head>
+<body><main>${image}<h1 dir="auto">${safe(card.name)}</h1><strong dir="auto">${safe(card.role)}</strong><p dir="auto">${safe(card.about)}</p>${sections}</main></body></html>`;
 }
 
-export async function cardPhoto(file: File): Promise<string> {
+export async function cardPhoto(file: File, gallery = false): Promise<string> {
   if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
     throw new Error("Unsupported photo");
   }
   const image = await createImageBitmap(file);
   try {
     const canvas = document.createElement("canvas");
-    const scale = Math.min(1, 480 / Math.max(image.width, image.height));
+    const scale = Math.min(1, (gallery ? 360 : 480) / Math.max(image.width, image.height));
     canvas.width = Math.max(1, Math.round(image.width * scale));
     canvas.height = Math.max(1, Math.round(image.height * scale));
     const context = canvas.getContext("2d");
@@ -46,9 +80,9 @@ export async function cardPhoto(file: File): Promise<string> {
     context.fillStyle = "#fff";
     context.fillRect(0, 0, canvas.width, canvas.height);
     context.drawImage(image, 0, 0, canvas.width, canvas.height);
-    for (const quality of [0.78, 0.52]) {
+    for (const quality of gallery ? [0.7, 0.48] : [0.78, 0.52]) {
       const data = canvas.toDataURL("image/jpeg", quality);
-      if (data.startsWith("data:image/jpeg;base64,") && data.length < 350000) return data;
+      if (data.startsWith("data:image/jpeg;base64,") && data.length <= (gallery ? 80000 : 349999)) return data;
     }
     throw new Error("Photo too large");
   } finally {

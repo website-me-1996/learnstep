@@ -1,0 +1,104 @@
+<h2>{{a.text('أدوات مشروعي','Project tools')}}</h2>
+@if (!feedbackTool() && error()) { <p role="alert">{{error()}}</p> }
+
+@if (model(); as saved) {
+  @let data = saved.projectData;
+  @for (tool of tools; track tool) {
+    @let needed = remaining(tool);
+    <details [attr.data-tool]="tool">
+      <summary>{{a.text(labels[tool][0], labels[tool][1])}}
+        @if (needed.length) { · {{a.text('دروس مطلوبة','Lessons required')}} }
+      </summary>
+      @if (needed.length) {
+        <p>{{a.text('أكمل الدروس التالية لفتح الأداة','Complete these lessons to unlock this tool')}}</p>
+        @for (id of needed; track id) {
+          @if (links()[id]; as link) { <a [routerLink]="link.route">{{link.title}}</a> }
+          @else { <bdi>{{id}}</bdi> }
+        }
+      } @else {
+        <fieldset [disabled]="busy()">
+          @switch (tool) {
+            @case ('pageSection') {
+              <label>{{a.text('العنوان','Title')}}<input #title maxlength="60" [value]="data.pageSection.title"></label>
+              <label>{{a.text('الفقرة','Paragraph')}}<textarea #body maxlength="240" [value]="data.pageSection.description"></textarea></label>
+              <button (click)="save({key:'pageSection',title:title.value,description:body.value})">{{a.text('حفظ القسم','Save section')}}</button>
+              <h3 dir="auto">{{data.pageSection.title}}</h3><p dir="auto">{{data.pageSection.description}}</p>
+            }
+            @case ('todos') {
+              <label>{{a.text('مهمة جديدة','New task')}}<input #task maxlength="80"></label>
+              <button [disabled]="data.todos.length>=60" (click)="save({key:'todos',text:task.value},task)">{{a.text('إضافة مهمة','Add task')}}</button>
+              @if (data.todos.length>=60) { <p>{{a.text('احذف مهمة لإضافة غيرها.','Remove a task to add another.')}}</p> }
+              @for (item of data.todos; track $index) {
+                <div><bdi>{{item}}</bdi> <button (click)="save({key:'todos',remove:$index})">{{a.text('حذف','Remove')}}</button></div>
+              }
+            }
+            @case ('note') {
+              <label>{{a.text('ملاحظة خاصة','Private note')}}<textarea #note maxlength="500" rows="4" [value]="data.note"></textarea></label>
+              <button (click)="save({key:'note',text:note.value})">{{a.text('حفظ الملاحظة','Save note')}}</button>
+            }
+            @case ('gallery') {
+              @for (photo of data.gallery; track $index) {
+                <figure><img [src]="photo.src" [alt]="photo.alt"><figcaption>{{photo.caption}}</figcaption>
+                  <button (click)="save({key:'gallery',remove:$index})">{{a.text('حذف الصورة','Remove photo')}}</button>
+                </figure>
+              }
+              @if (data.gallery.length < 4) {
+                <form (submit)="$event.preventDefault(); addPhoto(file,caption,alt)">
+                  <label>{{a.text('وصف مختصر','Caption')}}<input #caption required maxlength="60" pattern=".*\S.*"></label>
+                  <label>{{a.text('نص بديل للصورة','Alternative text')}}<input #alt required maxlength="100" pattern=".*\S.*"></label>
+                  <label>{{a.text('صورة حتى ٨ ميجابايت','Photo up to 8 MB')}}<input #file required type="file" accept="image/png,image/jpeg,image/webp"></label>
+                  <button>{{a.text('إضافة الصورة','Add photo')}}</button>
+                </form>
+              } @else { <p>{{a.text('وصلت إلى أربع صور.','Four photos added.')}}</p> }
+            }
+            @case ('message') {
+              <label>{{a.text('الرسالة','Message')}}<input #msg maxlength="80"></label>
+              <button (click)="message.set(msg.value.trim())">{{a.text('عرض الرسالة','Show message')}}</button>
+              <output dir="auto">{{message()}}</output>
+            }
+            @case ('signup') {
+              <p>{{a.text('تجربة محلية بدون إرسال أو حفظ.','Local demo. Nothing is sent or saved.')}}</p>
+              <form autocomplete="off" (submit)="$event.preventDefault(); signup.set(person.value.trim())" (input)="signup.set('')">
+                <label>{{a.text('الاسم','Name')}}<input #person required maxlength="40" pattern=".*\S.*"></label>
+                <label>{{a.text('البريد الإلكتروني','Email')}}<input type="email" required></label>
+                <button>{{a.text('اختبار النموذج','Test form')}}</button>
+                @if (signup()) { <output>{{a.text('أهلًا، ','Hello, ')}}{{signup()}}</output> }
+              </form>
+            }
+            @case ('calculator') {
+              <form (submit)="$event.preventDefault(); sum.set(x.valueAsNumber+y.valueAsNumber)" (input)="sum.set(null)">
+                <label>{{a.text('الرقم الأول','First number')}}<input #x type="number" step="any" value="2" required></label>
+                <label>{{a.text('الرقم الثاني','Second number')}}<input #y type="number" step="any" value="3" required></label>
+                <button>{{a.text('اجمع','Add')}}</button><output>{{sum()}}</output>
+              </form>
+            }
+            @case ('style') {
+              <p>{{a.text('غيّر اللون من محرّر البطاقة أعلاه.','Change the color in the card editor above.')}}</p>
+              <span [style.background]="color()"></span><bdi>{{color()}}</bdi>
+            }
+          }
+        </fieldset>
+        @if (feedbackTool() === tool) {
+          @if (error()) { <p role="alert">{{error()}}</p> }
+          <p role="status">{{status()}}</p>
+        }
+      }
+    </details>
+  }
+  <h2>{{a.text('تنزيل المشروع','Download project')}}</h2>
+  <p>{{a.text('الملف يشمل البطاقة الحالية وقسم الصفحة والصور المحفوظة. احفظ تعديلات الأدوات أولًا.','Includes the current card, saved page section and gallery. Save tool edits first.')}}</p>
+  <label><input type="checkbox" #personal> {{a.text('أدرج المهام والملاحظات الخاصة في الملف','Include private tasks and notes in the file')}}</label>
+  <button class="export" [disabled]="!ready() || busy()" (click)="exportProject(personal.checked)">{{a.text('تنزيل المشروع بصيغة HTML','Download project as HTML')}}</button>
+  <button class="archive" [disabled]="!ready() || busy()" (click)="exportProject(personal.checked,true)">{{a.text('تنزيل الصفحة ومقاطع الكود المحفوظة بصيغة ZIP','Download page and saved code snippets as ZIP')}}</button>
+  <p>{{a.text('ملف ZIP يضم مقاطع الكود كنصوص. راجعها قبل المشاركة.','ZIP includes code snippets as text. Review them before sharing.')}}</p>
+  @if (!ready()) { <p>{{a.text('أكمل البطاقة أولًا.','Finish the card first.')}}</p> }
+  @if (saved.projectParts.length) {
+    <details><summary>{{a.text('أجزاء المشروع المحفوظة','Saved project parts')}}</summary>
+      @for (part of saved.projectParts.slice().reverse(); track $index) {
+        <details><summary>{{part.label}}</summary><p>{{part.objective}}</p><p>{{part.note}}</p>
+          @if (part.code) { <pre dir="ltr">{{part.code}}</pre> }
+        </details>
+      }
+    </details>
+  }
+}

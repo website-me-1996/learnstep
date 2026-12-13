@@ -2,11 +2,11 @@ import { Component, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
-import { SavedProjectDataComponent } from "../home/components/saved-project-data.component";
-import { cardPhoto,colors,openCard,complete,exportCard } from "./card";
+import { ProjectToolsComponent } from "./project-tools.component";
+import { ProjectExport,projectArchive,cardPhoto,colors,openCard,complete,exportCard } from "./card";
 
 @Component({
-  imports:[RouterLink,SavedProjectDataComponent],
+  imports:[RouterLink,ProjectToolsComponent],
   templateUrl:"./project.component.html",styleUrl:"./project.component.css"
 })
 export class ProjectComponent {
@@ -78,13 +78,33 @@ export class ProjectComponent {
       this.error.set(this.a.text("تعذّر الحفظ. راجع الملف النشط أو التغييرات في تبويب آخر أو مساحة التخزين.","Save failed. Check profile, other tabs and device storage."));
     }
   }
-  download(){
-    if(!this.card().completed || !complete(this.card())) return;
-    const link=document.createElement("a");
-    const url=URL.createObjectURL(new Blob([exportCard(this.card(),this.a.locale()==="en")],{type:"text/html;charset=utf-8"}));
-    link.href=url;
-    link.download="learn-step-card.html";
-    link.click();
-    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  readonly exporting = signal(false);
+  readonly exportError = signal("");
+
+  async download(project?: ProjectExport) {
+    if (this.exporting() || !this.card().completed || !complete(this.card())) return;
+    this.exporting.set(true);
+    this.exportError.set("");
+    try {
+      const html = exportCard(this.card(), this.a.locale() === "en", project);
+      const blob = project?.snippets
+        ? await (await projectArchive(html, project.snippets)).generateAsync({type: "blob"})
+        : new Blob([html], {type: "text/html;charset=utf-8"});
+      const current = this.reader.activeProfile();
+      if (!current.ok || !this.active.ok || current.value.profile.id !== this.active.value.profile.id ||
+          !this.storage || this.storage.getItem(current.value.keys.profile) !== this.prior) {
+        throw new Error("Stale profile");
+      }
+      const link = document.createElement("a");
+      const url = URL.createObjectURL(blob);
+      link.href = url;
+      link.download = project?.snippets ? "learn-step-project.zip" : project ? "learn-step-project.html" : "learn-step-card.html";
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+    } catch {
+      this.exportError.set(this.a.text("تعذّر التنزيل. راجع الملف النشط وحاول مرة أخرى.", "Download failed. Check the active profile and try again."));
+    } finally {
+      this.exporting.set(false);
+    }
   }
 }

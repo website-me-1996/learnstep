@@ -126,4 +126,56 @@ describe("Learner activity writes", () => {
     expect(read()).toEqual({other:true});
     expect(values.has(state)).toBe(false);
   });
+
+  it("requires every prerequisite and preserves other growth and nested fields", async () => {
+    const pageSection = {title: "Old", version: 9};
+    const record = {completed: ["html:2"], projectData: {pageSection, other: 4}, journal: ["keep"]};
+    const save = () => service.editProject("default", pageSection, {key:"pageSection", title:"New", description:"Bio"});
+    values.set(key, JSON.stringify(record));
+    expect(await save()).toBe("failed");
+    expect(read()).toEqual(record);
+    record.completed.push("html:3");
+    values.set(key, JSON.stringify(record));
+    expect(await save()).toBe("saved");
+    expect(read()).toEqual({...record, projectData: {other: 4, pageSection: {title:"New",description:"Bio",version:9}}});
+    expect(await save()).toBe("failed");
+  });
+
+  it("protects private notes against stale profiles, quota errors and concurrent edits", async () => {
+    const record = {completed:["js:44","js:104","js:105","js:99"],projectData:{note:"old"}};
+    values.set(key,JSON.stringify(record));
+    const edit = {key:"note",text:"new"} as const;
+    expect(await service.editProject("learner-x","old",edit)).toBe("stale");
+    expect(await service.editProject("default","different",edit)).toBe("failed");
+    fail=key;
+    expect(await service.editProject("default","old",edit)).toBe("failed");
+    expect(read()).toEqual(record);
+    fail="";
+    expect(await service.editProject("default","old",edit)).toBe("saved");
+    expect(read().projectData.note).toBe("new");
+  });
+
+  it("keeps full or malformed task lists intact and removes by validated index", async () => {
+    const save = (todos: unknown[]) => values.set(key,JSON.stringify({completed:["js:60","js:62","js:99","js:100"],projectData:{todos}}));
+    for (const tasks of [[1], Array(60).fill("task")]) {
+      save(tasks);
+      expect(await service.editProject("default",tasks,{key:"todos",text:"new"})).toBe("failed");
+      expect(read().projectData.todos).toEqual(tasks);
+    }
+    save(["a","b"]);
+    expect(await service.editProject("default",["a","b"],{key:"todos",remove:0})).toBe("saved");
+    expect(read().projectData.todos).toEqual(["b"]);
+  });
+
+  it("accepts only bounded gallery data and creates a matching project part", async () => {
+    const photo = {id:"gallery-123",src:"data:image/jpeg;base64,AA",alt:"Alt",caption:"Title"};
+    values.set(key,JSON.stringify({completed:["html:16","css:35"]}));
+    for (const src of ["https://example.com",photo.src+"A".repeat(80000)]) {
+      expect(await service.editProject("default",undefined,{key:"gallery",photo:{...photo,src}})).toBe("failed");
+    }
+    expect(await service.editProject("default",undefined,{key:"gallery",photo})).toBe("saved");
+    expect(read().projectParts[0].id).toBe("project-gallery-123");
+    expect(await service.editProject("default",[photo],{key:"gallery",remove:0})).toBe("saved");
+    expect(read().projectData.gallery).toEqual([]);
+  });
 });

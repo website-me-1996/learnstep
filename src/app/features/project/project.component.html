@@ -40,5 +40,10 @@
       </div>
     </section>
   }
-  <learnstep-saved-project-data />
+  @if(active.ok){
+    <learnstep-project-tools [profile]="active.value.profile.id" [color]="colors[card().color]"
+      [ready]="!blocked() && !processing() && !exporting() && card().completed && !!card().name.trim() && !!card().about.trim() && !!card().role.trim()"
+      (download)="download($event)" />
+  }
+  @if(exportError()){ <p role="alert">{{exportError()}}</p> }
 </main>
