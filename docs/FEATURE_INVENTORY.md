@@ -41,6 +41,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [ ] Preserve rewards, stars, celebration effects, sound preference, and all current achievement/unlock behavior.
 
 ## Editors, execution, and projects
+- [x] Angular database exercise sessions using existing lesson plans, SQLite worker, scene checks, local draft and cursor. Rewards, overall completion, journal, help parity, and visual regression remain separate.
 
 - [ ] Preserve CodeMirror editing, language modes, completion, editor settings, mobile controls, and saved drafts.
 - [ ] Preserve live HTML/CSS/JavaScript previews and the current iframe sandbox restrictions.

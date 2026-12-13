@@ -1,0 +1,140 @@
+import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
+import { NgTemplateOutlet } from "@angular/common";
+import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
+import { LearnerStorageService, LEARNER_STORAGE } from "../../../core/services/learner-storage.service";
+import { CourseLesson } from "../../../shared/models/curriculum";
+import { createPracticeRunners } from "../../../../../practice-runners.js";
+import { prepareDatabaseLesson, evaluateDatabaseSql } from "../../../../../database-lesson-plan.js";
+import { databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer } from "../../../../../database-lesson-answer.js";
+import { Label, Outcome, Plan, Session, Table } from "./database-types";
+
+@Component({
+  selector:"learnstep-db-session",
+  imports:[NgTemplateOutlet],
+  templateUrl:"./database-session.component.html",
+  styleUrl:"./database-session.component.css"
+})
+export class DatabaseSessionComponent implements OnInit, OnDestroy {
+  readonly lesson = input.required<CourseLesson>();
+  readonly order = input.required<number>();
+  readonly a = inject(AppearancePreferencesService);
+  private readonly profiles = inject(LearnerStorageService);
+  private readonly store = inject(LEARNER_STORAGE) as Storage | null;
+  private readonly active = this.profiles.activeProfile();
+  private readonly learner = this.active.ok ? this.active.value.profile.id : "";
+  private readonly runners = createPracticeRunners(undefined, () =>
+    new Worker(new URL("../../practice/practice-sqlite-worker.angular.js", import.meta.url), { type: "module" }));
+  private controller?: AbortController;
+  private disposed = false;
+  private key = "";
+  private prior: string | null = null;
+  private raw: Record<string,unknown> = {};
+  readonly plan = signal<Plan | null>(null);
+  readonly failed = signal(false);
+  readonly storageError = signal(false);
+  readonly busy = signal(false);
+  readonly feedback = signal("");
+  readonly result = signal<Table | null>(null);
+  readonly hint = signal(0);
+  session!: Session;
+
+  async ngOnInit() {
+    try {
+      const plan = await prepareDatabaseLesson({...this.lesson(), order:this.order()},this.runners.sql);
+      if (this.disposed) return;
+      if (!plan?.scenes.length) { this.failed.set(true); return; }
+      this.key = "learnstep-db-visual-v1:" + this.learner + ":" + this.lesson().id;
+      try {
+        if (!this.learner || !this.store) throw new Error("Unavailable profile");
+        this.prior = this.store.getItem(this.key);
+        if (this.prior !== null) {
+          const saved = JSON.parse(this.prior);
+          if (!saved || saved.revision !== plan.revision || !saved.answers || typeof saved.answers !== "object" || Array.isArray(saved.answers)) throw new Error("Invalid session");
+          this.raw = saved;
+        }
+      } catch { this.storageError.set(true); }
+      this.session = databaseVisualRecord(plan,this.raw);
+      this.plan.set(plan);
+    } catch { if (!this.disposed) this.failed.set(true); }
+  }
+
+  save() {
+    if (this.storageError() || this.disposed) return;
+    try {
+      const active = this.profiles.activeProfile();
+      if (!active.ok || active.value.profile.id !== this.learner || !this.store || this.store.getItem(this.key) !== this.prior) throw new Error("Changed session");
+      const answers = {...(this.raw["answers"] as Record<string,object> | undefined)};
+      for (const [id,value] of Object.entries(this.session.answers)) answers[id] = {...answers[id],...value};
+      const serialized = JSON.stringify({...this.raw,...this.session,answers});
+      this.store.setItem(this.key,serialized);
+      this.prior = serialized;
+    } catch { this.storageError.set(true); }
+  }
+
+  get scene() { return this.plan()!.scenes[this.session.cursor]; }
+  get answer() { return this.session.answers[this.scene.id]; }
+  get done() { return this.answer.state === "correct"; }
+  get draft() { return databaseResultDraft(this.scene,this.answer); }
+
+  label(v: Label | undefined): string {
+    if (v === "الناتج") return this.a.text("الناتج","Result");
+    return Array.isArray(v) ? this.a.text(v[0],v[1]) : v === null ? "NULL" : String(v ?? "");
+  }
+  marked(table: Table,row: number,col: number) {
+    return table.marks?.some(([r,c])=> r===row && c===table.columns[col]);
+  }
+  missing(table: Table,row: number,col: number) {
+    return table.empty?.some(([r,c])=> r===row && c===col);
+  }
+  edit(value: string) {
+    this.answer.draft = value;
+    this.feedback.set("");
+    this.result.set(null);
+    this.save();
+  }
+  move(offset: number) {
+    const next = this.session.cursor + offset;
+    if (this.busy() || next < 0 || next >= this.plan()!.scenes.length || (offset > 0 && !this.done)) return;
+    this.session.cursor = next;
+    this.feedback.set("");
+    this.hint.set(0);
+    this.result.set(null);
+    this.save();
+  }
+  async check(attempt: number | string) {
+    if (this.busy() || this.done || (typeof attempt === "string" && !attempt.trim())) return;
+    const controller = this.controller = new AbortController();
+    this.busy.set(true);
+    this.result.set(null);
+    try {
+      let outcome: Outcome;
+      if (this.scene.kind === "sql") {
+        const r = await evaluateDatabaseSql(this.plan()!,this.scene,String(attempt),this.runners.sql,controller.signal);
+        if (controller.signal.aborted) return;
+        outcome = r.code ? {status:"correct"} : {status:"retry",feedback:r.error,diagnostic:r.diagnostic,result:r.result};
+      } else outcome = evaluateDatabaseAnswer(this.scene,attempt,this.answer);
+      if (outcome.cells) this.answer.cells = outcome.cells;
+      if (outcome.shaped) this.answer.shaped = true;
+      if (outcome.status === "partial") this.answer.draft = "";
+      if (outcome.status === "correct") this.answer.state = "correct";
+      this.result.set(outcome.result ?? null);
+      const messages: Record<string,string> = {
+        correct:this.a.text("إجابة صحيحة","Correct"),
+        partial:this.a.text("كمّل الخانة المظلّلة","Complete the highlighted cell"),
+        order:this.a.text("راجع ترتيب الصفوف","Review row order"),
+        extra:this.a.text("راجع الصف الزائد","Check the extra row")
+      };
+      this.feedback.set([this.label(outcome.feedback) || messages[outcome.status] || this.label(this.scene.retry || this.scene.hint) || this.a.text("جرّب تاني","Try again"),outcome.diagnostic].filter(Boolean).join(" · "));
+      this.save();
+    } catch {
+      if (!controller.signal.aborted) this.feedback.set(this.a.text("تعذّر التحقق. أعد المحاولة.","Check failed. Retry."));
+    } finally { if (this.controller === controller) this.busy.set(false); }
+  }
+  stop() {
+    this.controller?.abort();
+    this.runners.stop();
+    this.busy.set(false);
+    this.feedback.set(this.a.text("توقف التنفيذ","Execution stopped"));
+  }
+  ngOnDestroy() { this.disposed = true; this.stop(); }
+}

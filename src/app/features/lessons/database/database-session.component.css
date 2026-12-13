@@ -1,0 +1,13 @@
+:host { display:block; min-width:0 }
+section { margin-block:1.25rem; padding:clamp(.75rem,3vw,1.5rem); border:1px solid var(--app-line); border-radius:1rem; background:var(--app-surface); overflow-wrap:anywhere }
+.scroll,pre { overflow:auto; max-width:100%; margin-block:1rem }
+table { border-collapse:collapse; min-width:100%; white-space:nowrap }
+th,td { padding:.5rem; border:1px solid var(--app-line); text-align:start }
+th,pre { background:var(--app-soft) }
+.marked,mark { background:#ffec9e; color:#302c18; font-weight:bold }
+button,textarea { font:inherit; background:var(--app-raised); color:var(--app-ink); border:1px solid var(--app-line); border-radius:.65rem; padding:.6rem; min-height:44px; margin:.3rem }
+textarea { box-sizing:border-box; width:100%; font-family:monospace; margin-inline:0 }
+button { cursor:pointer; max-width:100%; margin-inline-start:0; overflow-wrap:anywhere }
+button:hover,button:focus-visible { border-color:var(--app-accent) }
+.submit,.next { background:var(--app-accent); color:var(--app-surface) }
+pre { padding:.75rem; text-align:left; white-space:pre-wrap }

@@ -1,3 +1,4 @@
+import { DatabaseSessionComponent } from "./database/database-session.component";
 import { computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { readingPosition } from "./reading-position";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
@@ -14,7 +15,7 @@ interface LessonSelection {
 }
 
 @Component({
-  imports: [RouterLink],
+  imports: [RouterLink, DatabaseSessionComponent],
   selector: "learnstep-lesson-reading-page",
   styleUrl: "./lesson-reading-page.component.css",
   templateUrl: "./lesson-reading-page.component.html"
