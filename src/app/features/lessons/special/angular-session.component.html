@@ -32,6 +32,11 @@
     <button class="zip" (click)="download()">{{a.text('تنزيل ZIP','Download ZIP')}}</button>
     @if(dirty()){<p>{{a.text('احفظ التغييرات قبل مغادرة الصفحة','Save changes before leaving')}}</p>}
     <p>{{a.text('الفحص يطابق المقطع المطلوب ويتأكد من وجود تعديل في التجربة. راجع النتيجة بتشغيل المشروع محليًا.','Checks compare the required snippet and detect experimental edits. Run locally to verify behavior.')}}</p>
+    @if(failedAttempt(); as failedCheck){
+      @for(attempt of [failedCheck]; track attempt){
+        <learnstep-attempt-coach [attempt]="attempt" />
+      }
+    }
     <p role="status">{{message()}}</p>
     @if(!lesson().command){
       @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}

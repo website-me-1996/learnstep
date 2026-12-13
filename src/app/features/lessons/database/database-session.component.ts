@@ -1,3 +1,4 @@
+import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { LearnerActivityService } from "../../../core/services/learner-activity.service";
 import { lessonComplete } from "../../../shared/models/web-progress";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
@@ -13,11 +14,12 @@ import { Label, Outcome, Plan, Session, Table } from "./database-types";
 
 @Component({
   selector:"learnstep-db-session",
-  imports:[NgTemplateOutlet],
+  imports:[AttemptCoachComponent,NgTemplateOutlet],
   templateUrl:"./database-session.component.html",
   styleUrl:"./database-session.component.css"
 })
 export class DatabaseSessionComponent implements OnInit, OnDestroy {
+  readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson = input.required<CourseLesson>();
   readonly order = input.required<number>();
   readonly a = inject(AppearancePreferencesService);
@@ -122,7 +124,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   }
   edit(value: string) {
     this.answer.draft = value;
-    this.feedback.set("");
+    this.feedback.set(""); this.failedAttempt.set(null);
     this.result.set(null);
     this.save();
   }
@@ -130,7 +132,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     const next = this.session.cursor + offset;
     if (this.busy() || next < 0 || next >= this.plan()!.scenes.length || (offset > 0 && !this.done)) return;
     this.session.cursor = next;
-    this.feedback.set("");
+    this.feedback.set(""); this.failedAttempt.set(null);
     this.hint.set(0);
     this.result.set(null);
     this.save();
@@ -150,6 +152,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   }
   async check(attempt: number | string) {
     if (this.busy() || this.done || (typeof attempt === "string" && !attempt.trim())) return;
+    this.failedAttempt.set(null);
     const controller = this.controller = new AbortController();
     this.busy.set(true);
     this.result.set(null);
@@ -175,6 +178,10 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       };
       this.feedback.set([this.label(outcome.feedback) || messages[outcome.status] || this.label(this.scene.retry || this.scene.hint) || this.a.text("جرّب تاني","Try again"),outcome.diagnostic].filter(Boolean).join(" · "));
       this.save();
+      if(outcome.status!=="correct" && outcome.status!=="partial") this.failedAttempt.set({
+        profile:this.learner,track:"database",task:this.label(this.scene.prompt),
+        kind:outcome.errorType || outcome.status,excerpt:String(attempt)
+      });
       this.record(outcome);
     } catch {
       if (!controller.signal.aborted) this.feedback.set(this.a.text("تعذّر التحقق. أعد المحاولة.","Check failed. Retry."));

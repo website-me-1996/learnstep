@@ -199,3 +199,8 @@ Node 24 workspace check covered 105 reference snippets and one manual build less
 
 - Added progress-sync-data.d.ts and the settings linked-progress service, tests and sync panel. Reuses the legacy payload allowlist, merge, revision retries and encryption. LocalStorage writes are staged with rollback on quota errors. IndexedDB is separate and may already contain merged completion on a subsequent storage failure. Retry sync to reconcile. Existing links do not initiate automatic traffic.
 - npm run test:sync 5/5, npm run test:angular 107/107, npm run typecheck:angular and npm run build:angular passed. Local 375px Chromium with two isolated contexts and intercepted API responses verified invalid input, create, join, revision headers, bidirectional merge, hidden code, local-only data and unlink. No live endpoint or database used. Background scheduling remains open.
+
+## 2026-12-13 · Local lesson hint selection
+
+- Added attempt-coach.component and tests. Shared local-tutor.service selection validates one of three bilingual hints. Web editor, database session, Angular and C# session templates and controllers supply the latest failed attempt. An explicit click sends a bounded excerpt to the local worker. The rule-based diagnostic remains available when the model fails.
+- npm run test:angular 109/109, npm run typecheck:angular and npm run build:angular passed with existing bundle and CommonJS warnings. Local 375px Chromium with simulated model responses exercised one failed check per track and verified dismissal after web edits. Rechecked two-context encrypted merge with intercepted API. Model weights and live cloud services were not used.

@@ -58,6 +58,11 @@
         @if (hint() === 2) { <p>{{ label(scene.detail) }}</p> }
       }
     }
+    @if(failedAttempt(); as failedCheck){
+      @for(attempt of [failedCheck]; track attempt){
+        <learnstep-attempt-coach [attempt]="attempt" />
+      }
+    }
     <p role="status">{{ feedback() || (done ? a.text('إجابة صحيحة','Correct') : '') }}</p>
     @if (result(); as attempt) { <ng-container *ngTemplateOutlet="grid; context: {$implicit:attempt}" /> }
     @if (done) {

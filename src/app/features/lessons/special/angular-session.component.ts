@@ -1,3 +1,4 @@
+import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AngularWorkspaceStorageService } from "../../../core/services/angular-workspace-storage.service";
@@ -10,10 +11,11 @@ import { workspace, Mode } from "./angular-session";
 import { isAllowedProjectPath, matchesExpectedSnippet, normalizeWhitespace, stripAngularComments } from "./angular-snippets";
 
 @Component({
-  selector:"learnstep-angular", imports:[RouterLink], providers:[SpecialStorage],
+  selector:"learnstep-angular", imports:[AttemptCoachComponent,RouterLink], providers:[SpecialStorage],
   templateUrl:"./angular-session.component.html",styleUrl:"./special.css"
 })
 export class AngularSessionComponent implements OnInit {
+  readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson=input.required<CourseLesson>();
   readonly course=input.required<CourseDocument>();
   readonly a=inject(AppearancePreferencesService);
@@ -68,7 +70,7 @@ export class AngularSessionComponent implements OnInit {
 
   edit(code:string){
     this.files[this.path]=code;
-    this.message.set("");
+    this.message.set(""); this.failedAttempt.set(null);
     this.dirty.set(true);
   }
 
@@ -76,7 +78,7 @@ export class AngularSessionComponent implements OnInit {
     if(this.busy()) return false;
     this.busy.set(true);
     this.warning.set("");
-    this.message.set("");
+    this.message.set(""); this.failedAttempt.set(null);
     try{
       const id=this.lesson().id;
       const profile=this.store.profile;
@@ -121,6 +123,7 @@ export class AngularSessionComponent implements OnInit {
 
   async advance(answer?:number){
     if(this.busy()) return;
+    this.failedAttempt.set(null);
     const step=this.step;
     const quiz=step.id==="quiz";
     const practice=step.id==="practice";
@@ -132,6 +135,10 @@ export class AngularSessionComponent implements OnInit {
       return;
     }
     const log=(pass:boolean)=>{
+      if(!pass) this.failedAttempt.set({
+        profile:this.store.profile,track:"angular",kind:quiz?"concept":"snippet",
+        task:step.instruction,excerpt:quiz?"":code
+      });
       const result=this.rewards.record(this.store.profile,"angular",{
         lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id
       },pass,quiz?"concept":"output");
@@ -150,6 +157,7 @@ export class AngularSessionComponent implements OnInit {
         return;
       }
     } else if(!practice && lesson.id!=="final-review" && clean(code)===clean(this.session.snapshots[this.key]??code)){
+      this.failedAttempt.set({profile:this.store.profile,track:"angular",kind:"unchanged",task:step.instruction});
       this.message.set(this.a.text("جرّب تعديل الكود نفسه في الملف المطلوب.","Change the actual code in the target file."));
       return;
     }

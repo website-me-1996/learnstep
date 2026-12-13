@@ -59,9 +59,15 @@ export class LocalTutorService {
 
   async choose(summary: WeeklyCoachingSummary, current: () => boolean) {
     const input = weeklyInput(summary);
-    if (!input || !localTutor.enabled || !current()) return null;
+    if (!input) return null;
+    const index = await this.pick(input,current);
+    return index === null ? null : summary.plan[index];
+  }
+
+  async pick(input: {options:string[]}, current: () => boolean) {
+    if (input.options.length !== 3 || !localTutor.enabled || !current()) return null;
     const index = await localTutor.assess(input, {current});
     return current() && index !== null && Number.isInteger(index) && index >= 0 &&
-      index < summary.plan.length ? summary.plan[index] : null;
+      index < input.options.length ? index : null;
   }
 }

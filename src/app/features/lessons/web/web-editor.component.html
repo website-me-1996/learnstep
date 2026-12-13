@@ -42,6 +42,11 @@
   <button type="button" [disabled]="blocked() || saving() || checking()" (click)="save()">{{ a.text('حفظ المسودة','Save draft') }}</button>
   }
   @if (error()) { <p class="diagnostic" role="alert" dir="auto">{{ diagnostic }}</p> }
+    @if(failedAttempt(); as failedCheck){
+      @for(attempt of [failedCheck]; track attempt){
+        <learnstep-attempt-coach [attempt]="attempt" />
+      }
+    }
   @if (task()?.step?.hints; as hints) {
     @for (tip of hints.slice(0,detail()); track $index) { <p dir="auto">{{ translate(tip) }}</p> }
     @if (detail()<hints.length) { <button class="coach" (click)="hint()">{{ detail() ? a.text('وضح أكتر','More detail') : a.text('تلميح للتعديل','Edit hint') }}</button> }

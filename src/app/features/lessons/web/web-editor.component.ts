@@ -1,3 +1,4 @@
+import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { WebPhase, webPosition } from "../../../shared/models/web-progress";
@@ -14,11 +15,13 @@ import { CourseLesson } from "../../../shared/models/curriculum";
 import { previewDocument } from "./web-preview";
 
 @Component({
+  imports:[AttemptCoachComponent],
   selector:"learnstep-web-editor",
   templateUrl:"./web-editor.component.html",
   styleUrl:"./web-editor.component.css"
 })
 export class WebEditorComponent implements AfterViewInit, OnDestroy {
+  readonly failedAttempt=signal<Attempt|null>(null);
   @ViewChild("host") host!: ElementRef<HTMLElement>;
   @ViewChild("preview") frame!: ElementRef<HTMLIFrameElement>;
   readonly a = inject(AppearancePreferencesService);
@@ -88,7 +91,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     if (phase==="complete") return;
     const task=this.task();
     const code=this.editor.state.doc.toString();
-    this.error.set(null);
+    this.error.set(null); this.failedAttempt.set(null);
     this.feedback.set("");
     let failure="";
     if (phase==="edit" || phase==="repair") {
@@ -109,6 +112,12 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       this.feedback.set(this.a.text("راجع السطر المعطوب واختر سببًا آخر.","Inspect the broken code and try another cause."));
     }
     if (failure) {
+      const line=this.error()?.line;
+      if(failure!=="empty" && failure!=="limit") this.failedAttempt.set({
+        profile:this.learner,track:this.track(),kind:failure,line,
+        task:phase==="edit" ? task!.step.instruction : phase==="experiment" ? lesson.title : repair.question,
+        excerpt:line ? this.editor.state.doc.line(Math.min(line,this.editor.state.doc.lines)).text : ""
+      });
       if (this.record(false,failure)==="failed") this.feedback.update(v=>v+this.a.text(" تعذّر تسجيل المحاولة."," Attempt could not be recorded."));
       return;
     }
@@ -166,7 +175,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         EditorView.contentAttributes.of({ "aria-label":this.a.text("محرر الكود","Code editor"),dir:"ltr" }),
         EditorView.theme({"&":{maxHeight:"26rem"}, ".cm-scroller":{overflow:"auto"}}),
         EditorView.updateListener.of(update => { if (update.docChanged) {
-          this.error.set(null);
+          this.error.set(null); this.failedAttempt.set(null);
           this.feedback.set(this.a.text("تغييرات غير محفوظة","Unsaved changes"));
         } })]
     });

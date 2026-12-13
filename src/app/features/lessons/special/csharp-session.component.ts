@@ -1,3 +1,4 @@
+import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
 import { JsonPipe, KeyValuePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
@@ -11,10 +12,11 @@ import { runProgram, checkChallenge, Run } from "../../../../../csharp-runtime.j
 import { DotnetRunner } from "../../../../../csharp-dotnet-client.js";
 
 @Component({
-  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[JsonPipe,KeyValuePipe,RouterLink],
+  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink],
   templateUrl:"./csharp-session.component.html",styleUrl:"./special.css"
 })
 export class CsharpSessionComponent implements OnInit,OnDestroy {
+  readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson=input.required<CourseLesson>();
   readonly course=input.required<CourseDocument>();
   readonly a=inject(AppearancePreferencesService);
@@ -63,6 +65,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     this.solution.set(false);
   }
   clear(){
+    this.failedAttempt.set(null);
     this.cursor=-1; this.trace=undefined; this.message.set(""); this.output.set("");
   }
   save(){
@@ -92,7 +95,11 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     this.clear();
     this.save();
   }
-  grade(pass:boolean,kind="output",stage?:number){
+  grade(pass:boolean,kind="output",stage?:number,line?:number){
+    if(!stage) this.failedAttempt.set(pass ? null : {
+      profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,
+      excerpt:line ? this.code.split("\n")[line-1] : this.code
+    });
     if(!stage) this.r.verified[this.step.id]=pass;
     if(!this.save() || this.step.id==="trace") return;
     const result=this.rewards.record(this.store.profile,"csharp",{
@@ -126,12 +133,12 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
       } else if(this.step.challenge){
         const check=this.check();
         this.message.set(check.passed ? this.a.text("إجابة صحيحة","Correct") : check.message??this.a.text("راجع الناتج","Review output"));
-        this.grade(check.passed,check.error?.code);
+        this.grade(check.passed,check.error?.code,undefined,check.error?.line);
       }
     } catch(e) {
       const error=e as {message:string;line?:number;code?:string};
       this.message.set((error.line?this.a.text("السطر ","Line ")+error.line+" · ":"")+error.message);
-      this.grade(false,error.code??"syntax");
+      this.grade(false,error.code??"syntax",undefined,error.line);
     }
   }
   async dotnet(){
