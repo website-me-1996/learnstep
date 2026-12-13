@@ -1527,3 +1527,21 @@ test("dashboard counts the main project once and shows the latest saved result",
   assert.match(getElement("returnMessage").textContent, /نكمل من آخر خطوة/);
   assert.match(getElement("continue").textContent, /نكمل من آخر خطوة/);
 });
+
+test("first lesson invitation is limited to fresh learner storage", () => {
+  function visit(values) {
+    const localStorage = {
+      getItem(key) { return values.get(key) ?? null; },
+      setItem(key, value) { values.set(key, String(value)); }
+    };
+    const window = { localStorage };
+    vm.runInNewContext(learnerProfileData, { window });
+    return window.LearnerProfiles.firstVisit;
+  }
+  const empty = new Map();
+  assert.equal(visit(empty), true);
+  assert.equal(visit(empty), false);
+  for (const key of ["khotwa-v1", "khotwa-growth-v1", "khotwa-profile-card-v1"]) {
+    assert.equal(visit(new Map([[key, "{}"]])), false, key);
+  }
+});

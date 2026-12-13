@@ -381,3 +381,5 @@ const lessonChanges = new MutationObserver(syncLayout);
 for (const id of ["heroNextTitle","htmlCourseCount","cssCourseCount","jsCourseCount","databaseCourseCount","angularCourseCard","csharpCourseCard"]) {
   lessonChanges.observe(byId(id),{childList:true});
 }
+
+import "./first-lesson.js";

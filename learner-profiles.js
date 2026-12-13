@@ -96,6 +96,7 @@
 
   persistRegistry();
   window.LearnerProfiles = {
+    firstVisit: !stored && !readJson(legacyKeys.state) && !readJson(legacyKeys.growth) && !readJson(legacyKeys.profile),
     list: function () { return profiles.map(function (profile) { return { id: profile.id, name: profile.name }; }); },
     active: function () {
       var profile = profiles.filter(function (item) { return item.id === activeId; })[0];
