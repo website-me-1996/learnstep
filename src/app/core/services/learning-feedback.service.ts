@@ -5,7 +5,7 @@ import { LEARNER_STORAGE, LearnerStorageService } from "./learner-storage.servic
 
 interface Evidence {
   lessonId: string;
-  lessonIndex: number;
+  lessonIndex?: number;
   publicConcept: string;
   stepId: string;
   activity: string;
@@ -45,7 +45,7 @@ export class LearningFeedbackService {
     return this.record(profile,"database",task,passed,errorType,stage);
   }
 
-  record(profile:string, track:string, task:Evidence, passed:boolean, errorType?:string, stage?:number, reward=true): "star" | "recorded" | "failed" {
+  record(profile:string, track:string, task:Evidence, passed:boolean, errorType?:string, stage?:number, reward:boolean|{track:string;stepId:string}=true): "star" | "recorded" | "failed" {
     if (!["html","css","js","database","csharp","angular"].includes(track)) return "failed";
     const active = this.reader.activeProfile();
     const store = this.storage;
@@ -68,7 +68,8 @@ export class LearningFeedbackService {
         const raw = store.getItem(stars);
         const ledger: unknown = raw === null ? [] : JSON.parse(raw);
         if (!Array.isArray(ledger)) return "failed";
-        const key = JSON.stringify(["attempt",track,task.lessonId,task.stepId]);
+        const target = typeof reward === "object" ? reward : {track,stepId:task.stepId};
+        const key = JSON.stringify(["attempt",target.track,task.lessonId,target.stepId]);
         if (!ledger.includes(key) && ledger.length < 16000) {
           store.setItem(stars,JSON.stringify([...ledger,key]));
           earned = true;

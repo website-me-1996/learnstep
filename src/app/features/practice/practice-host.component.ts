@@ -68,7 +68,7 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
       return;
     }
     const path = this.router.url.split(/[?#]/)[0];
-    const lab = /^\/practice\/[^/]+\/[^/]+$/.test(path);
+    const lab = this.router.parseUrl(this.router.url).queryParams["classic"] === "1" && /^\/practice\/[^/]+\/[^/]+$/.test(path);
     if (lab) this.mounted.set(true);
     this.visible.set(lab);
     if (!this.loaded()) return;

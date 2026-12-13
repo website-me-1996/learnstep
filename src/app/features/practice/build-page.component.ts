@@ -97,7 +97,7 @@ export class BuildPageComponent {
   private record(s:BuildStep,pass:boolean,error?:string,decision=false,stage?:number){
     const track=s.phase==="plan"?"html":s.phase;
     const result=this.rewards.record(this.id,track,{
-      lessonId:"guided-invitation",lessonIndex:0,stepId:s.id+(decision?"-decision":""),
+      lessonId:"guided-invitation",stepId:s.id+(decision?"-decision":""),
       publicConcept:this.label(s.title),activity:decision?"choice":s.kind
     },pass,error,stage,s.kind==="preview");
     if(result==="failed") this.warning.set(this.a.text("لم يُحفظ التقييم.","Assessment could not be saved."));
