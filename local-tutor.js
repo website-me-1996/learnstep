@@ -179,7 +179,26 @@ export const localTutor = {
   get enabled() { return enabled; },
   get state() { return state; },
   get progress() { return progress; },
-  subscribe(listener) { availability.addEventListener("change", listener); },
+  get profile() { return profile; },
+  get downloaded() { return downloaded; },
+  subscribe(listener) {
+    availability.addEventListener("change", listener);
+    return () => availability.removeEventListener("change", listener);
+  },
+  selectModel(value) {
+    if (!Object.hasOwn(tutorModels, value)) return false;
+    localTutor.disable();
+    profile = value;
+    downloaded = false;
+    let saved = false;
+    try {
+      localStorage.setItem(modelKey, profile);
+      downloaded = localStorage.getItem(downloadKey()) === "yes";
+      saved = true;
+    } catch { /* Keep the selection in memory for this session. */ }
+    availability.dispatchEvent(new Event("change"));
+    return saved;
+  },
   enable() {
     remember(true);
     return load();
@@ -227,13 +246,7 @@ if (trigger && dialog) {
     }
     select.value = profile;
     select.onchange = () => {
-      localTutor.disable();
-      profile = select.value;
-      downloaded = false;
-      try {
-        localStorage.setItem(modelKey, profile);
-        downloaded = localStorage.getItem(downloadKey()) === "yes";
-      } catch {}
+      localTutor.selectModel(select.value);
       render();
     };
   }

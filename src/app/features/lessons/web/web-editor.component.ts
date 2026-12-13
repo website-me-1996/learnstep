@@ -1,0 +1,222 @@
+import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
+import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
+import { WebPhase, webPosition } from "../../../shared/models/web-progress";
+import { Comparison, compareWeb, experimentValid, webTasks } from "./web-check";
+import { computed, AfterViewInit, HostListener, Component, ElementRef, OnDestroy, ViewChild, inject, input, signal } from "@angular/core";
+import { basicSetup, EditorView } from "codemirror";
+import { html } from "@codemirror/lang-html";
+import { css } from "@codemirror/lang-css";
+import { javascript } from "@codemirror/lang-javascript";
+import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
+import { LearnerStorageService } from "../../../core/services/learner-storage.service";
+import { LearnerActivityService } from "../../../core/services/learner-activity.service";
+import { CourseLesson } from "../../../shared/models/curriculum";
+import { previewDocument } from "./web-preview";
+
+@Component({
+  imports:[AttemptCoachComponent],
+  selector:"learnstep-web-editor",
+  templateUrl:"./web-editor.component.html",
+  styleUrl:"./web-editor.component.css"
+})
+export class WebEditorComponent implements AfterViewInit, OnDestroy {
+  readonly failedAttempt=signal<Attempt|null>(null);
+  @ViewChild("host") host!: ElementRef<HTMLElement>;
+  @ViewChild("preview") frame!: ElementRef<HTMLIFrameElement>;
+  readonly a = inject(AppearancePreferencesService);
+  private readonly reader = inject(LearnerStorageService);
+  private readonly activities = inject(LearnerActivityService);
+  readonly lesson = input.required<CourseLesson>();
+  readonly track = input.required<string>();
+  readonly feedback = signal("");
+  readonly blocked = signal(false);
+  readonly saving = signal(false);
+  readonly visible = signal(false);
+  private editor!: EditorView;
+  private learner = "";
+  private previous?: string;
+
+  hasChanges() {
+    const saved = (this.previous ?? this.lesson().code ?? "").replace(/\r\n?/g, "\n");
+    return !!this.editor && this.editor.state.doc.toString() !== saved;
+  }
+
+  @HostListener("window:beforeunload", ["$event"])
+  protectReload(event: BeforeUnloadEvent) {
+    if (this.hasChanges()) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  }
+
+
+  private readonly locale=inject(CurriculumLocaleService);
+  private readonly rewards=inject(LearningFeedbackService);
+  readonly tasks=computed(()=>webTasks(this.lesson()));
+  readonly position=signal({phase:"edit" as WebPhase,index:0,offset:0});
+  readonly task=computed(()=>this.tasks()[this.position().index]);
+  readonly detail=signal(0);
+  readonly error=signal<Comparison|null>(null);
+  readonly showSolution=signal(false);
+  readonly checking=signal(false);
+  readonly available=computed(()=>!!this.lesson().bugRepair && this.tasks().length===3 && this.tasks().every(Boolean));
+  private experiment="";
+  private attempts=0;
+
+  translate(text:string) { return this.locale.translate(this.track(),text); }
+
+  private record(passed:boolean,errorType?:string,stage?:number) {
+    const {phase,index}=this.position();
+    return this.rewards.record(this.learner,this.track(),{
+      lessonId:this.lesson().legacyId!, lessonIndex:Number(this.lesson().legacyId!.split(":")[1]),
+      publicConcept:this.lesson().title,stepId:phase==="edit" ? "edit-"+index : phase,activity:phase
+    },passed,errorType,stage);
+  }
+
+  hint() {
+    this.detail.update(v=>v+1);
+    if (!this.blocked() && this.record(false,undefined,this.detail())==="failed") {
+      this.feedback.set(this.a.text("تعذّر تسجيل التلميح","Could not log hint"));
+    }
+  }
+
+  get solution() {
+    return this.position().phase==="repair" ? this.lesson().bugRepair?.fixedCode : this.task()?.target;
+  }
+
+  get diagnostic() {
+    const e=this.error();
+    if (!e) return "";
+    const line=this.a.text("السطر ","Line ")+e.line;
+    if (e.kind==="empty") return this.a.text("اكتب محاولتك أولًا","Enter your attempt first");
+    if (e.kind==="limit") return this.a.text("الحد ٣٠ ألف حرف","Limit: 30,000 characters");
+    if (e.kind==="unchanged") return line + this.a.text(" · التعديل المطلوب لسه ما اتعملش"," · The requested change is still missing");
+    if (e.kind==="syntax") return line + this.a.text(" · راجع الصياغة قرب "," · Check the syntax near ") + (e.found || this.a.text("نهاية السطر","the end of the line"));
+    const actual=e.found ? this.a.text(" · راجع «"," · Check “")+e.found+this.a.text("»","”") : this.a.text(" · جزء ناقص"," · A part is missing");
+    return line+actual+(this.attempts>=2 && e.expected ? this.a.text(" · المتوقع هنا «"," · Expected here “")+e.expected+this.a.text("»","”") : "");
+  }
+
+  async check(choice?:number) {
+    if (!this.available() || this.blocked() || this.checking() || this.saving()) return;
+    const lesson=this.lesson();
+    const repair=lesson.bugRepair!;
+    const {phase,index}=this.position();
+    if (phase==="complete") return;
+    const task=this.task();
+    const code=this.editor.state.doc.toString();
+    this.error.set(null); this.failedAttempt.set(null);
+    this.feedback.set("");
+    let failure="";
+    if (phase==="edit" || phase==="repair") {
+      const language=phase==="repair" ? (/^\s*</.test(repair.fixedCode) ? "html" : this.track()==="html" ? "css" : this.track()) : this.track();
+      const result=compareWeb(language,code,phase==="repair" ? repair.brokenCode : task!.before,this.solution!);
+      if (!result.ok) {
+        this.attempts++;
+        this.error.set(result);
+        const doc=this.editor.state.doc;
+        this.editor.dispatch({effects:EditorView.scrollIntoView(doc.line(Math.min(doc.lines,result.line)).from,{y:"center"})});
+        failure=result.kind;
+      }
+    } else if (phase==="experiment" && !experimentValid(this.track(),code,this.experiment,lesson.code!)) {
+      failure="unchanged";
+      this.feedback.set(this.a.text("غيّر قيمة أو نصًا من اختيارك وراجع الصياغة. المسافات وحدها مش كفاية.","Change a value or some text and check syntax. Whitespace alone does not count."));
+    } else if (phase==="diagnose" && choice!==repair.correctOptionIndex) {
+      failure="concept";
+      this.feedback.set(this.a.text("راجع السطر المعطوب واختر سببًا آخر.","Inspect the broken code and try another cause."));
+    }
+    if (failure) {
+      const line=this.error()?.line;
+      if(failure!=="empty" && failure!=="limit") this.failedAttempt.set({
+        profile:this.learner,track:this.track(),kind:failure,line,
+        task:phase==="edit" ? task!.step.instruction : phase==="experiment" ? lesson.title : repair.question,
+        excerpt:line ? this.editor.state.doc.line(Math.min(line,this.editor.state.doc.lines)).text : ""
+      });
+      if (this.record(false,failure)==="failed") this.feedback.update(v=>v+this.a.text(" تعذّر تسجيل المحاولة."," Attempt could not be recorded."));
+      return;
+    }
+    this.checking.set(true);
+    const result=await this.activities.advanceWeb(this.learner,lesson,index,this.previous,code);
+    this.checking.set(false);
+    if (this.destroyed) return;
+    if (result!=="saved") {
+      this.feedback.set(result==="partial" ? this.a.text("الحفظ غير مكتمل. راجع بياناتك.","Partial save. Check your records.") :
+        this.a.text("تعذّر حفظ الخطوة. انسخ الكود وراجع الملف ثم أعد التحميل.","Could not save this step. Copy the code, check the profile and reload."));
+      return;
+    }
+    const reward=phase==="project" ? null : this.record(true);
+    this.attempts=0;
+    this.detail.set(0);
+    this.showSolution.set(false);
+    if (phase!=="project") this.previous=phase==="diagnose" ? repair.brokenCode : code;
+    if (phase==="edit" && index+1===lesson.steps.length) this.experiment=code;
+    if (phase==="diagnose") {
+      this.editor.dispatch({changes:{from:0,to:this.editor.state.doc.length,insert:repair.brokenCode}});
+      this.visible.set(false);
+    }
+    const state=this.reader.read("growth",this.learner);
+    if (!state.ok || !state.value) { this.blocked.set(true); return; }
+    this.position.set(webPosition(state.value as Record<string,unknown>,lesson));
+    this.feedback.set(phase==="project" ? this.a.text("اكتمل الدرس واتحفظت تجربتك في المشروع.","Lesson complete. Experiment added to your project.") :
+      reward==="failed" ? this.a.text("الخطوة اتحفظت لكن تعذّر تسجيل المكافأة.","Step saved, but reward recording failed.") :
+      reward==="star" ? this.a.text("إجابة صحيحة · نجمة جديدة","Correct · Star earned") : this.a.text("تم حفظ الخطوة","Step saved"));
+  }
+  private destroyed=false;
+
+  ngAfterViewInit() {
+    const active = this.reader.activeProfile();
+    const id = this.lesson().legacyId;
+    if (active.ok && id && id.startsWith(this.track()+":")) {
+      this.learner = active.value.profile.id;
+      const stored = this.reader.read("growth",this.learner);
+      if (stored.ok && (stored.value === null || (typeof stored.value === "object" && !Array.isArray(stored.value)))) {
+        const raw = (stored.value ?? {}) as Record<string,unknown>;
+        this.position.set(webPosition(raw,this.lesson()));
+        const experiment=(raw["experimentCodes"] as Record<string,unknown>|undefined)?.[id];
+        this.experiment=typeof experiment==="string" ? experiment : this.tasks().at(-1)?.target ?? "";
+        const drafts = raw["drafts"] as Record<string,unknown> | undefined;
+        const draft = drafts?.[id];
+        const base = (raw["baseCodes"] as Record<string,unknown> | undefined)?.[id];
+        if (typeof draft === "string") this.previous = draft;
+        if ((base !== undefined && base !== this.lesson().code) || (draft !== undefined && typeof draft !== "string")) this.blocked.set(true);
+      } else this.blocked.set(true);
+    } else this.blocked.set(true);
+
+    this.editor = new EditorView({
+      parent:this.host.nativeElement,
+      doc:this.previous ?? this.lesson().code ?? "",
+      extensions:[basicSetup, EditorView.lineWrapping, this.track()==="html" ? html() : this.track()==="css" ? css() : javascript(),
+        EditorView.contentAttributes.of({ "aria-label":this.a.text("محرر الكود","Code editor"),dir:"ltr" }),
+        EditorView.theme({
+          "&": {maxHeight:"26rem"},
+          ".cm-scroller": {overflow:"auto"},
+          ".cm-activeLine": {backgroundColor:"#fff", boxShadow:"inset 3px 0 #176745"}
+        }),
+        EditorView.updateListener.of(update => { if (update.docChanged) {
+          this.error.set(null); this.failedAttempt.set(null);
+          this.feedback.set(this.a.text("تغييرات غير محفوظة","Unsaved changes"));
+        } })]
+    });
+  }
+
+  run() {
+    const code = this.editor.state.doc.toString();
+    if (code.length > 30000) { this.feedback.set(this.a.text("الحد ٣٠ ألف حرف","Limit: 30,000 characters")); return; }
+    // The static sandbox never grants same-origin privileges. Only the JS frame permits scripts.
+    this.frame.nativeElement.srcdoc = previewDocument(this.track(),code,this.a.locale()==="en");
+    this.visible.set(true);
+  }
+
+  async save() {
+    if (this.blocked() || this.saving()) return;
+    const code = this.editor.state.doc.toString();
+    this.saving.set(true);
+    const result = await this.activities.saveDraft(this.learner,this.lesson().legacyId!,this.lesson().code ?? "",this.previous,code);
+    this.saving.set(false);
+    if (result === "saved") {
+      this.previous = code;
+      if (this.editor.state.doc.toString() === code) this.feedback.set(this.a.text("تم حفظ المسودة على الجهاز","Draft saved locally"));
+    } else this.feedback.set(this.a.text("تعذّر الحفظ. انسخ تعديلاتك وراجع الملف والتخزين.","Save failed. Copy your edits and check profile and storage."));
+  }
+  ngOnDestroy() { this.destroyed=true; this.editor?.destroy(); }
+}

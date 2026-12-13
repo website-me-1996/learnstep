@@ -1,0 +1,41 @@
+<main class="learning-main" [attr.aria-busy]="loading()" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
+  <a class="back-link" routerLink="/learning-paths">{{ appearance.text('← كل مسارات التعلّم', 'All learning paths →') }}</a>
+
+  @if (loading()) {
+    <p class="status-message" role="status">{{ appearance.text('جارٍ تحميل الدروس…', 'Loading lessons…') }}</p>
+  } @else if (loadError()) {
+    <div class="error-message" role="alert">
+      <h1>{{ appearance.text('المسار غير متاح', 'Course unavailable') }}</h1>
+      <p>{{ appearance.text('تعذّر تحميل ملف هذا المسار أو أن بياناته غير صالحة.', 'This course file could not be loaded or contains invalid data.') }}</p>
+      <a class="back-link" routerLink="/learning-paths">{{ appearance.text('العودة إلى المسارات', 'Back to learning paths') }}</a>
+    </div>
+  } @else if (course(); as currentCourse) {
+    @if (localeUnavailable()) {
+      <p class="status-message" role="status">{{ appearance.text('تعذّر تحميل الترجمة الإنجليزية؛ تظهر بيانات المنهج بلغتها الأصلية.', 'English translation could not be loaded; curriculum content remains in its source language.') }}</p>
+    }
+    <header class="section-heading">
+      <p class="eyebrow">{{ currentCourse.track }}</p>
+      <h1 [attr.dir]="direction(currentCourse.title)">{{ translate(currentCourse.title) }}</h1>
+      <p [attr.dir]="direction(currentCourse.description)">{{ translate(currentCourse.description) }}</p>
+      <span>{{ formatCount(currentCourse.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}</span>
+    </header>
+
+    <label class="search">
+      {{ appearance.text('ابحث باسم الدرس أو المهارة', 'Search lessons or skills') }}
+      <input type="search" dir="auto" #search [value]="query()" (input)="query.set(search.value)" maxlength="100">
+    </label>
+    <p role="status">{{ results().length ? appearance.text('عدد النتائج', 'Results') + ' · ' + formatCount(results().length) : appearance.text('لا توجد نتائج. جرّب كلمة أخرى.', 'No matches. Try another term.') }}</p>
+    <ol class="lesson-list" [attr.aria-label]="appearance.text('دروس المسار', 'Course lessons')">
+      @for (item of results(); track item.lesson.id) {
+        @let lesson = item.lesson;
+        <li [value]="item.index + 1">
+          <a [routerLink]="[lesson.id]">
+            <span class="lesson-order">{{ formatCount(item.index + 1) }}</span>
+            <span class="lesson-title" [attr.dir]="direction(lesson.title)">{{ translate(lesson.title) }}</span>
+            <span class="lesson-id" dir="ltr">{{ lesson.id }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  }
+</main>

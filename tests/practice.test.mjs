@@ -8,9 +8,34 @@ import { practiceGuidance, classifyPracticeError, practiceHintStatus, practiceJo
 import { classifyGuidedError, guidedJournalContext } from "../guided-web-engine.js";
 import { createWeeklyJournal } from "../weekly-coach.js";
 import { normalizeProgress } from "../progress-sync-data.js";
+import { createPracticeRunners } from "../practice-runners.js";
 
 const sqlite = await initSqlJs();
 const sql = request => runSqliteLab(sqlite, request);
+
+test("practice runners accept a platform-specific SQLite worker factory", async () => {
+  let created = 0;
+  let worker;
+  const runners = createPracticeRunners(undefined, () => {
+    created++;
+    worker = {
+      onmessage: null,
+      onerror: null,
+      postMessage(message) {
+        queueMicrotask(() => this.onmessage({ data: { id: message.id, result: { columns: ["Name"], rows: [["Mariam"]] } } }));
+      },
+      terminate() {}
+    };
+    return worker;
+  });
+
+  assert.deepEqual(await runners.sql({ query: "SELECT Name FROM Students;" }), {
+    columns: ["Name"],
+    rows: [["Mariam"]]
+  });
+  assert.equal(created, 1);
+  runners.stop();
+});
 
 test("every practice exercise has a unique route and bilingual steps", () => {
   assert.equal(new Set(practiceLabs.map(practiceRoute)).size, practiceLabs.length);

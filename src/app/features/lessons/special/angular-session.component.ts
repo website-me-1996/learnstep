@@ -1,0 +1,189 @@
+import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
+import { RouterLink } from "@angular/router";
+import { AngularWorkspaceStorageService } from "../../../core/services/angular-workspace-storage.service";
+import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
+import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
+import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
+import { CourseDocument, CourseLesson } from "../../../shared/models/curriculum";
+import { SpecialStorage } from "./special-storage";
+import { workspace, Mode } from "./angular-session";
+import { isAllowedProjectPath, matchesExpectedSnippet, normalizeWhitespace, stripAngularComments } from "./angular-snippets";
+
+@Component({
+  selector:"learnstep-angular", imports:[AttemptCoachComponent,RouterLink], providers:[SpecialStorage],
+  templateUrl:"./angular-session.component.html",styleUrl:"./special.css"
+})
+export class AngularSessionComponent implements OnInit {
+  readonly failedAttempt=signal<Attempt|null>(null);
+  readonly lesson=input.required<CourseLesson>();
+  readonly course=input.required<CourseDocument>();
+  readonly a=inject(AppearancePreferencesService);
+  private readonly locale=inject(CurriculumLocaleService);
+  private readonly store=inject(SpecialStorage);
+  private readonly db=inject(AngularWorkspaceStorageService);
+  private readonly rewards=inject(LearningFeedbackService);
+  private readonly ref=inject(DestroyRef);
+  private previous="";
+  private session!:ReturnType<typeof workspace>;
+  readonly ready=signal(false);
+  readonly busy=signal(false);
+  readonly message=signal("");
+  readonly warning=signal("");
+  readonly done=signal(false);
+  readonly hints=signal(0);
+  private exported="";
+  readonly dirty=signal(false);
+  mode:Mode="playground";
+  index=0;
+  path="";
+  get step(){return this.lesson().steps[this.index];}
+  get files(){return this.session[this.mode];}
+  get paths(){return Object.keys(this.files).sort();}
+  get target(){return this.lesson().file??"package.json";}
+  get order(){return this.course().lessons.indexOf(this.lesson());}
+  get next(){return this.course().lessons[this.order+1];}
+  get key(){return this.mode+"/"+this.lesson().id;}
+  tr(text:string){return this.locale.translate("angular",text);}
+
+  async ngOnInit(){
+    try{
+      const profile=this.store.profile;
+      const saved=await this.db.read(profile);
+      if(!saved.ok || !this.store.current() || !isAllowedProjectPath(this.target)) throw new Error();
+      this.previous=JSON.stringify(saved.value);
+      const lesson=this.lesson();
+      this.session=workspace(saved.value,profile,this.course().starterFiles,lesson.id);
+      const p=this.session.progress;
+      this.mode=p.mode==="project"?"project":"playground";
+      this.path=this.target;
+      this.files[this.target]??="";
+      const id=p.stepByLesson?.[lesson.id];
+      this.index=Math.max(0,lesson.steps.findIndex(s=>s.id===id));
+      if(this.index>2 && typeof this.session.snapshots[this.key]!=="string") this.index=2;
+      this.done.set(p.completed?.includes(lesson.id)??false);
+      this.ready.set(true);
+    } catch {
+      this.warning.set(this.a.text("تعذر فتح مساحة العمل. لم نغيّر ملفاتك.","Cannot open workspace. Files unchanged."));
+    }
+  }
+
+  edit(code:string){
+    this.files[this.path]=code;
+    this.message.set(""); this.failedAttempt.set(null);
+    this.dirty.set(true);
+  }
+
+  async save(index=this.index,mode=this.mode,finish=false,practice=false){
+    if(this.busy()) return false;
+    this.busy.set(true);
+    this.warning.set("");
+    this.message.set(""); this.failedAttempt.set(null);
+    try{
+      const id=this.lesson().id;
+      const profile=this.store.profile;
+      const current=await this.db.read(profile);
+      if(!current.ok || JSON.stringify(current.value)!==this.previous ||
+          !this.store.current() || this.ref.destroyed) throw new Error();
+      const s=this.session;
+      const completed=new Set(s.progress.completed);
+      if(finish) completed.add(id);
+      const snapshots={...s.snapshots};
+      if(practice) snapshots[this.key]=this.files[this.target];
+      const data={...s.data, progress:{...s.progress,lessonIndex:this.order,mode,completed:[...completed],
+        stepByLesson:{...s.progress.stepByLesson,[id]:this.lesson().steps[index].id},
+        practiceSnapshots:snapshots},
+        workspaces:{...s.spaces,project:s.project,playground:{...s.spaces.playground,[id]:s.playground},
+          playgroundBaseline:{...s.spaces.playgroundBaseline,[id]:s.baseline}}};
+      const write=await this.db.write(profile,data);
+      if(!write.ok || !this.store.current() || this.ref.destroyed) throw new Error();
+      const saved=await this.db.read(profile);
+      if(!saved.ok || JSON.stringify(saved.value)!==JSON.stringify(data)) throw new Error();
+      this.previous=JSON.stringify(data);
+      this.session=workspace(data,profile,this.course().starterFiles,id);
+      this.done.set(completed.has(id));
+      if(index!==this.index || mode!==this.mode){
+        this.hints.set(0);
+        this.path=this.target;
+      }
+      this.mode=mode;
+      this.files[this.target]??="";
+      this.index=index;
+      this.dirty.set(false);
+      this.message.set(this.a.text("تم الحفظ","Saved"));
+      if(!this.store.resume("angular",this.lesson(),index))
+        this.warning.set(this.a.text("تعذّر تحديث رابط الاستئناف.","Resume link unavailable."));
+      return true;
+    } catch {
+      this.warning.set(this.a.text("تعذّر تأكيد الحفظ. نزّل نسخة ZIP قبل إعادة فتح الدرس وتحقق من الملف النشط والمساحة المتاحة.",
+        "Save unconfirmed. Download a ZIP before reopening. Check your profile and storage."));
+      return false;
+    } finally {this.busy.set(false);}
+  }
+
+  async advance(answer?:number){
+    if(this.busy()) return;
+    this.failedAttempt.set(null);
+    const step=this.step;
+    const quiz=step.id==="quiz";
+    const practice=step.id==="practice";
+    const lesson=this.lesson();
+    const code=this.files[this.target];
+    const clean=(v:string)=>normalizeWhitespace(stripAngularComments(v));
+    if(!practice && !quiz && step.id!=="experiment"){
+      await this.save(this.index+1);
+      return;
+    }
+    const log=(pass:boolean)=>{
+      if(!pass) this.failedAttempt.set({
+        profile:this.store.profile,track:"angular",kind:quiz?"concept":"snippet",
+        task:step.instruction,excerpt:quiz?"":code
+      });
+      const result=this.rewards.record(this.store.profile,"angular",{
+        lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id
+      },pass,quiz?"concept":"output");
+      if(result==="failed") this.warning.set(this.a.text("تعذر حفظ التقييم","Feedback save failed"));
+      if(result==="star") this.message.update(v=>v+this.a.text(" · نجمة جديدة"," · Star earned"));
+    };
+    if(!lesson.file || !lesson.expected) return;
+    if(!matchesExpectedSnippet(code,lesson.expected)){
+      this.message.set(this.a.text("راجع الصيغة المطلوبة في ","Check the required snippet in ")+this.target);
+      log(false);
+      return;
+    }
+    if(step.id==="experiment" && lesson.id==="final-review"){
+      if(this.exported!==JSON.stringify(this.files)){
+        this.message.set(this.a.text("نزّل نسخة ZIP من مشروعك أولًا.","Export your current ZIP first."));
+        return;
+      }
+    } else if(!practice && lesson.id!=="final-review" && clean(code)===clean(this.session.snapshots[this.key]??code)){
+      this.failedAttempt.set({profile:this.store.profile,track:"angular",kind:"unchanged",task:step.instruction});
+      this.message.set(this.a.text("جرّب تعديل الكود نفسه في الملف المطلوب.","Change the actual code in the target file."));
+      return;
+    }
+    if(quiz && answer!==step.correct){
+      this.message.set(this.a.text("راجع الفكرة وحاول تاني.","Review the concept and try again."));
+      log(false);
+      return;
+    }
+    if(await this.save(quiz?this.index:this.index+1,this.mode,quiz,practice)){
+      if(quiz) this.message.set(this.tr(step.explanation||this.a.text("صحيح","Correct")));
+      if(quiz || practice) log(true);
+    }
+  }
+
+  async download(){
+    try{
+      const snapshot=JSON.stringify(this.files);
+      const zip=new (await import("jszip")).default();
+      for(const [path,code] of Object.entries(JSON.parse(snapshot) as Record<string,string>)) zip.file(path,code);
+      const url=URL.createObjectURL(await zip.generateAsync({type:"blob"}));
+      const link=document.createElement("a");
+      link.href=url;
+      link.download="learnstep-"+this.mode+".zip";
+      link.click();
+      this.exported=snapshot;
+      setTimeout(()=>URL.revokeObjectURL(url),30000);
+    } catch {this.warning.set(this.a.text("تعذّر تنزيل الملفات","Download failed"));}
+  }
+}

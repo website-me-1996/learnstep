@@ -1,0 +1,20 @@
+import assert from "node:assert/strict";
+import course from "../angular-lessons.json" with {type:"json"};
+import { matchesExpectedSnippet, isAllowedProjectPath } from "../src/app/features/lessons/special/angular-snippets.ts";
+
+let checked = 0;
+for (const lesson of course.lessons) {
+  assert.deepEqual(lesson.steps.map(s=>s.id),["idea","anatomy","practice","experiment","quiz"]);
+  const quiz = lesson.steps.at(-1);
+  assert.ok(quiz.options[quiz.correct]);
+  if (lesson.command) {
+    assert.equal(lesson.command,"npm run build");
+    continue;
+  }
+  assert.ok(isAllowedProjectPath(lesson.file));
+  assert.ok(matchesExpectedSnippet(lesson.code,lesson.expected),lesson.id);
+  assert.ok(!matchesExpectedSnippet("",lesson.expected),lesson.id);
+  checked++;
+}
+assert.equal(checked,105);
+console.log(checked,"file lessons and",course.lessons.length-checked,"manual builds");

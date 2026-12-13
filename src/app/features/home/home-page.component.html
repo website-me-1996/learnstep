@@ -1,0 +1,100 @@
+<main class="home-main" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
+  <section class="home-hero">
+    <div class="home-intro">
+      <p class="home-eyebrow">Learn Step</p>
+      <h1>{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</h1>
+      <p>{{ appearance.text('استكشف المناهج الحالية، وواصل التعلم باستخدام التمارين والمشروعات الموجودة.', 'Explore the current curricula and continue learning with the existing exercises and projects.') }}</p>
+      <nav class="home-actions" [attr.aria-label]="appearance.text('ابدأ التعلم', 'Start learning')">
+        <a class="home-primary" routerLink="/learning-paths">{{ appearance.text('استكشف المسارات', 'Explore learning paths') }}</a>
+        <a class="home-secondary" routerLink="/practice/web">{{ appearance.text('افتح التمارين', 'Open practice') }}</a>
+      </nav>
+    </div>
+
+    <aside class="home-progress" [attr.aria-label]="appearance.text('ملخص ملف المتعلم النشط', 'Active learner summary')">
+      <h2>{{ appearance.text('ملف المتعلم الحالي', 'Active learner') }}</h2>
+      @if (progress(); as data) {
+        <p class="home-profile-name">{{ data.profile.name }}</p>
+        <dl class="home-stats">
+          <div><dt>{{ appearance.text('دروس مكتملة', 'Lessons completed') }}</dt><dd>{{ formatCount(data.completedLessons) }}</dd></div>
+          <div><dt>{{ appearance.text('أمثلة شُغّلت', 'Examples run') }}</dt><dd>{{ formatCount(data.examplesRun) }}</dd></div>
+          <div><dt>{{ appearance.text('نجوم مكتسبة', 'Stars earned') }}</dt><dd>{{ formatCount(data.earnedStars) }}</dd></div>
+          <div><dt>{{ appearance.text('محاولات هذا الأسبوع', 'Attempts this week') }}</dt><dd>{{ formatCount(data.weeklyAttempts) }}</dd></div>
+        </dl>
+        <a routerLink="/progress">{{ appearance.text('عرض تفاصيل التقدم', 'View progress details') }} <span aria-hidden="true">←</span></a>
+      } @else if (progressError()) {
+        <p class="home-error" role="alert">{{ progressErrorCopy() }}</p>
+        <button class="home-secondary" type="button" (click)="loadProgress()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
+      } @else {
+        <p role="status">{{ appearance.text('جارٍ قراءة تقدمك المحفوظ…', 'Reading your saved progress…') }}</p>
+      }
+    </aside>
+  </section>
+
+  <section class="home-resume" [attr.aria-label]="appearance.text('موضع التعلم المحفوظ', 'Saved learning position')">
+    <h2>{{ appearance.text('واصل من موضعك المحفوظ', 'Continue from your saved position') }}</h2>
+    @if (resumeLoading()) {
+      <p role="status">{{ appearance.text('جارٍ التحقق من موضع التعلم…', 'Checking your saved learning position…') }}</p>
+    } @else if (resumeError()) {
+      <p class="home-error" role="alert">{{ resumeErrorCopy() }}</p>
+      <button class="home-secondary" type="button" (click)="loadResume()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
+    } @else if (resume(); as saved) {
+      <p class="home-resume-path">{{ resumeCourseTitle() }}</p>
+      @if (saved.kind === 'lesson') {
+        <p>{{ appearance.text('الدرس المحفوظ', 'Saved lesson') }} · {{ formatCount(saved.lessonNumber ?? 0) }}</p>
+      } @else if (saved.kind === 'complete') {
+        <p>{{ appearance.text('اكتملت دروس هذا المسار', 'All lessons in this track are complete') }}</p>
+      } @else {
+        <p>{{ appearance.text('المسار المحفوظ', 'Saved track') }}</p>
+      }
+      <p class="home-resume-note">{{ resumeDescription() }}</p>
+      <a class="home-resume-link" [routerLink]="saved.route">{{ resumeAction() }}</a>
+    } @else {
+      <p>{{ appearance.text('لا يوجد موضع تعلم قديم محفوظ لهذا الملف.', 'No legacy learning position is saved for this profile.') }}</p>
+    }
+  </section>
+
+  @if (topic(); as current) {
+    <learnstep-home-activity [topic]="current" (changed)="project.load()" />
+  }
+  <learnstep-saved-project-data #project />
+
+  <section class="home-courses" aria-labelledby="homeCoursesTitle">
+    <header class="home-section-heading">
+      <div>
+        <p class="home-eyebrow">{{ appearance.text('مناهج فعلية من ملفات المشروع', 'Current project curricula') }}</p>
+        <h2 id="homeCoursesTitle">{{ appearance.text('اختر مسارًا للتعلم', 'Choose a learning path') }}</h2>
+      </div>
+      @if (!loading() && !loadError()) {
+        <p>{{ formatCount(courses().length) }} {{ appearance.text('مسارات · ', 'paths · ') }}{{ formatCount(totalLessons()) }} {{ appearance.text('درسًا', 'lessons') }}</p>
+      }
+    </header>
+
+    @if (loading()) {
+      <p class="home-message" role="status">{{ appearance.text('جارٍ تحميل المناهج…', 'Loading curricula…') }}</p>
+    } @else if (loadError()) {
+      <div class="home-message home-error" role="alert">
+        <p>{{ appearance.text('تعذر تحميل ملفات المناهج؛ لم نعرض محتوى تجريبيًا.', 'Curriculum files could not be loaded; no sample content was shown.') }}</p>
+        <button class="home-secondary" type="button" (click)="loadCatalog()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
+      </div>
+    } @else {
+      <div class="home-course-grid">
+        @for (course of courses(); track course.track) {
+          <article class="home-course-card">
+            <p class="home-track">{{ course.track }}</p>
+            <h3>{{ courseTitle(course) }}</h3>
+            <p class="home-course-description">{{ courseDescription(course) }}</p>
+            <a [routerLink]="['/learning-paths', course.track]">
+              {{ formatCount(course.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}
+              <span aria-hidden="true">←</span>
+            </a>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <nav class="home-quick-links" [attr.aria-label]="appearance.text('روابط سريعة', 'Quick links')">
+    <a routerLink="/build-page">{{ appearance.text('مشروع الويب الموجّه', 'Guided web project') }}</a>
+    <a routerLink="/settings">{{ appearance.text('إعدادات المظهر واللغة', 'Appearance and language settings') }}</a>
+  </nav>
+</main>

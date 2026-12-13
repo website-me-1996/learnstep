@@ -1,0 +1,131 @@
+<main class="progress-main">
+  <a class="back-link" routerLink="/learning-paths">{{ appearance.text('← مسارات التعلّم', 'Learning paths →') }}</a>
+  <header class="progress-heading">
+    <p class="eyebrow">{{ appearance.text('تقدم محفوظ على هذا الجهاز', 'Progress saved on this device') }}</p>
+    <h1>{{ appearance.text('رحلة التعلّم', 'Learning progress') }}</h1>
+    @if (snapshot(); as data) {
+      <p>{{ appearance.text('ملف المتعلم الحالي: ', 'Active learner: ') }}<strong>{{ data.profile.name }}</strong></p>
+    } @else {
+      <p>{{ appearance.text('ملخص للبيانات المسجلة فعليًا دون تعديل سجلاتك.', 'A read-only summary of recorded activity; your records are not changed.') }}</p>
+    }
+  </header>
+
+  @if (error()) {
+    <p class="progress-error" role="alert">{{ errorCopy() }}</p>
+  } @else if (snapshot(); as data) {
+    <section class="progress-grid" [attr.aria-label]="appearance.text('ملخص تقدم المتعلم', 'Learner progress summary')">
+      <article class="progress-card">
+        <span>{{ appearance.text('دروس اكتملت', 'Lessons completed') }}</span>
+        <strong>{{ formatCount(data.completedLessons) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('أمثلة شُغّلت', 'Examples run') }}</span>
+        <strong>{{ formatCount(data.examplesRun) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('أخطاء تم تصحيحها', 'Corrections made') }}</span>
+        <strong>{{ formatCount(data.corrections) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('دقائق تركيز', 'Focus minutes') }}</span>
+        <strong>{{ formatCount(data.focusMinutes) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('نجوم مكتسبة', 'Stars earned') }}</span>
+        <strong>{{ formatCount(data.earnedStars) }}</strong>
+      </article>
+      <article class="progress-card">
+        <span>{{ appearance.text('محاولات الأيام السبعة المعروضة', 'Attempts across the 7 shown days') }}</span>
+        <strong>{{ formatCount(data.weeklyAttempts) }}</strong>
+      </article>
+    </section>
+
+    <section class="weekly-activity" [attr.aria-label]="appearance.text('محاولات آخر ٧ أيام', 'Attempts over the last 7 days')">
+      <h2>{{ appearance.text('محاولات آخر ٧ أيام', 'Attempts over the last 7 days') }}</h2>
+      <div class="weekly-chart">
+        @for (day of data.weeklyActivity; track day.at) {
+          <div class="weekly-day">
+            <span>{{ formatDay(day) }}</span>
+            <meter min="0" [max]="activityMax(data)" [value]="day.attempts"
+              [attr.aria-label]="appearance.text('محاولات يوم ', 'Attempts on ') + formatDay(day)"></meter>
+            <strong>{{ formatCount(day.attempts) }}</strong>
+          </div>
+        }
+      </div>
+    </section>
+
+    @if (data.weeklyCoaching; as coach) {
+      <section class="weekly-coaching" [attr.aria-label]="appearance.text('التقييم الأسبوعي وخطة التدريب', 'Weekly assessment and practice plan')">
+        <h2>{{ appearance.text('تقييمك الأسبوعي', 'Your weekly assessment') }}</h2>
+        <p class="weekly-insight">{{ appearance.text(coach.weakness, coach.weaknessEnglish) }}</p>
+        <p class="weekly-strength">{{ appearance.text(coach.strength, coach.strengthEnglish) }}</p>
+        <div class="weekly-coaching-stats">
+          <div>
+            <span>{{ appearance.text('خطوات جُرّبت', 'Steps tried') }}</span>
+            <strong>{{ formatCount(coach.tasks) }}</strong>
+          </div>
+          <div>
+            <span>{{ appearance.text('محاولات مسجلة', 'Recorded attempts') }}</span>
+            <strong>{{ formatCount(coach.attempts) }}</strong>
+          </div>
+          <div>
+            <span>{{ appearance.text('خطوات ناجحة', 'Steps passed') }}</span>
+            <strong>{{ formatCount(coach.passedTasks) }}</strong>
+          </div>
+          <div>
+            <span>{{ appearance.text('أخطاء عولجت', 'Steps recovered') }}</span>
+            <strong>{{ formatCount(coach.recovered) }}</strong>
+          </div>
+        </div>
+
+        @if (coach.focus && coach.plan.length) {
+          <div class="weekly-recommendation">
+            <h3>{{ appearance.text('تدريب مقترح · ٥ دقائق', 'Suggested 5-minute practice') }}</h3>
+            <p>{{ appearance.text(coach.plan[0].instruction, coach.plan[0].label + '.') }}</p>
+            @if (coach.plan.length === 3) {
+              @if (tutor.status().enabled) {
+                <button class="ask-local" [disabled]="thinking()" (click)="askTutor()">
+                  {{ appearance.text('اختيار تدريب بالمدرّب المحلي', 'Ask the local tutor to choose a workout') }}
+                </button>
+                @if(thinking()){
+                  <button class="ask-local" (click)="tutor.toggle(false)">{{appearance.text('إيقاف وتعطيل النموذج','Stop and disable model')}}</button>
+                }
+              } @else {
+                <a routerLink="/settings">{{appearance.text('تفعيل المدرّب المحلي من الإعدادات','Enable the on-device tutor in settings')}}</a>
+              }
+              <div role="status">
+                @if(thinking()){ {{appearance.text('جارٍ الاختيار على الجهاز…','Choosing on your device…')}} }
+                @else if(fallback()){ {{appearance.text('تعذّر الاختيار المحلي. استخدم التدريب المقترح أعلاه.','Local choice unavailable. Use the suggestion above.')}} }
+                @else if(recommendation(); as plan){
+                  <strong>{{appearance.text('اختيار المدرّب المحلي','Local tutor choice')}}</strong>
+                  <p>{{appearance.text(plan.instruction,plan.label)}}</p>
+                }
+              </div>
+            }
+          </div>
+        }
+
+        @if (coach.topErrors.length) {
+          <details class="weekly-error-details">
+            <summary>{{ appearance.text('تفاصيل الأنماط المسجلة', 'Recorded error patterns') }}</summary>
+            <ul>
+              @for (issue of coach.topErrors; track issue.label) {
+                <li>
+                  <span>{{ appearance.text(issue.label, issue.labelEnglish ?? issue.label) }}</span>
+                  <strong>{{ formatCount(issue.count) }}</strong>
+                </li>
+              }
+            </ul>
+          </details>
+        }
+        <p class="weekly-source">{{ appearance.text('التقييم والاقتراح مبنيان على محاولات ملفك الحالي فقط، ولا يغيّران سجلاتك.', 'This assessment and practice suggestion use only attempts from your active profile and do not change your records.') }}</p>
+      </section>
+    }
+
+    @if(data.journal){<learnstep-growth [data]="data" />}
+    @if (data.unavailableSources.length) {
+      <p class="progress-warning" role="status">{{ unavailableCopy() }}</p>
+    }
+    <p class="progress-note">{{ appearance.text('يعرض الملخص بيانات ملف المتعلم النشط المحفوظة على هذا الجهاز.', 'This summary displays the active learner profile records saved on this device.') }}</p>
+  }
+</main>

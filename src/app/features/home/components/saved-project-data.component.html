@@ -1,0 +1,85 @@
+<section class="saved-project" aria-labelledby="savedProjectTitle">
+  <header class="section-heading">
+    <div>
+      <p class="eyebrow">{{ appearance.text('من التخزين المحلي للملف الحالي', 'From this profile’s local storage') }}</p>
+      <h2 id="savedProjectTitle">{{ appearance.text('بيانات مشروعاتك المحفوظة', 'Your saved project data') }}</h2>
+    </div>
+    <p>{{ appearance.text('قراءة فقط حاليًا', 'Read-only for now') }}</p>
+  </header>
+
+  @if (loading()) {
+    <p class="message" role="status">{{ appearance.text('جارٍ قراءة بيانات مشروعك…', 'Reading your project data…') }}</p>
+  } @else if (error()) {
+    <div class="message error" role="alert">
+      <p>{{ errorCopy() }}</p>
+      <button type="button" (click)="load()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
+    </div>
+  } @else if (growth(); as saved) {
+    @if (hasSavedProjectData()) {
+      <div class="project-grid">
+        <article class="project-card">
+          <h3>{{ saved.projectData.pageSection.title }}</h3>
+          <p>{{ saved.projectData.pageSection.description }}</p>
+          @if (saved.projectData.note) {
+            <p class="muted">{{ saved.projectData.note }}</p>
+          }
+          @if (saved.projectData.todos.length) {
+            <h4>{{ appearance.text('مهام محفوظة', 'Saved tasks') }}</h4>
+            <ul>
+              @for (task of saved.projectData.todos.slice(-5).reverse(); track $index) {
+                <li>{{ task }}</li>
+              }
+            </ul>
+          }
+          @if (saved.projectData.gallery.length) {
+            <h4>{{ appearance.text('معرض المشروع', 'Project gallery') }}</h4>
+            <div class="gallery">
+              @for (photo of saved.projectData.gallery; track photo.id) {
+                <figure>
+                  <img [src]="photo.src" [alt]="photo.alt || photo.caption" loading="lazy">
+                  @if (photo.caption) {
+                    <figcaption>{{ photo.caption }}</figcaption>
+                  }
+                </figure>
+              }
+            </div>
+          }
+        </article>
+
+        <article class="project-card">
+          <h3>{{ appearance.text('لبنات المشروع', 'Project pieces') }}</h3>
+          @if (saved.projectParts.length) {
+            <ul class="project-parts">
+              @for (part of recentProjectParts(); track part.id) {
+                <li>
+                  <details>
+                    <summary>{{ part.label }} · {{ projectCourseLabel(part.course) }}</summary>
+                    @if (part.objective) {
+                      <p>{{ part.objective }}</p>
+                    }
+                    @if (part.code) {
+                      <pre>{{ part.code }}</pre>
+                    }
+                    @if (part.note) {
+                      <p>{{ part.note }}</p>
+                    }
+                  </details>
+                </li>
+              }
+            </ul>
+            @if (saved.projectParts.length > 6) {
+              <p class="muted">{{ appearance.text('نعرض أحدث ٦ لبنات فقط.', 'Showing the 6 most recent pieces only.') }}</p>
+            }
+          } @else {
+            <p>{{ appearance.text('لا توجد لبنات مشروع محفوظة.', 'No saved project pieces.') }}</p>
+          }
+        </article>
+      </div>
+      <p class="readonly-note">{{ appearance.text('هذه البيانات معروضة من ملفك الحالي دون تعديل. تحريرها وحفظها من Angular لم ينتقلا بعد.', 'This data is shown from your current profile without modification. Editing and saving it from Angular have not migrated yet.') }}</p>
+    } @else {
+      <p class="message">{{ appearance.text('لا توجد بيانات مشروع محفوظة لهذا الملف حتى الآن.', 'No project data is saved for this profile yet.') }}</p>
+    }
+  } @else {
+    <p class="message">{{ appearance.text('لا يوجد سجل نمو محفوظ لهذا الملف.', 'No growth record is saved for this profile.') }}</p>
+  }
+</section>

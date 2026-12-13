@@ -1,0 +1,65 @@
+<section>
+  <h2>{{ a.text('جرّب الكود','Try the code') }}</h2>
+  @let phase = position().phase;
+  @let repair = lesson().bugRepair;
+  @if (available() && repair) {
+    <div class="task" aria-live="polite">
+      @switch (phase) {
+        @case ('edit') {
+          @if (task(); as current) {
+            <h3>{{ a.text('تعديل','Edit') }} {{ position().index+1 }} / {{ tasks().length }} · {{ translate(current.step.title) }}</h3>
+            <p dir="auto">{{ translate(current.step.instruction) }}</p>
+          }
+        }
+        @case ('experiment') {
+          <h3>{{ a.text('تجربتك أنت','Your experiment') }}</h3>
+          <p>{{ a.text('غيّر نصًا أو قيمة في المثال واجعلها من اختيارك. هنحفظ تجربتك للمشروع.','Change a value or some text. Your experiment will be saved for the project.') }}</p>
+        }
+        @case ('diagnose') {
+          <h3>{{ translate(repair.question) }}</h3>
+          <pre dir="ltr">{{ repair.brokenCode }}</pre>
+          @for (choice of repair.options; track $index) {
+            <button class="diagnosis" [disabled]="blocked() || checking() || saving()" (click)="check($index)">{{ translate(choice) }}</button>
+          }
+        }
+        @case ('repair') {
+          <h3>{{ a.text('أصلح الخطأ في المحرر','Fix the code in the editor') }}</h3>
+          <p dir="auto">{{ translate(repair.explanation) }}</p>
+        }
+        @case ('project') { <p>{{ a.text('تم الإصلاح. أضف تجربتك لمشروعك لتسجيل إكمال الدرس.','Repair verified. Add your experiment to finish the lesson.') }}</p> }
+        @case ('complete') { <h3>{{ a.text('الدرس مكتمل','Lesson complete') }}</h3> }
+      }
+    </div>
+  }
+  <div dir="ltr" #host class="editor" [hidden]="phase==='diagnose'" [attr.inert]="checking() ? '' : null"></div>
+  @if (available() && phase!=='diagnose' && phase!=='complete') {
+    <button class="check" [disabled]="blocked() || checking() || saving()" (click)="check()">
+      {{ phase==='project' ? a.text('أضف لمشروعي وأكمل الدرس','Add to project and finish') : a.text('تحقق من إجابتي','Check my answer') }}
+    </button>
+  }
+  @if (phase!=='diagnose') {
+  <button type="button" (click)="run()">{{ a.text('تشغيل','Run') }}</button>
+  <button type="button" [disabled]="blocked() || saving() || checking()" (click)="save()">{{ a.text('حفظ المسودة','Save draft') }}</button>
+  }
+  @if (error()) { <p class="diagnostic" role="alert" dir="auto">{{ diagnostic }}</p> }
+    @if(failedAttempt(); as failedCheck){
+      @for(attempt of [failedCheck]; track attempt){
+        <learnstep-attempt-coach [attempt]="attempt" />
+      }
+    }
+  @if (task()?.step?.hints; as hints) {
+    @for (tip of hints.slice(0,detail()); track $index) { <p dir="auto">{{ translate(tip) }}</p> }
+    @if (detail()<hints.length) { <button class="coach" (click)="hint()">{{ detail() ? a.text('وضح أكتر','More detail') : a.text('تلميح للتعديل','Edit hint') }}</button> }
+  }
+  @if (solution && (phase==='edit' || phase==='repair')) {
+    <button (click)="showSolution.set(!showSolution())">{{ showSolution() ? a.text('إخفاء الحل','Hide solution') : a.text('عرض الحل','Show solution') }}</button>
+    @if (showSolution()) { <pre dir="ltr">{{ solution }}</pre> }
+  }
+  @if (blocked()) { <p role="alert">{{ a.text('الحفظ متوقف لوجود اختلاف في النسخة أو تعذّر قراءة السجل.','Saving disabled due to a version mismatch or unreadable record.') }}</p> }
+  <p role="status">{{ feedback() }}</p>
+  @if (track() === 'js') {
+    <iframe #preview sandbox="allow-scripts" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('نتيجة التشغيل','Code output')"></iframe>
+  } @else {
+    <iframe #preview sandbox="" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('المعاينة','Preview')"></iframe>
+  }
+</section>

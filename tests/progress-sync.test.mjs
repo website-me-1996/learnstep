@@ -90,6 +90,60 @@ test("import preserves local drafts and chooses latest C# curriculum revision", 
   assert.deepEqual(mergeProgress(saved, input), saved);
 });
 
+test("sync snapshots and imports stay scoped to the requested learner profile", async () => {
+  const firstProfile = "learner-sync-a";
+  const secondProfile = "learner-sync-b";
+  const firstStateKey = `khotwa-learner:${firstProfile}:state`;
+  const firstGrowthKey = `khotwa-learner:${firstProfile}:growth`;
+  const secondStateKey = `khotwa-learner:${secondProfile}:state`;
+  const secondGrowthKey = `khotwa-learner:${secondProfile}:growth`;
+  const secondStarsKey = `learnstep-stars-v1:${secondProfile}`;
+  const secondWeekKey = `learnstep-weekly-v1:${secondProfile}`;
+  const secondCsharpKey = `steplearn-csharp-v1:${secondProfile}`;
+  const values = new Map([
+    [firstStateKey, JSON.stringify({ statsVersion: 2, lessons: 5, htmlCode: "profile A draft" })],
+    [firstGrowthKey, JSON.stringify({ completed: ["html:0"], drafts: { "html:0": "profile A local draft" }, custom: "preserve A" })],
+    [`learnstep-stars-v1:${firstProfile}`, JSON.stringify([star])],
+    [`steplearn-csharp-v1:${firstProfile}`, JSON.stringify({ version: 1, lessons: { print: { revision: 1, furthest: 1, drafts: { edit: "local C#" } } } })],
+    [secondStateKey, JSON.stringify({ statsVersion: 2, lessons: 2, htmlCode: "profile B draft" })],
+    [secondGrowthKey, JSON.stringify({ completed: ["js:0"], custom: "preserve B" })],
+    [secondStarsKey, JSON.stringify([JSON.stringify(["attempt", "css", "css:0", "step"])])],
+    [secondWeekKey, JSON.stringify([])],
+    [secondCsharpKey, JSON.stringify({ version: 1, lessons: { other: { revision: 1, drafts: { edit: "profile B C#" } } } })]
+  ]);
+  const storage = {
+    getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, value)
+  };
+  const store = createProgressStore({
+    storage,
+    keys: { state: firstStateKey, growth: firstGrowthKey },
+    profileId: firstProfile
+  });
+  const snapshot = await store.snapshot();
+
+  assert.equal(snapshot.state.lessons, 5);
+  assert.deepEqual(snapshot.growth.completed, ["html:0"]);
+  assert.deepEqual(snapshot.stars, [star]);
+  assert.equal(snapshot.csharp.lessons.print.furthest, 1);
+  assert.equal(await store.apply({
+    ...snapshot,
+    state: { ...snapshot.state, lessons: 9 },
+    growth: { ...snapshot.growth, completed: [...snapshot.growth.completed, "css:0"] }
+  }, () => true), true);
+
+  assert.equal(JSON.parse(values.get(firstStateKey)).lessons, 9);
+  assert.equal(JSON.parse(values.get(firstStateKey)).htmlCode, "profile A draft");
+  assert.deepEqual(JSON.parse(values.get(firstGrowthKey)).completed, ["css:0", "html:0"]);
+  assert.equal(JSON.parse(values.get(firstGrowthKey)).drafts["html:0"], "profile A local draft");
+  assert.equal(JSON.parse(values.get(firstGrowthKey)).custom, "preserve A");
+  assert.equal(values.get(secondStateKey), JSON.stringify({ statsVersion: 2, lessons: 2, htmlCode: "profile B draft" }));
+  assert.equal(values.get(secondGrowthKey), JSON.stringify({ completed: ["js:0"], custom: "preserve B" }));
+  assert.equal(values.get(secondStarsKey), JSON.stringify([JSON.stringify(["attempt", "css", "css:0", "step"])]));
+  assert.equal(values.get(secondWeekKey), JSON.stringify([]));
+  assert.equal(values.get(secondCsharpKey), JSON.stringify({ version: 1, lessons: { other: { revision: 1, drafts: { edit: "profile B C#" } } } }));
+});
+
 test("appearance unlocks use the active learner's star count", () => {
   const selection = { theme: "violet", font: "plex" };
   assert.equal(effectiveAppearance(selection, 4).theme, "classic");

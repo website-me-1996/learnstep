@@ -1,0 +1,26 @@
+<h2>{{a.text('مزامنة التقدّم المشفّرة','Encrypted progress sync')}}</h2>
+<p>{{a.text('ملف المتعلم','Learner')}} · <bdi>{{service.profile?.name}}</bdi></p>
+<p>{{a.text('تتم المزامنة يدويًا. الربط يدمج التقدم والنجوم والتقييمات بين أجهزتك. تظل مسودات الكود وملفات المشاريع على جهازك.','Sync is manual. Linking merges progress, stars and assessments between devices. Code drafts and project files stay on your device.')}}</p>
+<p>{{a.text('احتفظ بالرمز سرًا. من يملكه يستطيع قراءة تقدمك وتعديله.','Keep the code private. Anyone with it can read and change your progress.')}}</p>
+@if(!blocked()){
+  @if(code(); as secret){
+    @if(time();as saved){<p>{{a.text('آخر مزامنة','Last synced')}} · {{lastSync(saved)}}</p>}
+    <button class="now" [disabled]="busy()" (click)="run('now')">{{a.text('زامن الآن','Sync now')}}</button>
+    <button class="reveal" [disabled]="busy()" [attr.aria-expanded]="visible()" (click)="visible.set(!visible())">
+      {{visible()?a.text('إخفاء الرمز','Hide code'):a.text('عرض رمز الربط','Show link code')}}
+    </button>
+    @if(visible()){
+      <label>{{a.text('رمز هذا الملف','Profile link code')}}<input readonly #field dir="ltr" [value]="secret" autocomplete="off"></label>
+      <button class="copy" (click)="copy(field)">{{a.text('نسخ الرمز','Copy code')}}</button>
+    }
+    <button class="unlink" [disabled]="busy()" (click)="unlink()">{{a.text('فصل هذا الجهاز فقط','Unlink this device only')}}</button>
+  } @else {
+    <button class="create" [disabled]="busy()" (click)="run('create')">{{a.text('إنشاء رمز ومزامنة التقدم','Create code and sync progress')}}</button>
+    <label>{{a.text('أو أدخل الرمز من جهازك الآخر','Or enter a code from another device')}}
+      <input #entry type="password" dir="ltr" autocomplete="off" spellcheck="false" [disabled]="busy()" (keydown.enter)="run('join',entry.value)">
+    </label>
+    <button class="join" [disabled]="busy()" (click)="run('join',entry.value)">{{a.text('ربط ودمج التقدم','Link and merge progress')}}</button>
+  }
+}
+<p role="status">{{busy()?a.text('جارٍ المزامنة…','Syncing…'):notice()}}</p>
+@if(warning()){<p role="alert">{{warning()}}</p>}

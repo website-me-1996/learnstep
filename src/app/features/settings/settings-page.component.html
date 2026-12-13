@@ -1,0 +1,157 @@
+<main class="settings-main">
+  <a class="back-link" routerLink="/learning-paths">{{ preferences.text('← مسارات التعلّم', 'Learning paths →') }}</a>
+  <header class="section-heading">
+    <p class="eyebrow">{{ preferences.text('التخصيص', 'Personalization') }}</p>
+    <h1>{{ preferences.text('إعدادات الموقع', 'Site settings') }}</h1>
+    <p>{{ preferences.text('اضبط شكل مساحة التعلّم بما يناسبك. تظل الإعدادات محفوظة في المفتاح المحلي نفسه.', 'Adjust the learning space to your preference. Settings remain in the existing local storage key.') }}</p>
+  </header>
+
+  @if (preferences.loadError()) {
+    <p class="settings-warning" role="status">{{ preferences.text('تعذّرت قراءة الإعدادات المحفوظة؛ عُرضت القيم الافتراضية دون تعديل بيانات التعلّم.', 'Saved preferences could not be read; defaults are shown without changing learning data.') }}</p>
+  }
+
+  <section class="settings-grid" [attr.aria-label]="preferences.text('إعدادات المظهر', 'Appearance settings')">
+    <fieldset class="settings-panel theme-panel">
+      <legend>{{ preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device') }}</legend>
+      @if (profiles.ok) {
+        <label class="field-label">{{ preferences.text('اختر ملفًا','Choose a profile') }}
+          <select #profile>
+            @for (item of profiles.value; track item.id) {
+              <option [value]="item.id" [selected]="active.ok && active.value.profile.id === item.id">{{ item.id === 'default' ? preferences.text('المتعلم الأساسي','Default learner') : item.name }}</option>
+            }
+          </select>
+        </label>
+        <button class="secondary-button" type="button" (click)="applyProfile(manager.select(profile.value))">{{ preferences.text('فتح الملف','Open profile') }}</button>
+        <form (submit)="$event.preventDefault(); applyProfile(manager.create(name.value))">
+          <label class="field-label">{{ preferences.text('اسم متعلم جديد','New learner name') }}
+            <input #name dir="auto" required maxlength="32" autocomplete="off">
+          </label>
+          <button class="secondary-button">{{ preferences.text('إنشاء وفتح','Create and open') }}</button>
+        </form>
+        <p role="status">{{ profileNotice() }}</p>
+      } @else { <p role="alert">{{ preferences.text('تعذّر قراءة الملفات','Unable to read profiles') }}</p> }
+    </fieldset>
+    <fieldset class="settings-panel theme-panel">
+      <legend>{{ preferences.text('الثيم', 'Theme') }}</legend>
+      <div class="theme-options">
+        @for (theme of themes; track theme.id) {
+          <label class="theme-option" [attr.data-locked]="theme.stars > preferences.stars() ? 'true' : null" [attr.data-theme-option]="theme.id">
+            <input
+              type="radio"
+              name="theme"
+              [value]="theme.id"
+              [checked]="preferences.preferences().theme === theme.id"
+              [disabled]="theme.stars > preferences.stars()"
+              (change)="setTheme(theme.id)">
+            <span class="theme-swatch" aria-hidden="true"><i></i><i></i><i></i></span>
+            <b>{{ preferences.themeLabel(theme) }}</b>
+            @if (theme.stars > preferences.stars()) {
+              <small>{{ lockedLabel(theme.stars) }}</small>
+            }
+          </label>
+        }
+      </div>
+      <p class="settings-note">{{ preferences.text('تُفتح بعض الثيمات بعد جمع النجوم من التمارين.', 'Some themes unlock as you earn stars from practice.') }}</p>
+    </fieldset>
+
+    <fieldset class="settings-panel">
+      <legend>{{ preferences.text('الخط والقراءة', 'Typography and reading') }}</legend>
+      <div class="settings-fields">
+        <label>
+          <span>{{ preferences.text('نوع الخط', 'Font') }}</span>
+          <select [value]="preferences.preferences().font" (change)="setFont($event)">
+            @for (font of fonts; track font.id) {
+              <option [value]="font.id" [disabled]="font.stars > preferences.stars()">
+                {{ preferences.fontLabel(font) }}{{ font.stars > preferences.stars() ? ' · ' + lockedLabel(font.stars) : '' }}
+              </option>
+            }
+          </select>
+        </label>
+        <label>
+          <span>{{ preferences.text('حجم النص', 'Text size') }}</span>
+          <select [value]="preferences.preferences().size" (change)="setSize($event)">
+            <option value="small">{{ preferences.text('صغير', 'Small') }}</option>
+            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="large">{{ preferences.text('كبير', 'Large') }}</option>
+            <option value="extra-large">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
+          </select>
+        </label>
+        <label>
+          <span>{{ preferences.text('تباعد السطور', 'Line spacing') }}</span>
+          <select [value]="preferences.preferences().spacing" (change)="setSpacing($event)">
+            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="roomy">{{ preferences.text('مريح', 'Comfortable') }}</option>
+          </select>
+        </label>
+      </div>
+      <p class="type-preview">{{ preferences.text('فكرة واحدة. جرّبها وشاهد أثرها.', 'One idea. Try it and see the effect.') }}</p>
+    </fieldset>
+
+    <fieldset class="settings-panel">
+      <legend>{{ preferences.text('اللغة', 'Language') }}</legend>
+      <label class="field-label">
+        <span>{{ preferences.text('لغة الواجهة', 'Interface language') }}</span>
+        <select [value]="preferences.preferences().language" (change)="setLanguage($event)">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <p class="settings-note">{{ preferences.text('تُعرض الدروس باللغة الإنجليزية عند توفر ترجمتها؛ وتبقى الشيفرة باتجاهها الأصلي.', 'Lessons use their published English translation when available; code keeps its original direction.') }}</p>
+    </fieldset>
+
+    <fieldset class="settings-panel">
+      <legend>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</legend>
+      <label class="sound-switch">
+        <span>{{ preferences.text('تشغيل النغمة عند الإجابة الصحيحة', 'Play a chime after a correct answer') }}</span>
+        <input type="checkbox" [checked]="preferences.preferences().sound" (change)="setSound($event)">
+      </label>
+      <button type="button" class="secondary-button" [disabled]="!preferences.preferences().sound" (click)="sampleSound()">{{ preferences.text("جرّب النغمة", "Test chime") }}</button>
+      <p role="status">{{ soundNotice() }}</p>
+    </fieldset>
+    <learnstep-sync-panel class="settings-panel" />
+    <fieldset class="settings-panel tutor-panel">
+      <legend>{{ preferences.text('المدرّب المحلي', 'On-device tutor') }}</legend>
+      @let model = tutor.status();
+      <label>
+        {{ preferences.text('اختر النموذج', 'Choose a model') }}
+        <select #picker [value]="model.profile" (change)="tutor.select(picker.value)">
+          @for (key of ['light','balanced']; track key) {
+            <option [value]="key">{{ key === 'light' ? tutor.models.light.name : tutor.models.balanced.name }} ·
+              {{ key === 'light' ? tutor.models.light.megabytes : tutor.models.balanced.megabytes }} MB</option>
+          }
+        </select>
+      </label>
+      <p>{{ preferences.text('المقترح لجهازك', 'Recommended for this device') }} · <bdi>{{ tutor.models[tutor.suggested()].name }}</bdi></p>
+      <p class="settings-note">{{ preferences.text('التفعيل ينزّل ملفات النموذج من Hugging Face عند الحاجة. التحليل على جهازك، ولا يتم إرسال الكود أو سجلّك. الإعداد مشترك بين ملفات المتعلمين على هذا المتصفح.', 'Enabling downloads model files from Hugging Face when needed. Analysis stays on this device. Code and history are not uploaded. All learners in this browser share this setting.') }}</p>
+      <p role="status">
+        @switch(model.state) {
+          @case ('loading') {
+            {{ preferences.text('جارٍ تجهيز النموذج', 'Preparing model') }}
+            @if(model.percent !== undefined){
+              <progress max="100" [value]="model.percent"></progress> {{model.percent}}%
+            }
+          }
+          @case ('ready') { {{ preferences.text('جاهز على جهازك', 'Ready on this device') }} }
+          @case ('failed') { {{ preferences.text('تعذر تشغيل النموذج. التدريب العادي متاح.', 'Model unavailable. Standard practice remains available.') }} }
+          @case ('standby') { {{ preferences.text('مفعّل عند الطلب', 'Enabled on demand') }} }
+          @default { {{ preferences.text('متوقف', 'Off') }} }
+        }
+      </p>
+      @if(model.downloaded && model.state !== 'ready'){
+        <p>{{ preferences.text('سبق تنزيل النموذج. قد يحتاج المتصفح لإعادة تنزيله.', 'Previously downloaded. Your browser may need to download it again.') }}</p>
+      }
+      @if(model.state !== 'loading' && model.state !== 'ready'){
+        <button class="secondary-button enable" (click)="tutor.toggle(true)">{{ preferences.text('تحميل وتفعيل', 'Load and enable') }}</button>
+      }
+      @if(model.enabled){
+        <button class="secondary-button disable" (click)="tutor.toggle(false)">{{ preferences.text('إيقاف وتعطيل', 'Stop and disable') }}</button>
+      }
+      @if(tutor.unsaved()){<p role="alert">{{ preferences.text('تعذّر حفظ الإعداد على الجهاز.', 'Could not persist this preference.') }}</p>}
+    </fieldset>
+  </section>
+
+  <footer class="settings-footer">
+    <p role="status" aria-live="polite">{{ status() }}</p>
+    <button type="button" class="secondary-button" (click)="reset()">{{ preferences.text('استرجاع الإعدادات الأصلية', 'Restore defaults') }}</button>
+  </footer>
+</main>

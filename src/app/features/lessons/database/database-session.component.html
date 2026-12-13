@@ -1,0 +1,87 @@
+<ng-template #grid let-t>
+  <div class="scroll" tabindex="0" role="region" [attr.aria-label]="label(t.name) || a.text('بيانات','Data')">
+    <table dir="ltr">
+      <caption>{{ label(t.name) }}</caption>
+      <thead><tr>@for (c of t.columns; track $index) { <th scope="col" dir="auto">{{ label(c) }}</th> }</tr></thead>
+      <tbody>
+        @for (row of t.rows; track $index; let r = $index) {
+          <tr>@for (cell of row; track $index; let c = $index) {
+            <td dir="auto" [class.marked]="marked(t,r,c)">{{ missing(t,r,c) ? '____' : label(cell) }}</td>
+          }</tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</ng-template>
+<section>
+  <h2>{{ a.text('جرّب على الجداول','Practice with tables') }}</h2>
+  @if (failed()) { <p role="alert">{{ a.text('تعذّر تحميل المثال. أعد فتح الدرس.','Example unavailable. Reload the lesson.') }}</p> }
+  @else if (plan(); as p) {
+    @if (storageError()) { <p role="alert">{{ a.text('الحفظ متوقف. راجع ملف المتعلم والتخزين ثم أعد فتح الدرس.','Saving paused. Check profile and storage, then reload.') }}</p> }
+    @if (rewardError()) { <p role="alert">{{ a.text("تعذّر حفظ بعض بيانات التقييم أو النجوم","Some assessment or star data could not be saved") }}</p> }
+    <div aria-live="polite">
+      <bdi>{{ label(scene.clause) }}</bdi> · <bdi dir="ltr">{{ session.cursor+1 }} / {{ p.scenes.length }}</bdi>
+      @if (scene.context) { <p>{{ label(scene.context) }}</p> }
+      <h3>{{ label(scene.prompt) }}</h3>
+    </div>
+    @if (scene.focus && !done) { <p>{{ label(scene.focus) }}</p> }
+    @for (t of scene.tables; track $index) {
+      <ng-container *ngTemplateOutlet="grid; context: {$implicit:t}" />
+    }
+    @if (scene.full) { <pre dir="ltr">{{ p.binding.sql }}</pre> }
+    @if (scene.line && (!scene.showLineAfter || done)) { <pre dir="ltr"><mark>{{ scene.line }}</mark></pre> }
+    @if (scene.note) { <p>{{ label(scene.note) }}</p> }
+    @if (!done) {
+      @if (scene.kind === 'predict' || scene.kind === 'sql') {
+        @if (draft; as table) {
+          <ng-container *ngTemplateOutlet="grid; context: {$implicit:table}" />
+        }
+      }
+      @for (option of scene.options; track $index) {
+        <button class="choice" [disabled]="busy()" (click)="check($index)">{{ label(option) }}</button>
+      }
+      @if (scene.kind !== 'choice' || scene.acceptText) {
+        <form (submit)="$event.preventDefault(); check(answer.draft)">
+          <label for="db-entry">{{ label(scene.field) || a.text('محاولتك','Your attempt') }}</label>
+          <textarea id="db-entry" #entry [dir]="scene.kind === 'sql' ? 'ltr':'auto'" required maxlength="1600" [readOnly]="busy()" [rows]="scene.kind === 'sql' ? 5:2" [value]="answer.draft" (input)="edit(entry.value)"></textarea>
+          <button class="submit" [disabled]="busy()">{{ scene.kind === 'sql' ? a.text('شغّل في SQLite','Run in SQLite') : a.text('تحقق','Check') }}</button>
+          @if (busy()) { <button type="button" (click)="stop()">{{ a.text('إيقاف','Stop') }}</button> }
+          @if (scene.starter && !answer.draft) {
+            <button type="button" (click)="edit(scene.starter)">{{ a.text('اعرض هيكل الاستعلام','Use scaffold') }}</button>
+          }
+        </form>
+      }
+      @if (scene.hint && !hint()) { <button (click)="showHint(1)">{{ a.text('تلميح','Hint') }}</button> }
+      @if (hint()) {
+        <p>{{ label(scene.hint) }}</p>
+        @if (scene.detail && hint() === 1) { <button (click)="showHint(2)">{{ a.text('وضح أكتر','More detail') }}</button> }
+        @if (hint() === 2) { <p>{{ label(scene.detail) }}</p> }
+      }
+    }
+    @if(failedAttempt(); as failedCheck){
+      @for(attempt of [failedCheck]; track attempt){
+        <learnstep-attempt-coach [attempt]="attempt" />
+      }
+    }
+    <p role="status">{{ feedback() || (done ? a.text('إجابة صحيحة','Correct') : '') }}</p>
+    @if (result(); as attempt) { <ng-container *ngTemplateOutlet="grid; context: {$implicit:attempt}" /> }
+    @if (done) {
+      @if (scene.after; as after) { <ng-container *ngTemplateOutlet="grid; context: {$implicit:after}" /> }
+      <p>{{ label(scene.effect) }}</p>
+      @if (session.cursor === p.scenes.length-1 && verification.verified && p.recap) {
+        <h3>{{ a.text('ملخص المثال','Example recap') }}</h3><p>{{ label(p.recap) }}</p>
+      }
+    }
+    @if (completed()) {
+      <strong class="completion">{{ a.text('الدرس مكتمل','Lesson complete') }}</strong>
+    } @else if (session.cursor === p.scenes.length-1 && done) {
+      @if (verification.verified) {
+        <button type="button" class="finish submit" [disabled]="busy() || storageError()" (click)="finish()">{{ a.text('أضف لمشروعي وأكمل الدرس','Add to project and finish') }}</button>
+      } @else {
+        <button type="button" (click)="review()">{{ a.text('ارجع لأول خطوة محتاجة حل','Review the first unverified step') }}</button>
+      }
+    }
+    @if (session.cursor > 0) { <button [disabled]="busy()" (click)="move(-1)">{{ a.text('السابق','Previous') }}</button> }
+    @if (done && session.cursor+1 < p.scenes.length) { <button class="next" (click)="move(1)">{{ a.text('التالي','Next') }}</button> }
+  } @else { <p role="status">{{ a.text('جارٍ تجهيز التدريب…','Preparing exercise…') }}</p> }
+</section>

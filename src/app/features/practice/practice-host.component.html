@@ -1,0 +1,114 @@
+@if (mounted()) {
+  <div role="main" class="practice-host" (click)="followLabLink($event)" [hidden]="!visible()" #host>
+    @if (error(); as message) {
+      <p class="practice-host-error" role="alert">{{ message }}</p>
+      <button class="quiet" type="button" (click)="reload()">
+        {{ appearance.text('إعادة تحميل المعاينة', 'Reload preview') }}
+      </button>
+    } @else if (!loaded()) {
+      <p class="practice-host-status" role="status">
+        {{ appearance.text('جارٍ تحميل محرك التمارين والتحقق الحالي…', 'Loading the existing practice and checking engine…') }}
+      </p>
+    }
+
+    <a id="lessonPracticeLink" hidden></a>
+    <section id="practice" data-learning-view aria-labelledby="practiceTitle" hidden>
+      <div class="sectionhead">
+        <div>
+          <h2 id="practiceTitle" tabindex="-1" data-practice-ui="title">التطبيق العملي</h2>
+          <p data-practice-ui="intro">اختار تمرين قصير وطبّق فكرة من الدروس خطوة بخطوة.</p>
+        </div>
+      </div>
+      <nav class="practice-tracks" id="practiceTracks" aria-label="مسارات التطبيق"></nav>
+      <div class="practice-list-heading">
+        <h3 id="practiceTrackTitle"></h3>
+        <span id="practiceTrackProgress"></span>
+      </div>
+      <div class="practice-filters">
+        <label><span data-practice-ui="level">المستوى</span><select id="practiceLevel"></select></label>
+        <label><span data-practice-ui="topic">الموضوع</span><select id="practiceTopic"></select></label>
+        <span id="practiceFilteredCount" role="status"></span>
+      </div>
+      <ol class="practice-list" id="practiceList" aria-labelledby="practiceTrackTitle"></ol>
+    </section>
+
+    <section id="practice-lab" data-learning-view aria-labelledby="practiceLabTitle" [hidden]="!visible()">
+      <div class="sectionhead">
+        <div>
+          <h2 id="practiceLabTitle" tabindex="-1"></h2>
+          <p id="practiceLabGoal"></p>
+        </div>
+        <a class="textlink" id="practiceLabExit" href="#practice" data-practice-ui="exercises">التمارين</a>
+      </div>
+      <div class="guided-workspace">
+        <header class="guided-task">
+          <span class="guided-count" id="practiceStepCount"></span>
+          <h3 id="practiceStepTitle" tabindex="-1"></h3>
+          <p id="practiceTask"></p>
+        </header>
+        <section class="guided-panel" aria-labelledby="practiceOutputTitle">
+          <div class="guided-panel-heading">
+            <h4 id="practiceOutputTitle"></h4>
+            <div class="guided-compare" id="practiceCompare" role="group" hidden>
+              <button type="button" data-practice-compare="before" data-practice-ui="before" aria-pressed="false">قبل</button>
+              <button type="button" data-practice-compare="after" data-practice-ui="after" aria-pressed="true">بعد</button>
+            </div>
+          </div>
+          <div id="practiceVisual"></div>
+          <iframe id="practiceFrame" title="معاينة التطبيق" sandbox="allow-scripts" hidden></iframe>
+          <p class="guided-measure" id="practiceMeasure" hidden></p>
+          <details id="practiceData" class="practice-disclosure" hidden>
+            <summary data-practice-ui="data">جداول التمرين</summary>
+            <div class="practice-data" id="practiceDataTables"></div>
+          </details>
+        </section>
+        <div class="guided-panel guided-action">
+          <div class="guided-options" id="practiceOptions" hidden></div>
+          <p id="practiceFormat" class="practice-format" hidden></p>
+          <form id="practiceForm" hidden>
+            <label for="practiceCode" id="practiceCodeLabel"></label>
+            <div class="guided-editor">
+              <textarea id="practiceCode" dir="ltr" lang="en" rows="3" maxlength="1600" spellcheck="false" autocorrect="off" autocomplete="off" autocapitalize="off" aria-describedby="practiceTask practiceFormat"></textarea>
+            </div>
+            <button class="cta" id="practiceRun" type="submit" data-practice-ui="run">شغّل الخطوة</button>
+            <button class="quiet" id="practiceStop" type="button" data-practice-ui="stop" hidden>أوقف التشغيل</button>
+          </form>
+          <details class="practice-disclosure" id="practiceContext" hidden>
+            <summary data-practice-ui="context">شوف الكود حوالين خطوتك</summary>
+            <pre class="practice-code" dir="ltr"><code id="practiceContextCode"></code></pre>
+          </details>
+          <details class="practice-disclosure" id="practiceHint" hidden>
+            <summary data-practice-ui="hint">تلميح</summary>
+            <p id="practiceHintText"></p>
+            <details id="practiceDetailHint">
+              <summary data-practice-ui="detailHint">تلميح أوضح</summary>
+              <p id="practiceDetailHintText"></p>
+            </details>
+            <small class="practice-hint-status" id="practiceHintStatus" role="status" hidden></small>
+          </details>
+          <details class="practice-disclosure" id="practiceSolution" hidden>
+            <summary data-practice-ui="solution">شوف الحل</summary>
+            <pre class="practice-code" dir="ltr" id="practiceExample" hidden><code id="practiceExampleCode"></code></pre>
+          </details>
+          <details class="practice-disclosure" id="practiceAccepted" hidden>
+            <summary data-practice-ui="accepted">كودك المقبول</summary>
+            <pre class="practice-code" dir="ltr"><code id="practiceAcceptedCode"></code></pre>
+          </details>
+          <p class="practice-attempt-case" id="practiceCase" hidden></p>
+          <p class="practice-error-pinpoint" id="practiceErrorPinpoint" dir="auto" hidden></p>
+          <p class="guided-feedback" id="practiceFeedback" role="status"></p>
+          <small class="practice-hint-status" id="practiceErrorStatus" role="status" hidden></small>
+          <details class="practice-disclosure" id="practiceDiagnostics" hidden>
+            <summary data-practice-ui="diagnostics">رسالة المشغّل</summary>
+            <pre class="practice-code" dir="ltr" id="practiceDiagnosticText"></pre>
+          </details>
+          <div class="guided-controls">
+            <button class="quiet" id="practiceBack" type="button" data-practice-ui="back" hidden>الخطوة السابقة</button>
+            <button class="cta" id="practiceNext" type="button" hidden></button>
+            <a class="cta practice-next-lab" id="practiceNextLab" href="#practice" hidden></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+}

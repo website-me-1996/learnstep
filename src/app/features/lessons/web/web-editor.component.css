@@ -1,0 +1,11 @@
+:host { display:block; min-width:0 }
+section { margin-block:1rem; padding:1rem; border:1px solid var(--app-line); border-radius:1rem; background:var(--app-surface) }
+.editor,iframe { border:1px solid var(--app-line); border-radius:.5rem; overflow:hidden; background:white; color:#182a22; width:100%; box-sizing:border-box }
+iframe { height:16rem }
+button { margin-block-start:.8rem; margin-inline-end:.5rem; font:inherit; min-height:44px; background:var(--app-soft); color:var(--app-accent); border:1px solid var(--app-line); border-radius:.6rem; padding:.5rem .9rem; cursor:pointer }
+button:disabled { opacity:.6 }
+.task { overflow-wrap:anywhere; line-height:1.8 }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--app-soft); padding:1rem; text-align:left }
+.check { background:var(--app-accent); color:var(--app-surface) }
+.diagnosis { display:block; text-align:start; width:100%; overflow-wrap:anywhere }
+.diagnostic { border-inline-start:4px solid #cb782b; padding:.75rem; background:var(--app-soft); overflow-wrap:anywhere }

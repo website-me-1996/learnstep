@@ -1,5 +1,5 @@
 import { AutoModelForCausalLM, AutoTokenizer, InterruptableStoppingCriteria, env } from "@huggingface/transformers";
-import wasmUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.wasm?url";
+import wasmUrl from "./node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url";
 import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.mjs?url";
 import { databaseTutorMessages } from "./database-lesson-coach.js";
 

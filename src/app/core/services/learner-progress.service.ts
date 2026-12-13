@@ -1,0 +1,115 @@
+import { Injectable } from "@angular/core";
+import {
+  LearnerWeeklyEvent,
+  LearnerProgressResult,
+  LearnerProgressSnapshot,
+  ProgressDataSource
+} from "../../shared/models/learner-progress";
+import { parseLearnerState } from "../../shared/models/learner-records";
+import { LearnerStorageService } from "./learner-storage.service";
+import { WeeklyAnalyticsService } from "./weekly-analytics.service";
+
+const TRACKS = new Set(["html", "css", "js", "database", "angular", "csharp"]);
+const MAX_STARS = 16_000;
+
+function isStarReward(value: unknown): value is string {
+  if (typeof value !== "string" || value.length > 480) return false;
+  try {
+    const parsed: unknown = JSON.parse(value);
+    if (!Array.isArray(parsed) || parsed.length !== 4) return false;
+    const [kind, track, lessonId, stepId] = parsed;
+    return (kind === "attempt" || kind === "prediction") &&
+      typeof track === "string" && TRACKS.has(track) &&
+      [lessonId, stepId].every(id => typeof id === "string" && id.length > 0 && id.length <= 180);
+  } catch {
+    return false;
+  }
+}
+
+function weeklyActivity(events: readonly LearnerWeeklyEvent[], now: number): { attempts: number; days: { at: number; attempts: number }[] } {
+  const days = Array.from({ length: 7 }, (_, index) => {
+    const date = new Date(now);
+    date.setHours(0, 0, 0, 0);
+    date.setDate(date.getDate() + index - 6);
+    return { at: date.getTime(), attempts: 0 };
+  });
+  for (const event of events) {
+    if (event.kind !== "attempt" || event.at > now) continue;
+    let day = -1;
+    for (let index = days.length - 1; index >= 0; index--) {
+      if (days[index].at <= event.at) {
+        day = index;
+        break;
+      }
+    }
+    if (day >= 0) days[day].attempts++;
+  }
+  return { attempts: days.reduce((total, day) => total + day.attempts, 0), days };
+}
+
+@Injectable({ providedIn: "root" })
+export class LearnerProgressService {
+  constructor(
+    private readonly learnerStorage: LearnerStorageService,
+    private readonly weeklyAnalytics: WeeklyAnalyticsService
+  ) {}
+
+  snapshot(now = Date.now()): LearnerProgressResult {
+    const active = this.learnerStorage.activeProfile();
+    if (!active.ok) return active;
+
+    const profileId = active.value.profile.id;
+    const stateResult = this.learnerStorage.read("state", profileId);
+    if (!stateResult.ok) return stateResult;
+    const state = parseLearnerState(stateResult.value ?? {});
+    if (!state) return { ok: false, error: "invalid-progress-state" };
+
+    const starsResult = this.learnerStorage.read("stars", profileId);
+    const weeklyResult = this.learnerStorage.read("weekly", profileId);
+    const unavailableSources: ProgressDataSource[] = [];
+
+    let earnedStars: number | null = 0;
+    if (!starsResult.ok || (starsResult.value !== null && !Array.isArray(starsResult.value))) {
+      earnedStars = null;
+      unavailableSources.push("stars");
+    } else if (Array.isArray(starsResult.value)) {
+      earnedStars = new Set(starsResult.value.slice(0, MAX_STARS).filter(isStarReward)).size;
+    }
+
+    let journal: LearnerProgressSnapshot["journal"];
+    let weeklyAttempts: number | null = 0;
+    let weeklyActivityDays: LearnerProgressSnapshot["weeklyActivity"] = [];
+    let weeklyCoaching: LearnerProgressSnapshot["weeklyCoaching"] = null;
+    if (!weeklyResult.ok) {
+      weeklyAttempts = null;
+      unavailableSources.push("weekly");
+    } else {
+      const analytics = this.weeklyAnalytics.read(weeklyResult.value ?? [], now);
+      if (analytics === null) {
+        weeklyAttempts = null;
+        unavailableSources.push("weekly");
+      } else {
+        weeklyCoaching = analytics.summary;
+        journal = {events:analytics.events, now};
+        const activity = weeklyActivity(analytics.events, now);
+        weeklyAttempts = activity.attempts;
+        weeklyActivityDays = activity.days;
+      }
+    }
+
+    const value: LearnerProgressSnapshot = {
+      profile: active.value.profile,
+      completedLessons: state.counters.lessons,
+      examplesRun: state.counters.examples,
+      corrections: state.counters.fixes,
+      focusMinutes: state.counters.minutes,
+      earnedStars,
+      weeklyAttempts,
+      weeklyActivity: weeklyActivityDays,
+      weeklyCoaching,
+      ...(journal ? {journal} : {}),
+      unavailableSources
+    };
+    return { ok: true, value };
+  }
+}

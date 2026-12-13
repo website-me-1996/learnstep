@@ -1,0 +1,42 @@
+@if (data(); as record) {
+  @if (record.ok) {
+    <section>
+      <h2>{{ a.text('تحدي اليوم', 'Daily challenge') }}</h2>
+      @if (record.value?.daily?.day === day && record.value?.daily?.completed) {
+        <p role="status">{{ a.text('اكتمل التحدي', 'Challenge complete') }} · <bdi>{{ record.value?.daily?.result }}</bdi></p>
+      } @else if (topic().track === 'css') {
+        <p>{{ prompt() }}</p>
+        @if (card.ok) {
+          @for (color of choices; track color) {
+            <button type="button" [disabled]="busy()" (click)="submit('daily', color)">
+              <span [style.background]="swatches[color]"></span>{{ a.text(names[color], color) }}
+            </button>
+          }
+        } @else { <p role="alert">{{ a.text('تعذّر قراءة البطاقة', 'Cannot read project card') }}</p> }
+      } @else {
+        <form (submit)="$event.preventDefault(); submit('daily', answer.value, answer)">
+          <label for="daily">{{ prompt() }}</label>
+          <input id="daily" #answer dir="auto" required pattern=".*\S.*" maxlength="120">
+          <button [disabled]="busy()">{{ a.text('أضف لمشروعي', 'Add to project') }}</button>
+        </form>
+      }
+    </section>
+    <section>
+      <h2>{{ a.text('أفكار أجربها لاحقًا', 'Ideas to try') }}</h2>
+      <form (submit)="$event.preventDefault(); submit('add', idea.value, idea)">
+        <label for="idea">{{ a.text('فكرة جديدة · آخر ١٢ فكرة', 'New idea · latest 12') }} · <bdi>{{ topic().track }}</bdi></label>
+        <input id="idea" #idea dir="auto" required pattern=".*\S.*" maxlength="160">
+        <button [disabled]="busy()">{{ a.text('احفظ الفكرة', 'Save idea') }}</button>
+      </form>
+      @for (item of record.value?.ideaQueue; track $index) {
+        <div>
+          <bdi>{{ item.text }}</bdi>
+          @if (item.tried) { <strong>{{ a.text('جرّبتها', 'Tried') }}</strong> }
+          @else { <button [disabled]="busy()" (click)="submit('tried', item.id)">{{ a.text('جرّبتها', 'Mark tried') }}</button> }
+          <button [disabled]="busy()" (click)="submit('remove', item.id)">{{ a.text('حذف', 'Remove') }}</button>
+        </div>
+      }
+    </section>
+  } @else { <p role="alert">{{ a.text('تعذّر تحميل نشاطك المحفوظ', 'Could not load saved activities') }}</p> }
+}
+<p role="status">{{ message() }}</p>
