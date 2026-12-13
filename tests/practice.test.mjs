@@ -91,6 +91,30 @@ test("equivalent JavaScript and Angular fragments tolerate formatting and preser
   assert.ok((await checkPracticeStep(lab, lab.steps[1], wrong, {}, {})).error);
 });
 
+for (const stepId of ["filter", "order"]) {
+  test("student score boundary rejects too-wide or too-narrow filters in " + stepId, async () => {
+    const lab = practiceLabs.find(item => item.id === "student-filter");
+    const step = lab.steps.find(item => item.id === stepId);
+    const order = stepId === "order" ? " ORDER BY Score DESC" : "";
+    const query = predicate => "SELECT Name, Score FROM Students WHERE " + predicate + order + ";";
+
+    for (const predicate of ["Score >= 75", "Score >= 79"]) {
+      const result = await checkPracticeStep(lab, step, query(predicate), {}, { sql });
+      assert.ok(result.error, predicate);
+      assert.equal(result.evidence.caseNumber, 2, predicate);
+    }
+
+    const tooNarrow = await checkPracticeStep(lab, step, query("Score > 80"), {}, { sql });
+    assert.ok(tooNarrow.error);
+    assert.equal(tooNarrow.evidence.caseNumber, 1);
+
+    for (const predicate of ["Score >= 80", "Score > 79", "80 <= Score"]) {
+      const answer = query(predicate);
+      assert.equal((await checkPracticeStep(lab, step, answer, {}, { sql })).code, answer);
+    }
+  });
+}
+
 test("SQL reports the result that failed on a subsequent case, and identifies a missing column", async () => {
   const lab = practiceLabs.find(item => item.id === "sql-sold-out");
   const step = lab.steps[1];
