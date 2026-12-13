@@ -1,3 +1,4 @@
+import { CatalogMemory } from "./catalog-memory";
 import { filterLessons } from "./catalog-search";
 import { computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -26,16 +27,17 @@ export class TrackLessonsPageComponent implements OnInit {
   readonly loadError = signal(false);
   readonly localeUnavailable = signal(false);
 
-  readonly query = signal("");
+  private readonly memory = inject(CatalogMemory);
+  readonly query = this.memory.lessons;
   readonly results = computed(() => filterLessons(this.course()?.lessons ?? [], this.query(), text => this.translate(text)));
 
   ngOnInit(): void {
     this.route.paramMap.pipe(
       map(params => params.get("track") ?? ""),
       distinctUntilChanged(),
-      tap(() => {
+      tap(track => {
         this.course.set(null);
-        this.query.set("");
+        this.memory.select(track);
         this.loading.set(true);
         this.loadError.set(false);
         this.localeUnavailable.set(false);

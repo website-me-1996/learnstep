@@ -1,5 +1,5 @@
 @if (mounted()) {
-  <div class="practice-host" (click)="followLabLink($event)" [hidden]="!visible()" #host>
+  <div role="main" class="practice-host" (click)="followLabLink($event)" [hidden]="!visible()" #host>
     @if (error(); as message) {
       <p class="practice-host-error" role="alert">{{ message }}</p>
       <button class="quiet" type="button" (click)="reload()">

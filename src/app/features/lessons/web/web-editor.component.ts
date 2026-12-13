@@ -173,7 +173,11 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       doc:this.previous ?? this.lesson().code ?? "",
       extensions:[basicSetup, EditorView.lineWrapping, this.track()==="html" ? html() : this.track()==="css" ? css() : javascript(),
         EditorView.contentAttributes.of({ "aria-label":this.a.text("محرر الكود","Code editor"),dir:"ltr" }),
-        EditorView.theme({"&":{maxHeight:"26rem"}, ".cm-scroller":{overflow:"auto"}}),
+        EditorView.theme({
+          "&": {maxHeight:"26rem"},
+          ".cm-scroller": {overflow:"auto"},
+          ".cm-activeLine": {backgroundColor:"#fff", boxShadow:"inset 3px 0 #176745"}
+        }),
         EditorView.updateListener.of(update => { if (update.docChanged) {
           this.error.set(null); this.failedAttempt.set(null);
           this.feedback.set(this.a.text("تغييرات غير محفوظة","Unsaved changes"));

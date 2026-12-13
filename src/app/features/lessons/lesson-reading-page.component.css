@@ -103,3 +103,7 @@ pre {
 .lesson-content { overflow-wrap:anywhere; min-width:0 }
 .hint { padding:.75rem; border-inline-start:3px solid var(--app-accent); background:var(--app-soft) }
 .hint-button { margin-block-start:1rem; background:var(--app-surface); color:var(--app-accent); font:inherit; padding:.5rem 1rem; border:1px solid var(--app-line); border-radius:.6rem; min-height:44px; cursor:pointer }
+
+.crumbs {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .6rem;overflow-wrap:anywhere}
+.crumbs a {display:inline-flex;align-items:center;min-height:44px;color:var(--app-accent);text-decoration:underline;text-underline-offset:.25em}
+.crumbs [aria-current] {color:var(--app-muted)}

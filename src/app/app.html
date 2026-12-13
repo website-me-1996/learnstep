@@ -1,18 +1,20 @@
 <div class="preview-shell">
+  <button type="button" class="skip" (click)="focusPage()">{{appearance.text('تخطَّ التنقّل إلى المحتوى','Skip to content')}}</button>
   <header class="preview-header">
     <a class="brand" routerLink="/home" [attr.aria-label]="appearance.text('Learn Step — الرئيسية', 'Learn Step — Home')">
       <img src="/favicon.svg" alt="" width="34" height="34">
       <span><strong>Learn Step</strong><small>{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</small></span>
     </a>
-    <div class="header-actions">
-      <a routerLink="/home">{{ appearance.text('الرئيسية', 'Home') }}</a>
-      <a routerLink="/progress">{{ appearance.text('التقدم', 'Progress') }}</a>
-      <a routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
-      <a routerLink="/practice/web" data-nav-view="practice">{{ appearance.text('التطبيق', 'Practice') }}</a>
-      <a routerLink="/project">{{ appearance.text("مشروعاتي", "My projects") }}</a>
-      <a routerLink="/build-page">{{ appearance.text('مشروع الويب', 'Web project') }}</a>
-      <p class="preview-label">{{ appearance.text('معاينة مستقلة للهجرة إلى Angular', 'Independent Angular migration preview') }}</p>
-    </div>
+    <nav class="header-actions" [attr.aria-label]="appearance.text('التنقّل الرئيسي','Main navigation')">
+      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/home">{{ appearance.text('الرئيسية', 'Home') }}</a>
+      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/learning-paths">{{ appearance.text('المسارات', 'Learning paths') }}</a>
+      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/progress">{{ appearance.text('التقدم', 'Progress') }}</a>
+      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
+      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/practice" data-nav-view="practice">{{ appearance.text('التطبيق', 'Practice') }}</a>
+      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/project">{{ appearance.text("مشروعاتي", "My projects") }}</a>
+      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/build-page">{{ appearance.text('مشروع الويب', 'Web project') }}</a>
+    </nav>
+    <p class="preview-label">{{ appearance.text('معاينة مستقلة للهجرة إلى Angular', 'Independent Angular migration preview') }}</p>
   </header>
   <router-outlet></router-outlet>
   <learnstep-practice-host></learnstep-practice-host>

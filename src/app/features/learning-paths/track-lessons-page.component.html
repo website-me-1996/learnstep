@@ -1,10 +1,11 @@
-<main class="learning-main" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
+<main class="learning-main" [attr.aria-busy]="loading()" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   <a class="back-link" routerLink="/learning-paths">{{ appearance.text('← كل مسارات التعلّم', 'All learning paths →') }}</a>
 
   @if (loading()) {
     <p class="status-message" role="status">{{ appearance.text('جارٍ تحميل الدروس…', 'Loading lessons…') }}</p>
   } @else if (loadError()) {
     <div class="error-message" role="alert">
+      <h1>{{ appearance.text('المسار غير متاح', 'Course unavailable') }}</h1>
       <p>{{ appearance.text('تعذّر تحميل ملف هذا المسار أو أن بياناته غير صالحة.', 'This course file could not be loaded or contains invalid data.') }}</p>
       <a class="back-link" routerLink="/learning-paths">{{ appearance.text('العودة إلى المسارات', 'Back to learning paths') }}</a>
     </div>

@@ -1,7 +1,10 @@
+import { legacyPath, resumePath } from "../../core/services/navigation";
+import { CurriculumDataService } from "../../core/services/curriculum-data.service";
+import { LearnerResumeService } from "../../core/services/learner-resume.service";
 import { AfterViewChecked, Component, DestroyRef, ElementRef, OnInit, ViewChild, inject, signal } from "@angular/core";
 import { NavigationEnd, Router } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
-import { filter } from "rxjs";
+import { filter, firstValueFrom } from "rxjs";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 
@@ -22,6 +25,30 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
   readonly error = signal<string | null>(null);
   @ViewChild("host") private host?: ElementRef<HTMLElement>;
   private started = false;
+
+  private readonly resume = inject(LearnerResumeService);
+  private readonly courses = inject(CurriculumDataService);
+  private async resumeHash(hash: string) {
+    const active = this.learnerStorage.activeProfile();
+    const selection = this.resume.selection();
+    let path = "/learning-paths";
+    if (selection.ok && selection.value) {
+      const target = selection.value;
+      path += "/" + target.track;
+      if (target.kind === "lesson" || target.lessonId) {
+        try {
+          const course = await firstValueFrom(this.courses.loadCourse(target.track));
+          path = resumePath(target, course.lessons);
+        } catch {
+          // The track page displays its normal curriculum error and recovery link.
+        }
+      }
+    }
+    if (this.destroyRef.destroyed || window.location.hash !== "#" + hash) return;
+    const current = this.learnerStorage.activeProfile();
+    if (!active.ok || !current.ok || current.value.profile.id !== active.value.profile.id || !selection.ok) path = "/home";
+    void this.router.navigateByUrl(path, {replaceUrl:true});
+  }
 
   private readonly onHashChange = () => this.syncLocation();
 
@@ -57,12 +84,17 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
 
   private syncLocation(): void {
     const hash = window.location.hash.slice(1);
-    if (/^(?:project|build-page|practice(?:\/[a-z0-9_-]+){0,2})$/i.test(hash)) {
-      const tree = this.router.parseUrl("/" + hash);
+    if (hash.toLowerCase() === "lesson") {
+      void this.resumeHash(hash);
+      return;
+    }
+    const mapped = legacyPath(hash);
+    if (mapped) {
+      const tree = this.router.parseUrl(mapped);
       const query = new URLSearchParams(window.location.search);
-      for (const key of ["level", "topic"]) {
+      for (const key of mapped.startsWith("/practice") ? ["level", "topic", "classic"] : []) {
         const value = query.get(key);
-        if (value && /^[a-z0-9-]+$/.test(value)) tree.queryParams[key] = value;
+        if (value && (key === "classic" ? value === "1" : /^[a-z0-9-]+$/.test(value))) tree.queryParams[key] = value;
       }
       void this.router.navigateByUrl(tree, {replaceUrl:true});
       return;

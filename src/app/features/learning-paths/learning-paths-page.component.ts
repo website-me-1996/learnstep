@@ -1,3 +1,4 @@
+import { CatalogMemory } from "./catalog-memory";
 import { filterTracks } from "./catalog-search";
 import { computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -22,7 +23,8 @@ export class LearningPathsPageComponent implements OnInit {
   readonly loading = signal(true);
   readonly loadError = signal(false);
 
-  readonly query = signal("");
+  private readonly memory = inject(CatalogMemory);
+  readonly query = this.memory.courses;
   readonly results = computed(() => filterTracks(this.courses(), this.query()));
 
   ngOnInit(): void {

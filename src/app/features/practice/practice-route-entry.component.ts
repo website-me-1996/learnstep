@@ -14,8 +14,8 @@ import { LabComponent } from "./lab.component";
           <learnstep-lab [lab]="item" [next]="next()" />
         }
       } @else {
-        <p role="alert">{{a.text('التمرين غير موجود.','Exercise not found.')}}</p>
-        <a routerLink="/practice">{{a.text('كل التمارين','All exercises')}}</a>
+        <main><h1>{{a.text('التمرين غير موجود.','Exercise not found.')}}</h1>
+        <a routerLink="/practice">{{a.text('كل التمارين','All exercises')}}</a></main>
       }
     }
   `

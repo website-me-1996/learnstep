@@ -1,6 +1,12 @@
 <main class="learning-main" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   @if (selection(); as current) {
-    <a class="back-link" [routerLink]="['/learning-paths', current.course.track]">← {{ translate(current.course.track, current.course.title) }}</a>
+    <nav class="crumbs" [attr.aria-label]="appearance.text('مسار التنقّل','Breadcrumb')">
+      <a routerLink="/learning-paths">{{appearance.text('المسارات','Learning paths')}}</a>
+      <span aria-hidden="true">/</span>
+      <a class="back-link" [routerLink]="['/learning-paths', current.course.track]">{{ translate(current.course.track, current.course.title) }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{translate(current.course.track, current.lesson.title)}}</span>
+    </nav>
     @if (localeUnavailable()) {
       <p class="status-message" role="status">{{ appearance.text('تعذّر تحميل الترجمة الإنجليزية؛ تظهر بيانات المنهج بلغتها الأصلية.', 'English translation could not be loaded; curriculum content remains in its source language.') }}</p>
     }
@@ -57,7 +63,7 @@
       @if (current.lesson.code) {
         <section>
           <h2>{{ appearance.text('مثال من المنهج', 'Curriculum example') }}</h2>
-          <pre dir="ltr"><code>{{ current.lesson.code }}</code></pre>
+          <pre dir="ltr" tabindex="0" role="region" [attr.aria-label]="appearance.text('مثال من المنهج','Curriculum example')"><code>{{ current.lesson.code }}</code></pre>
         </section>
       }
       @if (current.lesson.steps.length) {
@@ -115,6 +121,7 @@
     <p class="status-message" role="status">{{ appearance.text('جارٍ تحميل الدرس…', 'Loading lesson…') }}</p>
   } @else if (loadError()) {
     <div class="error-message" role="alert">
+      <h1>{{ appearance.text('الدرس غير متاح', 'Lesson unavailable') }}</h1>
       <p>{{ appearance.text('تعذّر تحميل الدرس المطلوب أو لم يعد معرّفه موجودًا في المنهج.', 'The requested lesson could not be loaded or its ID is no longer in the curriculum.') }}</p>
       <a class="back-link" routerLink="/learning-paths">{{ appearance.text('العودة إلى مسارات التعلّم', 'Back to learning paths') }}</a>
     </div>

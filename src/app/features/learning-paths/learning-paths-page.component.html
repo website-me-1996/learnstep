@@ -1,4 +1,4 @@
-<main class="learning-main" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
+<main class="learning-main" [attr.aria-busy]="loading()" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   <header class="section-heading">
     <p class="eyebrow">{{ appearance.text('مساحة التعلّم · مسارات التعلّم', 'Learning space · Learning paths') }}</p>
     <h1>{{ appearance.text('مسارات التعلّم', 'Learning paths') }}</h1>
@@ -25,7 +25,7 @@
           <h2>{{ courseTitle(course) }}</h2>
           <p class="course-description">{{ courseDescription(course) }}</p>
           <p class="course-count"><strong>{{ formatCount(course.totalLessons) }}</strong> {{ appearance.text('درسًا', 'lessons') }}</p>
-          <a class="course-link" [routerLink]="[course.track]">{{ appearance.text('استعرض دروس المسار', 'Browse lessons') }} <span aria-hidden="true">←</span></a>
+          <a class="course-link" [attr.aria-label]="appearance.text('استعرض دروس المسار', 'Browse lessons') + ' · ' + courseTitle(course)" [routerLink]="[course.track]">{{ appearance.text('استعرض دروس المسار', 'Browse lessons') }} <span aria-hidden="true">←</span></a>
         </article>
       }
     </section>

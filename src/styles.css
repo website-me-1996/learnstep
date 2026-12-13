@@ -123,3 +123,9 @@ button {
   color: var(--app-bg);
   background: var(--app-accent);
 }
+
+.preview-shell :is(h1, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--app-focus);
+  outline-offset: 3px;
+  scroll-margin-block: 1rem;
+}

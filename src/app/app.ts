@@ -1,14 +1,82 @@
-import { Component } from "@angular/core";
-import { RouterLink, RouterOutlet } from "@angular/router";
+import { afterEveryRender, Component, DestroyRef, inject } from "@angular/core";
+import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { AppearancePreferencesService } from "./core/services/appearance-preferences.service";
+import { returnToList } from "./core/services/navigation";
 import { PracticeHostComponent } from "./features/practice/practice-host.component";
 
 @Component({
-  imports: [PracticeHostComponent, RouterLink, RouterOutlet],
+  imports: [PracticeHostComponent, RouterLink, RouterLinkActive, RouterOutlet],
   selector: "app-root",
   styleUrl: "./app.css",
   templateUrl: "./app.html"
 })
 export class App {
-  constructor(readonly appearance: AppearancePreferencesService) {}
+  readonly appearance = inject(AppearancePreferencesService);
+  private path = "";
+  private cancel = () => {};
+
+  constructor() {
+    afterEveryRender(() => {
+      const heading = document.querySelector("main h1, .practice-host:not([hidden]) #practiceLabTitle");
+      const name = heading?.textContent?.trim();
+      const title = name ? name + " · Learn Step" : "Learn Step";
+      if (document.title !== title) document.title = title;
+    });
+    inject(DestroyRef).onDestroy(() => this.cancel());
+    inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
+      if (event instanceof NavigationStart) this.cancel();
+      if (!(event instanceof NavigationEnd)) return;
+      const previous = this.path;
+      this.path = event.urlAfterRedirects.split(/[?#]/)[0];
+      // Query-only step and filter changes must not steal keyboard focus.
+      if (previous && previous !== this.path) this.focusPage(previous);
+    });
+  }
+
+  focusPage(previous = "") {
+    this.cancel();
+    const shell = document.querySelector(".preview-shell");
+    if (!shell) return;
+    const restore = returnToList(previous, this.path);
+    const abort = new AbortController();
+    const find = () => {
+      const main = shell.querySelector("main");
+      if (restore && main?.getAttribute("aria-busy") === "true") return;
+      const title = main?.querySelector<HTMLElement>("h1") ??
+        shell.querySelector<HTMLElement>(".practice-host:not([hidden]) #practiceLabTitle, [role=alert]:not([hidden])");
+      if (!title || !title.getClientRects().length) return;
+      const link = restore && main
+        ? Array.from(main.querySelectorAll<HTMLAnchorElement>(".lesson-list a, .course-link, a.lab"))
+            .find(item => item.pathname === previous)
+        : undefined;
+      this.cancel();
+      if (link) {
+        link.focus({preventScroll:true});
+        link.scrollIntoView({block:"center"});
+      } else {
+        title.tabIndex = -1;
+        title.focus({preventScroll:true});
+        if (previous) window.scrollTo(0, 0);
+        else title.scrollIntoView({block:"start"});
+      }
+    };
+    // Lazy course views render their heading only after the curriculum arrives.
+    const observer = new MutationObserver(find);
+    const frame = requestAnimationFrame(() => {
+      observer.observe(shell, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","aria-busy"]});
+      find();
+    });
+    const timer = window.setTimeout(() => this.cancel(), 10000);
+    this.cancel = () => {
+      abort.abort();
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      clearTimeout(timer);
+      this.cancel = () => {};
+    };
+    for (const name of ["keydown","pointerdown","wheel"]) {
+      window.addEventListener(name, this.cancel, {signal:abort.signal, passive:true});
+    }
+  }
 }

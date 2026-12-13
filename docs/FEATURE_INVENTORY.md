@@ -34,6 +34,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [x] Offline calculator, message, signup, task and note demos in exported projects, gated by completed lessons. Interactions are temporary.
 - [x] Edit and restore saved HTML, CSS, JavaScript and database lesson snippets separately from lesson progress. ZIP includes the saved revision as text.
 - [ ] Guided build-page/project workspace and saved project artifacts (`#build-page`, `#project`).
+- [x] Section hash aliases, saved lesson fragment resolution, active header links, skip control, lesson breadcrumbs, in-memory catalog searches and keyboard return to matching course, lesson and lab links.
 - [ ] Hash deep links, browser history, refresh on nested paths, focus management, breadcrumbs, and active navigation parity.
 
 ## Curriculum and learning behavior
