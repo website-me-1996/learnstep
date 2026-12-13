@@ -122,6 +122,7 @@
       </section>
     }
 
+    @if(data.journal){<learnstep-growth [data]="data" />}
     @if (data.unavailableSources.length) {
       <p class="progress-warning" role="status">{{ unavailableCopy() }}</p>
     }

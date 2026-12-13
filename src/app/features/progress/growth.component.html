@@ -1,0 +1,55 @@
+<section>
+  <h2>{{a.text('خطوات للمراجعة','Steps to revisit')}}</h2>
+  @if(report().pending.length){
+    <p>{{a.text('آخر محاولة في كل خطوة هنا لسه محتاجة تصحيح. افتح النشاط وجرّب من جديد.','The latest attempt for each step below needs another try. Open the activity to practise.')}}</p>
+    @for(e of report().pending.slice(0,3);track $index){
+      <div class="entry">
+        <div><strong dir="auto">{{e.concept||track(e.track)}}</strong> · <bdi>{{e.stepId}}</bdi>
+          <div>{{description(e)}}</div>
+        </div>
+        <button [disabled]="busy()" (click)="open(e)">{{a.text('افتح النشاط','Open activity')}}</button>
+      </div>
+    }
+  } @else {
+    <p>{{a.text('مفيش خطوات معلّقة في المحاولات القابلة للتقييم خلال آخر ٧ أيام.','No unresolved scored steps in the last seven days.')}}</p>
+  }
+  <p role="status">{{warning()}}</p>
+  <h2>{{a.text('النجاح من أول محاولة','First-attempt success')}}</h2>
+  <p>{{a.text('كل خطوة مختلفة تُحسب مرة في كل فترة. نستبعد المحاولات الفارغة وقيود التشغيل. نقارن فترتين مدة كل منهما ٧ أيام عند توفر ٣ خطوات على الأقل في كل فترة.','Each distinct step counts once per period. Empty submissions and runtime limits are excluded. We compare two seven-day periods with at least three steps each.')}}</p>
+  @if(report().capped){<p>{{a.text('السجل وصل لحد ٦٠٠ حدث. المقارنة متوقفة لأن بعض المحاولات الأقدم ممكن تكون ناقصة.','The 600-event limit was reached. Comparison is paused because earlier attempts may be missing.')}}</p>}
+  <div class="cards">
+    @for(row of report().rows;track row.track){
+      <article>
+        <h3 dir="ltr">{{names[row.track]}}</h3>
+        <div>{{a.text('آخر ٧ أيام','Last 7 days')}} · {{n(row.recent.first)}} / {{n(row.recent.tasks)}}</div>
+        @if(row.recent.rate!==null){
+          <progress [attr.aria-label]="names[row.track]" max="100" [value]="row.recent.rate"></progress>
+          <bdi>{{n(row.recent.rate)}}%</bdi>
+        }
+        @if(row.comparable){
+          <div>{{a.text('الـ٧ أيام السابقة','Previous 7 days')}} · <bdi>{{n(row.prior.rate!)}}%</bdi> ({{n(row.prior.first)}} / {{n(row.prior.tasks)}})</div>
+        } @else {<small>{{a.text('بيانات المقارنة غير كافية','Insufficient comparison data')}}</small>}
+        <p>{{a.text('خطوات صحّحتها','Steps recovered')}} · {{n(row.recent.recovered)}}</p>
+        <p>{{a.text('تحتاج مراجعة','Needs review')}} · {{n(row.recent.pending.length)}}</p>
+      </article>
+    } @empty {<p>{{a.text('جرّب تمرينًا لعرض نتائجك هنا.','Try an exercise to see your results.')}}</p>}
+  </div>
+  <details>
+    <summary>{{a.text('سجل آخر ١٤ يومًا','14-day journal')}} · {{n(report().events.length)}}</summary>
+    <label>{{a.text('المسار','Track')}}
+      <select #pick (change)="filter.set(pick.value);limit.set(10)">
+        <option value="">{{a.text('الكل','All')}}</option>
+        @for(id of tracks();track id){<option [value]="id">{{track(id)}}</option>}
+      </select>
+    </label>
+    @for(e of events().slice(0,limit());track $index){
+      <div class="entry">
+        <div><small>{{date(e.at)}} · {{track(e.track)}}</small>
+          <div dir="auto">{{e.concept}} · <bdi>{{e.stepId}}</bdi></div>{{description(e)}}
+        </div>
+        <button [disabled]="busy()" (click)="open(e)">{{a.text('افتح','Open')}}</button>
+      </div>
+    }
+    @if(limit()<events().length){<button (click)="limit.set(limit()+10)">{{a.text('عرض المزيد','Show more')}}</button>}
+  </details>
+</section>

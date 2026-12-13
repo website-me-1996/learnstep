@@ -1,0 +1,44 @@
+<main>
+  <h1>{{a.text('مشروعاتي','My projects')}}</h1>
+  @if(active.ok){<p>{{a.text('ملف المتعلّم','Learner')}} · <bdi>{{active.value.profile.name}}</bdi></p>}
+  <nav>
+    <a routerLink="/build-page">{{a.text('كمّل مشروع الدعوة','Workshop invitation')}}</a>
+    <a routerLink="/learning-paths/angular">{{a.text('مشروع Angular','Angular project')}}</a>
+    <a routerLink="/learning-paths/csharp">{{a.text('تطبيقات C#','C# exercises')}}</a>
+  </nav>
+  <h2>{{a.text('بطاقتي الشخصية','My profile card')}}</h2>
+  @if(error()){<p role="alert">{{error()}}</p>}
+  @if(!blocked()){
+    <section>
+      <div>
+        <label>{{a.text('الاسم','Name')}}<input #person maxlength="40" [value]="card().name" (input)="edit('name',person.value)"></label>
+        <label>{{a.text('المجال','Field')}}<input #field maxlength="55" [value]="card().role" (input)="edit('role',field.value)"></label>
+        <label>{{a.text('نبذة قصيرة','Short bio')}}<textarea #bio maxlength="180" rows="3" [value]="card().about" (input)="edit('about',bio.value)"></textarea></label>
+        <label>{{a.text('لون البطاقة','Card color')}}<select #theme (change)="edit('color',theme.value)">
+          @for(name of choices;track name){<option [value]="name" [selected]="name===card().color">{{a.text(labels[name][0],labels[name][1])}}</option>}
+        </select></label>
+        <label>{{a.text('صورة اختيارية · حتى ٨ ميجابايت','Optional photo · up to 8 MB')}}
+          <input #photo type="file" accept="image/jpeg,image/png,image/webp" [disabled]="processing()" (change)="choosePhoto(photo)">
+        </label>
+        @if(card().image){
+          <button class="remove" [disabled]="processing()" (click)="edit('image','')">{{a.text('إزالة الصورة','Remove photo')}}</button>
+        }
+        <button [disabled]="processing()" class="save" (click)="save()">{{a.text('حفظ','Save')}}</button>
+        <button [disabled]="processing()" class="finish" (click)="save(true)">{{a.text('إكمال البطاقة','Finish card')}}</button>
+        <p role="status">{{notice()}}</p>
+      </div>
+      <div>
+        <article [style.border-top-color]="colors[card().color]">
+          @if(card().image){<img [src]="card().image" alt="">}
+          <h2 dir="auto">{{card().name||a.text('اسمك','Your name')}}</h2>
+          <strong dir="auto" [style.color]="colors[card().color]">{{card().role}}</strong>
+          <p dir="auto">{{card().about}}</p>
+        </article>
+        @if(card().completed && card().name.trim() && card().about.trim() && card().role.trim()){
+          <button [disabled]="processing()" class="download" (click)="download()">{{a.text('تنزيل البطاقة الحالية بصيغة HTML','Download current card as HTML')}}</button>
+        }
+      </div>
+    </section>
+  }
+  <learnstep-saved-project-data />
+</main>

@@ -57,7 +57,7 @@ export class PracticeHostComponent implements OnInit, AfterViewChecked {
 
   private syncLocation(): void {
     const hash = window.location.hash.slice(1);
-    if (/^(?:build-page|practice(?:\/[a-z0-9_-]+){0,2})$/i.test(hash)) {
+    if (/^(?:project|build-page|practice(?:\/[a-z0-9_-]+){0,2})$/i.test(hash)) {
       const tree = this.router.parseUrl("/" + hash);
       const query = new URLSearchParams(window.location.search);
       for (const key of ["level", "topic"]) {

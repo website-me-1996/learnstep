@@ -8,6 +8,9 @@ export interface WeeklyActivityDay {
 }
 
 export interface LearnerWeeklyEvent {
+  concept?: string;
+  error?: string | null;
+  stage?: number;
   kind: "attempt" | "prediction" | "hint";
   at: number;
   track: string;
@@ -50,6 +53,7 @@ export interface WeeklyCoachingSummary {
 }
 
 export interface LearnerProgressSnapshot {
+  journal?: { events: readonly LearnerWeeklyEvent[]; now: number };
   profile: LearnerProfile;
   completedLessons: number;
   examplesRun: number;

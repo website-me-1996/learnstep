@@ -76,6 +76,7 @@ export class LearnerProgressService {
       earnedStars = new Set(starsResult.value.slice(0, MAX_STARS).filter(isStarReward)).size;
     }
 
+    let journal: LearnerProgressSnapshot["journal"];
     let weeklyAttempts: number | null = 0;
     let weeklyActivityDays: LearnerProgressSnapshot["weeklyActivity"] = [];
     let weeklyCoaching: LearnerProgressSnapshot["weeklyCoaching"] = null;
@@ -89,6 +90,7 @@ export class LearnerProgressService {
         unavailableSources.push("weekly");
       } else {
         weeklyCoaching = analytics.summary;
+        journal = {events:analytics.events, now};
         const activity = weeklyActivity(analytics.events, now);
         weeklyAttempts = activity.attempts;
         weeklyActivityDays = activity.days;
@@ -105,6 +107,7 @@ export class LearnerProgressService {
       weeklyAttempts,
       weeklyActivity: weeklyActivityDays,
       weeklyCoaching,
+      ...(journal ? {journal} : {}),
       unavailableSources
     };
     return { ok: true, value };
