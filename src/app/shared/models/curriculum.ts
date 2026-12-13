@@ -20,10 +20,23 @@ export interface CourseStep {
   objective: string;
   instruction: string;
   task?: string;
+  from?: string;
+  to?: string;
   hints?: readonly string[];
 }
 
+export interface BugRepair {
+  question: string;
+  options: string[];
+  correctOptionIndex: number;
+  brokenCode: string;
+  fixedCode: string;
+  explanation: string;
+}
+
 export interface CourseLesson {
+  bugRepair?: BugRepair;
+  detailCount?: number;
   id: string;
   legacyId?: string;
   title: string;
@@ -109,9 +122,21 @@ function parseStep(value: unknown): CourseStep {
     title: value["title"],
     objective: value["objective"],
     instruction: value["instruction"],
+    from: typeof value["from"] === "string" ? value["from"] : undefined,
+    to: typeof value["to"] === "string" ? value["to"] : undefined,
     hints: Array.isArray(value["hints"]) ? value["hints"].filter(requiredText) : [],
     task: optionalText(value["task"], "step.task")
   };
+}
+
+function parseRepair(value: unknown): BugRepair | undefined {
+  if (!isRecord(value)) return undefined;
+  const { question, options, correctOptionIndex, brokenCode, fixedCode, explanation } = value;
+  if (!requiredText(question) || !Array.isArray(options) || !options.every(requiredText) ||
+      typeof correctOptionIndex !== "number" || !Number.isInteger(correctOptionIndex) ||
+      !options[correctOptionIndex] || !requiredText(brokenCode) || !requiredText(fixedCode) ||
+      brokenCode === fixedCode || typeof explanation !== "string") return undefined;
+  return { question, options, correctOptionIndex, brokenCode, fixedCode, explanation };
 }
 
 export function parseCourseDocument(value: unknown, expectedTrack: CourseTrack): CourseDocument {
@@ -138,6 +163,8 @@ export function parseCourseDocument(value: unknown, expectedTrack: CourseTrack):
     lessonIds.add(id);
     return {
       id,
+      bugRepair: parseRepair(item["bugRepair"]),
+      detailCount: Array.isArray(item["breakdown"]) ? item["breakdown"].length : 0,
       legacyId: optionalText(item["legacyId"], "lesson.legacyId"),
       title: item["title"],
       skill: optionalText(item["skill"], "lesson.skill"),

@@ -42,6 +42,11 @@ export class LearningFeedbackService {
   }
 
   database(profile:string, task:Evidence, passed:boolean, errorType?:string, stage?:number): "star" | "recorded" | "failed" {
+    return this.record(profile,"database",task,passed,errorType,stage);
+  }
+
+  record(profile:string, track:string, task:Evidence, passed:boolean, errorType?:string, stage?:number): "star" | "recorded" | "failed" {
+    if (!["html","css","js","database"].includes(track)) return "failed";
     const active = this.reader.activeProfile();
     const store = this.storage;
     if (!store || !active.ok || active.value.profile.id !== profile || !task.lessonId) return "failed";
@@ -56,14 +61,14 @@ export class LearningFeedbackService {
         setItem:(_,value) => { next = value; }
       }});
       const kind = stage ? "hint" : task.activity === "predict" ? "prediction" : "attempt";
-      journal.record(profile,{...task,track:"database"},kind,{passed,errorType,stage});
+      journal.record(profile,{...task,track},kind,{passed,errorType,stage});
       if (next !== undefined) store.setItem(weekly,next);
       let earned = false;
       if (passed && !stage) {
         const raw = store.getItem(stars);
         const ledger: unknown = raw === null ? [] : JSON.parse(raw);
         if (!Array.isArray(ledger)) return "failed";
-        const key = JSON.stringify(["attempt","database",task.lessonId,task.stepId]);
+        const key = JSON.stringify(["attempt",track,task.lessonId,task.stepId]);
         if (!ledger.includes(key) && ledger.length < 16000) {
           store.setItem(stars,JSON.stringify([...ledger,key]));
           earned = true;

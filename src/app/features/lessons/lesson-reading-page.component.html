@@ -90,7 +90,7 @@
       @if (current.course.track === 'database') {
         <p class="migration-note">{{ appearance.text('التدريب يحفظ خطوات المثال محليًا. إكمال الدرس بالكامل لم يتم ربطه بعد.', 'Example steps are saved locally. Overall lesson completion is not connected yet.') }}</p>
       } @else if (web()) {
-        <p class="migration-note">{{ appearance.text('احفظ المسودة قبل المغادرة. التشغيل للمعاينة ولا يحتسب إكمال الدرس.', 'Save your draft before leaving. Running previews does not award completion.') }}</p>
+        <p class="migration-note">{{ appearance.text('التشغيل للمعاينة. استخدم زر التحقق لحفظ الخطوة الصحيحة. التنقل بين خطوات القراءة لا يغيّر تقدم التدريب.', 'Use Run for previews and Check to save correct steps. Reading links do not change exercise progress.') }}</p>
       } @else {
       <p class="migration-note">{{ appearance.text('هذه نسخة قراءة تجريبية. التمارين التفاعلية، التقييم والحفظ ما زالت في التطبيق الحالي ولم تُنقل بعد.', 'This is a read-only preview. Interactive exercises, checking and saving remain in the current app and have not yet been migrated.') }}</p>
       }

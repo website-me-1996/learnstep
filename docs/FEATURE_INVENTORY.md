@@ -6,7 +6,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 - The independent Angular app provides a course catalog, per-track lesson lists, and focused lesson pages using the existing curriculum JSON and checked-in English translation packs.
 - Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies and requires English catalog title/description translations.
-- The lazy `/home` landing page displays all six current tracks, their real lesson counts, and a read-only summary from the active learner profile. It resolves saved lesson indexes against real `legacyId` values for HTML/CSS/JavaScript/database and advances to the next listed lesson when complete. Angular/C# records open the real track list only because their legacy records do not contain a stable lesson ID. `SavedProjectDataComponent` displays actual profile-scoped project parts, todos, notes, page sections, and validated gallery images without writing. Web lessons have manual previews and draft saves, and database exercises have local scene state. Overall lesson completion is pending.
+- The lazy `/home` landing page displays all six current tracks, their real lesson counts, and a read-only summary from the active learner profile. It resolves saved lesson indexes against real `legacyId` values for HTML/CSS/JavaScript/database and advances to the next listed lesson when complete. Angular/C# records open the real track list only because their legacy records do not contain a stable lesson ID. `SavedProjectDataComponent` displays actual profile-scoped project parts, todos, notes, page sections, and validated gallery images without writing. Web lessons have manual previews and draft saves, and database exercises have local scene state. Web lessons have explicit project completion. Database completion remains pending.
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. The sound toggle controls the Settings sample, new daily completions and correct visual database answers.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. The growth dashboard, coach's optional local-AI interaction, and broader weakness-remediation parity remain pending.
 - Angular practice routes currently host the legacy exercise list and guided practice engine, and `/build-page` hosts the existing guided web-project engine through the same compatibility bridge. SQL worker/WASM execution and guided-project navigation have been verified in production configuration, but these are not Angular-native feature parity; the practice/project checklist below remains open.
@@ -30,6 +30,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [ ] Hash deep links, browser history, refresh on nested paths, focus management, breadcrumbs, and active navigation parity.
 
 ## Curriculum and learning behavior
+- [x] Guided web edits, experiment, diagnosis, repair and explicit project completion on all three web tracks with profile-scoped resume, stars and weekly evidence. Reading positions cannot grant credit.
 
 - [x] Database visual scene attempts, predictions and requested hints use the legacy local weekly journal. Correct scene answers award deduplicated stars and use the sound setting. Other courses and full achievement parity remain open.
 
@@ -44,7 +45,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 ## Editors, execution, and projects
 
-- [x] CodeMirror in HTML/CSS/JS with explicit local save, restored drafts and sandboxed manual preview, plus curriculum hints in focused step mode. Full legacy preview fixtures, mobile toolbar, validators and automated completion remain pending.
+- [x] CodeMirror in HTML/CSS/JS with explicit local save, restored drafts and sandboxed manual preview, plus curriculum hints in focused step mode. Full legacy preview fixtures, mobile toolbar and full semantic equivalence remain pending.
 - [x] Angular database exercise sessions using existing lesson plans, SQLite worker, scene checks, local draft and cursor. Rewards, overall completion, journal, help parity, and visual regression remain separate.
 
 - [ ] Preserve CodeMirror editing, language modes, completion, editor settings, mobile controls, and saved drafts.

@@ -1,5 +1,6 @@
 import { Injectable, inject } from "@angular/core";
-import { CourseTrack } from "../../shared/models/curriculum";
+import { webPosition } from "../../shared/models/web-progress";
+import { CourseLesson, CourseTrack } from "../../shared/models/curriculum";
 import { LearnerStorageService, LEARNER_STORAGE } from "./learner-storage.service";
 
 type Json = Record<string, unknown>;
@@ -22,6 +23,47 @@ function list(value: unknown): Json[] {
   if (value === undefined) return [];
   if (!Array.isArray(value)) throw new Error("Invalid list");
   return value.map(object);
+}
+
+function mapField(raw:Json,key:string):Json {
+  if (raw[key]===undefined) raw[key]={};
+  return object(raw[key]);
+}
+
+function increment(state:Json,key:string,amount:number,max=Number.MAX_SAFE_INTEGER) {
+  const old=state[key]===undefined ? 0 : state[key];
+  if (typeof old!=="number" || !Number.isSafeInteger(old) || old<0) throw new Error("Invalid counter");
+  state[key]=Math.min(max,old+amount);
+}
+
+function resumeLesson(state:Json,id:string) {
+  const [track,index]=id.split(":");
+  if (state["statsVersion"]!==2) {
+    for (const [key,value] of Object.entries({lessons:4,examples:12,fixes:3,minutes:18,progress:26,project:34})) {
+      if (state[key]===value) state[key]=0;
+    }
+    state["statsVersion"]=2;
+  }
+  state["course"]=track;
+  state["resumeTrack"]=track;
+  state[track+"Lesson"]=Number(index);
+}
+
+function finishLesson(growth:Json,state:Json,lesson:CourseLesson,code:string) {
+  const id=lesson.legacyId!;
+  const completed=growth["completed"]===undefined ? [] : growth["completed"];
+  if (!Array.isArray(completed)) throw new Error("Invalid completion record");
+  const parts=list(growth["projectParts"]);
+  const track=id.split(":")[0];
+  const partId="lesson-"+id;
+  if (!parts.some(p=>p["id"]===partId)) {
+    parts.push({id:partId,label:lesson.title,course:track,objective:lesson.whyUse || lesson.concept || lesson.title,code:code.slice(0,1200)});
+  }
+  growth["projectParts"]=parts;
+  growth["completed"]=[...completed,id];
+  mapField(growth,"stages")[id]=6;
+  increment(state,"lessons",1);
+  increment(state,"progress",2,100);
 }
 
 @Injectable({ providedIn: "root" })
@@ -72,6 +114,55 @@ export class LearnerActivityService {
     try {
       return navigator.locks ? await navigator.locks.request("learnstep-activity-" + id, run) : run();
     } catch { return "failed"; }
+  }
+
+  advanceWeb(profile:string,lesson:CourseLesson,index:number,previous:string|undefined,code:string) {
+    return this.edit(profile,get=>{
+      const id=lesson.legacyId!;
+      if (!/^(html|css|js):\d{1,3}$/.test(id) || !lesson.bugRepair || !lesson.code || code.length>30000) throw new Error("Invalid lesson");
+      const growth=get("growth");
+      const position=webPosition(growth,lesson);
+      if (position.phase==="complete") return "duplicate";
+      if (position.index!==index) throw new Error("Stale step");
+      const [track] = id.split(":");
+      const drafts=mapField(growth,"drafts");
+      const bases=mapField(growth,"baseCodes");
+      if (drafts[id]!==previous || (bases[id]!==undefined && bases[id]!==lesson.code)) throw new Error("Stale draft");
+      const state=get("state");
+      resumeLesson(state,id);
+      const next=index+1;
+      const flow=mapField(growth,"lessonFlow");
+      const cursor=position.offset+Math.min(next,lesson.steps.length+3);
+      flow[id]={...(flow[id]===undefined ? {} : object(flow[id])),current:cursor,unlocked:cursor};
+      const stages=mapField(growth,"stages");
+      const experiments=mapField(growth,"experimentCodes");
+      bases[id]=lesson.code;
+      if (position.phase==="project") {
+        const project=experiments[id];
+        finishLesson(growth,state,lesson,typeof project==="string" ? project : code);
+        return "save";
+      }
+      drafts[id]=code;
+      if (position.phase==="diagnose") {
+        stages[id]=5;
+        mapField(growth,"answers")["bug:"+id]=true;
+        mapField(growth,"repairStarted")[id]=true;
+        drafts[id]=lesson.bugRepair.brokenCode;
+      } else {
+        increment(state,"examples",1);
+        if (position.phase==="repair") {
+          stages[id]=6;
+          increment(state,"fixes",1);
+        } else if (position.phase==="experiment") {
+          experiments[id]=code;
+          stages[id]=4;
+        } else {
+          if (next===lesson.steps.length) experiments[id]=code;
+          stages[id]=next===lesson.steps.length ? 3 : track==="html" ? next : 2;
+        }
+      }
+      return "save";
+    });
   }
 
   saveDraft(profile: string, lessonId: string, base: string, previous: string | undefined, code: string) {

@@ -100,4 +100,30 @@ describe("Learner activity writes", () => {
     expect(await service.saveDraft("default","js:0","",undefined,"a".repeat(30001))).toBe("failed");
     expect(values.size).toBe(0);
   });
+  const webLesson = {
+    id:"html-01",legacyId:"html:0",title:"Heading",code:"hello",detailCount:2,
+    steps:[0,1,2].map(i=>({id:String(i),title:"change",instruction:"edit",objective:"test"})),
+    bugRepair:{question:"?",options:["yes","no"],correctOptionIndex:0,brokenCode:"bad",fixedCode:"fixed",explanation:"why"}
+  };
+  it("guards the exercise sequence and credits completion once",async()=>{
+    const advance=(index:number,code:string)=>service.advanceWeb("default",webLesson,index,values.has(key)?read().drafts["html:0"]:undefined,code);
+    expect(await advance(6,"skip")).toBe("failed");
+    for (const [i,code] of ["one","two","three","mine","mine","fixed","fixed"].entries()) {
+      expect(await advance(i,code)).toBe("saved");
+      if(i<6) expect(read().completed).toBeUndefined();
+    }
+    expect(await advance(6,"again")).toBe("duplicate");
+    expect(read(state)).toMatchObject({lessons:1,fixes:1,examples:5,progress:2,course:"html",htmlLesson:0});
+    expect(read().projectParts[0].code).toBe("mine");
+    expect(read().lessonFlow["html:0"]).toEqual({current:9,unlocked:9});
+  });
+  it("keeps existing completion aliases and restores both keys on failure",async()=>{
+    values.set(key,'{"completed":["html-1"]}');
+    expect(await service.advanceWeb("default",webLesson,0,undefined,"one")).toBe("duplicate");
+    values.set(key,'{"other":true}');
+    fail=state;
+    expect(await service.advanceWeb("default",webLesson,0,undefined,"one")).toBe("failed");
+    expect(read()).toEqual({other:true});
+    expect(values.has(state)).toBe(false);
+  });
 });
