@@ -34,17 +34,17 @@ export const routes: Routes = [
   {
     path: "practice/:track",
     loadComponent: () =>
-      import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
+      import("./features/practice/catalog.component").then(module => module.CatalogComponent)
   },
   {
     path: "practice",
     loadComponent: () =>
-      import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
+      import("./features/practice/catalog.component").then(module => module.CatalogComponent)
   },
   {
     path: "build-page",
     loadComponent: () =>
-      import("./features/practice/practice-route-entry.component").then(module => module.PracticeRouteEntryComponent)
+      import("./features/practice/build-page.component").then(module => module.BuildPageComponent)
   },
   {
     path: "**",

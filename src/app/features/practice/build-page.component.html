@@ -1,0 +1,65 @@
+<main>
+  <a queryParamsHandling="preserve" routerLink="/practice/web">{{a.text('العودة للتمارين','Back to exercises')}}</a>
+  <h1>{{a.text('ابنِ صفحة من الصفر','Build a page from scratch')}}</h1>
+  <progress [max]="steps.length" [value]="state().answers.length" [attr.aria-label]="a.text('الخطوات المكتملة','Completed steps')"></progress>
+  @if(warning()){<p role="alert">{{warning()}}</p>}
+  <div class="workspace">
+    <article>
+      @if(step;as s){
+        <small>{{state().cursor+1}} / {{steps.length}} · {{s.phase}}</small>
+        <h2 aria-live="polite">{{label(s.title)}}</h2>
+        <p>{{label(s.task)}}</p>
+        @if(passed){
+          <p role="status">{{label(s.done)}}</p>
+          @if(s.kind==='css'){
+            <div class="controls">
+              <button [attr.aria-pressed]="before()" (click)="compare(true)">{{a.text('قبل','Before')}}</button>
+              <button [attr.aria-pressed]="!before()" (click)="compare(false)">{{a.text('بعد','After')}}</button>
+            </div>
+          }
+        } @else {
+          @if(choices;as items){
+            <strong>{{label(s.decision?.prompt)}}</strong>
+            @for(option of items;track $index){
+              <button class="option" [disabled]="blocked()" (click)="choose($index)">{{label(option)}}</button>
+            }
+          } @else if(s.kind!=='preview'){
+            <label>{{label(s.edit)||a.text('اكتب كود الخطوة','Enter code for this step')}}
+              @if(s.kind==='css'){<pre dir="ltr">.invite &#123; … &#125;</pre>}
+              <textarea #code dir="ltr" rows="4" spellcheck="false" [readOnly]="blocked()" [maxLength]="max"
+                [value]="state().draft??s.starter??''" (input)="edit(code.value)"></textarea>
+              <button class="primary check" [disabled]="blocked()" (click)="check(code.value)">{{a.text('شغّل الخطوة','Run this step')}}</button>
+            </label>
+          }
+          <p role="status">{{feedback()}}</p>
+          @if(s.kind!=='preview'){
+            <button [attr.aria-expanded]="hint()" (click)="toggleHint()">{{a.text('تلميح','Hint')}}</button>
+            @if(hint()){<p>{{label(choices?(s.decision?.retry??s.retry):s.hint)}}</p>}
+            <button [attr.aria-expanded]="solution()" (click)="solution.set(!solution())">{{a.text('عرض أو إخفاء الحل','Toggle solution')}}</button>
+            @if(solution()){<pre dir="auto">{{example}}</pre>}
+          }
+        }
+      } @else {
+        <h2>{{a.text('صفحة الدعوة جاهزة','Your invitation is ready')}}</h2>
+        <button class="primary download" (click)="download()">{{a.text('نزّل صفحتك','Download your page')}}</button>
+      }
+      <div class="controls">
+        @if(state().cursor){<button class="back" (click)="move(-1)">{{a.text('السابق','Back')}}</button>}
+        @if(passed){<button class="primary next" (click)="move(1)">{{a.text('التالي','Next')}}</button>}
+      </div>
+    </article>
+    <aside>
+      <h2>{{a.text('معاينة الصفحة','Page preview')}}</h2>
+      @if(!files.html || step?.id==='container'){
+        <article><strong>{{a.text('عنوان الورشة','Workshop title')}}</strong><span>{{a.text('الموعد','Time')}}</span><b>{{a.text('زر التفاصيل','Details button')}}</b></article>
+      }
+      <iframe #frame sandbox="allow-scripts" referrerpolicy="no-referrer" [title]="a.text('صفحة الدعوة','Invitation')"
+        [hidden]="!files.html || step?.id==='container'" [style.max-width]="step?.id==='adjust'?'320px':null"></iframe>
+      @if(step?.kind==='css'){<p>{{measure()}}</p>}
+      @for(file of ['html','css','js'];track file){
+        @let content=file==='html'?files.html:file==='css'?files.css:files.js;
+        @if(content){<details><summary>{{file}}</summary><pre dir="ltr">{{content}}</pre></details>}
+      }
+    </aside>
+  </div>
+</main>

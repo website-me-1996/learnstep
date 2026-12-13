@@ -1,9 +1,10 @@
 import "./practice.css";
+import "./guided-web.css";
 import { practiceLabs, practiceLevels, practiceRoute, practiceTopics, practiceTracks } from "./practice-catalog.js";
 import { buildSteps } from "./guided-web-steps.js";
 import { restoreBuildAnswers } from "./guided-web-engine.js";
-import { checkPracticeStep, checkWebSnippet, expandPracticeTemplate, practiceInputLimit, practiceStarter } from "./practice-check.js";
-import { isValidJsSyntax } from "./practice-web-check.js";
+import { checkPracticeStep, expandPracticeTemplate, practiceInputLimit, practiceStarter } from "./practice-check.js";
+import { codeKinds, restoreCheckpoint } from "./practice-checkpoint.js";
 import { createPracticeRunners } from "./practice-runners.js";
 import { practiceConsole, practiceFrameSource, practicePreviewMessage, practiceSketch, practiceTable } from "./practice-output.js";
 import { uiNumber, uiText } from "./site-preferences.js";
@@ -39,7 +40,6 @@ const labels = {
   back: ["الخطوة السابقة", "Previous step"]
 };
 const localized = pair => uiText(...pair);
-const codeKinds = new Set(["html", "css", "js", "angular", "sql", "csharp"]);
 const languageNames = { html: "HTML", css: "CSS", js: "JavaScript", angular: "Angular", sql: "SQL", csharp: "C#" };
 const successCopy = {
   choice: ["اختيارك جاهز للخطوة الجاية.", "Use your decision in the next step."],
@@ -54,42 +54,6 @@ const successCopy = {
 
 function readJson(key) {
   try { return JSON.parse(localStorage.getItem(key) || "null"); } catch { return null; }
-}
-
-function restoreResult(candidate) {
-  if (typeof candidate?.text === "string") return { text: candidate.text.slice(0, 4000) };
-  if (!Array.isArray(candidate?.columns) || !Array.isArray(candidate?.rows)) return null;
-  const columns = candidate.columns.slice(0, 12).map(column => String(column).slice(0, 80));
-  const rows = candidate.rows.slice(0, 80).filter(Array.isArray).map(row => row.slice(0, columns.length).map(value => {
-    if (value === null || typeof value === "number") return value;
-    return typeof value === "string" ? value.slice(0, 240) : "";
-  }));
-  const params = candidate.params && typeof candidate.params === "object"
-    ? Object.fromEntries(Object.entries(candidate.params).slice(0, 8).map(([k, v]) => [String(k).slice(0, 40), String(v).slice(0, 240)]))
-    : undefined;
-  return params ? { columns, rows, params } : { columns, rows };
-}
-
-function restoreCheckpoint(lab, saved) {
-  const answers = [];
-  for (const step of lab.steps) {
-    const item = saved?.answers?.[answers.length];
-    const hasCode = codeKinds.has(step.kind);
-    if (item?.id !== step.id || (hasCode && (typeof item.code !== "string" || !item.code || item.code.length > practiceInputLimit))) break;
-    let code = hasCode ? item.code : null;
-    if (hasCode && (lab.web || step.kind === "angular")) {
-      const checked = checkWebSnippet(step, item.code);
-      code = checked.code || (step.kind === "js" && isValidJsSyntax(item.code) ? item.code.trim() : null);
-    }
-    if (hasCode && !code) break;
-    answers.push({ id: step.id, code, result: restoreResult(item.result) });
-  }
-  const cursor = Number.isInteger(saved?.cursor) ? Math.min(Math.max(saved.cursor, 0), answers.length) : answers.length;
-  const pending = lab.steps[answers.length];
-  const draft = pending && saved?.draft?.id === pending.id && typeof saved.draft.value === "string"
-    ? { id: pending.id, value: saved.draft.value.slice(0, practiceInputLimit) }
-    : null;
-  return { answers, cursor, draft };
 }
 
 function installPractice() {
@@ -500,7 +464,7 @@ function installPractice() {
     runners.stop();
   }
 
-  function openLab(item) {
+  function openLab(item, filters) {
     if (lab?.id === item.id && checkpoint?.answers?.length <= (readJson(prefix + item.id)?.answers?.length || 0)) return;
     if (job) stop();
     lab = item;
@@ -511,8 +475,11 @@ function installPractice() {
     $("LabTitle").textContent = localized(item.title);
     $("LabGoal").textContent = localized(item.goal);
     $("LabExit").href = "#practice/" + item.track;
-    const useFilters = catalogTrack === item.track && matchesFilters(item);
-    const list = practiceLabs.filter(candidate => candidate.track === item.track && (!useFilters || matchesFilters(candidate)));
+    const matches = filters
+      ? candidate => (!filters.level || filters.level === candidate.level) && (!filters.topic || filters.topic === candidate.topic)
+      : matchesFilters;
+    const useFilters = (filters || catalogTrack === item.track) && matches(item);
+    const list = practiceLabs.filter(candidate => candidate.track === item.track && (!useFilters || matches(candidate)));
     const next = list[list.indexOf(item) + 1];
     $("NextLab").href = next ? practiceRoute(next) : $("LabExit").href;
     $("NextLab").textContent = next ? uiText("التمرين التالي", "Next exercise") : localized(labels.exercises);
@@ -525,11 +492,11 @@ function installPractice() {
     renderStep();
   }
 
-  function navigate({ view, fragment }) {
+  function navigate({ view, fragment, filters }) {
     if (view === "practice-lab") {
       const [, track, id] = (fragment || "").split("/");
       const item = practiceLabs.find(candidate => !candidate.href && candidate.track === track && candidate.id === id);
-      if (item) return openLab(item);
+      if (item) return openLab(item, filters);
       return window.navigateLearningView("practice");
     }
     if (job || (lab && view !== "practice")) stop();

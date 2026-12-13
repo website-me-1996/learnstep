@@ -45,7 +45,7 @@ export class LearningFeedbackService {
     return this.record(profile,"database",task,passed,errorType,stage);
   }
 
-  record(profile:string, track:string, task:Evidence, passed:boolean, errorType?:string, stage?:number): "star" | "recorded" | "failed" {
+  record(profile:string, track:string, task:Evidence, passed:boolean, errorType?:string, stage?:number, reward=true): "star" | "recorded" | "failed" {
     if (!["html","css","js","database","csharp","angular"].includes(track)) return "failed";
     const active = this.reader.activeProfile();
     const store = this.storage;
@@ -64,7 +64,7 @@ export class LearningFeedbackService {
       journal.record(profile,{...task,track},kind,{passed,errorType,stage});
       if (next !== undefined) store.setItem(weekly,next);
       let earned = false;
-      if (passed && !stage) {
+      if (reward && passed && !stage) {
         const raw = store.getItem(stars);
         const ledger: unknown = raw === null ? [] : JSON.parse(raw);
         if (!Array.isArray(ledger)) return "failed";

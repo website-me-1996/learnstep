@@ -9,7 +9,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - The lazy `/home` landing page displays all six current tracks, their real lesson counts, and a read-only summary from the active learner profile. It resolves saved lesson indexes against real `legacyId` values for HTML/CSS/JavaScript/database and advances to the next listed lesson when complete. Legacy special records without stable IDs open track lists. New records resume by validated lesson ID. `SavedProjectDataComponent` displays actual profile-scoped project parts, todos, notes, page sections, and validated gallery images without writing. Web lessons have manual previews and draft saves, and database exercises have local scene state. Web lessons have explicit project completion. Database completion requires every visual scene to be verified.
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. The sound toggle controls the Settings sample, new daily completions and correct visual database answers.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. An optional local model can choose a five-minute workout. Growth analytics and broader remediation remain pending.
-- Angular practice routes currently host the legacy exercise list and guided practice engine, and `/build-page` hosts the existing guided web-project engine through the same compatibility bridge. SQL worker/WASM execution and guided-project navigation have been verified in production configuration, but these are not Angular-native feature parity; the practice/project checklist below remains open.
+- Angular renders the exercise catalog, track filters and the 17-step guided invitation. Individual labs still use practice-ui.js. The guided workspace uses the existing checker and isolated preview. Full lab and project parity remains open.
 - The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Automatic background sync, Angular-native practice checking/hints, full editor parity, full lesson coaching, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
@@ -25,6 +25,8 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [ ] Remaining settings: external AI configuration, full reward coverage, and background progress sync (`#settings`).
 - [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
 - [ ] Lesson reader, step navigation, saved drafts, and track-specific course modules (`#lesson`, `#angular`, `#csharp`).
+- [x] Native exercise catalog with 350 entries, topic and level filters, profile checkpoints and filtered lab navigation.
+- [x] Native guided invitation workspace with validated checkpoints, CSS comparison, sandboxed interaction, final star and HTML download.
 - [ ] Practice entry, guided exercises, and focused practice lab routes (`#practice`, `#practice/...`).
 - [ ] Guided build-page/project workspace and saved project artifacts (`#build-page`, `#project`).
 - [ ] Hash deep links, browser history, refresh on nested paths, focus management, breadcrumbs, and active navigation parity.

@@ -1,5 +1,5 @@
 @if (mounted()) {
-  <div class="practice-host" [hidden]="!visible()" #host>
+  <div class="practice-host" (click)="followLabLink($event)" [hidden]="!visible()" #host>
     @if (error(); as message) {
       <p class="practice-host-error" role="alert">{{ message }}</p>
       <button class="quiet" type="button" (click)="reload()">
@@ -12,7 +12,7 @@
     }
 
     <a id="lessonPracticeLink" hidden></a>
-    <section id="practice" data-learning-view aria-labelledby="practiceTitle" [hidden]="view() !== 'practice'">
+    <section id="practice" data-learning-view aria-labelledby="practiceTitle" hidden>
       <div class="sectionhead">
         <div>
           <h2 id="practiceTitle" tabindex="-1" data-practice-ui="title">التطبيق العملي</h2>
@@ -32,7 +32,7 @@
       <ol class="practice-list" id="practiceList" aria-labelledby="practiceTrackTitle"></ol>
     </section>
 
-    <section id="practice-lab" data-learning-view aria-labelledby="practiceLabTitle" [hidden]="view() !== 'practice-lab'">
+    <section id="practice-lab" data-learning-view aria-labelledby="practiceLabTitle" [hidden]="!visible()">
       <div class="sectionhead">
         <div>
           <h2 id="practiceLabTitle" tabindex="-1"></h2>
@@ -109,74 +109,6 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="build-page" data-learning-view aria-labelledby="guidedBuildTitle" [hidden]="view() !== 'build-page'">
-      <div class="sectionhead">
-        <div>
-          <h2 id="guidedBuildTitle" tabindex="-1" data-guided-label="title">ابنِ صفحة من الصفر</h2>
-          <p data-guided-label="subtitle">دعوة لورشة، من رسم ترتيبها لحد أول نقرة.</p>
-        </div>
-        <a class="textlink" href="#practice/web" data-practice-ui="webExercises">تمارين الويب</a>
-      </div>
-      <ol class="guided-phases" id="guidedPhases"></ol>
-      <div class="guided-workspace">
-        <header class="guided-task">
-          <span class="guided-count" id="guidedCount"></span>
-          <h3 id="guidedStepTitle" tabindex="-1"></h3>
-          <p id="guidedTask"></p>
-        </header>
-        <section class="guided-panel" aria-labelledby="guidedOutputTitle">
-          <div class="guided-panel-heading">
-            <h4 id="guidedOutputTitle"></h4>
-            <div class="guided-compare" id="guidedCompare" hidden>
-              <button type="button" data-guided-compare="before" data-guided-label="before" aria-pressed="false">قبل</button>
-              <button type="button" data-guided-compare="after" data-guided-label="after" aria-pressed="true">بعد</button>
-            </div>
-          </div>
-          <div class="guided-sketch" id="guidedSketch" aria-hidden="true">
-            <div data-guided-label="sketchTitle">عنوان الورشة</div>
-            <div data-guided-label="sketchTime">الميعاد</div>
-            <span data-guided-label="sketchButton">زر التفاصيل</span>
-          </div>
-          <iframe id="guidedPreview" title="معاينة الصفحة" sandbox="allow-scripts" hidden></iframe>
-          <p class="guided-measure" id="guidedMeasure" hidden></p>
-        </section>
-        <div class="guided-panel guided-action">
-          <div id="guidedDecision" hidden>
-            <h4 id="guidedQuestion"></h4>
-            <div class="guided-options" id="guidedOptions"></div>
-          </div>
-          <form id="guidedForm" hidden>
-            <label for="guidedCode" id="guidedCodeLabel"></label>
-            <div class="guided-editor">
-              <div class="guided-code-context" id="guidedCodeContext" dir="ltr" aria-hidden="true" hidden>.invite &#123;</div>
-              <textarea id="guidedCode" dir="ltr" lang="en" rows="3" maxlength="600" spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-              <div class="guided-code-context" id="guidedCodeClose" dir="ltr" aria-hidden="true" hidden>&#125;</div>
-            </div>
-            <button class="cta" id="guidedCheck" type="submit" data-guided-label="check">شغّل الخطوة</button>
-          </form>
-          <details id="guidedHint" hidden>
-            <summary data-guided-label="hint">تلميح</summary>
-            <p id="guidedHintCopy"></p>
-          </details>
-          <details id="guidedSolution" hidden>
-            <summary data-guided-label="solution">شوف الحل</summary>
-            <code id="guidedExample" dir="ltr" hidden></code>
-          </details>
-          <p class="guided-feedback" id="guidedStatus" role="status"></p>
-          <div class="guided-controls">
-            <button class="quiet" id="guidedBack" type="button" data-guided-label="back" hidden>الخطوة السابقة</button>
-            <button class="cta" id="guidedNext" type="button" hidden></button>
-            <button class="cta" id="guidedDownload" type="button" data-guided-label="download" hidden>نزّل صفحتك</button>
-          </div>
-        </div>
-      </div>
-      <details class="guided-file" id="guidedFile" hidden>
-        <summary id="guidedFileLabel"></summary>
-        <div class="guided-file-picker" id="guidedFiles" hidden></div>
-        <pre dir="ltr" tabindex="0"><code id="guidedFileCode"></code></pre>
-      </details>
     </section>
   </div>
 }
