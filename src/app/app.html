@@ -19,3 +19,5 @@
   <router-outlet></router-outlet>
   <learnstep-practice-host></learnstep-practice-host>
 </div>
+
+@for (question of confirmation.pending() ? [confirmation.pending()] : []; track question) { <learnstep-confirmation /> }

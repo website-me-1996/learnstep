@@ -23,6 +23,7 @@ export const routes: Routes = [
   },
   {
     path: "project",
+    canDeactivate: [(page: {canLeave(): boolean | Promise<boolean>}) => page.canLeave()],
     loadComponent: () => import("./features/project/project.component").then(module => module.ProjectComponent)
   },
   {

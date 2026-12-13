@@ -1,4 +1,6 @@
-import { Component, computed, inject, input, OnInit, output, signal } from "@angular/core";
+import { ConfirmationService } from "../../core/services/confirmation.service";
+import { SavedFieldDirective } from "../../shared/saved-field.directive";
+import { afterNextRender, Injector, Component, computed, inject, input, OnInit, output, signal, viewChildren, ElementRef } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 import { LearnerActivityService } from "../../core/services/learner-activity.service";
@@ -12,11 +14,20 @@ import { cardPhoto, ProjectExport } from "./card";
 
 @Component({
   selector: "learnstep-project-tools",
-  imports: [RouterLink],
+  imports: [RouterLink, SavedFieldDirective],
   templateUrl: "./project-tools.component.html",
   styleUrls: ["./project.component.css", "./project-tools.component.css"]
 })
 export class ProjectToolsComponent implements OnInit {
+  private readonly confirmation = inject(ConfirmationService);
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly fields = viewChildren(SavedFieldDirective);
+
+  hasChanges() {
+    return this.busy() || this.fields().some(field => field.changed());
+  }
+
   readonly profile = input.required<string>();
   readonly ready = input.required<boolean>();
   readonly color = input.required<string>();
@@ -100,6 +111,14 @@ export class ProjectToolsComponent implements OnInit {
 
   async save(edit: ProjectEdit, clear?: HTMLInputElement) {
     if (this.busy()) return;
+    if ("remove" in edit) {
+      const data = this.model()?.projectData;
+      const photo = edit.key === "gallery";
+      const label = photo ? data?.gallery[edit.remove]?.caption : data?.todos[edit.remove];
+      if (label === undefined || !await this.confirmation.ask(
+        photo ? this.a.text("حذف الصورة من المعرض؟", "Remove this photo?") : this.a.text("حذف المهمة؟", "Remove this task?"),
+        label, this.a.text("حذف", "Remove"))) return;
+    }
     this.feedbackTool.set(edit.key);
     this.busy.set(true);
     this.error.set("");
@@ -114,7 +133,11 @@ export class ProjectToolsComponent implements OnInit {
       if (clear) clear.value = "";
       this.load(edit.key);
       if (this.model()) this.status.set(this.a.text("تم حفظ التعديل على الجهاز.", "Saved on this device."));
-    } finally { this.busy.set(false); }
+    } finally {
+      this.busy.set(false);
+      if ("remove" in edit) afterNextRender(() =>
+        this.host.nativeElement.querySelector<HTMLElement>('[data-tool="' + edit.key + '"] summary')?.focus(), {injector: this.injector});
+    }
   }
 
   async addPhoto(file: HTMLInputElement, caption: HTMLInputElement, alt: HTMLInputElement) {
@@ -135,6 +158,10 @@ export class ProjectToolsComponent implements OnInit {
 
   async updateSnippet(change: SnippetChange) {
     if (this.busy()) return;
+    if (change.next === null && !await this.confirmation.ask(
+      this.a.text("استعادة الكود الأصلي؟", "Restore original code?"),
+      this.a.text("ستُحذف نسخة المشروع وتعديلات هذا المقطع فقط.", "This removes the project copy and edits for this snippet only."),
+      this.a.text("استعادة الأصل", "Restore original"))) return;
     this.busy.set(true);
     this.edited.set(change.id);
     this.snippetStatus.set("");

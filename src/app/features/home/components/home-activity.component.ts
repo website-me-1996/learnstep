@@ -1,3 +1,4 @@
+import { ConfirmationService } from "../../../core/services/confirmation.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { Component, inject, input, output, signal } from "@angular/core";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
@@ -11,6 +12,7 @@ import { LearnerStorageService } from "../../../core/services/learner-storage.se
   styleUrl: "./home-activity.component.css"
 })
 export class HomeActivityComponent {
+  private readonly confirmation = inject(ConfirmationService);
   readonly topic = input.required<Topic>();
   readonly changed = output<void>();
   readonly a = inject(AppearancePreferencesService);
@@ -52,6 +54,10 @@ export class HomeActivityComponent {
 
   async submit(action: "daily" | "add" | "tried" | "remove", value: string, field?: HTMLInputElement) {
     if (this.busy() || !value.trim()) return;
+    if (action === "remove" && !await this.confirmation.ask(
+      this.a.text("حذف الفكرة؟", "Remove idea?"),
+      this.a.text("ستُحذف الفكرة من قائمتك المحفوظة.", "This removes the idea from your saved list."),
+      this.a.text("حذف", "Remove"))) return;
     this.busy.set(true);
     const topic = this.topic();
     const english = this.a.locale() === "en";

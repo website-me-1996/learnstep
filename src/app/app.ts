@@ -1,3 +1,5 @@
+import { ConfirmationComponent } from "./shared/confirmation.component";
+import { ConfirmationService } from "./core/services/confirmation.service";
 import { afterEveryRender, Component, DestroyRef, inject } from "@angular/core";
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -6,12 +8,13 @@ import { returnToList } from "./core/services/navigation";
 import { PracticeHostComponent } from "./features/practice/practice-host.component";
 
 @Component({
-  imports: [PracticeHostComponent, RouterLink, RouterLinkActive, RouterOutlet],
+  imports: [ConfirmationComponent, PracticeHostComponent, RouterLink, RouterLinkActive, RouterOutlet],
   selector: "app-root",
   styleUrl: "./app.css",
   templateUrl: "./app.html"
 })
 export class App {
+  readonly confirmation = inject(ConfirmationService);
   readonly appearance = inject(AppearancePreferencesService);
   private path = "";
   private cancel = () => {};
@@ -25,7 +28,10 @@ export class App {
     });
     inject(DestroyRef).onDestroy(() => this.cancel());
     inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
-      if (event instanceof NavigationStart) this.cancel();
+      if (event instanceof NavigationStart) {
+        this.cancel();
+        if (this.confirmation.pending()) this.confirmation.answer(false);
+      }
       if (!(event instanceof NavigationEnd)) return;
       const previous = this.path;
       this.path = event.urlAfterRedirects.split(/[?#]/)[0];

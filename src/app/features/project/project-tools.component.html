@@ -19,13 +19,13 @@
         <fieldset [disabled]="busy()">
           @switch (tool) {
             @case ('pageSection') {
-              <label>{{a.text('العنوان','Title')}}<input #title maxlength="60" [value]="data.pageSection.title"></label>
-              <label>{{a.text('الفقرة','Paragraph')}}<textarea #body maxlength="240" [value]="data.pageSection.description"></textarea></label>
+              <label>{{a.text('العنوان','Title')}}<input #title maxlength="60" [savedValue]="data.pageSection.title" [value]="data.pageSection.title"></label>
+              <label>{{a.text('الفقرة','Paragraph')}}<textarea #body maxlength="240" [savedValue]="data.pageSection.description" [value]="data.pageSection.description"></textarea></label>
               <button (click)="save({key:'pageSection',title:title.value,description:body.value})">{{a.text('حفظ القسم','Save section')}}</button>
               <h3 dir="auto">{{data.pageSection.title}}</h3><p dir="auto">{{data.pageSection.description}}</p>
             }
             @case ('todos') {
-              <label>{{a.text('مهمة جديدة','New task')}}<input #task maxlength="80"></label>
+              <label>{{a.text('مهمة جديدة','New task')}}<input #task savedValue="" maxlength="80"></label>
               <button [disabled]="data.todos.length>=60" (click)="save({key:'todos',text:task.value},task)">{{a.text('إضافة مهمة','Add task')}}</button>
               @if (data.todos.length>=60) { <p>{{a.text('احذف مهمة لإضافة غيرها.','Remove a task to add another.')}}</p> }
               @for (item of data.todos; track $index) {
@@ -33,7 +33,7 @@
               }
             }
             @case ('note') {
-              <label>{{a.text('ملاحظة خاصة','Private note')}}<textarea #note maxlength="500" rows="4" [value]="data.note"></textarea></label>
+              <label>{{a.text('ملاحظة خاصة','Private note')}}<textarea #note maxlength="500" rows="4" [savedValue]="data.note" [value]="data.note"></textarea></label>
               <button (click)="save({key:'note',text:note.value})">{{a.text('حفظ الملاحظة','Save note')}}</button>
             }
             @case ('gallery') {
@@ -44,9 +44,9 @@
               }
               @if (data.gallery.length < 4) {
                 <form (submit)="$event.preventDefault(); addPhoto(file,caption,alt)">
-                  <label>{{a.text('وصف مختصر','Caption')}}<input #caption required maxlength="60" pattern=".*\S.*"></label>
-                  <label>{{a.text('نص بديل للصورة','Alternative text')}}<input #alt required maxlength="100" pattern=".*\S.*"></label>
-                  <label>{{a.text('صورة حتى ٨ ميجابايت','Photo up to 8 MB')}}<input #file required type="file" accept="image/png,image/jpeg,image/webp"></label>
+                  <label>{{a.text('وصف مختصر','Caption')}}<input #caption savedValue="" required maxlength="60" pattern=".*\S.*"></label>
+                  <label>{{a.text('نص بديل للصورة','Alternative text')}}<input #alt savedValue="" required maxlength="100" pattern=".*\S.*"></label>
+                  <label>{{a.text('صورة حتى ٨ ميجابايت','Photo up to 8 MB')}}<input #file savedValue="" required type="file" accept="image/png,image/jpeg,image/webp"></label>
                   <button>{{a.text('إضافة الصورة','Add photo')}}</button>
                 </form>
               } @else { <p>{{a.text('وصلت إلى أربع صور.','Four photos added.')}}</p> }
@@ -100,7 +100,7 @@
             @let previous = revisions().get(part.id) ?? null;
             <label>{{a.text('نسخة المشروع · حتى ١٢٠٠ حرف','Project copy · up to 1200 characters')}}
               <textarea #code rows="7" dir="ltr" spellcheck="false" maxlength="1200"
-                [disabled]="busy()" [value]="previous ?? part.code"></textarea>
+                [disabled]="busy()" [savedValue]="previous ?? part.code" [value]="previous ?? part.code"></textarea>
             </label>
             <button class="save-copy" [disabled]="busy()" (click)="updateSnippet({id:part.id,original:part.code,previous,next:code.value})">
               {{a.text('حفظ نسخة المشروع','Save project copy')}}

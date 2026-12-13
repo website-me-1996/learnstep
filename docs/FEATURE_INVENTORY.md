@@ -88,6 +88,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 - [ ] Preserve color themes, fonts, iconography, layout, motion, reward effects, and current brand identity.
 - [ ] Preserve Arabic-first RTL and English LTR behavior, including UI numbers and text direction.
+- [x] Confirmation dialogs for project removals, idea deletion, snippet restoration and device unlink, with cancel-first keyboard focus. Route guards for unsaved project fields and HTML/CSS/JS lesson drafts.
 - [ ] Verify keyboard-only navigation, focus restoration, dialog behavior, semantic landmarks, accessible names, and status announcements.
 - [ ] Compare mobile, tablet, and desktop layouts at the same viewport and device scale as the baseline.
 - [ ] Run responsive and visual regression checks for the learning shell, editor/preview, practice, progress, and settings views.

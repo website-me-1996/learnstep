@@ -1,8 +1,9 @@
+import { ConfirmationService } from "../../core/services/confirmation.service";
 import { AngularSessionComponent } from "./special/angular-session.component";
 import { CsharpSessionComponent } from "./special/csharp-session.component";
 import { WebEditorComponent } from "./web/web-editor.component";
 import { DatabaseSessionComponent } from "./database/database-session.component";
-import { linkedSignal, computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
+import { linkedSignal, viewChild, computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { readingPosition } from "./reading-position";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
@@ -24,6 +25,18 @@ interface LessonSelection {
   templateUrl: "./lesson-reading-page.component.html"
 })
 export class LessonReadingPageComponent implements OnInit {
+  private readonly confirmation = inject(ConfirmationService);
+  // Query the template reference so other tracks do not eagerly import CodeMirror.
+  private readonly session = viewChild<{hasChanges(): boolean}>("webSession");
+
+  canLeave() {
+    if (!this.session()?.hasChanges()) return true;
+    return this.confirmation.ask(
+      this.appearance.text("مغادرة الدرس دون حفظ؟", "Leave the lesson without saving?"),
+      this.appearance.text("اختار إلغاء ثم احفظ المسودة للاحتفاظ بتغييرات الكود.", "Cancel and save your draft to keep the code changes."),
+      this.appearance.text("مغادرة دون حفظ", "Leave without saving"));
+  }
+
   private readonly destroyRef = inject(DestroyRef);
   private readonly route = inject(ActivatedRoute);
   private readonly curriculum = inject(CurriculumDataService);

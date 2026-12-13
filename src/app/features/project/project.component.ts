@@ -1,4 +1,5 @@
-import { Component, inject, signal } from "@angular/core";
+import { ConfirmationService } from "../../core/services/confirmation.service";
+import { Component, HostListener, inject, signal, viewChild } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
@@ -21,13 +22,40 @@ export class ProjectComponent {
   readonly error=signal("");
   readonly notice=signal("");
   readonly blocked=signal(false);
+  private readonly confirmation = inject(ConfirmationService);
+  private readonly tools = viewChild(ProjectToolsComponent);
+  private saved = this.card();
+
+  hasChanges() {
+    const card = this.card();
+    return this.processing() || this.tools()?.hasChanges() ||
+      (["name","role","about","color","image"] as const).some(key => card[key] !== this.saved[key]);
+  }
+
+  @HostListener("window:beforeunload", ["$event"])
+  protectReload(event: BeforeUnloadEvent) {
+    if (this.hasChanges()) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  }
+
+  canLeave() {
+    if (!this.hasChanges()) return true;
+    return this.confirmation.ask(
+      this.a.text("تغادر المشروع من غير حفظ؟", "Leave without saving?"),
+      this.a.text("هتفقد التعديلات غير المحفوظة. اختار إلغاء عشان ترجع وتحفظها.", "Unsaved edits will be lost. Cancel to return and save them."),
+      this.a.text("مغادرة دون حفظ", "Leave without saving"));
+  }
+
   private prior:string|null=null;
 
   constructor(){
     try {
       if(!this.active.ok || !this.storage) throw new Error();
       this.prior=this.storage.getItem(this.active.value.keys.profile);
-      this.card.set(openCard(this.prior));
+      this.saved = openCard(this.prior);
+      this.card.set(this.saved);
     } catch {
       this.blocked.set(true);
       this.error.set(this.a.text("تعذّر فتح البطاقة. لم نغيّر بياناتها.","Could not open the card. Stored data is unchanged."));
@@ -71,6 +99,7 @@ export class ProjectComponent {
       const serialized=JSON.stringify(next);
       this.storage.setItem(current.value.keys.profile,serialized);
       this.prior=serialized;
+      this.saved = next;
       this.card.set(next);
       this.error.set("");
       this.notice.set(this.a.text("حُفظت البطاقة على الجهاز","Card saved locally"));

@@ -1,4 +1,5 @@
-import { Component, DestroyRef, inject, signal } from "@angular/core";
+import { ConfirmationService } from "../../core/services/confirmation.service";
+import { afterNextRender, Injector, Component, DestroyRef, ElementRef, inject, signal } from "@angular/core";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LinkedProgressService } from "./linked-progress.service";
 
@@ -85,9 +86,21 @@ export class SyncPanelComponent {
     }
   }
 
-  unlink(){
+  private readonly confirmation = inject(ConfirmationService);
+  private readonly injector = inject(Injector);
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+
+  async unlink(){
+    const code = this.code();
+    if (!code || this.busy() || this.blocked()) return;
+    this.visible.set(false);
+    if (!await this.confirmation.ask(
+      this.a.text("فصل هذا الجهاز؟", "Unlink this device?"),
+      this.a.text("سيبقى تقدمك المحلي. ستحتاج رمز الربط للمزامنة من جديد.", "Local progress stays here. You will need the link code to sync again."),
+      this.a.text("فصل الجهاز", "Unlink device")) || this.ref.destroyed) return;
     try{
-      this.service.unlink(this.code()??"");
+      this.service.unlink(code);
+      afterNextRender(() => this.host.nativeElement.querySelector<HTMLElement>(".create")?.focus(), {injector: this.injector});
       this.visible.set(false);
       this.warning.set("");
       this.notice.set(this.a.text("تم فصل الجهاز. تقدمك المحلي محفوظ.","Device unlinked. Local progress retained."));

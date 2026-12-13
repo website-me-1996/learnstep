@@ -3,7 +3,7 @@ import { CurriculumLocaleService } from "../../../core/services/curriculum-local
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { WebPhase, webPosition } from "../../../shared/models/web-progress";
 import { Comparison, compareWeb, experimentValid, webTasks } from "./web-check";
-import { computed, AfterViewInit, Component, ElementRef, OnDestroy, ViewChild, inject, input, signal } from "@angular/core";
+import { computed, AfterViewInit, HostListener, Component, ElementRef, OnDestroy, ViewChild, inject, input, signal } from "@angular/core";
 import { basicSetup, EditorView } from "codemirror";
 import { html } from "@codemirror/lang-html";
 import { css } from "@codemirror/lang-css";
@@ -36,6 +36,20 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   private editor!: EditorView;
   private learner = "";
   private previous?: string;
+
+  hasChanges() {
+    const saved = (this.previous ?? this.lesson().code ?? "").replace(/\r\n?/g, "\n");
+    return !!this.editor && this.editor.state.doc.toString() !== saved;
+  }
+
+  @HostListener("window:beforeunload", ["$event"])
+  protectReload(event: BeforeUnloadEvent) {
+    if (this.hasChanges()) {
+      event.preventDefault();
+      event.returnValue = true;
+    }
+  }
+
 
   private readonly locale=inject(CurriculumLocaleService);
   private readonly rewards=inject(LearningFeedbackService);

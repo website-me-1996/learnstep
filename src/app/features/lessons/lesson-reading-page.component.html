@@ -55,7 +55,7 @@
       @if (web()) {
         @defer (on immediate) {
           @for (selected of [current.lesson]; track selected.id) {
-            <learnstep-web-editor [lesson]="selected" [track]="current.course.track" />
+            <learnstep-web-editor #webSession [lesson]="selected" [track]="current.course.track" />
           }
         } @placeholder { <p role="status">{{ appearance.text('جارٍ تجهيز المحرر','Loading editor') }}</p> }
         @error { <p role="alert">{{ appearance.text('تعذّر فتح المحرر','Editor could not load') }}</p> }

@@ -14,6 +14,7 @@ export const LEARNING_PATH_ROUTES: Routes = [
   },
   {
     path: ":track/:lessonId",
+    canDeactivate: [(page: {canLeave(): boolean | Promise<boolean>}) => page.canLeave()],
     loadComponent: () =>
       import("../lessons/lesson-reading-page.component").then(module => module.LessonReadingPageComponent)
   }
