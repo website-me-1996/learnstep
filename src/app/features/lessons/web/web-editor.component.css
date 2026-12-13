@@ -1,0 +1,6 @@
+:host { display:block; min-width:0 }
+section { margin-block:1rem; padding:1rem; border:1px solid var(--app-line); border-radius:1rem; background:var(--app-surface) }
+.editor,iframe { border:1px solid var(--app-line); border-radius:.5rem; overflow:hidden; background:white; color:#182a22; width:100%; box-sizing:border-box }
+iframe { height:16rem }
+button { margin-block-start:.8rem; margin-inline-end:.5rem; font:inherit; min-height:44px; background:var(--app-soft); color:var(--app-accent); border:1px solid var(--app-line); border-radius:.6rem; padding:.5rem .9rem; cursor:pointer }
+button:disabled { opacity:.6 }

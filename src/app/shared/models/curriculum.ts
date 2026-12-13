@@ -20,6 +20,7 @@ export interface CourseStep {
   objective: string;
   instruction: string;
   task?: string;
+  hints?: readonly string[];
 }
 
 export interface CourseLesson {
@@ -108,6 +109,7 @@ function parseStep(value: unknown): CourseStep {
     title: value["title"],
     objective: value["objective"],
     instruction: value["instruction"],
+    hints: Array.isArray(value["hints"]) ? value["hints"].filter(requiredText) : [],
     task: optionalText(value["task"], "step.task")
   };
 }

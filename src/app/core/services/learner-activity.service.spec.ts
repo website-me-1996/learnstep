@@ -87,4 +87,17 @@ describe("Learner activity writes", () => {
     expect(read().ideaQueue[0].text).toBe("B".repeat(160));
     expect(localDay(new Date(2026,0,1,0,1))).toBe("2026-01-01");
   });
+  it("saves legacy draft and base, preserving other lessons and refusing stale writes",async () => {
+    values.set(key,'{"drafts":{"css:1":"old"},"unknown":4}');
+    expect(await service.saveDraft("default","html:0","base",undefined,"first")).toBe("saved");
+    expect(await service.saveDraft("default","html:0","base",undefined,"stale")).toBe("failed");
+    expect(await service.saveDraft("default","html:0","changed","first","overwrite")).toBe("failed");
+    expect(read()).toEqual({drafts:{"css:1":"old","html:0":"first"},baseCodes:{"html:0":"base"},unknown:4});
+  });
+
+  it("refuses invalid lesson keys and oversized writes",async () => {
+    expect(await service.saveDraft("default","angular:0","",undefined,"code")).toBe("failed");
+    expect(await service.saveDraft("default","js:0","",undefined,"a".repeat(30001))).toBe("failed");
+    expect(values.size).toBe(0);
+  });
 });

@@ -28,6 +28,14 @@
           <p role="alert">{{ appearance.text('تعذّر تحميل التدريب', 'Exercise could not load') }}</p>
         }
       }
+      @if (web()) {
+        @defer (on immediate) {
+          @for (selected of [current.lesson]; track selected.id) {
+            <learnstep-web-editor [lesson]="selected" [track]="current.course.track" />
+          }
+        } @placeholder { <p role="status">{{ appearance.text('جارٍ تجهيز المحرر','Loading editor') }}</p> }
+        @error { <p role="alert">{{ appearance.text('تعذّر فتح المحرر','Editor could not load') }}</p> }
+      }
       @if (current.lesson.code) {
         <section>
           <h2>{{ appearance.text('مثال من المنهج', 'Curriculum example') }}</h2>
@@ -58,6 +66,14 @@
                 <p dir="auto">{{ translate(current.course.track, item.task) }}</p>
               }
             </div>
+            @if (item.hints; as hints) {
+              @for (tip of hints.slice(0,hintCount()); track $index) {
+                <p dir="auto" class="hint">{{ translate(current.course.track,tip) }}</p>
+              }
+              @if (hintCount() < hints.length) {
+                <button class="hint-button" (click)="hintCount.set(hintCount()+1)">{{ hintCount() ? appearance.text('تلميح أوضح','Another hint') : appearance.text('تلميح الخطوة','Step hint') }}</button>
+              }
+            }
             <nav class="steps" [attr.aria-label]="appearance.text('تنقل بين الخطوات','Step navigation')">
               @if (index() > 0) {
                 <a [routerLink]="[]" queryParamsHandling="merge" [queryParams]="{step:index()}">{{ appearance.text('السابقة','Previous') }}</a>
@@ -73,8 +89,10 @@
       }
       @if (current.course.track === 'database') {
         <p class="migration-note">{{ appearance.text('التدريب يحفظ خطوات المثال محليًا. إكمال الدرس والنجوم لم يتم ربطهما بعد.', 'Example steps are saved locally. Lesson completion and stars are not connected yet.') }}</p>
+      } @else if (web()) {
+        <p class="migration-note">{{ appearance.text('احفظ المسودة قبل المغادرة. التشغيل للمعاينة ولا يحتسب إكمال الدرس.', 'Save your draft before leaving. Running previews does not award completion.') }}</p>
       } @else {
-      <p class="migration-note">{{ appearance.text('هذه نسخة قراءة تجريبية. التمارين التفاعلية، التقييم، الحفظ والتلميحات ما زالت في التطبيق الحالي ولم تُنقل بعد.', 'This is a read-only preview. Interactive exercises, checking, saving, and hints remain in the current app and have not yet been migrated.') }}</p>
+      <p class="migration-note">{{ appearance.text('هذه نسخة قراءة تجريبية. التمارين التفاعلية، التقييم والحفظ ما زالت في التطبيق الحالي ولم تُنقل بعد.', 'This is a read-only preview. Interactive exercises, checking and saving remain in the current app and have not yet been migrated.') }}</p>
       }
     </article>
   } @else if (loading()) {

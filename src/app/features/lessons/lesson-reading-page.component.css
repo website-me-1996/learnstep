@@ -101,3 +101,5 @@ pre {
 .steps { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem }
 .steps a { display:inline-flex; align-items:center; min-height:44px; padding-inline:1rem; background:var(--app-soft); color:var(--app-accent); border-radius:.75rem; font-weight:700 }
 .lesson-content { overflow-wrap:anywhere; min-width:0 }
+.hint { padding:.75rem; border-inline-start:3px solid var(--app-accent); background:var(--app-soft) }
+.hint-button { margin-block-start:1rem; background:var(--app-surface); color:var(--app-accent); font:inherit; padding:.5rem 1rem; border:1px solid var(--app-line); border-radius:.6rem; min-height:44px; cursor:pointer }

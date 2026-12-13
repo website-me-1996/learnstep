@@ -172,8 +172,8 @@ export class HomePageComponent implements OnInit {
       );
     }
     return this.appearance.text(
-      "سيفتح المحتوى في وضع القراءة فقط؛ المحرر التفاعلي وحفظ التقدم لم ينتقلا بعد.",
-      "This opens the lesson in read-only mode; the interactive editor and progress writing have not migrated yet."
+      "افتح الدرس وجرّب التدريب. إكمال الدرس لا يُسجّل تلقائيًا.",
+      "Open the lesson and try the exercise. Lesson completion is not recorded automatically."
     );
   }
 

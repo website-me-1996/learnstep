@@ -74,6 +74,23 @@ export class LearnerActivityService {
     } catch { return "failed"; }
   }
 
+  saveDraft(profile: string, lessonId: string, base: string, previous: string | undefined, code: string) {
+    return this.edit(profile, get => {
+      if (!/^(html|css|js):\d{1,3}$/.test(lessonId) || code.length > 30000) throw new Error("Invalid draft");
+      const growth = get("growth");
+      const drafts = growth["drafts"] === undefined ? {} : object(growth["drafts"]);
+      const bases = growth["baseCodes"] === undefined ? {} : object(growth["baseCodes"]);
+      if (drafts[lessonId] !== previous || (bases[lessonId] !== undefined && bases[lessonId] !== base)) {
+        throw new Error("Draft or source changed");
+      }
+      drafts[lessonId] = code;
+      bases[lessonId] = base;
+      growth["drafts"] = drafts;
+      growth["baseCodes"] = bases;
+      return "save";
+    });
+  }
+
   idea(profile: string, action: { add: string; topic: Topic } | { id: string; mode: "tried" | "remove" }) {
     return this.edit(profile, get => {
       const growth = get("growth");

@@ -1,5 +1,6 @@
+import { WebEditorComponent } from "./web/web-editor.component";
 import { DatabaseSessionComponent } from "./database/database-session.component";
-import { computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
+import { linkedSignal, computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { readingPosition } from "./reading-position";
 import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
@@ -15,7 +16,7 @@ interface LessonSelection {
 }
 
 @Component({
-  imports: [RouterLink, DatabaseSessionComponent],
+  imports: [RouterLink, DatabaseSessionComponent, WebEditorComponent],
   selector: "learnstep-lesson-reading-page",
   styleUrl: "./lesson-reading-page.component.css",
   templateUrl: "./lesson-reading-page.component.html"
@@ -36,6 +37,9 @@ export class LessonReadingPageComponent implements OnInit {
   readonly index = computed(() => readingPosition(this.params()?.get("step") ?? null, this.selection()?.lesson.steps.length ?? 0));
   readonly step = computed(() => this.selection()?.lesson.steps[this.index()]);
   readonly allSteps = computed(() => this.params()?.get("view") === "all");
+
+  readonly hintCount = linkedSignal({ source:this.step, computation:() => 0 });
+  readonly web = computed(() => ["html","css","js"].includes(this.selection()?.course.track ?? ""));
 
   count(n: number): string {
     return new Intl.NumberFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG").format(n);

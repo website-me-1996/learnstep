@@ -93,7 +93,7 @@ describe("Angular home page", () => {
     expect(fixture.nativeElement.querySelectorAll(".home-course-card")).toHaveLength(0);
   });
 
-  it("opens the exact saved lesson after matching its legacy ID, and marks the page read-only", async () => {
+  it("opens the exact saved lesson after matching its legacy ID, and explains completion limits", async () => {
     const fixture = await createPage(
       () => of([course]),
       { ok: true, value: progress },
@@ -102,7 +102,7 @@ describe("Angular home page", () => {
     const link = fixture.nativeElement.querySelector(".home-resume-link") as HTMLAnchorElement;
 
     expect(link.getAttribute("href")).toBe("/learning-paths/html/html-01-introduction");
-    expect(fixture.nativeElement.textContent).toContain("read-only mode");
+    expect(fixture.nativeElement.textContent).toContain("Lesson completion is not recorded automatically");
     expect(fixture.nativeElement.textContent).toContain("Open lesson 1");
   });
 
