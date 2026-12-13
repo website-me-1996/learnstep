@@ -1,4 +1,7 @@
 declare module "*weekly-coach.js" {
+  export function createWeeklyJournal(options: {storage: Pick<Storage, "getItem" | "setItem">}): {
+    record(id:string, context:object, kind:string, data:object): boolean;
+  };
   export interface WeeklyEvent {
     kind: "attempt" | "prediction" | "hint";
     at: number;

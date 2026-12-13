@@ -18,6 +18,7 @@
   @if (failed()) { <p role="alert">{{ a.text('تعذّر تحميل المثال. أعد فتح الدرس.','Example unavailable. Reload the lesson.') }}</p> }
   @else if (plan(); as p) {
     @if (storageError()) { <p role="alert">{{ a.text('الحفظ متوقف. راجع ملف المتعلم والتخزين ثم أعد فتح الدرس.','Saving paused. Check profile and storage, then reload.') }}</p> }
+    @if (rewardError()) { <p role="alert">{{ a.text("تعذّر حفظ بعض بيانات التقييم أو النجوم","Some assessment or star data could not be saved") }}</p> }
     <div aria-live="polite">
       <bdi>{{ label(scene.clause) }}</bdi> · <bdi dir="ltr">{{ session.cursor+1 }} / {{ p.scenes.length }}</bdi>
       @if (scene.context) { <p>{{ label(scene.context) }}</p> }
@@ -50,10 +51,10 @@
           }
         </form>
       }
-      @if (scene.hint && !hint()) { <button (click)="hint.set(1)">{{ a.text('تلميح','Hint') }}</button> }
+      @if (scene.hint && !hint()) { <button (click)="showHint(1)">{{ a.text('تلميح','Hint') }}</button> }
       @if (hint()) {
         <p>{{ label(scene.hint) }}</p>
-        @if (scene.detail && hint() === 1) { <button (click)="hint.set(2)">{{ a.text('وضح أكتر','More detail') }}</button> }
+        @if (scene.detail && hint() === 1) { <button (click)="showHint(2)">{{ a.text('وضح أكتر','More detail') }}</button> }
         @if (hint() === 2) { <p>{{ label(scene.detail) }}</p> }
       }
     }

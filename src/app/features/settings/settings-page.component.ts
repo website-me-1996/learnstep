@@ -1,3 +1,4 @@
+import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
 import { ProfileManagerService, ProfileResult } from "../../core/services/profile-manager.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { Component, inject, signal } from "@angular/core";
@@ -31,6 +32,12 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
 })
 export class SettingsPageComponent {
   readonly preferences = inject(AppearancePreferencesService);
+  private readonly feedback = inject(LearningFeedbackService);
+  readonly soundNotice = signal("");
+  async sampleSound() {
+    const played = await this.feedback.chime();
+    this.soundNotice.set(played ? this.preferences.text("تم تشغيل النغمة", "Chime played") : this.preferences.text("الصوت غير متاح", "Sound unavailable"));
+  }
   private readonly reader = inject(LearnerStorageService);
   readonly manager = inject(ProfileManagerService);
   readonly profiles = this.reader.profiles();
@@ -79,6 +86,7 @@ export class SettingsPageComponent {
   }
 
   setSound(event: Event): void {
+    this.soundNotice.set("");
     if (event.target instanceof HTMLInputElement) this.report(this.preferences.setSound(event.target.checked));
   }
 

@@ -19,7 +19,7 @@ describe("Database lesson sessions", () => {
   async function load() {
     const fixture = TestBed.createComponent(DatabaseSessionComponent);
     fixture.componentRef.setInput("order",0);
-    fixture.componentRef.setInput("lesson",{id:"database-001-lesson",title:"",steps:[]});
+    fixture.componentRef.setInput("lesson",{id:"database-001-lesson",legacyId:"database:0",title:"",steps:[]});
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
@@ -32,8 +32,11 @@ describe("Database lesson sessions", () => {
     expect(first.nativeElement.querySelectorAll(".choice").length).toBeGreaterThan(1);
     await db.check(1);
     expect(db.done).toBe(false);
+    expect(values.has("learnstep-stars-v1:default")).toBe(false);
     await db.check(0);
     expect(db.done).toBe(true);
+    expect(JSON.parse(values.get("learnstep-stars-v1:default")!)).toEqual([JSON.stringify(["attempt","database","database:0","visual-decision"])]);
+    expect(JSON.parse(values.get("learnstep-weekly-v1:default")!).map((item:{passed:boolean})=>item.passed)).toEqual([false,true]);
     expect(JSON.parse(values.get(key)!).answers.decision.state).toBe("correct");
     first.destroy();
     expect((await load()).componentInstance.done).toBe(true);

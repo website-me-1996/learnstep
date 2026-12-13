@@ -4,10 +4,10 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 ## Angular slices implemented (not yet a parity migration)
 
-- The independent Angular app provides a course catalog, per-track lesson lists, and read-only lesson pages using the existing curriculum JSON and checked-in English translation packs.
+- The independent Angular app provides a course catalog, per-track lesson lists, and focused lesson pages using the existing curriculum JSON and checked-in English translation packs.
 - Its generated catalog is build metadata only; lesson content remains in the tracked curriculum files. The generator verifies root and `public/` copies and requires English catalog title/description translations.
 - The lazy `/home` landing page displays all six current tracks, their real lesson counts, and a read-only summary from the active learner profile. It resolves saved lesson indexes against real `legacyId` values for HTML/CSS/JavaScript/database and advances to the next listed lesson when complete. Angular/C# records open the real track list only because their legacy records do not contain a stable lesson ID. `SavedProjectDataComponent` displays actual profile-scoped project parts, todos, notes, page sections, and validated gallery images without writing. Web lessons have manual previews and draft saves, and database exercises have local scene state. Overall lesson completion is pending.
-- An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. Sound playback is not migrated yet; the stored preference is retained for later interaction slices.
+- An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. The sound toggle controls the Settings sample, new daily completions and correct visual database answers.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. The growth dashboard, coach's optional local-AI interaction, and broader weakness-remediation parity remain pending.
 - Angular practice routes currently host the legacy exercise list and guided practice engine, and `/build-page` hosts the existing guided web-project engine through the same compatibility bridge. SQL worker/WASM execution and guided-project navigation have been verified in production configuration, but these are not Angular-native feature parity; the practice/project checklist below remains open.
 - The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular editor IndexedDB adapter is not yet connected to a page. Progress sync, Angular-native practice checking/hints, editors, local AI, and remaining settings integrations stay uncompleted below.
@@ -22,7 +22,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [x] Deterministic weekly assessment and evidence-based practice plan from the active learner's recorded journal (`/progress`).
 - [ ] Full learner dashboard, skill-growth analytics, optional local-AI coaching, and broader weakness-remediation suggestions (`#progress`).
 - [x] Appearance preference controls and persistence (`#settings`, six existing fields only).
-- [ ] Remaining settings: external AI configuration, local model settings, sound playback, and progress-sync controls (`#settings`).
+- [ ] Remaining settings: external AI configuration, local model settings, full reward coverage, and progress-sync controls (`#settings`).
 - [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
 - [ ] Lesson reader, step navigation, saved drafts, and track-specific course modules (`#lesson`, `#angular`, `#csharp`).
 - [ ] Practice entry, guided exercises, and focused practice lab routes (`#practice`, `#practice/...`).
@@ -30,6 +30,8 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [ ] Hash deep links, browser history, refresh on nested paths, focus management, breadcrumbs, and active navigation parity.
 
 ## Curriculum and learning behavior
+
+- [x] Database visual scene attempts, predictions and requested hints use the legacy local weekly journal. Correct scene answers award deduplicated stars and use the sound setting. Other courses and full achievement parity remain open.
 
 - [ ] Preserve all 614 current lessons, all six track counts, lesson IDs, order, metadata, revisions, and Arabic/English content.
 - [ ] Preserve the mirrored root and `public/` lesson JSON files and their build-time equality check.

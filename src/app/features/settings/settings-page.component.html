@@ -105,7 +105,8 @@
         <span>{{ preferences.text('تشغيل النغمة عند الإجابة الصحيحة', 'Play a chime after a correct answer') }}</span>
         <input type="checkbox" [checked]="preferences.preferences().sound" (change)="setSound($event)">
       </label>
-      <p class="settings-note">{{ preferences.text('يُحفظ هذا الخيار مع إعداداتك الحالية، ويُستخدم عند نقل أنشطة التفاعل.', 'This preference is retained and will be used as interactive activities are migrated.') }}</p>
+      <button type="button" class="secondary-button" [disabled]="!preferences.preferences().sound" (click)="sampleSound()">{{ preferences.text("جرّب النغمة", "Test chime") }}</button>
+      <p role="status">{{ soundNotice() }}</p>
     </fieldset>
   </section>
 

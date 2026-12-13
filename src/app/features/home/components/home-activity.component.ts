@@ -1,3 +1,4 @@
+import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { Component, inject, input, output, signal } from "@angular/core";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
 import { LearnerActivityService, ActivityResult, Topic, colors, isTodo, localDay } from "../../../core/services/learner-activity.service";
@@ -16,6 +17,7 @@ export class HomeActivityComponent {
   private readonly reader = inject(LearnerStorageService);
   private readonly growth = inject(LearnerGrowthService);
   private readonly actions = inject(LearnerActivityService);
+  private readonly feedback = inject(LearningFeedbackService);
   private readonly active = this.reader.activeProfile();
   private readonly profile = this.active.ok ? this.active.value.profile.id : "";
   readonly data = signal(this.growth.read(this.profile));
@@ -71,6 +73,7 @@ export class HomeActivityComponent {
     if (result === "saved" || result === "duplicate") {
       if (field && field.value === value) field.value = "";
       this.data.set(this.growth.read(this.profile));
+      if (result === "saved" && action === "daily") void this.feedback.chime();
       this.changed.emit();
     }
   }

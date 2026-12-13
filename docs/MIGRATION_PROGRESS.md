@@ -159,3 +159,8 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 
 - Added profile-manager.service.ts/spec and updated settings-page.component.ts/html/css. Create and select local profiles through Settings. Reload after activation to refresh cached clients. No delete, sync or remote data changes.
 - npm run typecheck:angular, npm run test:angular (79 passed), npm run build:angular (sql.js warning). Local Chromium 375px created a synthetic profile, stored an idea, switched back to default and checked isolation and layout. Simultaneous changes from other tabs during practice remain unverified.
+
+## 2026-12-13 · Database feedback and sound
+
+- Added learning-feedback.service.ts/spec and weekly-coach-legacy.d.ts journal binding. Updated database-session.component.ts/html/spec, database-types.ts, lesson-reading-page.component.html, home-activity.component.ts, settings-page.component.ts/html, handoff and inventory. Uses existing local weekly journal rules and reward IDs. No student SQL is sent to an external model. A failed ledger write can leave a saved scene without a reward and produces a warning.
+- npm run typecheck:angular, npm run test:angular (81 passed in 21 files), npm run build:angular (sql.js CommonJS warning, 302.87 kB initial, 421.48 kB lazy web editor, 136.90 kB lazy database component before shared dependencies). Replayed all 264 reference responses in 124 lessons at 375px. Separate Chromium smoke checked chime scheduling, mute control, wrong then correct, reload and progress showing one star and two attempts. Acoustic quality, long-term cross-tab concurrency, full accessibility and production deployment remain unverified.

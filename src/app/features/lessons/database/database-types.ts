@@ -47,6 +47,7 @@ export interface Session {
 }
 export interface Outcome {
   status: string;
+  errorType?: string;
   shaped?: boolean;
   cells?: string[];
   feedback?: Label;

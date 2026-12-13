@@ -1,3 +1,4 @@
+import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
@@ -18,6 +19,8 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   readonly lesson = input.required<CourseLesson>();
   readonly order = input.required<number>();
   readonly a = inject(AppearancePreferencesService);
+  private readonly rewards = inject(LearningFeedbackService);
+  readonly rewardError = signal(false);
   private readonly profiles = inject(LearnerStorageService);
   private readonly store = inject(LEARNER_STORAGE) as Storage | null;
   private readonly active = this.profiles.activeProfile();
@@ -101,6 +104,19 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     this.result.set(null);
     this.save();
   }
+  private record(outcome?: Outcome, stage?: number) {
+    if (this.storageError()) return;
+    const result = this.rewards.database(this.learner,{
+      lessonId:this.lesson().legacyId ?? "", lessonIndex:this.order(), publicConcept:this.lesson().title,
+      stepId:"visual-" + this.scene.id, activity:this.scene.kind
+    },outcome?.status === "correct",outcome?.errorType,stage);
+    if (result === "failed") this.rewardError.set(true);
+    if (result === "star") this.feedback.set(this.a.text("إجابة صحيحة · نجمة جديدة","Correct · Star earned"));
+  }
+  showHint(stage:number) {
+    this.hint.set(stage);
+    this.record(undefined,stage);
+  }
   async check(attempt: number | string) {
     if (this.busy() || this.done || (typeof attempt === "string" && !attempt.trim())) return;
     const controller = this.controller = new AbortController();
@@ -111,7 +127,9 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       if (this.scene.kind === "sql") {
         const r = await evaluateDatabaseSql(this.plan()!,this.scene,String(attempt),this.runners.sql,controller.signal);
         if (controller.signal.aborted) return;
-        outcome = r.code ? {status:"correct"} : {status:"retry",feedback:r.error,diagnostic:r.diagnostic,result:r.result};
+        outcome = r.code ? {status:"correct"} : {status:"retry",
+          errorType:r.diagnostic ? (/no such (column|table)/i.test(r.diagnostic) ? "name" : "syntax") : "output",
+          feedback:r.error,diagnostic:r.diagnostic,result:r.result};
       } else outcome = evaluateDatabaseAnswer(this.scene,attempt,this.answer);
       if (outcome.cells) this.answer.cells = outcome.cells;
       if (outcome.shaped) this.answer.shaped = true;
@@ -126,6 +144,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       };
       this.feedback.set([this.label(outcome.feedback) || messages[outcome.status] || this.label(this.scene.retry || this.scene.hint) || this.a.text("جرّب تاني","Try again"),outcome.diagnostic].filter(Boolean).join(" · "));
       this.save();
+      this.record(outcome);
     } catch {
       if (!controller.signal.aborted) this.feedback.set(this.a.text("تعذّر التحقق. أعد المحاولة.","Check failed. Retry."));
     } finally { if (this.controller === controller) this.busy.set(false); }
