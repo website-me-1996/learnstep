@@ -53,7 +53,10 @@
     }
   </section>
 
-  <learnstep-saved-project-data />
+  @if (topic(); as current) {
+    <learnstep-home-activity [topic]="current" (changed)="project.load()" />
+  }
+  <learnstep-saved-project-data #project />
 
   <section class="home-courses" aria-labelledby="homeCoursesTitle">
     <header class="home-section-heading">

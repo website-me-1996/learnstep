@@ -1,0 +1,90 @@
+import { TestBed } from "@angular/core/testing";
+import { beforeEach, describe, expect, it } from "vitest";
+import { LEARNER_STORAGE } from "./learner-storage.service";
+import { LearnerActivityService, localDay, Topic } from "./learner-activity.service";
+
+describe("Learner activity writes", () => {
+  const topic: Topic = { track: "js", index: 5, title: "المصفوفات" };
+  const key = "khotwa-growth-v1";
+  const state = "khotwa-v1";
+  const profile = "khotwa-profile-card-v1";
+  const values = new Map<string,string>();
+  const read = (k = key) => JSON.parse(values.get(k)!);
+  let service: LearnerActivityService;
+  let fail: string;
+  const finish = () => service.finish("default",localDay(),topic,"task","Task",true);
+  const add = (text: string) => service.idea("default",{ add: text, topic });
+  beforeEach(() => {
+    values.clear();
+    fail = "";
+    TestBed.configureTestingModule({ providers: [{ provide: LEARNER_STORAGE, useValue: {
+      getItem: (k: string) => values.get(k) ?? null,
+      setItem: (k: string, v: string) => {
+        if (k === fail) throw new DOMException("full","QuotaExceededError");
+        values.set(k,v);
+      },
+      removeItem: (k: string) => values.delete(k)
+    } }] });
+    service = TestBed.inject(LearnerActivityService);
+  });
+
+  it("completes once per local day and preserves unknown fields", async () => {
+    values.set(key, JSON.stringify({ projectData: { todos: ["old"], custom: 1 }, drafts: { x: "private" } }));
+    values.set(state, '{"progress":99,"level":9}');
+    expect(await finish()).toBe("saved");
+    expect(await finish()).toBe("duplicate");
+    expect(read()).toMatchObject({ daily:{completed:true,day:localDay()},projectData:{todos:["old","task"],custom:1},drafts:{x:"private"} });
+    expect(read().projectParts).toHaveLength(1);
+    expect(read(state)).toEqual({progress:100,level:9});
+  });
+
+  it("writes CSS color only with a valid changed selection", async () => {
+    values.set(profile,'{"name":"Ada","color":"forest"}');
+    const color = (v: string) => service.finish("default",localDay(),{ ...topic, track:"css" },v,"Card",true);
+    expect(await color("forest")).toBe("failed");
+    expect(await color("ocean")).toBe("saved");
+    expect(read(profile)).toEqual({name:"Ada",color:"ocean"});
+  });
+
+  it("rolls back earlier records on quota failure", async () => {
+    values.set(key,'{ "drafts": {} }');
+    fail = profile;
+    expect(await service.finish("default",localDay(),{...topic, track:"css"},"plum","Card",true)).toBe("failed");
+    expect([...values]).toEqual([[key,'{ "drafts": {} }']]);
+  });
+
+  it("rejects malformed records, blank answers and expired challenges", async () => {
+    expect(await add(" ")).toBe("failed");
+    expect(await service.finish("default","2000-01-01",topic,"test","test",true)).toBe("failed");
+    values.set(key,"{");
+    expect(await finish()).toBe("failed");
+    expect(values.get(key)).toBe("{");
+  });
+
+  it("isolates profiles and refuses a stale form", async () => {
+    values.set("khotwa-learners-v1",'{"profiles":[{"id":"learner-a","name":"A"}]}');
+    values.set("khotwa-active-learner-v1","learner-a");
+    expect(await finish()).toBe("stale");
+    expect(await service.idea("learner-a",{add:"hello",topic})).toBe("saved");
+    expect(read("khotwa-learner:learner-a:growth").ideaQueue[0].text).toBe("hello");
+    expect(values.has(key)).toBe(false);
+  });
+
+  it("deduplicates pending ideas, marks tried and removes only the requested item", async () => {
+    expect(await add(" one ")).toBe("saved");
+    expect(await add("one")).toBe("duplicate");
+    const id = read().ideaQueue[0].id;
+    expect(await service.idea("default",{id,mode:"tried"})).toBe("saved");
+    expect(await add("one")).toBe("saved");
+    expect(await service.idea("default",{id,mode:"remove"})).toBe("saved");
+    expect(read().ideaQueue).toHaveLength(1);
+    expect(read().ideaQueue[0]).toMatchObject({tried:false,topicIndex:5,course:"js"});
+  });
+
+  it("bounds new ideas and maintains local date keys", async () => {
+    for (let i=0;i<13;i++) await add(String.fromCharCode(65+i).repeat(200));
+    expect(read().ideaQueue).toHaveLength(12);
+    expect(read().ideaQueue[0].text).toBe("B".repeat(160));
+    expect(localDay(new Date(2026,0,1,0,1))).toBe("2026-01-01");
+  });
+});

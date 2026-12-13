@@ -1,3 +1,5 @@
+import { HomeActivityComponent } from "./components/home-activity.component";
+import { Topic } from "../../core/services/learner-activity.service";
 import { Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { EMPTY, catchError } from "rxjs";
@@ -20,7 +22,7 @@ interface ResumeCard {
 }
 
 @Component({
-  imports: [RouterLink, SavedProjectDataComponent],
+  imports: [HomeActivityComponent, RouterLink, SavedProjectDataComponent],
   selector: "learnstep-home-page",
   styleUrl: "./home-page.component.css",
   templateUrl: "./home-page.component.html"
@@ -37,6 +39,7 @@ export class HomePageComponent implements OnInit {
   readonly loading = signal(true);
   readonly loadError = signal(false);
   readonly progressError = signal<Extract<LearnerProgressResult, { ok: false }>["error"] | null>(null);
+  readonly topic = signal<Topic | null>(null);
   readonly resume = signal<ResumeCard | null>(null);
   readonly resumeLoading = signal(true);
   readonly resumeError = signal<LearnerResumeError | null>(null);
@@ -85,6 +88,7 @@ export class HomePageComponent implements OnInit {
       return;
     }
     if (result.value === null) {
+      this.topic.set({ track: "html", index: 0, title: "HTML" });
       this.resumeLoading.set(false);
       return;
     }
@@ -120,6 +124,7 @@ export class HomePageComponent implements OnInit {
       }
 
       const currentIndex = matches[0].index;
+      this.topic.set({ track: course.track, index: Number(selection.legacyId.split(":")[1]), title: matches[0].lesson.title });
       const targetIndex = selection.completed ? currentIndex + 1 : currentIndex;
       const target = course.lessons[targetIndex];
       if (!target && !selection.completed) {
