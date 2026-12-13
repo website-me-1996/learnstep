@@ -93,6 +93,22 @@ export class HomePageComponent implements OnInit {
       return;
     }
     if (result.value.kind === "track") {
+      const { track, lessonId } = result.value;
+      if (lessonId) {
+        this.curriculum.loadCourse(track).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+          next: course => {
+            const index = course.lessons.findIndex(lesson => lesson.id === lessonId);
+            this.resume.set(index < 0 ? { kind:"track", track, route:["/learning-paths",track] } :
+              { kind:"lesson", track, route:["/learning-paths",track,lessonId], lessonNumber:index+1 });
+            this.resumeLoading.set(false);
+          },
+          error: () => {
+            this.resumeError.set("course-unavailable");
+            this.resumeLoading.set(false);
+          }
+        });
+        return;
+      }
       this.resume.set({
         kind: "track",
         track: result.value.track,

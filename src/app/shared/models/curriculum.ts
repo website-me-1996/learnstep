@@ -15,6 +15,16 @@ export interface CourseCatalogEntry extends CourseSummary {
 }
 
 export interface CourseStep {
+  type?: string;
+  code?: string;
+  starterCode?: string;
+  solution?: string;
+  stdin?: string;
+  challenge?: Record<string,unknown> & { output?:string };
+  question?: string;
+  options?: string[];
+  correct?: number;
+  explanation?: string;
   id: string;
   title: string;
   objective: string;
@@ -35,6 +45,7 @@ export interface BugRepair {
 }
 
 export interface CourseLesson {
+  revision?: number;
   bugRepair?: BugRepair;
   detailCount?: number;
   id: string;
@@ -119,6 +130,17 @@ function parseStep(value: unknown): CourseStep {
   }
   return {
     id: value["id"],
+    type: typeof value["type"]==="string" ? value["type"] : undefined,
+    code: typeof value["code"]==="string" ? value["code"] : undefined,
+    starterCode: typeof value["starterCode"]==="string" ? value["starterCode"] : undefined,
+    solution: typeof value["solution"]==="string" ? value["solution"] : undefined,
+    stdin: typeof value["stdin"]==="string" ? value["stdin"] : undefined,
+    challenge: isRecord(value["challenge"]) ? value["challenge"] : undefined,
+    question: typeof value["question"]==="string" ? value["question"] : undefined,
+    options: Array.isArray(value["options"]) && value["options"].every(requiredText) ? value["options"] : undefined,
+    correct: typeof value["correctOptionIndex"]==="number" ? value["correctOptionIndex"] :
+      typeof value["correct"]==="number" ? value["correct"] : undefined,
+    explanation: typeof value["explanation"]==="string" ? value["explanation"] : undefined,
     title: value["title"],
     objective: value["objective"],
     instruction: value["instruction"],
@@ -163,6 +185,7 @@ export function parseCourseDocument(value: unknown, expectedTrack: CourseTrack):
     lessonIds.add(id);
     return {
       id,
+      revision: typeof item["revision"]==="number" ? item["revision"] : undefined,
       bugRepair: parseRepair(item["bugRepair"]),
       detailCount: Array.isArray(item["breakdown"]) ? item["breakdown"].length : 0,
       legacyId: optionalText(item["legacyId"], "lesson.legacyId"),

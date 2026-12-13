@@ -22,6 +22,11 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
+                "glob": "**/*",
+                "input": "public/csharp-dotnet",
+                "output": "csharp-dotnet"
+              },
+              {
                 "glob": "favicon.svg",
                 "input": "public",
                 "output": "/"

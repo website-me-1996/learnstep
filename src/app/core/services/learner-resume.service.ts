@@ -32,6 +32,12 @@ export class LearnerResumeService {
     if (!state) return { ok: false, error: "invalid-resume-state" };
 
     if (isSpecialTrack(state.resumeTrack)) {
+      const raw = stateResult.value;
+      const saved = raw && typeof raw === "object" && "resumeSpecial" in raw ? raw.resumeSpecial : null;
+      if (saved && typeof saved === "object" && "track" in saved && saved.track === state.resumeTrack &&
+          "lessonId" in saved && typeof saved.lessonId === "string" && saved.lessonId) {
+        return { ok: true, value: { kind: "track", track: state.resumeTrack, lessonId: saved.lessonId } };
+      }
       return { ok: true, value: { kind: "track", track: state.resumeTrack } };
     }
 

@@ -46,7 +46,7 @@ export class LearningFeedbackService {
   }
 
   record(profile:string, track:string, task:Evidence, passed:boolean, errorType?:string, stage?:number): "star" | "recorded" | "failed" {
-    if (!["html","css","js","database"].includes(track)) return "failed";
+    if (!["html","css","js","database","csharp","angular"].includes(track)) return "failed";
     const active = this.reader.activeProfile();
     const store = this.storage;
     if (!store || !active.ok || active.value.profile.id !== profile || !task.lessonId) return "failed";

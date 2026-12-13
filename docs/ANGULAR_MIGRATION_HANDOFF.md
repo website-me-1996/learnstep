@@ -170,3 +170,9 @@
 5. لا تدّع اختبارًا لم يُشغّل، ولا تعتبر Build ناجحًا إثباتًا للتكافؤ.
 6. عند اكتشاف خطر على بيانات المتعلمين أو الإنتاج، توقف عن الجزء الخطر ووثق السبب وخيار الاستعادة؛ واصل المهام الآمنة المستقلة.
 7. لا تدمج إلى `main` ولا تنشر إنتاجيًا تلقائيًا. حافظ على النسخة الاحتياطية والوسم والأرشيفات خارج Git.
+
+## 2026-12-13 · Interactive C# lessons
+
+The lazy C# session supports trace frames, editable input and code, diagnosis, checked progression, hints, stars, weekly feedback, profile drafts and transfer artifacts. Home resolves new special lesson IDs. The optional local .NET runner uses the existing sandbox and on-demand runtime assets. Running .NET alone grants no credit. Full coaching, translation and device parity remain open.
+
+Angular tests 98/98, typecheck and local production build passed. The C# curriculum check verified 585 solutions across 117 lessons, including 16 required input changes. Local Chromium at 375px passed first-lesson completion, reload, .NET execution, cancellation and home resume. No deployment.

@@ -49,3 +49,11 @@ describe("learner resume read model", () => {
     }).selection()).toEqual({ ok: false, error: "invalid-resume-growth" });
   });
 });
+
+it("resumes special sessions only with a matching track", () => {
+  const select = (track:string) => reader({"khotwa-v1":JSON.stringify({
+    resumeTrack:"csharp", resumeSpecial:{track,lessonId:"first"}
+  })}).selection();
+  expect(select("csharp")).toEqual({ok:true,value:{kind:"track",track:"csharp",lessonId:"first"}});
+  expect(select("angular")).toEqual({ok:true,value:{kind:"track",track:"csharp"}});
+});

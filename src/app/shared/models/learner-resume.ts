@@ -6,7 +6,7 @@ export type SpecialCourseTrack = Extract<CourseTrack, "angular" | "csharp">;
 
 export type LearnerResumeSelection =
   | { kind: "lesson"; track: LegacyCourseTrack; legacyId: string; completed: boolean }
-  | { kind: "track"; track: SpecialCourseTrack };
+  | { kind: "track"; track: SpecialCourseTrack; lessonId?: string };
 
 export type LearnerResumeError =
   | StorageReadError

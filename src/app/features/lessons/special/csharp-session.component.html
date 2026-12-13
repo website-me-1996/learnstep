@@ -1,0 +1,58 @@
+<section>
+  <h2>{{r.step+1}} / {{lesson().steps.length}} · {{tr(step.title)}}</h2>
+  <p>{{tr(step.instruction)}}</p>
+  @if(step.id==='diagnose'){
+    <pre dir="ltr">{{code}}</pre>
+    <p>{{tr(step.question||'')}}</p>
+    @for(option of step.options;track $index){
+      <button class="choice" (click)="choose($index)">{{tr(option)}}</button>
+    }
+  } @else if(step.id!=='idea'){
+    <label>C#
+      <textarea #src dir="ltr" maxlength="16000" rows="10" spellcheck="false" [readOnly]="busy() || step.id==='trace'" [value]="code" (input)="edit(src.value)"></textarea>
+    </label>
+    <label>{{a.text('المدخلات، قيمة في كل سطر','Input, one value per line')}}
+      <textarea #inputText maxlength="16000" dir="ltr" rows="2" [readOnly]="busy()" [value]="stdin" (input)="edit(inputText.value,true)"></textarea>
+    </label>
+    @if(step.challenge?.output;as expected){
+      {{a.text('الناتج المطلوب','Expected output')}}<pre dir="ltr">{{expected}}</pre>
+    }
+    <button class="primary check" [disabled]="busy()" (click)="run()">{{a.text('تشغيل وتحقق','Run and check')}}</button>
+    <button [disabled]="busy()" (click)="run(true)">{{a.text('نفّذ خطوة','Step through')}}</button>
+    @if(busy()){
+      <button (click)="stop()">{{a.text('إيقاف','Stop')}}</button>
+    } @else {
+      <button class="dotnet" (click)="dotnet()">{{a.text('تشغيل محلي بـ .NET (تحميل عند الطلب)','Run locally with .NET (on-demand download)')}}</button>
+    }
+    @if(trace?.trace?.[cursor];as frame){
+      <div class="trace">
+        {{a.text('سطر','Line')}} {{frame.line}} · {{frame.action}}
+        <pre dir="ltr">{{frame.source}}</pre>
+        @for(variable of frame.variables | keyvalue; track variable.key){
+          <div dir="ltr">{{variable.key}} = {{variable.value.value | json}}</div>
+        }
+      </div>
+    }
+    @if(output()){<pre class="result" dir="ltr">{{output()}}</pre>}
+  }
+  <p role="status">{{message()}}</p>
+  @if(warning()){<p role="alert">{{warning()}}</p>}
+  @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
+  @if(hints() < (step.hints?.length||0)){
+    <button [disabled]="busy()" (click)="hint()">{{a.text('تلميح','Hint')}}</button>
+  }
+  @if(step.solution){
+    <button (click)="solution.set(!solution())">{{a.text('عرض أو إخفاء الحل','Toggle solution')}}</button>
+    @if(solution()){<pre dir="ltr">{{step.solution}}</pre>}
+  }
+  <div>
+    <button [disabled]="!r.step || busy() || blocked()" (click)="move(-1)">{{a.text('السابق','Back')}}</button>
+    <button class="primary advance" [disabled]="!canAdvance || busy() || blocked()" (click)="move(1)">
+      {{step.id==='transfer'?a.text('احفظ المشروع وأكمل','Save project and finish'):a.text('التالي','Next')}}
+    </button>
+    @if(r.completed){
+      <p>{{a.text('أكملت الدرس','Lesson complete')}}</p>
+      @if(nextLesson){<a [routerLink]="['/learning-paths','csharp',nextLesson.id]">{{a.text('الدرس التالي','Next lesson')}}</a>}
+    }
+  </div>
+</section>

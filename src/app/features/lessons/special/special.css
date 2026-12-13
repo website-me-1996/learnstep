@@ -1,0 +1,13 @@
+:host { display:block; min-width:0; overflow-wrap:anywhere }
+section { padding:clamp(.85rem,3vw,1.5rem); margin-block:1rem; border:1px solid var(--app-line); border-radius:1rem; background:var(--app-surface); line-height:1.65 }
+h2 { font-size:1.15rem; color:var(--app-accent) }
+button,select,textarea { padding:.55rem .8rem; font:inherit; min-height:44px; border:1px solid var(--app-line); border-radius:.65rem; color:var(--app-ink); background:var(--app-raised); max-width:100%; box-sizing:border-box }
+button { margin-block:.35rem; margin-inline-end:.45rem; cursor:pointer; overflow-wrap:anywhere }
+button:disabled { opacity:.55; cursor:default }
+.primary { background:var(--app-accent); color:var(--app-surface) }
+textarea,pre { font: .95rem/1.65 monospace; width:100%; text-align:left; tab-size:2 }
+label,textarea,select { display:block; margin-block:.5rem }
+pre { overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:var(--app-soft); padding:.7rem; border-radius:.6rem; box-sizing:border-box }
+.trace { border-inline-start:4px solid var(--app-accent); padding-inline-start:1rem }
+[role=alert] { border-inline-start:4px solid #c57d27; padding-inline-start:.8rem }
+a { display:inline-block; padding:.65rem; color:var(--app-accent) }
