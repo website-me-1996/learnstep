@@ -108,6 +108,7 @@
       <button type="button" class="secondary-button" [disabled]="!preferences.preferences().sound" (click)="sampleSound()">{{ preferences.text("جرّب النغمة", "Test chime") }}</button>
       <p role="status">{{ soundNotice() }}</p>
     </fieldset>
+    <learnstep-sync-panel class="settings-panel" />
     <fieldset class="settings-panel tutor-panel">
       <legend>{{ preferences.text('المدرّب المحلي', 'On-device tutor') }}</legend>
       @let model = tutor.status();

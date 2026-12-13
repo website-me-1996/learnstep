@@ -10,7 +10,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. The sound toggle controls the Settings sample, new daily completions and correct visual database answers.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. An optional local model can choose a five-minute workout. Growth analytics and broader remediation remain pending.
 - Angular practice routes currently host the legacy exercise list and guided practice engine, and `/build-page` hosts the existing guided web-project engine through the same compatibility bridge. SQL worker/WASM execution and guided-project navigation have been verified in production configuration, but these are not Angular-native feature parity; the practice/project checklist below remains open.
-- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Progress sync, Angular-native practice checking/hints, full editor parity, lesson-specific AI, and remaining settings integrations stay uncompleted below.
+- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Automatic background sync, Angular-native practice checking/hints, full editor parity, lesson-specific AI, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
 - [x] Catalog and per-track filters, stable lesson order, focused step reading, all-steps option and reloadable step links (no completion credit).
@@ -22,7 +22,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [x] Deterministic weekly assessment and evidence-based practice plan from the active learner's recorded journal (`/progress`).
 - [ ] Full learner dashboard, skill-growth analytics, optional local-AI coaching, and broader weakness-remediation suggestions (`#progress`).
 - [x] Appearance preference controls and persistence (`#settings`, six existing fields only).
-- [ ] Remaining settings: external AI configuration, full reward coverage, and progress-sync controls (`#settings`).
+- [ ] Remaining settings: external AI configuration, full reward coverage, and background progress sync (`#settings`).
 - [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
 - [ ] Lesson reader, step navigation, saved drafts, and track-specific course modules (`#lesson`, `#angular`, `#csharp`).
 - [ ] Practice entry, guided exercises, and focused practice lab routes (`#practice`, `#practice/...`).
@@ -111,3 +111,8 @@ Node 24 workspace check covered 105 reference snippets and one manual build less
 
 - [x] Device-level model selection, download progress, cancellation, previous-download marker, and weekly choice from three curated exercises. Tested controlled worker responses and real worker network failure.
 - [ ] Verify actual weights, offline cache reuse, inference quality, resource limits and lesson-specific coaching across devices. A previous download marker cannot guarantee the browser retained cache entries.
+
+## 2026-12-13 · Device linking
+
+- [x] Manual create, join, sync, reveal/copy and unlink controls use the profile's existing encrypted sync client. Private drafts and Angular workspace files remain local.
+- [ ] Background scheduling, cross-tab races and production-host verification remain open.
