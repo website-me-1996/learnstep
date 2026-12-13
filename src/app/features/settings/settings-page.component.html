@@ -12,6 +12,26 @@
 
   <section class="settings-grid" [attr.aria-label]="preferences.text('إعدادات المظهر', 'Appearance settings')">
     <fieldset class="settings-panel theme-panel">
+      <legend>{{ preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device') }}</legend>
+      @if (profiles.ok) {
+        <label class="field-label">{{ preferences.text('اختر ملفًا','Choose a profile') }}
+          <select #profile>
+            @for (item of profiles.value; track item.id) {
+              <option [value]="item.id" [selected]="active.ok && active.value.profile.id === item.id">{{ item.id === 'default' ? preferences.text('المتعلم الأساسي','Default learner') : item.name }}</option>
+            }
+          </select>
+        </label>
+        <button class="secondary-button" type="button" (click)="applyProfile(manager.select(profile.value))">{{ preferences.text('فتح الملف','Open profile') }}</button>
+        <form (submit)="$event.preventDefault(); applyProfile(manager.create(name.value))">
+          <label class="field-label">{{ preferences.text('اسم متعلم جديد','New learner name') }}
+            <input #name dir="auto" required maxlength="32" autocomplete="off">
+          </label>
+          <button class="secondary-button">{{ preferences.text('إنشاء وفتح','Create and open') }}</button>
+        </form>
+        <p role="status">{{ profileNotice() }}</p>
+      } @else { <p role="alert">{{ preferences.text('تعذّر قراءة الملفات','Unable to read profiles') }}</p> }
+    </fieldset>
+    <fieldset class="settings-panel theme-panel">
       <legend>{{ preferences.text('الثيم', 'Theme') }}</legend>
       <div class="theme-options">
         @for (theme of themes; track theme.id) {

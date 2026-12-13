@@ -62,6 +62,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - [ ] Preserve local model feedback and external network feedback as separate providers; never silently send student code or progress to external services.
 
 ## Data and settings
+- [x] Create and select local profiles through Settings, with isolated activity records and storage error reporting. Cross-tab activation during legacy practice is not verified.
 
 - [ ] Preserve the legacy default learner's localStorage keys and migrate them without data loss.
 - [ ] Preserve learner profile registry, active profile, per-profile records, profile isolation, and profile switching.

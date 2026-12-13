@@ -141,6 +141,7 @@ h1 {
 }
 
 .settings-fields select,
+.field-label input,
 .field-label select {
   min-height: 44px;
   max-width: 100%;
@@ -224,3 +225,5 @@ h1 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+.settings-panel form { margin-block-start:1rem; display:grid; gap:.75rem }
+.settings-panel .field-label input { max-width:100%; box-sizing:border-box }

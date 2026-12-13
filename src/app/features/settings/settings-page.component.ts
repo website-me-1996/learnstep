@@ -1,3 +1,5 @@
+import { ProfileManagerService, ProfileResult } from "../../core/services/profile-manager.service";
+import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { Component, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
@@ -29,6 +31,25 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
 })
 export class SettingsPageComponent {
   readonly preferences = inject(AppearancePreferencesService);
+  private readonly reader = inject(LearnerStorageService);
+  readonly manager = inject(ProfileManagerService);
+  readonly profiles = this.reader.profiles();
+  readonly active = this.reader.activeProfile();
+  readonly profileNotice = signal("");
+
+  applyProfile(result: ProfileResult): void {
+    // Recreate the profile-bound practice bridge and preference caches together.
+    if (result === "ok") { window.location.reload(); return; }
+    const messages = {
+      invalid:["راجع الاسم أو الملف المحدد","Check the name or selected profile"],
+      duplicate:["الاسم مستخدم بالفعل","This name is already taken"],
+      limit:["وصلت للحد الأقصى للملفات","Profile limit reached"],
+      failed:["تعذّر تحديث الملفات. راجع التخزين.","Could not update profiles. Check storage."],
+      partial:["راجع قائمة الملفات بعد إعادة التحميل","Reload to check the profile list"]
+    };
+    this.profileNotice.set(this.preferences.text(messages[result][0],messages[result][1]));
+  }
+
   readonly themes = APPEARANCE_THEMES;
   readonly fonts = APPEARANCE_FONTS;
   readonly status = signal("");

@@ -154,3 +154,8 @@ Cloudflare DNS/edge presence alone does not prove that Pages or Workers serve th
 
 - Updated learner-activity.service.ts/spec, home-page.component.ts/spec, curriculum.ts, lesson-reading-page.component.ts/html/css, and added lessons/web editor and preview files. Explicit saves compare the original draft and base revision. Use manual Run for local previews. The HTML/CSS frame disables scripts and the JS frame permits scripts without same-origin. Preview fixtures are a subset. No JS execution timeout, full runtime isolation audit, automatic grading or lesson completion. Step hints are authored content only.
 - npm run typecheck:angular, npm run test:angular (76 passed), npm run build:angular (sql.js warning, 302.87 kB initial and 421.48 kB deferred web editor). Chromium at 375px edited, ran and checked a heading, CSS computed color, and JS console output in the first lesson of each web track. Confirmed save, reload and hint reset after advancing in each.
+
+## 2026-12-13 · Profile management
+
+- Added profile-manager.service.ts/spec and updated settings-page.component.ts/html/css. Create and select local profiles through Settings. Reload after activation to refresh cached clients. No delete, sync or remote data changes.
+- npm run typecheck:angular, npm run test:angular (79 passed), npm run build:angular (sql.js warning). Local Chromium 375px created a synthetic profile, stored an idea, switched back to default and checked isolation and layout. Simultaneous changes from other tabs during practice remain unverified.
