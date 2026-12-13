@@ -9,6 +9,7 @@
 - أصبح إنشاء الملف وتبديله وحفظ تحدي اليوم والأفكار متاحًا محليًا. البحث والتنقل برابط الخطوة متاحان للمسارات الستة.
 - دروس الويب الثلاثة تستخدم CodeMirror للتعديل والتشغيل اليدوي وحفظ المسودة. تم ربط التقييم البنيوي والتلميحات وتسجيل التقدم في 267 درسًا. بعد التعديلات والتجربة الشخصية وتشخيص الخطأ وإصلاحه، يضغط المتعلم زر الإضافة للمشروع لتسجيل الإكمال. لا تخلط بين قراءة الخطوات واجتيازها. اختبر حالات التكافؤ الإضافية باستخدام `node scripts/check-angular-web-lessons.mjs` على Node 24. راجع قيود المعاينة والعزل قبل النشر.
 - تدريب قواعد البيانات يستخدم محرّك الدروس السابق من خلال واجهة Angular ويستعيد المحاولات ويكتب سجل التقييم والنجوم محليًا. زر الإكمال يتحقق من كل لقطات الدرس ومن حداثة النسخة المحفوظة. عرض الحل وحده لا يكفي.
+- محرر C# يدعم التتبع والتحقق والتشغيل المحلي. محرر Angular يحفظ ملفات التجربة والمشروع ويصدّرها. فحص المقاطع لا يتحقق من صحة المشروع بالكامل. درس البناء يحتاج تشغيلًا محليًا.
 - ما زال استكمال المسارات الخاصة والمزامنة والمحررات والتطبيق والمشروعات والذكاء المحلي والتحقق الشامل مطلوبًا. لا تدمج أو تنشر النسخة الحالية.
 
 ## الحالة التاريخية قبل هذه التحديثات
@@ -176,3 +177,9 @@
 The lazy C# session supports trace frames, editable input and code, diagnosis, checked progression, hints, stars, weekly feedback, profile drafts and transfer artifacts. Home resolves new special lesson IDs. The optional local .NET runner uses the existing sandbox and on-demand runtime assets. Running .NET alone grants no credit. Full coaching, translation and device parity remain open.
 
 Angular tests 98/98, typecheck and local production build passed. The C# curriculum check verified 585 solutions across 117 lessons, including 16 required input changes. Local Chromium at 375px passed first-lesson completion, reload, .NET execution, cancellation and home resume. No deployment.
+
+## 2026-12-13 · Angular course workspace
+
+The lazy course editor supports per-profile playground and project files, explicit save, step persistence, hints, snippet checks, experiment changes, quiz credit and local ZIP export. Final review requests a comment and an export. The CLI lesson provides manual instructions without awarding build credit. The editors for C# and Angular use textareas. Live WebContainers, semantic experiment checks, complete coaching and visual parity are open.
+
+Node 24 workspace check covered 105 reference snippets and one manual build lesson. Angular 101/101 and C# 809/809 passed. Angular typecheck and production build passed with CommonJS warnings for jszip and sql.js. Local 375px Chromium checked comment rejection, quiz retry, reload, profile switching, mode separation, ZIP contents, manual build and final review with IndexedDB unavailable. No production changes.

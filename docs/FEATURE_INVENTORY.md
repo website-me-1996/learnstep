@@ -10,14 +10,14 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. The sound toggle controls the Settings sample, new daily completions and correct visual database answers.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. The growth dashboard, coach's optional local-AI interaction, and broader weakness-remediation parity remain pending.
 - Angular practice routes currently host the legacy exercise list and guided practice engine, and `/build-page` hosts the existing guided web-project engine through the same compatibility bridge. SQL worker/WASM execution and guided-project navigation have been verified in production configuration, but these are not Angular-native feature parity; the practice/project checklist below remains open.
-- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular editor IndexedDB adapter is not yet connected to a page. Progress sync, Angular-native practice checking/hints, editors, local AI, and remaining settings integrations stay uncompleted below.
+- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Progress sync, Angular-native practice checking/hints, editors, local AI, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
 - [x] Catalog and per-track filters, stable lesson order, focused step reading, all-steps option and reloadable step links (no completion credit).
 
-- [x] Home daily submission and project refresh, CSS color and JS task variants, and pending idea add/tried/remove for default or resolved standard topics. Tested separately from lesson completion. Special-track resume and opening an idea in the sandbox remain pending.
+- [x] Home daily submission and project refresh, CSS color and JS task variants, and pending idea add/tried/remove for default or resolved standard topics. Tested separately from lesson completion. Opening an idea in the sandbox remains pending.
 
-- [ ] Full legacy home dashboard and resume-learning entry points (`#home`); `/home` has a tested read-only resume bridge for four tracks, track-level links for Angular/C#, and a read-only view of actual saved project data. Full curiosity editor integration, special-track lesson/step restoration, and interactive editor behavior remain pending.
+- [ ] Full legacy home dashboard and resume-learning entry points (`#home`); `/home` has a tested read-only resume bridge for four tracks, validated new lesson links and legacy track fallbacks for Angular/C#, and a read-only view of actual saved project data. Full curiosity editor integration, older special-track records without IDs, and interactive editor behavior remain pending.
 - [x] Read-only learner counter, star, and recent-attempt summary from the active profile (`/progress`).
 - [x] Deterministic weekly assessment and evidence-based practice plan from the active learner's recorded journal (`/progress`).
 - [ ] Full learner dashboard, skill-growth analytics, optional local-AI coaching, and broader weakness-remediation suggestions (`#progress`).
@@ -100,3 +100,9 @@ The checkboxes below track migration and parity work, not whether a feature exis
 The lazy C# session supports trace frames, editable input and code, diagnosis, checked progression, hints, stars, weekly feedback, profile drafts and transfer artifacts. Home resolves new special lesson IDs. The optional local .NET runner uses the existing sandbox and on-demand runtime assets. Running .NET alone grants no credit. Full coaching, translation and device parity remain open.
 
 Angular tests 98/98, typecheck and local production build passed. The C# curriculum check verified 585 solutions across 117 lessons, including 16 required input changes. Local Chromium at 375px passed first-lesson completion, reload, .NET execution, cancellation and home resume. No deployment.
+
+## 2026-12-13 · Angular course workspace
+
+The lazy course editor supports per-profile playground and project files, explicit save, step persistence, hints, snippet checks, experiment changes, quiz credit and local ZIP export. Final review requests a comment and an export. The CLI lesson provides manual instructions without awarding build credit. The editors for C# and Angular use textareas. Live WebContainers, semantic experiment checks, complete coaching and visual parity are open.
+
+Node 24 workspace check covered 105 reference snippets and one manual build lesson. Angular 101/101 and C# 809/809 passed. Angular typecheck and production build passed with CommonJS warnings for jszip and sql.js. Local 375px Chromium checked comment rejection, quiz retry, reload, profile switching, mode separation, ZIP contents, manual build and final review with IndexedDB unavailable. No production changes.

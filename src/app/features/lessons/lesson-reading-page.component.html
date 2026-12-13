@@ -28,6 +28,15 @@
           <p role="alert">{{ appearance.text('تعذّر تحميل التدريب', 'Exercise could not load') }}</p>
         }
       }
+      @if (current.course.track === 'angular') {
+        @defer (on immediate) {
+          @for (selected of [current.lesson]; track selected.id) {
+          <learnstep-angular [lesson]="selected" [course]="current.course" />
+          }
+        } @error {
+          <p role="alert">{{ appearance.text('تعذّر تحميل التدريب', 'Exercise could not load') }}</p>
+        }
+      }
       @if (current.course.track === 'database') {
         @defer (on immediate) {
           @for (selected of [current.lesson]; track selected.id) {
@@ -100,8 +109,6 @@
         <p class="migration-note">{{ appearance.text('بعد حل كل الخطوات اضغط على «أضف لمشروعي وأكمل الدرس» لتسجيل تقدمك.', 'After solving all scenes, use “Add to project and finish” to record completion.') }}</p>
       } @else if (web()) {
         <p class="migration-note">{{ appearance.text('التشغيل للمعاينة. استخدم زر التحقق لحفظ الخطوة الصحيحة. التنقل بين خطوات القراءة لا يغيّر تقدم التدريب.', 'Use Run for previews and Check to save correct steps. Reading links do not change exercise progress.') }}</p>
-      } @else if (current.course.track === 'angular') {
-      <p class="migration-note">{{ appearance.text('هذه نسخة قراءة تجريبية. التمارين التفاعلية، التقييم والحفظ ما زالت في التطبيق الحالي ولم تُنقل بعد.', 'This is a read-only preview. Interactive exercises, checking and saving remain in the current app and have not yet been migrated.') }}</p>
       }
     </article>
   } @else if (loading()) {

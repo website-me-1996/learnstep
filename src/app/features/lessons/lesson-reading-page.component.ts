@@ -1,3 +1,4 @@
+import { AngularSessionComponent } from "./special/angular-session.component";
 import { CsharpSessionComponent } from "./special/csharp-session.component";
 import { WebEditorComponent } from "./web/web-editor.component";
 import { DatabaseSessionComponent } from "./database/database-session.component";
@@ -17,7 +18,7 @@ interface LessonSelection {
 }
 
 @Component({
-  imports: [RouterLink, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent],
+  imports: [RouterLink, AngularSessionComponent, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent],
   selector: "learnstep-lesson-reading-page",
   styleUrl: "./lesson-reading-page.component.css",
   templateUrl: "./lesson-reading-page.component.html"

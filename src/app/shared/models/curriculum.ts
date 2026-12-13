@@ -45,6 +45,9 @@ export interface BugRepair {
 }
 
 export interface CourseLesson {
+  file?: string;
+  expected?: string;
+  command?: string;
   revision?: number;
   bugRepair?: BugRepair;
   detailCount?: number;
@@ -60,6 +63,7 @@ export interface CourseLesson {
 }
 
 export interface CourseDocument extends CourseSummary {
+  starterFiles?: Record<string,string>;
   lessons: readonly CourseLesson[];
 }
 
@@ -185,6 +189,9 @@ export function parseCourseDocument(value: unknown, expectedTrack: CourseTrack):
     lessonIds.add(id);
     return {
       id,
+      file: typeof item["file"]==="string" ? item["file"] : undefined,
+      expected: typeof item["expected"]==="string" ? item["expected"] : undefined,
+      command: typeof item["command"]==="string" ? item["command"] : undefined,
       revision: typeof item["revision"]==="number" ? item["revision"] : undefined,
       bugRepair: parseRepair(item["bugRepair"]),
       detailCount: Array.isArray(item["breakdown"]) ? item["breakdown"].length : 0,
@@ -200,6 +207,9 @@ export function parseCourseDocument(value: unknown, expectedTrack: CourseTrack):
   });
 
   return {
+    starterFiles: expectedTrack==="angular" && isRecord(value["starterFiles"]) &&
+      Object.values(value["starterFiles"]).every(x=>typeof x==="string") ?
+      value["starterFiles"] as Record<string,string> : undefined,
     track: expectedTrack,
     title: value["title"],
     description: value["description"],
