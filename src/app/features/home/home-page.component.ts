@@ -1,8 +1,8 @@
 import { HomeActivityComponent } from "./components/home-activity.component";
 import { Topic } from "../../core/services/learner-activity.service";
-import { Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
+import { Component, DestroyRef, HostListener, OnInit, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { EMPTY, catchError } from "rxjs";
+import { EMPTY, Subject, takeUntil, catchError } from "rxjs";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
@@ -44,8 +44,15 @@ export class HomePageComponent implements OnInit {
   readonly resumeLoading = signal(true);
   readonly resumeError = signal<LearnerResumeError | null>(null);
 
+  private readonly resumeRefresh = new Subject<void>();
+
   ngOnInit(): void {
     this.loadCatalog();
+    this.refreshLearner();
+  }
+
+  @HostListener("window:steplearn:progress-imported")
+  refreshLearner(): void {
     this.loadProgress();
     this.loadResume();
   }
@@ -78,6 +85,7 @@ export class HomePageComponent implements OnInit {
   }
 
   loadResume(): void {
+    this.resumeRefresh.next();
     this.resumeLoading.set(true);
     this.resume.set(null);
     this.resumeError.set(null);
@@ -95,7 +103,7 @@ export class HomePageComponent implements OnInit {
     if (result.value.kind === "track") {
       const { track, lessonId } = result.value;
       if (lessonId) {
-        this.curriculum.loadCourse(track).pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
+        this.curriculum.loadCourse(track).pipe(takeUntil(this.resumeRefresh),takeUntilDestroyed(this.destroyRef)).subscribe({
           next: course => {
             const index = course.lessons.findIndex(lesson => lesson.id === lessonId);
             this.resume.set(index < 0 ? { kind:"track", track, route:["/learning-paths",track] } :
@@ -123,6 +131,7 @@ export class HomePageComponent implements OnInit {
 
   private resolveLessonResume(selection: Extract<LearnerResumeSelection, { kind: "lesson" }>): void {
     this.curriculum.loadCourse(selection.track).pipe(
+      takeUntil(this.resumeRefresh),
       takeUntilDestroyed(this.destroyRef),
       catchError(() => {
         this.resumeError.set("course-unavailable");

@@ -1,3 +1,5 @@
+import { NgTemplateOutlet } from "@angular/common";
+import { SourceEditorComponent } from "./source-editor.component";
 import { answerIssue } from "../../../../../angular-answer.js";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
@@ -12,10 +14,11 @@ import { workspace, Mode } from "./angular-session";
 import { isAllowedProjectPath, matchesExpectedSnippet, normalizeWhitespace, stripAngularComments } from "./angular-snippets";
 
 @Component({
-  selector:"learnstep-angular", imports:[AttemptCoachComponent,RouterLink], providers:[SpecialStorage],
+  selector:"learnstep-angular", imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,RouterLink], providers:[SpecialStorage],
   templateUrl:"./angular-session.component.html",styleUrl:"./special.css"
 })
 export class AngularSessionComponent implements OnInit {
+  readonly plain=signal(false);
   readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson=input.required<CourseLesson>();
   readonly course=input.required<CourseDocument>();
@@ -63,6 +66,7 @@ export class AngularSessionComponent implements OnInit {
       this.message.set("");
       const reason=error instanceof Error?error.message:"";
       this.warning.set(controller.signal.aborted ? this.a.text("توقف البناء.","Build cancelled.") :
+        reason==="boot_timeout"?this.a.text("لم تستجب بيئة البناء خلال ١٥ ثانية. نزّل ZIP أو أعد المحاولة.","Build environment did not start in 15 seconds. Export ZIP or retry.") :
         reason==="config"?this.a.text("تغيّرت ملفات إعداد المشروع. راجعها وشغّل البناء محليًا.","Modified configuration. Review it and build locally.") :
         this.a.text("تعذر تأكيد البناء. راجع السجل أو نزّل ZIP للتجربة محليًا.","Build unverified. Check the log or export ZIP to build locally."));
     }finally{this.building.set(false);}

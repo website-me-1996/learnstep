@@ -8,9 +8,27 @@
       <button class="choice" (click)="choose($index)">{{tr(option)}}</button>
     }
   } @else if(step.id!=='idea'){
+    <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
+      {{a.text('المحرر البسيط','Plain editor')}}
+    </button>
+    <ng-template #fallback>
     <label>C#
       <textarea #src dir="ltr" maxlength="16000" rows="10" spellcheck="false" [readOnly]="busy() || step.id==='trace'" [value]="code" (input)="edit(src.value)"></textarea>
     </label>
+    </ng-template>
+    @if(plain()){
+      <ng-container [ngTemplateOutlet]="fallback" />
+    }@else{
+      @defer(on immediate){
+        @for(identity of [step.id];track identity){
+          <learnstep-source-editor path="Program.cs" [source]="code" [limit]="16000" [locked]="busy() || step.id==='trace'" (edited)="edit($event)" />
+        }
+      }@placeholder {
+        <p role="status">{{a.text('جارٍ فتح المحرر…','Loading editor…')}}</p>
+      }@error {
+        <ng-container [ngTemplateOutlet]="fallback" />
+      }
+    }
     <label>{{a.text('المدخلات، قيمة في كل سطر','Input, one value per line')}}
       <textarea #inputText maxlength="16000" dir="ltr" rows="2" [readOnly]="busy()" [value]="stdin" (input)="edit(inputText.value,true)"></textarea>
     </label>

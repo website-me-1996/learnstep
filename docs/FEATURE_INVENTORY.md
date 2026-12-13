@@ -147,3 +147,5 @@ Node 24 workspace check covered 105 reference snippets and one manual build less
 - [x] Show a short celebration on a newly earned star, with reduced-motion support.
 - [ ] Verify real WebContainer installation and build in a supported browser. Local CLI compilation passed. The new in-browser path checks exit codes and the generated index before granting credit. ZIP remains available.
 - [ ] Complete end-to-end equivalence testing of non-reference answers, coaching, editor behavior and recovery on different devices. Opening the reader alone does not establish correctness.
+- [x] Use lazy CodeMirror for Angular project files and C# exercises, including mobile symbols, trace locking, separate undo histories and a plain editor fallback. Covered by scripts/check-angular-editors.py.
+- [x] Refresh progress and home after encrypted imports, including other tabs. Local Firefox sessions use the repository Worker with SQLite Durable Objects in scripts/check-angular-sync.py.

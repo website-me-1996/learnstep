@@ -30,9 +30,27 @@ npm run build</pre>
         @for(file of paths;track file){<option [value]="file" [selected]="file===path">{{file}}</option>}
       </select>
     </label>
+    <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
+      {{a.text('المحرر البسيط','Plain editor')}}
+    </button>
+    <ng-template #fallback>
     <label dir="ltr">{{path}}
       <textarea dir="ltr" #editor [readOnly]="busy() || building()" rows="12" spellcheck="false" maxlength="500000" [value]="files[path]" (input)="edit(editor.value)"></textarea>
     </label>
+    </ng-template>
+    @if(plain()){
+      <ng-container [ngTemplateOutlet]="fallback" />
+    }@else{
+      @defer(on immediate){
+        @for(identity of [mode+'|'+path];track identity){
+          <learnstep-source-editor [path]="path" [source]="files[path]" [limit]="500000" [locked]="busy() || building()" (edited)="edit($event)" />
+        }
+      }@placeholder {
+        <p role="status">{{a.text('جارٍ فتح المحرر…','Loading editor…')}}</p>
+      }@error {
+        <ng-container [ngTemplateOutlet]="fallback" />
+      }
+    }
     <button class="save" [disabled]="busy() || building()" (click)="save()">{{a.text('حفظ الملفات','Save files')}}</button>
     <button class="zip" (click)="download()">{{a.text('تنزيل ZIP','Download ZIP')}}</button>
     @if(dirty()){<p>{{a.text('احفظ التغييرات قبل مغادرة الصفحة','Save changes before leaving')}}</p>}

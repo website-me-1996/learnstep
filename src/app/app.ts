@@ -37,12 +37,21 @@ export class App {
     const refresh=()=>{void sync.background(available).then(changed=>{
       if(changed && !ref.destroyed) this.appearance.refreshStars();
     });};
+    // Another tab writes the timestamp only after applying all merged records.
+    const imported=(event:StorageEvent)=>{
+      if(event.newValue && sync.profile && event.key==="learnstep-sync-time-v1:"+sync.profile.id){
+        this.appearance.refreshStars();
+        window.dispatchEvent(new Event("steplearn:progress-imported"));
+      }
+    };
+    window.addEventListener("storage",imported);
     const timer=window.setInterval(refresh,60000);
     window.addEventListener("online",refresh);
     document.addEventListener("visibilitychange",refresh);
     ref.onDestroy(()=>{
       this.cancel();
       clearInterval(timer);
+      window.removeEventListener("storage",imported);
       window.removeEventListener("online",refresh);
       document.removeEventListener("visibilitychange",refresh);
     });

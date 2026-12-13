@@ -20,6 +20,7 @@ with preview() as base, sync_playwright() as pw:
     panel = page.locator("learnstep-angular")
     advance = panel.locator(".advance")
     editor = panel.locator("textarea")
+    panel.locator(".toggle-source").click()
     for n in [1,2]:
         step(n)
         advance.click()
@@ -34,6 +35,7 @@ with preview() as base, sync_playwright() as pw:
     step(4)
     page.reload()
     step(4)
+    panel.locator(".toggle-source").click()
     assert editor.input_value() == movie["code"]
     page.goto(base + "/learning-paths/angular/production-build")
     for n in [1,2]:

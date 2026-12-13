@@ -82,10 +82,11 @@ it("rolls back localStorage changes on quota failure and keeps the link for retr
 });
 
 it("requires explicit opt-in, skips inactive views, and forgets opt-in on unlink",async()=>{
-  const {service,sync}=setup();
+  const {service,sync,records}=setup();
   const {code}=await service.sync("create","",()=>true);
   expect(await service.background(()=>true)).toBe(false);
   service.setAutomatic(true,code!);
+  records.delete("learnstep-sync-time-v1:default");
   expect(await service.background(()=>false)).toBe(false);
   expect(sync).toHaveBeenCalledTimes(1);
   expect(await service.background(()=>true)).toBe(true);
@@ -106,5 +107,6 @@ it("prevents concurrent automatic and manual transfers and respects the cooldown
   expect(await service.background(()=>true)).toBe(false);
   await expect(service.sync("now",code!,()=>true)).rejects.toThrow("changed");
   expect(await pending).toBe(true);
+  expect(await service.background(()=>true)).toBe(false);
   expect(sync).toHaveBeenCalledTimes(2);
 });

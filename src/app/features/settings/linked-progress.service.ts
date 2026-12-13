@@ -178,7 +178,9 @@ export class LinkedProgressService {
       }
       window.dispatchEvent(new Event("steplearn:progress-imported"));
     }
-    if(savedAt) storage.setItem(this.timeKey,String(savedAt));
+    // A read-only merge returns the old server timestamp. Throttle from
+    // the successful local check so navigation does not poll on every click.
+    if(savedAt) storage.setItem(this.timeKey,String(Date.now()));
     return this.link();
   }
 }

@@ -1,7 +1,7 @@
 import { GrowthComponent } from "./growth.component";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
-import { DestroyRef } from "@angular/core";
+import { DestroyRef, HostListener } from "@angular/core";
 import { WeeklyPlanOption } from "../../shared/models/learner-progress";
 import { Component, OnInit, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
@@ -33,7 +33,7 @@ export class ProgressPageComponent implements OnInit {
     if (!data?.weeklyCoaching || this.thinking()) return;
     const current = () => {
       const active = this.reader.activeProfile();
-      return !this.ref.destroyed && active.ok && active.value.profile.id === data.profile.id;
+      return !this.ref.destroyed && this.snapshot()===data && active.ok && active.value.profile.id === data.profile.id;
     };
     this.thinking.set(true);
     this.recommendation.set(null);
@@ -49,10 +49,15 @@ export class ProgressPageComponent implements OnInit {
   readonly snapshot = signal<LearnerProgressSnapshot | null>(null);
   readonly error = signal<Extract<LearnerProgressResult, { ok: false }>["error"] | null>(null);
 
-  ngOnInit(): void {
+  ngOnInit(): void { this.refresh(); }
+
+  @HostListener("window:steplearn:progress-imported")
+  refresh(): void {
+    this.recommendation.set(null);
+    this.fallback.set(false);
     const result = this.progress.snapshot();
-    if (result.ok) this.snapshot.set(result.value);
-    else this.error.set(result.error);
+    this.snapshot.set(result.ok ? result.value : null);
+    this.error.set(result.ok ? null : result.error);
   }
 
   formatCount(value: number | null): string {

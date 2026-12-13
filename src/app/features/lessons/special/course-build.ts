@@ -19,15 +19,17 @@ export function buildInputs(files:Files, starter:Files) {
 }
 
 export async function buildCourse(files:Files, starter:Files, signal:AbortSignal,
-  log:(text:string)=>void, boot=async()=> (await import("@webcontainer/api")).WebContainer.boot()) {
+  log:(text:string)=>void, boot=async()=> (await import("@webcontainer/api")).WebContainer.boot({coep:"credentialless"})) {
   const entries=buildInputs(files,starter);
   signal.throwIfAborted();
   let vm:WebContainer|undefined;
+  let bootTimer:ReturnType<typeof setTimeout>;
   let pending:ReturnType<typeof setTimeout>;
   let stopped=false;
   const stop=()=>{stopped=true;vm?.teardown();vm=undefined;};
   const work=async()=>{
     const instance=await boot();
+    clearTimeout(bootTimer);
     if(stopped){instance.teardown();return;}
     vm=instance;
     for(const [path,text] of entries){
@@ -50,8 +52,9 @@ export async function buildCourse(files:Files, starter:Files, signal:AbortSignal
   const cancellation=new Promise<never>((_,reject)=>{
     abort=()=>reject(new Error("cancelled"));
     signal.addEventListener("abort",abort,{once:true});
+    bootTimer=setTimeout(()=>reject(new Error("boot_timeout")),15000);
     pending=setTimeout(()=>reject(new Error("timeout")),180000);
   });
   try {await Promise.race([work(),cancellation]);}
-  finally {clearTimeout(pending!);signal.removeEventListener("abort",abort);stop();}
+  finally {clearTimeout(bootTimer!);clearTimeout(pending!);signal.removeEventListener("abort",abort);stop();}
 }

@@ -34,3 +34,20 @@ it("cancels a pending build and releases its container",async()=>{
   await expect(result).rejects.toThrow("cancelled");
   expect(vm.teardown).toHaveBeenCalledOnce();
 });
+
+it("bounds startup time and tears down a late container without running commands",async()=>{
+  vi.useFakeTimers();
+  try{
+    const vm=container();
+    let finish!:(instance:WebContainer)=>void;
+    const boot=()=>new Promise<WebContainer>(resolve=>{finish=resolve;});
+    const run=buildCourse(files,files,new AbortController().signal,vi.fn(),boot);
+    const failed=expect(run).rejects.toThrow("boot_timeout");
+    await vi.advanceTimersByTimeAsync(15000);
+    await failed;
+    finish(await vm.boot());
+    await Promise.resolve();
+    expect(vm.teardown).toHaveBeenCalledOnce();
+    expect(vm.spawn).not.toHaveBeenCalled();
+  }finally{vi.useRealTimers();}
+});

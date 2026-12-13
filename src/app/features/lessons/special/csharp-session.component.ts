@@ -1,3 +1,5 @@
+import { NgTemplateOutlet } from "@angular/common";
+import { SourceEditorComponent } from "./source-editor.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
 import { JsonPipe, KeyValuePipe } from "@angular/common";
@@ -12,10 +14,11 @@ import { runProgram, checkChallenge, Run } from "../../../../../csharp-runtime.j
 import { DotnetRunner } from "../../../../../csharp-dotnet-client.js";
 
 @Component({
-  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink],
+  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink],
   templateUrl:"./csharp-session.component.html",styleUrl:"./special.css"
 })
 export class CsharpSessionComponent implements OnInit,OnDestroy {
+  readonly plain=signal(false);
   readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson=input.required<CourseLesson>();
   readonly course=input.required<CourseDocument>();
