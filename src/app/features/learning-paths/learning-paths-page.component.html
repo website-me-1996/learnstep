@@ -13,8 +13,13 @@
       <button type="button" class="secondary-button" (click)="loadCatalog()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
     </div>
   } @else {
+    <label class="search">
+      {{ appearance.text('ابحث عن مسار', 'Search learning paths') }}
+      <input type="search" dir="auto" #search [value]="query()" (input)="query.set(search.value)" maxlength="100">
+    </label>
+    <p role="status">{{ results().length ? appearance.text('عدد النتائج', 'Results') + ' · ' + formatCount(results().length) : appearance.text('لا توجد نتائج. جرّب كلمة أخرى.', 'No matches. Try another term.') }}</p>
     <section class="course-grid" [attr.aria-label]="appearance.text('مسارات التعلّم', 'Learning paths')">
-      @for (course of courses(); track course.track) {
+      @for (course of results(); track course.track) {
         <article class="course-card">
           <p class="track-label">{{ course.track }}</p>
           <h2>{{ courseTitle(course) }}</h2>

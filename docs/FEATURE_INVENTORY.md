@@ -13,6 +13,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular editor IndexedDB adapter is not yet connected to a page. Progress sync, Angular-native practice checking/hints, editors, local AI, and remaining settings integrations stay uncompleted below.
 
 ## Routes and views
+- [x] Catalog and per-track filters, stable lesson order, focused step reading, all-steps option and reloadable step links (no completion credit).
 
 - [x] Home daily submission and project refresh, CSS color and JS task variants, and pending idea add/tried/remove for default or resolved standard topics. Tested separately from lesson completion. Special-track resume and opening an idea in the sandbox remain pending.
 

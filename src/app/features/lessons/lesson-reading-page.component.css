@@ -97,3 +97,7 @@ pre {
 .error-message {
   border-color: #9c564e;
 }
+
+.steps { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:1rem }
+.steps a { display:inline-flex; align-items:center; min-height:44px; padding-inline:1rem; background:var(--app-soft); color:var(--app-accent); border-radius:.75rem; font-weight:700 }
+.lesson-content { overflow-wrap:anywhere; min-width:0 }

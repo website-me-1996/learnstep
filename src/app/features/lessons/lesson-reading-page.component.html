@@ -28,14 +28,38 @@
       @if (current.lesson.steps.length) {
         <section>
           <h2>{{ appearance.text('خطوات الدرس', 'Lesson steps') }}</h2>
-          <ol class="step-list">
-            @for (step of current.lesson.steps; track step.id) {
-              <li>
-                <h3 [attr.dir]="direction(current.course.track, step.title)">{{ translate(current.course.track, step.title) }}</h3>
-                <p [attr.dir]="direction(current.course.track, step.instruction)">{{ translate(current.course.track, step.instruction) }}</p>
-              </li>
-            }
-          </ol>
+          <a class="back-link" [routerLink]="[]" queryParamsHandling="merge" [queryParams]="{view: allSteps() ? null : 'all'}">
+            {{ allSteps() ? appearance.text('خطوة واحدة', 'One step') : appearance.text('اعرض كل الخطوات', 'Show all steps') }}
+          </a>
+          @if (allSteps()) {
+            <ol class="step-list">
+              @for (item of current.lesson.steps; track item.id; let i = $index) {
+                <li>
+                  <a class="back-link" [routerLink]="[]" queryParamsHandling="merge" [queryParams]="{view:null,step:i+1}">{{ translate(current.course.track, item.title) }}</a>
+                  <p dir="auto">{{ translate(current.course.track, item.instruction) }}</p>
+                </li>
+              }
+            </ol>
+          } @else if (step(); as item) {
+            <div aria-live="polite" aria-atomic="true">
+              <p class="eyebrow">{{ appearance.text('الخطوة', 'Step') }} {{ count(index()+1) }} {{ appearance.text('من', 'of') }} {{ count(current.lesson.steps.length) }}</p>
+              <h3 dir="auto">{{ translate(current.course.track, item.title) }}</h3>
+              <p dir="auto">{{ translate(current.course.track, item.instruction) }}</p>
+              @if (item.task && item.task !== item.instruction) {
+                <p dir="auto">{{ translate(current.course.track, item.task) }}</p>
+              }
+            </div>
+            <nav class="steps" [attr.aria-label]="appearance.text('تنقل بين الخطوات','Step navigation')">
+              @if (index() > 0) {
+                <a [routerLink]="[]" queryParamsHandling="merge" [queryParams]="{step:index()}">{{ appearance.text('السابقة','Previous') }}</a>
+              }
+              @if (index()+1 < current.lesson.steps.length) {
+                <a [routerLink]="[]" queryParamsHandling="merge" [queryParams]="{step:index()+2}">{{ appearance.text('الخطوة التالية','Next step') }}</a>
+              } @else {
+                <a [routerLink]="['/learning-paths',current.course.track]">{{ appearance.text('قائمة الدروس','Lesson list') }}</a>
+              }
+            </nav>
+          }
         </section>
       }
       <p class="migration-note">{{ appearance.text('هذه نسخة قراءة تجريبية. التمارين التفاعلية، التقييم، الحفظ والتلميحات ما زالت في التطبيق الحالي ولم تُنقل بعد.', 'This is a read-only preview. Interactive exercises, checking, saving, and hints remain in the current app and have not yet been migrated.') }}</p>

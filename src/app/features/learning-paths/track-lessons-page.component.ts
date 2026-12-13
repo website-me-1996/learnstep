@@ -1,4 +1,5 @@
-import { Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
+import { filterLessons } from "./catalog-search";
+import { computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { EMPTY, catchError, distinctUntilChanged, forkJoin, map, switchMap, tap } from "rxjs";
@@ -10,7 +11,7 @@ import { CourseDocument } from "../../shared/models/curriculum";
 @Component({
   imports: [RouterLink],
   selector: "learnstep-track-lessons-page",
-  styleUrl: "./track-lessons-page.component.css",
+  styleUrls: ["./track-lessons-page.component.css", "./search.css"],
   templateUrl: "./track-lessons-page.component.html"
 })
 export class TrackLessonsPageComponent implements OnInit {
@@ -25,12 +26,16 @@ export class TrackLessonsPageComponent implements OnInit {
   readonly loadError = signal(false);
   readonly localeUnavailable = signal(false);
 
+  readonly query = signal("");
+  readonly results = computed(() => filterLessons(this.course()?.lessons ?? [], this.query(), text => this.translate(text)));
+
   ngOnInit(): void {
     this.route.paramMap.pipe(
       map(params => params.get("track") ?? ""),
       distinctUntilChanged(),
       tap(() => {
         this.course.set(null);
+        this.query.set("");
         this.loading.set(true);
         this.loadError.set(false);
         this.localeUnavailable.set(false);

@@ -1,5 +1,6 @@
-import { Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
-import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
+import { readingPosition } from "./reading-position";
+import { takeUntilDestroyed, toSignal } from "@angular/core/rxjs-interop";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { EMPTY, catchError, distinctUntilChanged, forkJoin, map, switchMap, tap } from "rxjs";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
@@ -29,6 +30,15 @@ export class LessonReadingPageComponent implements OnInit {
   readonly loading = signal(true);
   readonly loadError = signal(false);
   readonly localeUnavailable = signal(false);
+
+  private readonly params = toSignal(this.route.queryParamMap);
+  readonly index = computed(() => readingPosition(this.params()?.get("step") ?? null, this.selection()?.lesson.steps.length ?? 0));
+  readonly step = computed(() => this.selection()?.lesson.steps[this.index()]);
+  readonly allSteps = computed(() => this.params()?.get("view") === "all");
+
+  count(n: number): string {
+    return new Intl.NumberFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG").format(n);
+  }
 
   ngOnInit(): void {
     this.route.paramMap.pipe(

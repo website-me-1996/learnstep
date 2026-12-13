@@ -1,4 +1,5 @@
-import { Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
+import { filterTracks } from "./catalog-search";
+import { computed, Component, DestroyRef, OnInit, inject, signal } from "@angular/core";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { RouterLink } from "@angular/router";
 import { EMPTY, catchError } from "rxjs";
@@ -9,7 +10,7 @@ import { CourseCatalogEntry } from "../../shared/models/curriculum";
 @Component({
   imports: [RouterLink],
   selector: "learnstep-learning-paths-page",
-  styleUrl: "./learning-paths-page.component.css",
+  styleUrls: ["./learning-paths-page.component.css", "./search.css"],
   templateUrl: "./learning-paths-page.component.html"
 })
 export class LearningPathsPageComponent implements OnInit {
@@ -20,6 +21,9 @@ export class LearningPathsPageComponent implements OnInit {
   readonly courses = signal<readonly CourseCatalogEntry[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal(false);
+
+  readonly query = signal("");
+  readonly results = computed(() => filterTracks(this.courses(), this.query()));
 
   ngOnInit(): void {
     this.loadCatalog();

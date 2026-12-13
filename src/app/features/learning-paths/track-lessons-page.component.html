@@ -19,11 +19,17 @@
       <span>{{ formatCount(currentCourse.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}</span>
     </header>
 
+    <label class="search">
+      {{ appearance.text('ابحث باسم الدرس أو المهارة', 'Search lessons or skills') }}
+      <input type="search" dir="auto" #search [value]="query()" (input)="query.set(search.value)" maxlength="100">
+    </label>
+    <p role="status">{{ results().length ? appearance.text('عدد النتائج', 'Results') + ' · ' + formatCount(results().length) : appearance.text('لا توجد نتائج. جرّب كلمة أخرى.', 'No matches. Try another term.') }}</p>
     <ol class="lesson-list" [attr.aria-label]="appearance.text('دروس المسار', 'Course lessons')">
-      @for (lesson of currentCourse.lessons; track lesson.id; let index = $index) {
-        <li>
+      @for (item of results(); track item.lesson.id) {
+        @let lesson = item.lesson;
+        <li [value]="item.index + 1">
           <a [routerLink]="[lesson.id]">
-            <span class="lesson-order">{{ formatCount(index + 1) }}</span>
+            <span class="lesson-order">{{ formatCount(item.index + 1) }}</span>
             <span class="lesson-title" [attr.dir]="direction(lesson.title)">{{ translate(lesson.title) }}</span>
             <span class="lesson-id" dir="ltr">{{ lesson.id }}</span>
           </a>
