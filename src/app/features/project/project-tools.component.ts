@@ -1,4 +1,4 @@
-import { Component, inject, input, OnInit, output, signal } from "@angular/core";
+import { Component, computed, inject, input, OnInit, output, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { firstValueFrom } from "rxjs";
 import { LearnerActivityService } from "../../core/services/learner-activity.service";
@@ -7,7 +7,7 @@ import { LearnerStorageService } from "../../core/services/learner-storage.servi
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
 import { LearnerGrowthReadModel, parseLearnerGrowth } from "../../shared/models/learner-growth";
-import { missing, ProjectEdit, requirements, sameProjectValue, Tool } from "../../shared/models/project-tools";
+import { editableLesson, missing, SnippetChange, ProjectEdit, requirements, sameProjectValue, Tool } from "../../shared/models/project-tools";
 import { cardPhoto, ProjectExport } from "./card";
 
 @Component({
@@ -27,6 +27,17 @@ export class ProjectToolsComponent implements OnInit {
   private readonly activity = inject(LearnerActivityService);
   private readonly curriculum = inject(CurriculumDataService);
   readonly model = signal<LearnerGrowthReadModel | null>(null);
+  readonly editable = editableLesson;
+  readonly revisions = computed(() => new Map((this.model()?.projectParts ?? [])
+    .filter(part => part.id.startsWith("revision-") && editableLesson(part.id.slice(9)))
+    .map(part => [part.id.slice(9), part.code])));
+  readonly parts = computed(() => {
+    const parts = this.model()?.projectParts ?? [];
+    const ids = new Set(parts.map(part => part.id));
+    return parts.filter(part => !(part.id.startsWith("revision-") && editableLesson(part.id.slice(9)) && ids.has(part.id.slice(9))));
+  });
+  readonly edited = signal("");
+  readonly snippetStatus = signal("");
   readonly busy = signal(false);
   readonly feedbackTool = signal<Tool | null>(null);
   readonly error = signal("");
@@ -122,6 +133,28 @@ export class ProjectToolsComponent implements OnInit {
     if (!this.error()) caption.value = alt.value = "";
   }
 
+  async updateSnippet(change: SnippetChange) {
+    if (this.busy()) return;
+    this.busy.set(true);
+    this.edited.set(change.id);
+    this.snippetStatus.set("");
+    try {
+      const result = await this.activity.saveSnippet(this.profile(), change);
+      if (result !== "saved") {
+        this.snippetStatus.set(this.a.text("تعذّر الحفظ. راجع حد الأجزاء ومساحة التخزين وأي تعديل آخر.",
+          "Save failed. Check the part limit, storage and other changes."));
+        return;
+      }
+      const saved = this.reader.read(this.profile());
+      const model = this.model();
+      if (saved.ok && saved.value && model) {
+        this.model.set({...model, projectParts: saved.value.projectParts});
+        this.snippetStatus.set(change.next === null ? this.a.text("تمت استعادة الأصل.", "Original restored.")
+          : this.a.text("حُفظت نسخة المشروع.", "Project copy saved."));
+      } else this.snippetStatus.set(this.a.text("أعد فتح الصفحة لعرض النسخة المحفوظة.", "Reopen the page to see your saved copy."));
+    } finally { this.busy.set(false); }
+  }
+
   exportProject(personal: boolean, archive = false) {
     this.feedbackTool.set(null);
     this.status.set("");
@@ -136,7 +169,8 @@ export class ProjectToolsComponent implements OnInit {
       return;
     }
     const data = model.projectData;
-    this.download.emit({personal, snippets: archive ? model.projectParts : undefined, data: {...data, pageSection: model.raw["projectData"] &&
+    const tools = this.tools.filter(tool => !missing(current.value?.raw ?? {}, tool).length);
+    this.download.emit({personal, tools, snippets: archive ? this.parts().map(part => ({...part, code: this.revisions().get(part.id) ?? part.code})) : undefined, data: {...data, pageSection: model.raw["projectData"] &&
       Object.hasOwn(model.raw["projectData"] as object, "pageSection") ? data.pageSection : {title:"", description:""}}});
   }
 }

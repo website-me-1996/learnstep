@@ -86,7 +86,7 @@
     </details>
   }
   <h2>{{a.text('تنزيل المشروع','Download project')}}</h2>
-  <p>{{a.text('الملف يشمل البطاقة الحالية وقسم الصفحة والصور المحفوظة. احفظ تعديلات الأدوات أولًا.','Includes the current card, saved page section and gallery. Save tool edits first.')}}</p>
+  <p>{{a.text('الملف يشمل البطاقة الحالية وقسم الصفحة والصور المحفوظة. الأدوات المفتوحة تعمل محليًا. احفظ التعديلات أولًا.','Includes the current card, saved page section and gallery. Unlocked demos work offline. Save edits first.')}}</p>
   <label><input type="checkbox" #personal> {{a.text('أدرج المهام والملاحظات الخاصة في الملف','Include private tasks and notes in the file')}}</label>
   <button class="export" [disabled]="!ready() || busy()" (click)="exportProject(personal.checked)">{{a.text('تنزيل المشروع بصيغة HTML','Download project as HTML')}}</button>
   <button class="archive" [disabled]="!ready() || busy()" (click)="exportProject(personal.checked,true)">{{a.text('تنزيل الصفحة ومقاطع الكود المحفوظة بصيغة ZIP','Download page and saved code snippets as ZIP')}}</button>
@@ -94,9 +94,25 @@
   @if (!ready()) { <p>{{a.text('أكمل البطاقة أولًا.','Finish the card first.')}}</p> }
   @if (saved.projectParts.length) {
     <details><summary>{{a.text('أجزاء المشروع المحفوظة','Saved project parts')}}</summary>
-      @for (part of saved.projectParts.slice().reverse(); track $index) {
+      @for (part of parts().slice().reverse(); track $index) {
         <details><summary>{{part.label}}</summary><p>{{part.objective}}</p><p>{{part.note}}</p>
-          @if (part.code) { <pre dir="ltr">{{part.code}}</pre> }
+          @if (part.code && editable(part.id)) {
+            @let previous = revisions().get(part.id) ?? null;
+            <label>{{a.text('نسخة المشروع · حتى ١٢٠٠ حرف','Project copy · up to 1200 characters')}}
+              <textarea #code rows="7" dir="ltr" spellcheck="false" maxlength="1200"
+                [disabled]="busy()" [value]="previous ?? part.code"></textarea>
+            </label>
+            <button class="save-copy" [disabled]="busy()" (click)="updateSnippet({id:part.id,original:part.code,previous,next:code.value})">
+              {{a.text('حفظ نسخة المشروع','Save project copy')}}
+            </button>
+            @if (previous !== null) {
+              <button class="restore" [disabled]="busy()" (click)="updateSnippet({id:part.id,original:part.code,previous,next:null})">
+                {{a.text('حذف التعديل واستعادة الأصل','Delete edit and restore original')}}
+              </button>
+            }
+            @if (edited() === part.id) { <p role="status">{{snippetStatus()}}</p> }
+            <details><summary>{{a.text('الكود الأصلي','Original code')}}</summary><pre dir="ltr">{{part.code}}</pre></details>
+          } @else if (part.code) { <pre dir="ltr">{{part.code}}</pre> }
         </details>
       }
     </details>

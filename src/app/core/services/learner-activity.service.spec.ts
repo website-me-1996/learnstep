@@ -178,4 +178,33 @@ describe("Learner activity writes", () => {
     expect(await service.editProject("default",[photo],{key:"gallery",remove:0})).toBe("saved");
     expect(read().projectData.gallery).toEqual([]);
   });
+
+  it("saves and restores a lesson copy independently of progress and the original", async () => {
+    const source = {id:"lesson-html:2",label:"HTML",code:"old",extra:10};
+    const data = {completed:["html:2"],projectParts:[source],drafts:{"html:2":"draft"}};
+    values.set(key,JSON.stringify(data));
+    const change = {id:source.id,original:"old",previous:null,next:"new"};
+    expect(await service.saveSnippet("default", change)).toBe("saved");
+    expect(read().projectParts[0]).toEqual(source);
+    expect(read().projectParts[1].code).toBe("new");
+    expect(await service.saveSnippet("default", change)).toBe("failed");
+    expect(await service.saveSnippet("default",{...change,previous:"new",next:"last"})).toBe("saved");
+    expect(await service.saveSnippet("default",{...change,previous:"last",next:null})).toBe("saved");
+    expect(read()).toEqual(data);
+  });
+
+  it("refuses ambiguous, stale, oversized and over-capacity revisions", async () => {
+    const part = {id:"lesson-js:60",label:"Arrays",code:"old"};
+    const change = {id:part.id,original:"old",previous:null,next:"new"};
+    for (const parts of [[part,part],[part,...Array(599).fill({id:"other",label:"Other"})]]) {
+      values.set(key,JSON.stringify({projectParts:parts}));
+      expect(await service.saveSnippet("default", change)).toBe("failed");
+      expect(read().projectParts).toEqual(parts);
+    }
+    values.set(key,JSON.stringify({projectParts:[part]}));
+    expect(await service.saveSnippet("default",{...change,original:"different"})).toBe("failed");
+    expect(await service.saveSnippet("default",{...change,next:"a".repeat(1201)})).toBe("failed");
+    expect(await service.saveSnippet("learner-x",change)).toBe("stale");
+    expect(read().projectParts).toEqual([part]);
+  });
 });

@@ -1,4 +1,4 @@
-import { applyProjectEdit, ProjectEdit } from "../../shared/models/project-tools";
+import { applyProjectEdit, ProjectEdit, reviseSnippet, SnippetChange } from "../../shared/models/project-tools";
 import { Injectable, inject } from "@angular/core";
 import { lessonComplete, webPosition } from "../../shared/models/web-progress";
 import { CourseLesson, CourseTrack } from "../../shared/models/curriculum";
@@ -115,6 +115,13 @@ export class LearnerActivityService {
     try {
       return navigator.locks ? await navigator.locks.request("learnstep-activity-" + id, run) : run();
     } catch { return "failed"; }
+  }
+
+  saveSnippet(profile: string, change: SnippetChange) {
+    return this.edit(profile, get => {
+      reviseSnippet(get("growth"), change);
+      return "save";
+    });
   }
 
   editProject(profile: string, expected: unknown, edit: ProjectEdit) {

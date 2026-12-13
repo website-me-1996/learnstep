@@ -56,3 +56,24 @@ it("stores snippets as numbered text without private part notes or user paths", 
   expect(Object.keys(archive.files).sort()).toEqual(["index.html", "snippets/", "snippets/001.txt"]);
   expect(await archive.file("snippets/001.txt")!.async("string")).toBe("../bad.html\n\n<script>demo()</script>");
 });
+
+it("enables only unlocked demos and scopes the script to a fresh nonce", () => {
+  const render = () => exportCard(openCard(null), true, {data:{},personal:false,tools:["calculator"]});
+  const html = render();
+  const nonce = html.match(/<script nonce="([^"]+)"/)?.[1];
+  expect(nonce).toBeTruthy();
+  expect(html).toContain("script-src 'nonce-" + nonce + "'");
+  expect(html).toContain("form-action 'none'");
+  expect(render()).not.toContain(nonce!);
+  expect(html).toContain('<form id="calculator"');
+  expect(html).not.toContain('<form id="signup"');
+  expect(exportCard(openCard(null), false)).not.toContain("<script");
+});
+
+it("starts private tools blank unless opted in, with no markup from saved text", () => {
+  const data = {note:"</textarea><script>secret()</script>",todos:["Secret task"]};
+  const render = (personal: boolean) => exportCard(openCard(null), false, {data,personal,tools:["note","todos"]});
+  expect(render(false)).not.toMatch(/secret\(\)|Secret task/);
+  expect(render(true)).toContain("&lt;/textarea&gt;&lt;script&gt;secret()");
+  expect(render(true)).not.toContain("</textarea><script>");
+});

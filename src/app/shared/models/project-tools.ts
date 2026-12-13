@@ -91,3 +91,41 @@ export function applyProjectEdit(raw: Json, expected: unknown, edit: ProjectEdit
   }
   raw["projectData"] = data;
 }
+
+export function editableLesson(id: string) {
+  return /^lesson-(html|css|js|database):\d{1,3}$/.test(id);
+}
+
+export interface SnippetChange {
+  id: string;
+  original: string;
+  previous: string | null;
+  next: string | null;
+}
+
+// Keep the lesson artifact intact. The legacy reader preserves standard project parts.
+export function reviseSnippet(raw: Json, change: SnippetChange) {
+  const parts = raw["projectParts"];
+  if (!Array.isArray(parts) || !editableLesson(change.id)) throw new Error("Invalid lesson");
+  const copyId = "revision-" + change.id;
+  const sources = parts.filter(item => item?.id === change.id);
+  const copies = parts.filter(item => item?.id === copyId);
+  const source = sources[0];
+  if (sources.length !== 1 || typeof source.label !== "string" || typeof source.code !== "string" ||
+      !source.code.trim() || source.code.length > 1200 || source.code !== change.original ||
+      copies.length > 1 || (copies.length ? copies[0].code !== change.previous || typeof copies[0].code !== "string" : change.previous !== null)) {
+    throw new Error("Changed snippet");
+  }
+  if (change.next === null) {
+    if (!copies.length) throw new Error("No revision");
+    parts.splice(parts.indexOf(copies[0]), 1);
+  } else {
+    if (!change.next.trim() || change.next.length > 1200) throw new Error("Invalid code");
+    if (copies.length) copies[0].code = change.next;
+    else {
+      if (parts.length >= 600) throw new Error("Project part limit");
+      parts.push({id: copyId, label: ("✎ " + source.label).slice(0, 100), code: change.next,
+        course: source.course, objective: source.objective, note: ""});
+    }
+  }
+}
