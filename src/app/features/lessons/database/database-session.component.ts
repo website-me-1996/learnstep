@@ -1,3 +1,4 @@
+import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { LearnerActivityService } from "../../../core/services/learner-activity.service";
@@ -7,6 +8,7 @@ import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/co
 import { NgTemplateOutlet } from "@angular/common";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../../core/services/learner-storage.service";
+import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { CourseLesson } from "../../../shared/models/curriculum";
 import { createPracticeRunners } from "../../../../../practice-runners.js";
 import { prepareDatabaseLesson, evaluateDatabaseSql } from "../../../../../database-lesson-plan.js";
@@ -15,15 +17,17 @@ import { Label, Outcome, Plan, Session, Table } from "./database-types";
 
 @Component({
   selector:"learnstep-db-session",
-  imports:[AttemptCoachComponent,NgTemplateOutlet,LessonAgentGuideComponent],
+  imports:[AttemptCoachComponent,NgTemplateOutlet,LessonAgentGuideComponent,RunBenefitComponent],
   templateUrl:"./database-session.component.html",
   styleUrl:"./database-session.component.css"
 })
 export class DatabaseSessionComponent implements OnInit, OnDestroy {
+  readonly runBenefit=signal<RunBenefitContext|null>(null);
   readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson = input.required<CourseLesson>();
   readonly order = input.required<number>();
   readonly a = inject(AppearancePreferencesService);
+  private readonly locale=inject(CurriculumLocaleService);
   private readonly rewards = inject(LearningFeedbackService);
   private readonly actions = inject(LearnerActivityService);
   readonly completed = signal(false);
@@ -124,6 +128,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     return table.empty?.some(([r,c])=> r===row && c===col);
   }
   edit(value: string) {
+    this.runBenefit.set(null);
     this.answer.draft = value;
     this.feedback.set(""); this.failedAttempt.set(null); this.hint.set(0);
     this.result.set(null);
@@ -133,6 +138,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     const next = this.session.cursor + offset;
     if (this.busy() || next < 0 || next >= this.plan()!.scenes.length || (offset > 0 && !this.done)) return;
     this.session.cursor = next;
+    this.runBenefit.set(null);
     this.feedback.set(""); this.failedAttempt.set(null);
     this.hint.set(0);
     this.result.set(null);
@@ -154,6 +160,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   async check(attempt: number | string) {
     if (this.busy() || this.done || (typeof attempt === "string" && !attempt.trim())) return;
     this.failedAttempt.set(null);
+    this.runBenefit.set(null);
     const controller = this.controller = new AbortController();
     this.busy.set(true);
     this.result.set(null);
@@ -188,11 +195,18 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
           outcome.status==="extra"?["راجع الصف الزائد في محاولتك.","Review the extra row in your attempt."]:[this.feedback(),this.feedback()]
       });
       this.record(outcome);
+      if(this.scene.kind==="sql" && (outcome.status==="correct" || (outcome.result && !outcome.diagnostic))){
+        const lesson=this.lesson();
+        this.runBenefit.set({track:"database",concept:lesson.title,conceptEn:this.locale.translate("database",lesson.title),task:this.label(this.scene.prompt),
+          lessonFact:lesson.whyUse||lesson.summary||lesson.concept||"",submission:String(attempt).slice(0,4000),
+          evidence:outcome.status==="correct"?["نتيجة الاستعلام مطابقة للمطلوب في فحص الدرس.","The query matched the target in the lesson check."]:["الاستعلام أعاد جدولًا مختلفًا عن المطلوب. قارن الصفوف المعروضة بالهدف.","The query returned a different table from the target. Compare the displayed rows with the goal."]});
+      }
     } catch {
       if (!controller.signal.aborted) this.feedback.set(this.a.text("تعذّر التحقق. أعد المحاولة.","Check failed. Retry."));
     } finally { if (this.controller === controller) this.busy.set(false); }
   }
   stop() {
+    this.runBenefit.set(null);
     this.controller?.abort();
     this.runners.stop();
     this.busy.set(false);
