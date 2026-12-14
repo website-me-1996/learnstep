@@ -12,7 +12,10 @@ STAGING="https://learnstep-staging.ahmed-esssam-ashour.workers.dev"
 target=sys.argv[2] if len(sys.argv)>2 else None
 assert len(sys.argv)<=3
 if target is not None:
-    assert target==STAGING,"Only the isolated staging deployment may be tested"
+    assert target in (STAGING,"https://learn-step.dev"),"Only explicitly approved Learn Step deployments may be tested"
+    if target!=STAGING:
+        import os
+        assert os.environ.get("LEARNSTEP_PRODUCTION_SMOKE")=="true","Production smoke requires explicit opt-in"
 with (nullcontext(target) if target else preview()) as base,sync_playwright() as pw:
     browser=pw.chromium.launch()
     context=browser.new_context(viewport={"width":1280,"height":800})
@@ -22,7 +25,7 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     if target:
         def audit(req):
             parsed=urlsplit(req.url)
-            if parsed.netloc==urlsplit(STAGING).netloc and parsed.path.startswith("/api/") and req.method not in ("GET","HEAD","OPTIONS"):
+            if parsed.netloc==urlsplit(target or STAGING).netloc and parsed.path.startswith("/api/") and req.method not in ("GET","HEAD","OPTIONS"):
                 writes.append((req.method,parsed.path))
         context.on("request",audit)
     page=context.new_page()
@@ -33,9 +36,9 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     page.on("console",lambda msg: print("browser",msg.type,msg.text.split("?")[0][:700],flush=True) if msg.type in ("error","warning") else None)
     def response_log(response):
         path=urlsplit(response.url)
-        if path.hostname==urlsplit(STAGING).hostname and path.path.startswith(("/api/model-assets/v1/","/model-weights/")):
+        if path.hostname==urlsplit(target or STAGING).hostname and path.path.startswith(("/api/model-assets/v1/","/model-weights/")):
             print("Model asset",response.status,path.path,flush=True)
-        if response.status>=400 and (path.hostname=="huggingface.co" or path.hostname==urlsplit(STAGING).hostname):
+        if response.status>=400 and (path.hostname=="huggingface.co" or path.hostname==urlsplit(target or STAGING).hostname):
             print("HTTP",response.status,path.hostname,path.path,flush=True)
     context.on("response",response_log)
     page.goto(base+"/favicon.svg")
@@ -48,8 +51,8 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     assert response and response.ok and page.url.startswith(base+"/")
     assert page.evaluate("window.isSecureContext && window.crossOriginIsolated"),"Isolation headers missing"
     if target:
-        assert page.evaluate("location.origin")==STAGING
-        print("Live staging document:",response.status,page.url,flush=True)
+        assert page.evaluate("location.origin")==target
+        print("Live deployment document:",response.status,page.url,flush=True)
     panel=page.locator("learnstep-angular")
     panel.locator(".toggle-source").click()
     for n in (1,2):
