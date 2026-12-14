@@ -36,6 +36,9 @@ jobs:
       - name: Angular interaction regression
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: python scripts/check-angular-interactions.py
+      - name: Angular four-agent network and explicit peer consent
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-agent-network.py
       - name: Cloudflare generated asset limits (no deployment)
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
