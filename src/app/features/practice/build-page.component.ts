@@ -1,6 +1,6 @@
 import { Component, ElementRef, ViewChild, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { buildSteps, BuildStep } from "../../../../guided-web-steps.js";
+import { buildSteps, BuildStep, buildPhases } from "../../../../guided-web-steps.js";
 import { buildFiles, checkBuildAnswer, classifyGuidedError, makeBuildPage, maxInputLength, restoreBuildAnswers } from "../../../../guided-web-engine.js";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
@@ -33,6 +33,13 @@ export class BuildPageComponent {
   private previous:string|null=null;
   readonly max=maxInputLength;
   readonly steps=buildSteps;
+  readonly phases=Object.keys(buildPhases) as (keyof typeof buildPhases)[];
+  phaseLabel(phase:keyof typeof buildPhases){return this.label(buildPhases[phase]);}
+  phaseState(phase:keyof typeof buildPhases){
+    const steps=buildSteps.map((step,index)=>({step,index})).filter(x=>x.step.phase===phase);
+    if(this.step?.phase===phase)return "current";
+    return steps.every(x=>x.index<this.state().answers.length)?"done":"pending";
+  }
   readonly warning=signal("");
   readonly feedback=signal("");
   readonly state=signal(restoreProject(null));
