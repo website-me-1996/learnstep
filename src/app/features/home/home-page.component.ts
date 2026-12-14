@@ -88,6 +88,7 @@ export class HomePageComponent implements OnInit {
     this.resumeRefresh.next();
     this.resumeLoading.set(true);
     this.resume.set(null);
+    this.topic.set(null);
     this.resumeError.set(null);
     const result = this.resumeReader.selection();
     if (!result.ok) {
