@@ -28,9 +28,11 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     page=context.new_page()
     page.set_default_timeout(10000)
     context.on("requestfailed",lambda req: print("requestfailed",req.url.split("?")[0],req.failure,flush=True))
-    page.on("console",lambda msg: print("browser",msg.type,msg.text.split("?")[0][:700],flush=True) if msg.type=="error" else None)
+    page.on("console",lambda msg: print("browser",msg.type,msg.text.split("?")[0][:700],flush=True) if msg.type in ("error","warning") else None)
     def response_log(response):
         path=urlsplit(response.url)
+        if path.hostname==urlsplit(STAGING).hostname and path.path.startswith("/api/model-assets/v1/"):
+            print("Model asset",response.status,path.path,flush=True)
         if response.status>=400 and (path.hostname=="huggingface.co" or path.hostname==urlsplit(STAGING).hostname):
             print("HTTP",response.status,path.hostname,path.path,flush=True)
     context.on("response",response_log)

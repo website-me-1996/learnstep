@@ -1,6 +1,7 @@
 // Verify deployed bytes, not just the packer's output or manifest claims.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {assetInfo} from "../model-asset-paths.js";
 const origin="https://learnstep-staging.ahmed-esssam-ashour.workers.dev";
 const assets=[
  {name:"ort-wasm-simd-threaded.asyncify-CxOG5pUO.wasm",bytes:26861777,sha:"49871f5a4409519797e127440868a6d1923339d9185907f301a5b2a1d90af082"},
@@ -13,11 +14,18 @@ let ready=false;
 for(let attempt=0;attempt<24;attempt++){
  const probe=await get("/assets/"+assets[0].name,"HEAD");
  const marker=probe.headers.get("X-Learnstep-Wasm-Version");
- if(marker==="2"){ready=true;break;}
+ const modelProbe=await get(assetInfo("light","tokenizer_config.json").path,"HEAD");
+ if(marker==="2"&&modelProbe.headers.get("X-Learnstep-Model-Assets")==="1"){ready=true;break;}
  console.log("Staging handler not yet deployed",attempt+1,probe.status,marker);
  await new Promise(resolve=>setTimeout(resolve,10000));
 }
-assert.ok(ready,"Expected WASM handler version 2 was not deployed");
+assert.ok(ready,"Expected WASM and model asset handlers were not deployed");
+for(const profile of ["light","balanced"]){
+ const result=await get(assetInfo(profile,"tokenizer_config.json").path);
+ assert.equal(result.status,200,"Staging model asset "+profile+" "+(result.ok?"":await result.text()));
+ const data=await result.json();assert.ok(data&&typeof data==="object");
+ console.log("LIVE pinned tokenizer asset",profile,result.status);
+}
 const page=await get("/learning-paths/angular/ng-ts-03");
 assert.equal(page.status,200);
 assert.match(page.headers.get("content-type")||"",/text\/html/);

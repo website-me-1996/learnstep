@@ -8,6 +8,10 @@ on:
       - 'local-tutor*.js'
       - 'tutor-models.js'
       - 'cloudflare-wasm-assets.js'
+      - 'cloudflare-model-assets.js'
+      - 'model-asset-paths.js'
+      - 'cloudflare-staging-worker.js'
+      - 'wrangler.staging*.json'
       - 'scripts/prepare-cloudflare-assets.mjs'
   workflow_dispatch:
 permissions:

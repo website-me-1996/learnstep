@@ -4,9 +4,30 @@ import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-si
 import { databaseTutorMessages } from "./database-lesson-coach.js";
 
 import { tutorModels } from "./tutor-models.js";
+import { hubAsset, stagingModelOrigin } from "./model-asset-paths.js";
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
+// Keep the direct public Hub download as the first choice. Only the staging
+// deployment has a restricted same-origin download fallback. No inference
+// inputs or learner data ever go through this endpoint.
+if(self.location.origin===stagingModelOrigin){
+  const nativeFetch=self.fetch.bind(self);
+  env.fetch=async(input,init)=>{
+    const info=hubAsset(input);
+    const method=(init?.method??input?.method??"GET").toUpperCase();
+    if(!info||!["GET","HEAD"].includes(method))return nativeFetch(input,init);
+    try{
+      const direct=await nativeFetch(info.url,{method,credentials:"omit",signal:init?.signal});
+      if(direct.ok||direct.status===404)return direct;
+      await direct.body?.cancel();
+      console.warn("learnstep_model_download",info.profile,info.file,"direct_http_"+direct.status);
+    }catch{console.warn("learnstep_model_download",info.profile,info.file,"direct_network");}
+    const response=await nativeFetch(stagingModelOrigin+info.path,{method,credentials:"omit",signal:init?.signal});
+    if(!response.ok&&response.status!==404)console.warn("learnstep_model_download",info.profile,info.file,"fallback_http_"+response.status);
+    return response;
+  };
+}
 env.backends.onnx.wasm.wasmPaths = {
   wasm: new URL(wasmUrl, self.location.href).href,
   mjs: new URL(loaderUrl, self.location.href).href
@@ -22,9 +43,10 @@ let activeRequest;
 async function loadModel(profile) {
   if (model) return;
   const { repository, revision } = tutorModels[profile];
-  tokenizer = await AutoTokenizer.from_pretrained(repository, { revision });
+  tokenizer = await AutoTokenizer.from_pretrained(repository, { revision, env: { fetch: env.fetch } });
   model = await AutoModelForCausalLM.from_pretrained(repository, {
     revision,
+    env: { fetch: env.fetch },
     device: "wasm",
     dtype: "q8",
     progress_callback(event) {
