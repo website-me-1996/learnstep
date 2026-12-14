@@ -1,3 +1,4 @@
+import {distinctStars} from "./reward-identity.js";
 import { storageKey as csharpKey } from "./csharp-progress.js";
 import { cleanWeeklyEvents } from "./weekly-coach.js";
 
@@ -35,15 +36,6 @@ function legacyLesson(id) {
   return `${track === "db" ? "database" : track}:${Number(match[2]) - 1}`;
 }
 
-function validStar(value) {
-  if (typeof value !== "string" || value.length > 480) return false;
-  try {
-    const [kind, track, lesson, step, ...extra] = JSON.parse(value);
-    return extra.length === 0 && ["attempt", "prediction"].includes(kind) && tracks.includes(track) &&
-      [lesson, step].every(id => typeof id === "string" && id.length > 0 && id.length <= 180);
-  } catch { return false; }
-}
-
 function cleanCsharp(saved) {
   if (!positive(saved?.revision)) return null;
   const furthest = positive(saved.furthest, 200);
@@ -70,7 +62,7 @@ export function normalizeProgress(raw = {}, now = Date.now()) {
       answers: booleanMap(growth.answers, answerId),
       unlocks: ids(growth.unlocks, /^[a-z][a-z0-9-]{0,79}$/, 32)
     },
-    stars: [...new Set(array(raw.stars).filter(validStar))].sort().slice(0, 16_000),
+    stars: distinctStars(raw.stars).sort().slice(0, 16_000),
     assessments: cleanWeeklyEvents(raw.assessments, now),
     csharp: { lessons: map(raw.csharp?.lessons, identifier, cleanCsharp) },
     angular: {
