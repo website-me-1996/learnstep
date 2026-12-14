@@ -65,6 +65,10 @@ npm run build -- --configuration production</pre>
       }
     }
     <p role="status">{{message()}}</p>
+  @if(runBenefit();as context){
+    @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
+  }
+
       @if(!failedAttempt()){
       @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
       @if(hints() < (step.hints?.length||0)){
