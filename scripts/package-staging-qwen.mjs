@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {mkdir,rm,readFile,writeFile,cp,rename} from "node:fs/promises";
 import {join} from "node:path";
-import {assetInfo,modelChunkBytes,publishedQwenBytes,publishedPartName,publishedWeightRoot,validPublishedManifest} from "../model-asset-paths.js";
+import {assetInfo,modelChunkBytes,publishedQwenBytes,publishedPartName,publishedWeightRoot,validPublishedManifest,publishedMetadataFiles} from "../model-asset-paths.js";
 import {tutorModels} from "../tutor-models.js";
 const info=assetInfo("balanced","onnx/model_quantized.onnx");
 const dest=join("build/cloudflare-angular",publishedWeightRoot(info).slice(1));
@@ -80,3 +80,22 @@ await rm(dest,{recursive:true,force:true});await mkdir(dest,{recursive:true});
 await cp(cache,dest,{recursive:true});
 await verify(dest);
 console.log("Verified Qwen static package",JSON.stringify({revision:info.revision,bytes:manifest.bytes,sha256:manifest.sha256,parts:manifest.parts.length}));
+
+// Stage the small pinned JSON files beside the verified weight chunks.
+// A missing generation_config is optional for Transformers; the other files are required.
+await mkdir(join(dest,"metadata"),{recursive:true});
+for(const file of publishedMetadataFiles){
+ const entry=assetInfo("balanced",file);
+ await retry(async()=>{
+  const response=await fetch(entry.url,{signal:AbortSignal.timeout(30000)});
+  if(file==="generation_config.json"&&response.status===404)return;
+  assert.equal(response.status,200,"Pinned Qwen metadata "+file);
+  assert.ok(!/text\/html/i.test(response.headers.get("content-type")||""));
+  const bytes=Buffer.from(await response.arrayBuffer());
+  assert.ok(bytes.length>0&&bytes.length<=entry.limit);
+  const value=JSON.parse(bytes.toString("utf8"));
+  assert.ok(value&&typeof value==="object"&&!Array.isArray(value));
+  await writeFile(join(dest,"metadata",file),bytes);
+ });
+}
+console.log("Verified pinned Qwen metadata package");
