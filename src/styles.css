@@ -26,18 +26,23 @@
 
 :root {
   color-scheme: dark;
-  --app-bg: #0d1410;
-  --app-surface: #14201a;
-  --app-raised: #1a2a22;
+  --app-bg: #101a15;
+  --app-surface: #192720;
+  --app-raised: #22342a;
   --app-ink: #e6f2eb;
   --app-muted: #8ea89a;
-  --app-line: #203328;
+  --app-line: #3a5042;
   --app-green: #2bb07f;
-  --app-accent: #bbf268;
+  --app-accent: #a9e7b6;
   --app-focus: #60dba4;
   --app-soft: #1a2e24;
   --app-font-sans: "Cairo", system-ui, sans-serif;
-  --app-reading-line: 1.55;
+  --app-reading-line: 1.65;
+  --app-card: var(--app-surface);
+  --app-chrome: var(--app-surface);
+  --app-shadow: 0 10px 28px rgba(0,0,0,.09);
+  --app-code-bg: #111827;
+  --app-code-ink: #e2e8f0;
   font-family: var(--app-font-sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -58,7 +63,9 @@
 
 :root[data-theme="emerald"] {
   color-scheme: dark;
-  --app-bg: #061b14; --app-surface: #0d382b; --app-raised: #1b503c;
+  --app-bg: #0b251b; --app-surface: #133d30; --app-raised: #1a4a3a;
+  --app-card: rgba(20,60,46,.88); --app-chrome: rgba(15,48,36,.92);
+  --app-shadow: 0 12px 32px rgba(0,0,0,.15);
   --app-ink: #e8fff1; --app-muted: #acd2bb; --app-line: #3c8060;
   --app-green: #37d78e; --app-accent: #adffa2; --app-focus: #79efb5; --app-soft: #184b36;
 }
@@ -76,9 +83,10 @@
 }
 :root[data-theme="paper"] {
   color-scheme: light;
-  --app-bg: #f5f3ee; --app-surface: #fffcf7; --app-raised: #ebe7de;
-  --app-ink: #282b25; --app-muted: #565c50; --app-line: #cdc9bb;
-  --app-green: #197347; --app-accent: #155a3b; --app-focus: #176745; --app-soft: #e1ebdf;
+  --app-bg: #f7f5f0; --app-surface: #ffffff; --app-raised: #f0ece3;
+  --app-ink: #132032; --app-muted: #526071; --app-line: #e4dfd3;
+  --app-green: #0f766e; --app-accent: #0f766e; --app-focus: #0b5d57; --app-soft: #e2f1ed;
+  --app-shadow: 0 10px 26px rgba(36,43,35,.06);
 }
 :root[data-theme="graphite"] {
   color-scheme: dark;
@@ -139,3 +147,6 @@ button,select {max-width:100%}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
+
+:root[data-theme="emerald"] body{background:radial-gradient(ellipse at 12% 0%,#245b40 0%,transparent 38%),radial-gradient(ellipse at 92% 15%,#184c40 0%,transparent 40%),var(--app-bg);background-attachment:scroll}
+@media(prefers-reduced-transparency:reduce){:root[data-theme="emerald"]{--app-card:var(--app-surface);--app-chrome:var(--app-surface)}}
