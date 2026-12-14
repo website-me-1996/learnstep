@@ -46,3 +46,10 @@ export function validPublishedManifest(value,info){
    p.name===publishedPartName(i)&&p.bytes===Math.min(modelChunkBytes,total-i*modelChunkBytes)&&
    /^[a-f0-9]{64}$/.test(p.sha256));
 }
+
+// Metadata is pinned to the same revision as the published balanced weights.
+export const publishedMetadataFiles=["config.json","tokenizer_config.json","tokenizer.json","generation_config.json"];
+export function publishedMetadataPath(info){
+ return info.profile==="balanced"&&info.revision===tutorModels.balanced.revision&&publishedMetadataFiles.includes(info.file)
+  ? "/model-weights/balanced/"+info.revision+"/metadata/"+info.file:null;
+}
