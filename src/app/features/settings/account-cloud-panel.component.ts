@@ -8,6 +8,7 @@ import {AppearancePreferencesService} from "../../core/services/appearance-prefe
 })
 export class AccountCloudPanelComponent{
  readonly cloud=inject(AccountCloudService);
+ readonly staging=window.location.origin==="https://learnstep-staging.ahmed-esssam-ashour.workers.dev";
  readonly a=inject(AppearancePreferencesService);
  readonly loginFailed=signal(new URLSearchParams(window.location.search).get("cloud")==="error");
  readonly loginReason=signal(new URLSearchParams(window.location.search).get("reason")||"");
