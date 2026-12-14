@@ -22,11 +22,11 @@
     <section class="course-grid" [attr.aria-label]="appearance.text('مسارات التعلّم', 'Learning paths')">
       @for (course of results(); track course.track) {
         <article class="course-card" [class.recommended]="course.track === 'html' && !query().trim()">
-          <a class="course-link" [attr.data-track]="course.track" [routerLink]="[course.track]">
+          <a class="course-link" [attr.data-track]="course.track" [attr.title]="courseTitle(course)" [routerLink]="[course.track]">
             @if (course.track === 'html' && !query().trim()) {
               <span class="recommendation">{{ appearance.text('بداية مقترحة', 'Suggested start') }}</span>
             }
-            <h2>{{ courseTitle(course) }}</h2>
+            <h2><bdi>{{ shortTitle(course.track) }}</bdi></h2>
             <p class="course-description">{{ shortDescription(course.track) }}</p>
             <span class="course-count">{{ formatCount(course.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }} <span class="course-arrow" aria-hidden="true">←</span></span>
           </a>
