@@ -1,0 +1,65 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "1",
+  "main": "cloudflare-staging-worker.js",
+  "compatibility_date": "2024-11-01",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LEARNER_PROGRESS",
+        "class_name": "LearnerProgress"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "learner-progress-v1",
+      "new_sqlite_classes": [
+        "LearnerProgress"
+      ]
+    }
+  ],
+  "assets": {
+    "directory": "./build/cloudflare-angular",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/progress/*",
+      "/api/account/*",
+      "/assets/ort-wasm-simd-threaded*"
+    ],
+    "html_handling": "none",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "LEARNERS_DB",
+      "database_name": "learnstep-learners-v1",
+      "database_id": "e5ccdba0-044f-4a4b-92a3-3f702d890c42",
+      "migrations_dir": "migrations/learners"
+    }
+  ],
+  "previews": {
+    "vars": {
+      "ACCOUNT_D1_ENABLED": "false"
+    },
+    "durable_objects": {
+      "bindings": [
+        {
+          "name": "LEARNER_PROGRESS",
+          "class_name": "LearnerProgress"
+        }
+      ]
+    }
+  },
+  "vars": {
+    "ACCOUNT_ORIGIN": "https://learn-step.dev",
+    "ACCOUNT_D1_ENABLED": "true"
+  },
+  "secrets": {
+    "required": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "ACCOUNT_SESSION_SECRET"
+    ]
+  }
+}
