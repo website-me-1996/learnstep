@@ -1,0 +1,36 @@
+name: Production model smoke (anonymous, no deploy)
+on:
+  push:
+    branches: [diagnostics/production-local-tutor-20261214]
+    paths: ['.github/workflows/production-model-diagnostic.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  production-inference:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [light, balanced]
+    env:
+      LEARNSTEP_PRODUCTION_SMOKE: 'true'
+      EXPECTED_RELEASE: '7e67288af50a7985a8936b44a9d3d6437a1db3f7'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify published release before testing
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          with urllib.request.urlopen('https://learn-step.dev/learnstep-release.json',timeout=30) as r:
+              data=json.load(r)
+          assert data=={'schema':1,'commit':os.environ['EXPECTED_RELEASE'],'mode':'angular'},data
+          print('Verified production release',data['commit'])
+          PY
+      - name: Install Chromium
+        run: bash scripts/install-playwright-chromium.sh
+      - name: Anonymous actual inference and offline restart
+        run: python scripts/check-local-tutor-real.py ${{ matrix.profile }} https://learn-step.dev
