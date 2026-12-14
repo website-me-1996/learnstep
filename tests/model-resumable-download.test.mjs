@@ -60,3 +60,29 @@ test("published Qwen chunk validates digest and retries without using the Worker
  assert.equal(result.headers.get("Content-Length"),String(publishedQwenBytes));
  assert.equal(calls,2);
 });
+
+test("rejects HTML or malformed JSON metadata, retries, and retains validated offline copy",async()=>{
+ const info=assetInfo("balanced","config.json"),cacheStorage=storage();let calls=0;
+ const download=createModelDownloader({cacheStorage,pause:async()=>{},fetcher:async()=>{
+  calls++;
+  if(calls===1)return new Response("<html>SPA fallback</html>",{headers:{"Content-Type":"text/html"}});
+  if(calls===2)return new Response("{bad json",{headers:{"Content-Type":"application/json"}});
+  return Response.json({model_type:"qwen2"});
+ }});
+ assert.deepEqual(await (await download(info,"GET",stagingModelOrigin)).json(),{model_type:"qwen2"});
+ assert.equal(calls,3);
+ const offline=createModelDownloader({cacheStorage,fetcher:async()=>{throw Error("offline");}});
+ assert.deepEqual(await (await offline(info,"GET",stagingModelOrigin)).json(),{model_type:"qwen2"});
+});
+test("balanced pinned static metadata bypasses proxy and survives offline",async()=>{
+ const info=assetInfo("balanced","tokenizer_config.json"),cacheStorage=storage();let calls=0;
+ const fetcher=async url=>{
+  calls++;assert.equal(url,stagingModelOrigin+"/model-weights/balanced/"+info.revision+"/metadata/tokenizer_config.json");
+  return Response.json({tokenizer_class:"Qwen2Tokenizer"});
+ };
+ const download=createModelDownloader({fetcher,cacheStorage,usePublishedWeights:true});
+ assert.equal((await (await download(info,"GET",stagingModelOrigin)).json()).tokenizer_class,"Qwen2Tokenizer");
+ const offline=createModelDownloader({cacheStorage,usePublishedWeights:true,fetcher:async()=>{throw Error("offline");}});
+ assert.equal((await (await offline(info,"GET",stagingModelOrigin)).json()).tokenizer_class,"Qwen2Tokenizer");
+ assert.equal(calls,1);
+});
