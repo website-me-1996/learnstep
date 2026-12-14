@@ -1,3 +1,5 @@
+import { serveSplitWasm } from "./cloudflare-wasm-assets.js";
+
 // The hosting worker stores sealed progress and a revision in one SQLite-backed
 // Durable Object per linking code. The encryption key stays in the browser.
 const endpoint = "/api/progress/v1";
@@ -76,7 +78,9 @@ export class LearnerProgress {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (!url.pathname.startsWith("/api/progress/")) return env.ASSETS.fetch(request);
+    if (!url.pathname.startsWith("/api/progress/")) {
+      return (await serveSplitWasm(request, env.ASSETS)) ?? env.ASSETS.fetch(request);
+    }
     if (url.pathname === `${endpoint}/status` && request.method === "GET") {
       return json({ available: Boolean(env.LEARNER_PROGRESS), maxBytes: maxEnvelope });
     }
