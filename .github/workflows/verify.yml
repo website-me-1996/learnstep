@@ -23,13 +23,18 @@ jobs:
       - run: npm run build
       - run: npm run verify:angular
       - name: Install isolated browser test runner
+        id: browser_setup
         run: |
           python -m pip install playwright==1.58.0
           python -m playwright install --with-deps chromium
       - name: Account restore in two isolated browsers
         run: python scripts/check-angular-account-cloud.py
-      - name: Angular editor and answer interaction regression
-        run: |
-          python scripts/check-angular-answers.py
-          python scripts/check-angular-editors.py
-          python scripts/check-angular-interactions.py
+      - name: Angular answer and hint regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-answers.py
+      - name: Angular source editor regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-editors.py
+      - name: Angular interaction regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-interactions.py

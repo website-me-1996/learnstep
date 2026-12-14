@@ -84,7 +84,7 @@ async function evaluateSql(lab, step, code, snippets, runners, signal) {
     );
     if (!columnsMatch || !sameRows(actual.rows, test.rows, step.ordered)) {
       const expected = { columns: test.columns || actual.columns, rows: test.rows };
-      return { error: sqlMismatch(actual, test), result: actual, expected, evidence };
+      return { error: sqlMismatch(actual, test, step.ordered), result: actual, expected, evidence };
     }
   }
   return { code, result };
@@ -225,7 +225,7 @@ async function evaluateCsharp(lab, step, code, snippets, runners, signal) {
       }
       if (index === 0) result = { ...table, params: testParams.params };
       if (!sameRows(table.rows, test.rows, queryStep.ordered)) {
-        return { error: sqlMismatch(table, test), result: table, expected: { columns: table.columns, rows: test.rows }, evidence: { ...evidence, params: testParams.params } };
+        return { error: sqlMismatch(table, test, queryStep.ordered), result: table, expected: { columns: table.columns, rows: test.rows }, evidence: { ...evidence, params: testParams.params } };
       }
     }
   }

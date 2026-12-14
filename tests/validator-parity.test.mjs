@@ -105,3 +105,11 @@ test("script and SQL hints identify the checked wrong token",async()=>{
  const wrong=await checkPracticeStep(lab,lab.steps[1],"SELECT Title AS WrongCol FROM Books WHERE Copies = 0;",{}, {sql});
  assert.match(wrong.error[1],/WrongCol/);
 });
+
+test("matching output counts still identify a wrong SQL row and C# output line",async()=>{
+ const lab=practiceLabs.find(l=>l.id==="student-filter");const s=lab.steps.find(x=>x.id==="order");
+ const wrong=await checkPracticeStep(lab,s,"SELECT Name, Score FROM Students WHERE Score >= 80 ORDER BY Score ASC;",{}, {sql});
+ assert.match(wrong.error[1],/row 1, column Name/);
+ const check=checkChallenge('Console.WriteLine(1); Console.WriteLine(3);',{output:"1\n2\n"});
+ assert.equal(check.passed,false);assert.match(check.message,/رقم 2/);
+});

@@ -1526,7 +1526,12 @@ export function checkChallenge(source,challenge,baselineOutput=null,stdin=challe
   let result;try{result=runProgram(source,{},stdin);}catch(error){return {passed:false,message:error.message,error};}
   const statements=allStatements(result.statements);
   const fail=message=>({passed:false,result,message});
-  if(challenge.output!==undefined&&result.output!==challenge.output)return fail('شُغّل الكود، لكن الناتج يحتاج مراجعة. قارن كل سطر بالناتج المطلوب.');
+  const outputDifference=(actual,expected)=>{
+    const got=actual.split('\n'),wanted=expected.split('\n');
+    let i=0;while(i<Math.max(got.length,wanted.length)&&got[i]===wanted[i])i++;
+    return 'أول اختلاف في سطر الناتج رقم '+(i+1)+'. راجع القيمة أو أمر الطباعة في محاولتك.';
+  };
+  if(challenge.output!==undefined&&result.output!==challenge.output)return fail(outputDifference(result.output,challenge.output));
   if(challenge.differentOutput&&result.output===baselineOutput)return fail('غيّر قيمة تؤثر في الناتج، ثم شغّل. تغيير المسافات أو التعليقات وحده لا يغيّر التنفيذ.');
   for(const name of challenge.declared||[])if(!statements.some(s=>s.kind==='declare'&&s.name===name))return fail('أنشئ المتغير «'+name+'» واستخدمه في الحل.');
   for(const[name,type]of Object.entries(challenge.types||{}))if(result.variables[name]?.type!==type)return fail('استخدم النوع '+type+' للمتغير «'+name+'» كما تطلب الخطوة؛ تشابه المخرجات لا يثبت النوع.');
@@ -1579,10 +1584,10 @@ export function checkChallenge(source,challenge,baselineOutput=null,stdin=challe
     }
   };
   observe(result.trace);
-  for (const example of challenge.cases || []) {
+  for (const [caseIndex,example] of (challenge.cases || []).entries()) {
     try {
       const alternate = runProgram(source, example.inputs, example.stdin ?? stdin);
-      if (alternate.output !== example.output) return fail('الناتج الحالي صحيح، لكن الحل لم ينجح بقيم أخرى. راجع المتغيرات والحد الفاصل.');
+      if (alternate.output !== example.output) return fail('الناتج الحالي صحيح، لكن الحل لم ينجح في حالة الاختبار الإضافية رقم '+(caseIndex+1)+'. '+outputDifference(alternate.output,example.output));
       observe(alternate.trace);
     } catch {
       return fail('لم تنجح إحدى حالات الاختبار. راجع الأنواع واعتماد القرار على المتغيرات.');

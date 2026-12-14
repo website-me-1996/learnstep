@@ -41,6 +41,13 @@ test("every lesson prepares with bilingual guidance and a recap, and SQL lessons
         for(const label of scene.options[scene.correct])assert.equal(evaluateDatabaseAnswer(scene, "  "+label+"  ").status,"correct",lesson.id+"/"+scene.id+" choice label");
         for(const label of scene.aliases?.[scene.correct]||[])assert.equal(evaluateDatabaseAnswer(scene,label).status,"correct",lesson.id+"/"+scene.id+" alias");
         for(let i=0;i<scene.options.length;i++)if(i!==scene.correct)assert.notEqual(evaluateDatabaseAnswer(scene,i).status,"correct",lesson.id+"/"+scene.id+" wrong choice");
+      } else if(scene.kind==="cell"){
+        for(const value of [scene.expected,...(scene.alternatives||[])])assert.equal(evaluateDatabaseAnswer(scene,"  "+String(value)+"  ").status,"correct",lesson.id+"/"+scene.id+" cell");
+      } else if(scene.kind==="predict"){
+        const rows=scene.expected.rows;
+        const written=(items,separator)=>items.map(row=>row.map(value=>value===null?"NULL":String(value)).join(separator)).join("\n");
+        const variants=rows.length?[written(rows," | "),written(scene.ordered?rows:[...rows].reverse()," → ")]:["no rows","لا يوجد"];
+        for(const variant of variants)assert.equal(evaluateDatabaseAnswer(scene,variant,untouched).status,"correct",lesson.id+"/"+scene.id+" prediction "+variant);
       } else if (scene.kind === "sql") {
         assert.ok(plan.binding.task?.every(Boolean), lesson.id);
         assert.ok((await evaluateDatabaseSql(plan, scene, "", execute)).error, lesson.id);

@@ -55,8 +55,9 @@ with preview() as base, sync_playwright() as pw:
     assert len(calls)==1
     print("Account restore across isolated browsers: learning state, drafts, practice restored; secrets excluded")
     second.evaluate("localStorage.setItem('khotwa-v1',JSON.stringify({statsVersion:2,lessons:13}))")
+    prior_baseline=second.evaluate("JSON.parse(localStorage.getItem('learnstep-cloud-account-meta-v1')).baseline")
     second.locator("learnstep-account-cloud").get_by_role("button",name="Sync now").click()
-    second.wait_for_function("JSON.parse(localStorage.getItem('learnstep-cloud-account-meta-v1')||'{}').baseline")
+    second.wait_for_function("prior=>JSON.parse(localStorage.getItem('learnstep-cloud-account-meta-v1')||'{}').baseline!==prior",arg=prior_baseline)
     expect(second.locator("learnstep-account-cloud").get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()
     assert saved["revision"]==2
     first.evaluate("localStorage.setItem('khotwa-v1',JSON.stringify({statsVersion:2,lessons:14}))")

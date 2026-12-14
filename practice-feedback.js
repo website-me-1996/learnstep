@@ -1,6 +1,6 @@
 const outputName = step => step.task || step.title;
 
-export function sqlMismatch(actual, expected) {
+export function sqlMismatch(actual, expected, ordered = false) {
   const columnCount = expected.columns?.length ?? expected.rows[0]?.length;
   if (columnCount !== undefined && actual.columns.length !== columnCount) return [
     "الاستعلام رجّع " + actual.columns.length + " عمود. المطلوب " + columnCount + ". راجع الأعمدة بعد SELECT.",
@@ -14,6 +14,21 @@ export function sqlMismatch(actual, expected) {
     "ظهر " + actual.rows.length + " صف. المطلوب " + expected.rows.length + ". راجع الصفوف المعروضة والشرط أو الربط المستخدم.",
     "The result contains " + actual.rows.length + " rows. The task needs " + expected.rows.length + ". Check the rows and your condition or join."
   ];
+  const equal=(value,target)=>value===target || (typeof value==="number"&&typeof target==="number"&&(!Number.isInteger(value)||!Number.isInteger(target))&&Math.abs(value-target)<=8*Number.EPSILON*Math.max(1,Math.abs(value),Math.abs(target)));
+  const matches=(a,b)=>a.length===b.length&&a.every((v,i)=>equal(v,b[i]));
+  const pending=[...expected.rows];
+  for(const [index,row] of actual.rows.entries()){
+    const match=ordered?(matches(row,expected.rows[index])?index:-1):pending.findIndex(wanted=>matches(row,wanted));
+    if(match>=0){if(!ordered)pending.splice(match,1);continue;}
+    if(ordered){
+      const column=row.findIndex((v,i)=>!equal(v,expected.rows[index][i]));
+      if(column>=0){
+        const name=actual.columns[column]||String(column+1);
+        return ["راجع الصف "+(index+1)+" والعمود "+name+" في ناتج محاولتك.","Check row "+(index+1)+", column "+name+" in your result."];
+      }
+    }
+    return ["راجع الصف رقم "+(index+1)+" في ناتج محاولتك؛ لا يطابق الصفوف المطلوبة.","Check row "+(index+1)+" in your result; it does not match the required rows."];
+  }
   return [
     "عدد الصفوف مناسب. راجع القيم جوّه الجدول وترتيبها لو السؤال طلب ترتيب.",
     "The row count matches. Check the returned values and their order if the task specifies one."
