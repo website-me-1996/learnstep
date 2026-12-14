@@ -1,4 +1,4 @@
-import {modelAssetPrefix,routeAsset,stagingModelOrigin,modelChunkBytes} from "./model-asset-paths.js";
+import {modelAssetPrefix,routeAsset,isPublishedModelOrigin,modelChunkBytes} from "./model-asset-paths.js";
 const redirects=new Set([301,302,303,307,308]);
 function result(reason,status){return new Response(reason,{status,headers:{"Cache-Control":"no-store","X-Learnstep-Model-Assets":"2","X-Content-Type-Options":"nosniff"}});}
 function allowedDestination(url){
@@ -9,8 +9,8 @@ async function discard(response){try{await response.body?.cancel();}catch{}}
 export async function serveModelAsset(request,fetcher=fetch){
  const url=new URL(request.url);
  if(!url.pathname.startsWith(modelAssetPrefix))return null;
- // Staging only, no arbitrary proxy URL, cookies, tokens, query or user content.
- if(url.origin!==stagingModelOrigin)return result("not_found",404);
+ // Explicit published origins only; no arbitrary proxy URL, cookies, tokens, query or user content.
+ if(!isPublishedModelOrigin(url.origin))return result("not_found",404);
  if(!["GET","HEAD"].includes(request.method))return result("method",405);
  if(request.headers.get("Sec-Fetch-Site")==="cross-site")return result("site",403);
  const info=routeAsset(url);if(!info)return result("not_found",404);
