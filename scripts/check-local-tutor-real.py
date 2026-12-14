@@ -28,6 +28,8 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     page=context.new_page()
     page.set_default_timeout(10000)
     context.on("requestfailed",lambda req: print("requestfailed",req.url.split("?")[0],req.failure,flush=True))
+    # Allowlisted worker diagnostics only; do not expose signed redirect URLs or learner code.
+    context.on("console",lambda msg: print("model diagnostic",msg.text[:240],flush=True) if msg.text.startswith(("learnstep_model_failure ","learnstep_model_chunk_retry ","learnstep_model_metadata ")) else None)
     page.on("console",lambda msg: print("browser",msg.type,msg.text.split("?")[0][:700],flush=True) if msg.type in ("error","warning") else None)
     def response_log(response):
         path=urlsplit(response.url)
