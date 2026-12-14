@@ -72,10 +72,11 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.lesson-id {
-  color: var(--app-muted);
-  font-size: 0.78rem;
-}
+.lesson-arrow { color: var(--app-accent); }
+:host-context([dir="ltr"]) .lesson-arrow { transform:rotate(180deg); }
+.course-about { margin-block-start:8px; color:var(--app-muted); }
+.course-about summary { cursor:pointer; min-height:44px; display:list-item; padding-block:10px; }
+.course-about p { margin:0 0 12px; line-height:1.7; max-width:75ch; }
 
 .status-message,
 .error-message {
@@ -90,12 +91,8 @@ h1 {
   border-color: #9c564e;
 }
 
-@media (max-width: 560px) {
-  .lesson-list a {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .lesson-id {
-    grid-column: 2;
-  }
+@media (max-width:560px) {
+  .learning-main { padding-block:16px 28px; }
+  .section-heading { margin-block:8px 16px; }
+  .lesson-list a { gap:8px; padding:8px 10px; }
 }
