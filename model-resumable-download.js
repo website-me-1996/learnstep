@@ -1,4 +1,4 @@
-import {modelChunkBytes,publishedWeightRoot,validPublishedManifest} from "./model-asset-paths.js";
+import {modelChunkBytes,publishedWeightRoot,validPublishedManifest,publishedMetadataPath} from "./model-asset-paths.js";
 export const modelDownloadCache="learnstep-model-download-v2";
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 function rangeInfo(response,start,limit){
@@ -87,8 +87,19 @@ export function createModelDownloader({fetcher=fetch,cacheStorage=caches,pause=d
   return new Response(stream,{headers});
  }
  async function metadata(url,info,method){
+  const json=info.file?.endsWith(".json")||url.endsWith(".json");
+  const validate=async response=>{
+   if(/text\/html/i.test(response.headers.get("Content-Type")||""))throw Error("metadata_html");
+   const data=await response.arrayBuffer();
+   if(!data.byteLength||data.byteLength>info.limit)throw Error("metadata_length");
+   if(json){
+    try{const value=JSON.parse(new TextDecoder().decode(data));if(!value||typeof value!=="object"||Array.isArray(value))throw Error();}
+    catch{throw Error("metadata_json");}
+   }
+   return data;
+  };
   const old=await saved(url);
-  if(old)return method==="HEAD"?new Response(null,{headers:old.headers}):old;
+  if(old){try{const data=await validate(old);return new Response(method==="HEAD"?null:data,{headers:old.headers});}catch{await remove(url);}}
   let last;
   for(let attempt=0;attempt<3;attempt++){
    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),timeoutMs);
@@ -96,8 +107,7 @@ export function createModelDownloader({fetcher=fetch,cacheStorage=caches,pause=d
     const response=await fetcher(url,{credentials:"omit",signal:controller.signal});
     if(response.status===404)return response;
     if(!response.ok){await response.body?.cancel();throw Error("metadata_http_"+response.status);}
-    const data=await response.arrayBuffer();
-    if(!data.byteLength||data.byteLength>info.limit)throw Error("metadata_length");
+    const data=await validate(response);
     const headers={"Content-Type":response.headers.get("Content-Type")||"application/json","Content-Length":String(data.byteLength)};
     await store(url,new Response(data,{headers}));
     return new Response(method==="HEAD"?null:data,{headers});
@@ -108,6 +118,15 @@ export function createModelDownloader({fetcher=fetch,cacheStorage=caches,pause=d
  }
  return async(info,method="GET",origin)=>{
   const url=origin+info.path;
-  return info.binary?weights(url,info,method,await publishedPlan(info,origin)):metadata(url,info,method);
+  if(info.binary)return weights(url,info,method,await publishedPlan(info,origin));
+  const local=usePublishedWeights&&publishedMetadataPath(info);
+  if(local){
+   try{
+    const response=await metadata(origin+local,info,method);
+    if(response.ok)return response;
+    await response.body?.cancel();
+   }catch{console.warn("learnstep_model_metadata","static_unavailable",info.file);}
+  }
+  return metadata(url,info,method);
  };
 }
