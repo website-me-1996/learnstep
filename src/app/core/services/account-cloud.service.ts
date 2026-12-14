@@ -35,6 +35,8 @@ export class AccountCloudService {
   private safeRestore:()=>boolean=()=>false;
   private mayDiscover:()=>boolean=()=>false;
   private exportedHash:string|null=null;
+  private conflictRevision:number|null=null;
+  private exportedRevision:number|null=null;
   private timer?:number;
   private readonly refresh=()=>{void this.sync();};
   start(safeRestore:()=>boolean,mayDiscover:()=>boolean){
@@ -97,7 +99,7 @@ export class AccountCloudService {
     this.busy=true;
     try{
       const status=await this.request("/status");
-      if(!status.configured){this.phase.set("unconfigured");return;}
+      if(!status.configured){this.account.set(null);this.phase.set("unconfigured");return;}
       if(typeof status.account!=="string"){this.account.set(null);this.phase.set("guest");return;}
       const account=status.account;this.account.set(account);
       const meta=this.metadata();
@@ -109,12 +111,24 @@ export class AccountCloudService {
       this.savedAt.set(remote.savedAt);
       if(decision==="same"){this.mark(account,lh);this.phase.set("ready");return;}
       if(decision==="consent"){this.phase.set("needs-consent");return;}
-      if(decision==="conflict"&&!replace){this.phase.set("conflict");return;}
+      if(decision==="conflict"&&!replace){this.conflictRevision=remote.revision;this.phase.set("conflict");return;}
       if(decision==="restore" || (replace&&decision==="conflict"&&remote.snapshot)){
-        if(replace && decision==="conflict" && this.exportedHash!==lh){this.phase.set("conflict");return;}
+        if(replace && decision==="conflict" && (this.exportedHash!==lh || this.exportedRevision!==remote.revision)){
+          this.conflictRevision=remote.revision;this.exportedHash=null;this.exportedRevision=null;
+          this.phase.set("conflict");return;
+        }
         if(!this.safeRestore()){this.phase.set("restore-waiting");return;}
         if(await fingerprint(await this.snapshot())!==lh){this.phase.set("conflict");return;}
         if(!remote.snapshot||!rh)throw Error("invalid_snapshot");
+        // The user may have changed accounts or another device may have written while preparing the restore.
+        const currentStatus=await this.request("/status");
+        if(currentStatus.account!==account || !currentStatus.configured){this.account.set(null);this.phase.set("error");return;}
+        const latest=await this.remote(account);
+        if(latest.revision!==remote.revision || await fingerprint(latest.snapshot??emptySnapshot())!==rh){
+          this.conflictRevision=latest.revision;this.exportedHash=null;this.exportedRevision=null;this.phase.set("conflict");return;
+        }
+        if(!this.safeRestore()){this.phase.set("restore-waiting");return;}
+        if(await fingerprint(await this.snapshot())!==lh){this.conflictRevision=latest.revision;this.phase.set("conflict");return;}
         await this.restore(remote.snapshot,local);
         this.mark(account,rh);this.phase.set("ready");
         window.location.reload();return;
@@ -128,6 +142,7 @@ export class AccountCloudService {
     }catch(error){
       const message=error instanceof Error?error.message:"error";
       this.detail.set(message);
+      if(message==="http_412"){this.exportedHash=null;this.exportedRevision=null;this.conflictRevision=null;}
       this.phase.set(message==="http_412"?"conflict":"error");
     }finally{this.busy=false;}
   }
@@ -154,13 +169,14 @@ export class AccountCloudService {
   async exportLocal(){
     const value=await this.snapshot();
     this.exportedHash=await fingerprint(value);
+    this.exportedRevision=this.conflictRevision;
     const url=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:"application/json"}));
     const link=document.createElement("a");link.href=url;link.download="learnstep-local-backup.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }
   async logout(){
     if(this.busy)return;
     this.busy=true;
-    try{await this.request("/logout",{method:"POST"});this.account.set(null);this.phase.set("guest");}
+    try{await this.request("/logout",{method:"POST"});this.exportedHash=null;this.exportedRevision=null;this.conflictRevision=null;this.account.set(null);this.phase.set("guest");}
     catch{this.phase.set("error");}finally{this.busy=false;}
   }
 }
