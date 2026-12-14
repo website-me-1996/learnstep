@@ -1,6 +1,6 @@
 <div class="preview-shell">
   @if(rewards.celebrating()){
-    <div class="star-toast" aria-hidden="true">★ {{appearance.text('نجمة جديدة','Star earned')}}</div>
+    <div class="star-toast" role="status" aria-live="polite">★ {{appearance.text('نجمة جديدة','Star earned')}}</div>
   }
   <button type="button" class="skip" (click)="focusPage()">{{appearance.text('تخطَّ التنقّل إلى المحتوى','Skip to content')}}</button>
   <header class="preview-header">
