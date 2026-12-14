@@ -4,10 +4,16 @@ not claim those prior code steps were executed in this browser test.
 """
 import json
 import subprocess
+import sys
 from playwright.sync_api import sync_playwright, expect
 from angular_preview import preview, REPO
 
 labs = json.loads(subprocess.check_output(["node", "scripts/practice-browser-catalog.mjs"], cwd=REPO))
+total=sum(s["kind"] in ("choice","interact") for l in labs for s in l["steps"])
+assert total==610,"catalog changed"
+track=sys.argv[1] if len(sys.argv)>1 else None
+if track: labs=[lab for lab in labs if lab["track"]==track]
+expected=sum(s["kind"] in ("choice","interact") for l in labs for s in l["steps"])
 counts = {"choice":0,"interact":0,"wrong_choices":0}
 failures = []
 with preview() as base, sync_playwright() as pw:
@@ -45,8 +51,7 @@ with preview() as base, sync_playwright() as pw:
                                 panel.locator("button.hint").click()
                                 expect(panel.locator(".hint-text")).to_contain_text(step["options"][wrong][1])
                             counts["wrong_choices"]+=1
-                            # Refresh to reset the hint stage before testing another wrong choice.
-                            page.reload()
+                            # A new attempt resets the hint stage; no reload needed.
                             expect(options).to_have_count(len(step["options"]))
                         options.nth(step["correct"]).click()
                     else:
@@ -64,6 +69,6 @@ with preview() as base, sync_playwright() as pw:
                     print("FAIL",label,str(error)[:700],flush=True)
             prior.append({"id":step["id"],"code":None if kind in ("choice","interact") else step.get("reference")})
     browser.close()
-print("Practice browser coverage",json.dumps({"counts":counts,"failures":failures},ensure_ascii=False))
-assert counts["choice"]+counts["interact"]+len(failures)==610,"catalog changed"
+print("Practice browser coverage",json.dumps({"track":track,"expected":expected,"counts":counts,"failures":failures},ensure_ascii=False))
+assert counts["choice"]+counts["interact"]+len(failures)==expected,"catalog changed or untested step"
 assert not failures,failures[:10]

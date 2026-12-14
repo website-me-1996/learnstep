@@ -15,3 +15,5 @@ Existing verify:angular audits the authored 801 web edits, 585 C# solutions, 105
 - A real WebContainer check runs the production-build lesson on the isolated Angular preview, requiring real npm install/build/output and progression; no mocked boot, processes or output.
 - Each local model is tested separately on two different Angular field errors with its actual pinned ONNX weights. A deterministic fallback cannot count as inference success. This checks grounded selection, not arbitrary code generation or model accuracy across the whole curriculum. External topic hints are explicitly labelled as general; they do not receive attempted code. Reference solutions remain independent of model output.
 - No production deploy, Cloudflare schema or curriculum modifications. Keep the PR draft until all gates pass.
+
+The browser audit is split by track and the actual WebContainer run is independent, so failures cannot hide either result. A read-only asset audit checks both generated deployments against the Workers Free static asset file count and per-file size ceilings. It does not authenticate with Cloudflare, upload artifacts or change DNS.

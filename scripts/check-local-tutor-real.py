@@ -35,7 +35,8 @@ with preview() as base,sync_playwright() as pw:
         result=coach.locator(".model-hint-result")
         # Do not count a deterministic fallback as successful model inference.
         try:
-            expect(result).to_have_attribute("data-source","local-model",timeout=650000 if profile=="balanced" else 230000)
+            coach.locator(".model-hint-result[data-source]").wait_for(timeout=650000 if profile=="balanced" else 230000)
+            expect(result).to_have_attribute("data-source","local-model")
             expect(result).to_contain_text(field)
             other="title" if field=="price" else "price"
             assert other not in result.inner_text(),result.inner_text()

@@ -19,7 +19,8 @@ with preview() as base, sync_playwright() as pw:
     # A successful message is set only after real npm install, npm run build,
     # and checking the generated index in a fresh container.
     try:
-        panel.get_by_text("نجح البناء. تابع إلى الخطوة التالية.").wait_for(timeout=205000)
+        panel.locator(".build").wait_for(state="visible",timeout=205000)
+        expect(panel.get_by_text("نجح البناء. تابع إلى الخطوة التالية.")).to_be_visible(timeout=3000)
         panel.locator(".advance").click()
         expect(panel.locator("h2")).to_contain_text("4 /")
         print("REAL WebContainer: install, Angular build, output and lesson gate passed",flush=True)
