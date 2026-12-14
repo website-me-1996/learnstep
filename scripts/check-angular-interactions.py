@@ -63,5 +63,27 @@ with preview() as base,sync_playwright() as pw:
  item.locator('summary').click()
  assert item.locator('textarea').input_value()=='<p>preview</p>'
  print('Idea preview and saved experiment OK')
+ # Use a separate browser context with synthetic, profile-scoped weekly evidence.
+ q=b.new_page(viewport={'width':390,'height':844})
+ q.set_default_timeout(6000)
+ q.goto(base+'/progress')
+ q.evaluate("""() => {
+   const now=Date.now();
+   const entry=(stepId,kind,passed,error,offset)=>({track:'html',lessonId:'guided-invitation',stepId,concept:'Weekly fixture',activity:'edit',at:now-offset,kind,passed,error});
+   localStorage.setItem('learnstep-weekly-v1:default',JSON.stringify([
+     entry('one','attempt',false,'syntax',60000),entry('one','attempt',true,null,50000),
+     entry('two','attempt',false,'syntax',40000),entry('three','attempt',true,null,30000),
+     entry('four','attempt',false,'unsupported',20000),entry('two','hint',false,null,10000)
+   ]));
+ }""")
+ q.reload()
+ coach=q.locator('.weekly-coaching')
+ expect(coach.get_by_text('محاولات قابلة للتقييم',exact=True).locator('..').locator('strong')).to_have_text('٤')
+ expect(coach.get_by_text('خطوات تحتاج مراجعة',exact=True).locator('..').locator('strong')).to_have_text('١')
+ expect(coach.get_by_text('تلميحات استُخدمت',exact=True).locator('..').locator('strong')).to_have_text('١')
+ q.get_by_role('button',name='افتح النشاط المقترح',exact=True).click()
+ expect(q).to_have_url(base+'/build-page')
+ q.close()
+ print('Weekly evidence, non-skill exclusion and suggested activity navigation OK')
  assert not errors,errors
  b.close()
