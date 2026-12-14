@@ -49,6 +49,7 @@ jobs:
           HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-practice-ux.py
           HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-project-ux.py
           HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-progress-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-settings-ux.py
       - name: Upload measured home UX evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -61,6 +62,7 @@ jobs:
             build/practice-ux/
             build/project-ux/
             build/progress-ux/
+            build/settings-ux/
           if-no-files-found: ignore
       - name: Angular four-agent network and explicit peer consent
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
