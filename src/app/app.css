@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border-bottom: 1px solid #203328;
+  border-bottom: 1px solid var(--app-line);
 }
 
 .brand {
@@ -102,4 +102,14 @@
 @media (prefers-reduced-motion:no-preference) {
   .star-toast {animation:award .28s ease-out}
   @keyframes award {from{opacity:0;transform:translateY(-.7rem)}to{opacity:1;transform:none}}
+}
+
+/* The header must reflow at enlarged type sizes, without truncating translations. */
+.brand {min-width:0;max-width:100%}
+.brand span {min-width:0;overflow-wrap:anywhere}
+.header-actions {min-width:0;max-width:100%}
+.header-actions a {min-width:44px;padding-inline:.3rem;overflow-wrap:anywhere}
+@media (max-width:520px) {
+  .header-actions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:.15rem .5rem}
+  .header-actions a {padding-inline:.5rem}
 }
