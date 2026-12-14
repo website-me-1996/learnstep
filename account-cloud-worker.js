@@ -77,6 +77,7 @@ export async function accountCloud(request,env){
   if(path===prefix+"/logout" && request.method==="POST") return json({ok:true},200,{"Set-Cookie":cookie(sessionName,"",0)});
   if(path!==prefix+"/snapshot") return json({error:"not_found"},404);
   if(!active) return json({error:"login_required"},401);
+  if(request.headers.get("X-Learnstep-Account")!==active.account) return json({error:"account_changed"},409);
   if(!["GET","PUT"].includes(request.method)) return json({error:"method"},405);
   if(request.method==="PUT" && !/^application\/json(?:;|$)/i.test(request.headers.get("Content-Type")||"")) return json({error:"content_type"},415);
   try{
