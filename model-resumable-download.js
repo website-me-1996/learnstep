@@ -26,6 +26,9 @@ export function createModelDownloader({fetcher=fetch,cacheStorage=caches,pause=d
   const old=await saved(url);
   if(old){try{const value=await old.json();if(validPublishedManifest(value,info))return {root:origin+root,manifest:value};}catch{}await remove(url);}
   const response=await metadata(url,{limit:1024*1024},"GET");
+  // Old staging deployments do not contain light static chunks yet.
+  // Keep their existing range path usable until the next verified package is published.
+  if(response.status===404&&info.profile==="light")return null;
   const manifest=await response.json();
   if(!validPublishedManifest(manifest,info)){await remove(url);throw Error("static_manifest_invalid");}
   return {root:origin+root,manifest};
