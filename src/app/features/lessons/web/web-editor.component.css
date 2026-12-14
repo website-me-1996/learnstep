@@ -37,3 +37,6 @@ iframe[hidden],.preview-pane[hidden],.editor[hidden] {display:none}
   .editor-workspace[data-pane="code"] .preview-pane,
   .editor-workspace[data-pane="preview"] .code-pane {display:none}
 }
+
+.action-caption { margin:.75rem 0 .25rem; color:var(--app-muted); font-size:.86rem; line-height:1.55; }
+.editor-actions .check { font-weight:750; }
