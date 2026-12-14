@@ -73,6 +73,9 @@ describe("Angular home page", () => {
     const fixture = await createPage(() => of([course]), { ok: true, value: progress });
     const text = fixture.nativeElement.textContent as string;
 
+    expect(fixture.nativeElement.querySelectorAll("[data-home-primary]")).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector("[data-home-primary]").getAttribute("href")).toBe("/learning-paths/html/html-01-introduction");
+    expect(fixture.nativeElement.querySelectorAll(".home-disclosure[open]")).toHaveLength(0);
     expect(text).toContain("HTML path");
     expect(text).toContain("Amina");
     expect(text).toContain("current HTML curriculum");
@@ -102,6 +105,7 @@ describe("Angular home page", () => {
     const link = fixture.nativeElement.querySelector(".home-resume-link") as HTMLAnchorElement;
 
     expect(link.getAttribute("href")).toBe("/learning-paths/html/html-01-introduction");
+    expect(fixture.nativeElement.querySelectorAll("[data-home-primary]")).toHaveLength(1);
     expect(fixture.nativeElement.textContent).toContain("Lesson completion is not recorded automatically");
     expect(fixture.nativeElement.textContent).toContain("Open lesson 1");
   });
