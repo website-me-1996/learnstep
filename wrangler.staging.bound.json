@@ -1,0 +1,47 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learnstep-staging",
+  "main": "cloudflare-staging-worker.js",
+  "compatibility_date": "2024-11-01",
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "LEARNER_PROGRESS",
+        "class_name": "LearnerProgress"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "learner-progress-v1",
+      "new_sqlite_classes": [
+        "LearnerProgress"
+      ]
+    }
+  ],
+  "assets": {
+    "directory": "./build/cloudflare-angular",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/progress/*",
+      "/api/account/*",
+      "/assets/ort-wasm-simd-threaded*"
+    ],
+    "html_handling": "none",
+    "not_found_handling": "single-page-application"
+  },
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "LEARNERS_DB",
+      "database_name": "learnstep-learners-staging",
+      "database_id": "64f31835-328f-43c9-b926-a96337deea89",
+      "migrations_dir": "migrations/learners"
+    }
+  ],
+  "vars": {
+    "ACCOUNT_ORIGIN": "https://learnstep-staging.ahmed-esssam-ashour.workers.dev",
+    "ACCOUNT_D1_ENABLED": "false"
+  }
+}

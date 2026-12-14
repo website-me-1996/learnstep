@@ -17,3 +17,9 @@ test("staging rejects production DB, production origin, malformed IDs and routin
  for(const bad of ["https://learn-step.dev",origin+"/",origin+"/api","http://learnstep-staging.example.workers.dev"])assert.throws(()=>stagingConfig(stage,prod,id,bad));
  assert.throws(()=>stagingConfig({...stage,routes:["learn-step.dev/*"]},prod,id,origin));
 });
+
+test("bound staging config is generated from the isolated template, not production",()=>{
+ const bound=load("wrangler.staging.bound.json");
+ assert.deepEqual(bound,stagingConfig(stage,prod,bound.d1_databases[0].database_id,bound.vars.ACCOUNT_ORIGIN));
+ assert.notEqual(bound.d1_databases[0].database_id,prod.d1_databases[0].database_id);
+});

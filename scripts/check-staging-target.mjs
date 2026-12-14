@@ -1,0 +1,10 @@
+import {readFileSync} from "node:fs";
+import assert from "node:assert/strict";
+import {stagingConfig} from "./configure-cloud-staging.mjs";
+const load=name=>JSON.parse(readFileSync(new URL("../"+name,import.meta.url),"utf8"));
+const config=load("wrangler.staging.bound.json"),prod=load("wrangler.json");
+assert.deepEqual(config,stagingConfig(load("wrangler.staging.json"),prod,config.d1_databases[0].database_id,config.vars.ACCOUNT_ORIGIN));
+assert.equal(config.d1_databases[0].database_name,"learnstep-learners-staging");
+assert.equal(config.vars.ACCOUNT_D1_ENABLED,"false");
+if(process.env.WRANGLER_CI_OVERRIDE_NAME && process.env.WRANGLER_CI_OVERRIDE_NAME!==config.name)throw Error("Refusing deployment: connected Worker is not learnstep-staging");
+console.log("Staging target verified: separate database, no production routes, login disabled.");
