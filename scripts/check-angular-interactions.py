@@ -1,5 +1,6 @@
 """Local checks for mobile preview, saved experiments and explicit provider consent."""
 import os
+import re
 from angular_preview import preview
 from playwright.sync_api import sync_playwright, expect
 with preview() as base,sync_playwright() as pw:
@@ -28,7 +29,7 @@ with preview() as base,sync_playwright() as pw:
  p.locator('.tokens button').first.wait_for()
  p.locator('learnstep-web-editor input[type=checkbox]').check()
  editor=p.locator('learnstep-web-editor')
- expect(editor.locator('iframe')).to_have_attribute('srcdoc', __import__('re').compile('.+'))
+ expect(editor.locator('iframe')).to_have_attribute('srcdoc', re.compile('.+'))
  expect(editor.locator('.code-pane')).to_be_visible()
  expect(editor.locator('.preview-pane')).to_be_hidden()
  assert editor.locator('learnstep-run-benefit').count()==0
@@ -96,5 +97,30 @@ with preview() as base,sync_playwright() as pw:
  expect(q).to_have_url(base+'/build-page')
  q.close()
  print('Weekly evidence, non-skill exclusion and suggested activity navigation OK')
+ # Sample keyboard, RTL/LTR and enlarged typography at representative widths.
+ for language,width,height,theme in [('ar',320,740,'classic'),('en',768,1024,'ocean'),('ar',1440,900,'emerald')]:
+  d=b.new_page(viewport={'width':width,'height':height},reduced_motion='reduce')
+  d.set_default_timeout(10000)
+  d.goto(base+'/favicon.svg')
+  d.evaluate("""prefs=>localStorage.setItem('learnstep-preferences-v1',JSON.stringify(prefs))""",
+    {'language':language,'theme':theme,'size':'extra-large','font':'system','spacing':'roomy'})
+  urls=[]
+  d.on('request',lambda r:urls.append(r.url))
+  d.goto(base+'/home')
+  expect(d.locator('main h1')).to_be_visible()
+  expect(d.locator('html')).to_have_attribute('dir','rtl' if language=='ar' else 'ltr')
+  expect(d.locator('html')).to_have_attribute('data-theme',theme)
+  d.keyboard.press('Tab')
+  expect(d.locator('.skip')).to_be_focused()
+  d.keyboard.press('Enter')
+  expect(d.locator('main h1')).to_be_focused()
+  assert not any(re.search(r'\\.(?:wasm|onnx)(?:$|\\?)|/models/|/csharp-dotnet/',url,re.I) for url in urls),urls
+  print('Cold home',language,width,'requests',len(urls),'resource bytes',d.evaluate("performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0)"))
+  for path in ['/home','/learning-paths','/progress','/settings','/practice','/project']:
+   d.goto(base+path)
+   expect(d.locator('main h1')).to_be_visible()
+   assert d.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(language,width,path)
+  d.close()
+ print('Responsive shell, enlarged typography, keyboard skip and cold-home runtime isolation OK')
  assert not errors,errors
  b.close()
