@@ -86,3 +86,20 @@ test("balanced pinned static metadata bypasses proxy and survives offline",async
  assert.equal((await (await offline(info,"GET",stagingModelOrigin)).json()).tokenizer_class,"Qwen2Tokenizer");
  assert.equal(calls,1);
 });
+
+test("light model uses revision-bound static chunks and rejects invalid manifest sizes",async()=>{
+ const info=assetInfo("light","onnx/model_quantized.onnx"),data=new Uint8Array(7).fill(3);
+ const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",data))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const manifest={version:1,revision:info.revision,bytes:data.length,chunkBytes:modelChunkBytes,sha256:hash,parts:[{name:"part-000.bin",bytes:data.length,sha256:hash}]};
+ assert.ok(validPublishedManifest(manifest,info));
+ assert.equal(validPublishedManifest({...manifest,bytes:201*1024*1024},info),false);
+ assert.equal(validPublishedManifest({...manifest,revision:"wrong"},info),false);
+ const cacheStorage=storage();
+ const download=createModelDownloader({cacheStorage,usePublishedWeights:true,fetcher:async(url,options)=>{
+  assert.ok(url.startsWith(stagingModelOrigin+publishedWeightRoot(info)));assert.equal(options.headers?.Range,undefined);
+  return url.endsWith("manifest.json")?Response.json(manifest):new Response(data);
+ }});
+ assert.deepEqual(new Uint8Array(await (await download(info,"GET",stagingModelOrigin)).arrayBuffer()),data);
+ const offline=createModelDownloader({cacheStorage,usePublishedWeights:true,fetcher:async()=>{throw Error("offline");}});
+ assert.deepEqual(new Uint8Array(await (await offline(info,"GET",stagingModelOrigin)).arrayBuffer()),data);
+});
