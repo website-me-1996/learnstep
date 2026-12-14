@@ -177,6 +177,16 @@ export class AngularSessionComponent implements OnInit {
     } finally {this.busy.set(false);}
   }
 
+  showHint(stage:number){
+    if(this.busy()||this.building()||stage<=this.hints())return;
+    this.hints.set(stage);
+    const result=this.rewards.record(this.store.profile,"angular",{
+      lessonId:this.lesson().id,lessonIndex:this.order,publicConcept:this.lesson().title,
+      stepId:this.step.id,activity:this.step.type??this.step.id
+    },false,undefined,stage,false);
+    if(result==="failed")this.warning.set(this.a.text("تعذّر تسجيل التلميح","Could not record hint"));
+  }
+
   async advance(answer?:number){
     if(this.busy() || this.building()) return;
     this.failedAttempt.set(null);
