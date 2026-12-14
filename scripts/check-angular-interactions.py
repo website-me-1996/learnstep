@@ -114,12 +114,26 @@ with preview() as base,sync_playwright() as pw:
   expect(d.locator('.skip')).to_be_focused()
   d.keyboard.press('Enter')
   expect(d.locator('main h1')).to_be_focused()
-  assert not any(re.search(r'\\.(?:wasm|onnx)(?:$|\\?)|/models/|/csharp-dotnet/',url,re.I) for url in urls),urls
+  assert not any(re.search(r'\.(?:wasm|onnx)(?:$|\?)|/models/|/csharp-dotnet/',url,re.I) for url in urls),urls
   print('Cold home',language,width,'requests',len(urls),'resource bytes',d.evaluate("performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0)"))
   for path in ['/home','/learning-paths','/progress','/settings','/practice','/project']:
    d.goto(base+path)
    expect(d.locator('main h1')).to_be_visible()
-   assert d.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(language,width,path)
+   if not d.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
+    offenders=d.evaluate("""() => Array.from(document.querySelectorAll('body *')).flatMap(el=>{
+      const r=el.getBoundingClientRect();
+      if(!r.width || !r.height || (r.left>=-1 && r.right<=innerWidth+1)) return [];
+      return [{tag:el.tagName,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}];
+    }).slice(0,30)""")
+    raise AssertionError((language,width,path,offenders))
+   if path=='/settings':
+    # The native controls must fit their own fieldset, not merely the viewport.
+    assert d.evaluate("""() => Array.from(document.querySelectorAll('.settings-panel select')).every(el=>{
+      const r=el.getBoundingClientRect(), p=el.closest('.settings-panel').getBoundingClientRect();
+      return r.width>0 && r.left>=p.left-1 && r.right<=p.right+1;
+    })"""),(language,width,path,'select outside panel')
+    d.locator('learnstep-model-panel > details > summary').click()
+    assert d.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(language,width,path,'expanded provider')
   d.close()
  print('Responsive shell, enlarged typography, keyboard skip and cold-home runtime isolation OK')
  assert not errors,errors
