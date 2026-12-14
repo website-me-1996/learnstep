@@ -115,3 +115,12 @@
 }
 
 .preview-header{gap:.6rem;min-height:64px}.header-actions{gap:.3rem}.header-actions a{color:var(--app-muted);padding-inline:.65rem;border-radius:.65rem}.header-actions .current{color:var(--app-accent);background:var(--app-soft);text-decoration:none}.header-actions a:focus-visible{outline:2px solid var(--app-focus);outline-offset:2px}@media(max-width:700px){.preview-header{display:grid;grid-template-columns:minmax(0,1fr);padding-block:.4rem;gap:.3rem}.header-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:.2rem}.header-actions a{justify-content:center;text-align:center;padding:.25rem;font-size:.9rem;min-height:44px}}@media(max-width:360px){.header-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Optional account action lives in the shared navigation, not the home lesson CTA. */
+.header-account{display:flex;align-items:center;justify-content:flex-end;min-width:0;max-width:100%}
+.header-account:empty{display:none}
+.account-control{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.4rem .75rem;border:1px solid var(--app-line);border-radius:.65rem;color:var(--app-accent);background:var(--app-raised);font:inherit;font-size:.875rem;font-weight:650;text-decoration:none;box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere}
+.account-control svg{flex:none}.account-control span{min-width:0}.account-control:focus-visible{outline:2px solid var(--app-focus);outline-offset:2px}.account-control:hover{filter:brightness(.96)}
+.google-entry{color:#1f1f1f;background:#fff;border-color:#dadce0}
+@media(max-width:700px){.preview-header:has(.account-control){grid-template-columns:minmax(0,1fr) auto}.preview-header:has(.account-control) .brand{grid-column:1;grid-row:1}.header-account{grid-column:2;grid-row:1}.preview-header:has(.account-control) .header-actions{grid-column:1/-1;grid-row:2}.account-control{padding:.35rem .55rem;font-size:.8rem}.header-account{max-width:min(58vw,15rem)}}
+@media(max-width:360px){.preview-header:has(.account-control){grid-template-columns:minmax(0,1fr)}.header-account{grid-column:1;grid-row:2;justify-content:flex-start;max-width:100%}.preview-header:has(.account-control) .header-actions{grid-row:3}}
