@@ -84,9 +84,13 @@ with sync_playwright() as pw:
         expect(panel).to_have_attribute("open","")
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),section
         panel.locator(":scope > summary").click()
+       # RouterLink loads the lazy lesson route asynchronously. The home h1
+       # remains visible until navigation commits; do not use it as a route signal.
        primary.click()
-       expect(page.locator("main h1")).to_be_visible()
-       assert page.url.endswith(href),page.url
+       expect(page).to_have_url(base+href,timeout=15000)
+       expect(page.locator("main h1")).to_be_visible(timeout=15000)
+       expect(page.locator(".home-hero")).to_have_count(0)
+       print("HOME_UX_ROUTE",label,page.url,flush=True)
       page.close()
  browser.close()
 server.ROOT=candidate
