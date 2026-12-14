@@ -60,6 +60,11 @@
                 "glob": "sql-wasm-browser.wasm",
                 "input": "node_modules/sql.js/dist",
                 "output": "assets"
+              },
+              {
+                "glob": "tutor-offline-sw.js",
+                "input": "public",
+                "output": "/"
               }
             ],
             "styles": [

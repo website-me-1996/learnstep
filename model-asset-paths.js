@@ -1,6 +1,7 @@
 import {tutorModels} from "./tutor-models.js";
 export const stagingModelOrigin="https://learnstep-staging.ahmed-esssam-ashour.workers.dev";
 export const modelAssetPrefix="/api/model-assets/v1/";
+export const modelChunkBytes=8*1024*1024;
 const metadata=new Set(["config.json","tokenizer_config.json","tokenizer.json","generation_config.json","special_tokens_map.json","added_tokens.json","vocab.json","merges.txt","chat_template.jinja","quantize_config.json"]);
 const weights=new Set(["onnx/model_quantized.onnx","onnx/model_int8.onnx","onnx/model_q8.onnx"]);
 export function assetInfo(profile,file){

@@ -1,6 +1,7 @@
 import { uiNumber, uiText } from "./site-preferences.js";
 
 import { recommendTutor, tutorModels } from "./tutor-models.js";
+import {stagingModelOrigin} from "./model-asset-paths.js";
 
 const modelKey = "learnstep-tutor-profile";
 let profile = "light";
@@ -140,39 +141,52 @@ async function drain() {
   } finally { draining = false; }
 }
 
+async function prepareOfflineRuntime(){
+  if(location.origin!==stagingModelOrigin||!navigator.serviceWorker)return;
+  try{
+    if(navigator.onLine!==false){
+      await navigator.serviceWorker.register("/tutor-offline-sw.js",{scope:"/"});
+      await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,8000))]);
+      if(!navigator.serviceWorker.controller)await new Promise(resolve=>{
+        const done=()=>{clearTimeout(timer);navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();};
+        const timer=setTimeout(done,3000);
+        navigator.serviceWorker.addEventListener("controllerchange",done,{once:true});
+        if(navigator.serviceWorker.controller)done();
+      });
+    }
+  }catch{console.warn("learnstep_model_download","offline_runtime_unavailable");}
+}
 async function load() {
   if (startup) return startup;
   publish("loading");
-  try {
-    worker = new Worker(new URL("./local-tutor-worker.js", import.meta.url), { type: "module" });
-    worker.onmessage = ({ data }) => {
-      if (worker !== activeWorker) return;
-      if (Number.isFinite(data.progress) && state === "loading") publish("loading", data.progress);
-      requests.get(data.id)?.(data);
-    };
-    const activeWorker = worker;
-    worker.onerror = event => {
-      event.preventDefault();
-      if (worker !== activeWorker) return;
-      closeWorker();
-      publish(enabled ? "failed" : "off");
-    };
-    startup = send({ profile }, profile === "balanced" ? 600_000 : 180_000).then(result => {
-      if (worker !== activeWorker) return false;
-      if (result.failed) {
-        closeWorker();
-        publish(enabled ? "failed" : "off");
-        return false;
-      }
-      publish("ready");
-      return true;
-    });
-    return startup;
-  } catch {
-    closeWorker();
-    publish(enabled ? "failed" : "off");
-    return false;
-  }
+  const currentGeneration=generation;
+  const pending=(async()=>{
+    try{
+      await prepareOfflineRuntime();
+      if(currentGeneration!==generation||!enabled)return false;
+      worker = new Worker(new URL("./local-tutor-worker.js", import.meta.url), { type: "module" });
+      const activeWorker=worker;
+      worker.onmessage=({data})=>{
+        if(worker!==activeWorker)return;
+        if(Number.isFinite(data.progress)&&state==="loading")publish("loading",data.progress);
+        requests.get(data.id)?.(data);
+      };
+      worker.onerror=event=>{
+        event.preventDefault();
+        if(worker!==activeWorker)return;
+        closeWorker();publish(enabled?"failed":"off");
+      };
+      const result=await send({profile},profile==="balanced"?600_000:180_000);
+      if(worker!==activeWorker)return false;
+      if(result.failed){closeWorker();publish(enabled?"failed":"off");return false;}
+      publish("ready");return true;
+    }catch{
+      if(currentGeneration===generation){closeWorker();publish(enabled?"failed":"off");}
+      return false;
+    }
+  })();
+  startup=pending;
+  return pending;
 }
 
 export const localTutor = {

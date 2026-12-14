@@ -75,6 +75,41 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
             print(profile,"actual result",result.inner_text(),flush=True)
             raise
         expect(panel.locator("h2")).to_contain_text("3 /")
+    if target:
+        # Offline in the same real browser; no mocked network response.
+        assert page.evaluate("!!navigator.serviceWorker.controller"),"runtime cache not active"
+        context.set_offline(True)
+        assert page.evaluate("navigator.onLine === false")
+        for field in ("price","title"):
+            wrong=movie["code"].replace("price: number;" if field=="price" else "title: string;","")
+            editor.fill(wrong)
+            panel.locator(".advance").click()
+            coach=panel.locator("learnstep-attempt-coach")
+            coach.get_by_role("button",name="Local hint for this attempt").click()
+            result=coach.locator(".model-hint-result[data-source]")
+            expect(result).to_have_attribute("data-source","local-model",timeout=90000)
+            expect(result).to_contain_text(field)
+            print(profile,"OFFLINE fresh lesson inference",field,result.inner_text(),flush=True)
+        # New real worker, no in-memory model from the earlier inference.
+        cold=page.evaluate("""async profile=>{
+          const worker=new Worker('/local-tutor-worker.js',{type:'module'});
+          const request=(data)=>new Promise((resolve,reject)=>{
+            const timeout=setTimeout(()=>reject(Error('offline worker timeout')),120000);
+            const finish=()=>{clearTimeout(timeout);worker.onmessage=null;worker.onerror=null;};
+            worker.onmessage=event=>{if(event.data.id!==data.id)return;finish();resolve(event.data);};
+            worker.onerror=event=>{finish();reject(Error(event.message||'worker startup'));};
+            worker.postMessage(data);
+          });
+          try{
+            const load=await request({id:1,profile});
+            if(load.failed)throw Error('offline model reload failed');
+            const result=await request({id:2,assessment:{purpose:'error',track:'angular',concept:'Required field',diagnostic:'incomplete',stage:1,excerpt:'interface Movie {title:string}',evidence:{field:'price'},options:['Add the missing price field','Check the price type','Inspect the price declaration']}});
+            return {failed:!!result.failed,choice:result.choice};
+          }finally{worker.terminate();}
+        }""",profile)
+        assert not cold["failed"] and cold["choice"] in (0,1,2),cold
+        print(profile,"OFFLINE new worker loaded cached model and ran inference",cold,flush=True)
+        context.set_offline(False)
     editor.fill(movie["code"])
     expect(panel.locator("learnstep-attempt-coach")).to_have_count(0)
     panel.locator(".advance").click()
