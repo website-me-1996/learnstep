@@ -8,7 +8,9 @@ const get=async path=>{
  const response=await fetch(stagingModelOrigin+path,{cache:"no-store",redirect:"error",signal:AbortSignal.timeout(120000)});
  assert.equal(response.status,200,path);return response;
 };
-const release=await (await get("/learnstep-release.json")).json();
+const marker=await get("/learnstep-release.json");
+assert.match(marker.headers.get("content-type")||"",/application\/json/,"Staging has not published the candidate release marker");
+const release=await marker.json();
 assert.deepEqual(release,{schema:1,commit:expected,mode:"angular"},"Published staging does not match the approved candidate");
 for(const profile of ["light","balanced"]){
  const info=assetInfo(profile,"onnx/model_quantized.onnx"),root=publishedWeightRoot(info);
@@ -23,5 +25,5 @@ for(const profile of ["light","balanced"]){
  console.log("Published pinned package:",profile,manifest.parts.length,"parts");
 }
 const health=await (await get("/api/account/v1/health")).json();
-assert.equal(health.ready,true);assert.equal(health.schemaReady,true);assert.equal(health.loginConfigured,true);
+assert.equal(health.ready,true);assert.equal(health.schemaReady,true);assert.equal(health.loginConfigured,true);assert.equal(health.legacyBinding,true);
 console.log("Exact staging commit and account health verified; still run real browser inference and owner OAuth restore.");
