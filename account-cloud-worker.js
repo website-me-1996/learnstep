@@ -45,6 +45,19 @@ async function requestJson(url,options){
 }
 export async function accountCloud(request,env){
   const url=new URL(request.url), path=url.pathname;
+  // Read-only deployment readiness. Never return identity, table data or secrets.
+  if(path===prefix+"/health" && request.method==="GET"){
+    if(url.origin!==env.ACCOUNT_ORIGIN)return json({error:"origin"},403);
+    let schemaReady=false;
+    try{
+      if(env.LEARNERS_DB){
+        const result=await env.LEARNERS_DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('learner_accounts','learner_snapshot_chunks','learner_sessions')").all();
+        schemaReady=result.success&&result.results.length===3;
+      }
+    }catch{}
+    const ready=Boolean(schemaReady&&configured(env)&&env.LEARNER_PROGRESS);
+    return json({ready,schemaReady,loginConfigured:Boolean(configured(env)),legacyBinding:Boolean(env.LEARNER_PROGRESS)},ready?200:503);
+  }
   if(path===prefix+"/status" && request.method==="GET" && !configured(env)) return json({configured:false,account:null});
   if(!configured(env)||!env.LEARNER_PROGRESS) return json({error:"account_unavailable"},503);
   if(url.origin!==env.ACCOUNT_ORIGIN) return json({error:"origin"},403);

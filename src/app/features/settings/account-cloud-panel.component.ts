@@ -9,6 +9,7 @@ import {AppearancePreferencesService} from "../../core/services/appearance-prefe
 export class AccountCloudPanelComponent{
  readonly cloud=inject(AccountCloudService);
  readonly a=inject(AppearancePreferencesService);
+ readonly loginFailed=signal(new URLSearchParams(window.location.search).get("cloud")==="error");
  readonly confirm=signal(false);readonly exported=signal(false);readonly notice=signal("");
  format(value:number){return new Intl.DateTimeFormat(this.a.locale()==="en"?"en":"ar",{dateStyle:"medium",timeStyle:"short"}).format(value);}
  async backup(){try{await this.cloud.exportLocal();this.exported.set(true);}catch{this.notice.set(this.a.text("تعذر تنزيل النسخة","Backup download failed"));}}

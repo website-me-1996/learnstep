@@ -1,5 +1,6 @@
 <h2>{{a.text('حسابك وحفظ التعلّم سحابيًا','Account and cloud learning backup')}}</h2>
 <p>{{a.text('سجّل الدخول بالحساب نفسه على أجهزتك لاستعادة بيانات التعلّم المحفوظة سحابيًا، دون رمز ربط. تشمل النسخة الأكواد والمشروعات والصور والإعدادات. لا تُرفع رموز الربط ومفاتيح النماذج. النسخة ليست مشفرة من طرف إلى طرف.','Sign in with the same account on your devices to restore your cloud learning data without a link code. The backup includes code, projects, photos and settings, not link codes or model keys. It is not end-to-end encrypted.')}}</p>
+@if(loginFailed() && !cloud.account()){<p role="alert">{{a.text("لم يكتمل تسجيل الدخول باستخدام Google. حاول مرة أخرى؛ لم يتم استبدال بياناتك.","Google sign-in did not complete. Try again; your data was not replaced.")}}</p>}
 @switch(cloud.phase()){
  @case('unconfigured'){<p role="status">{{a.text('تسجيل الدخول السحابي غير مهيأ على الخادم بعد.','Cloud sign-in is not configured on the server yet.')}}</p>}
  @case('guest'){<a href="/api/account/v1/login">{{a.text('تسجيل الدخول باستخدام Google','Sign in with Google')}}</a>}

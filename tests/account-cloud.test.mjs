@@ -36,3 +36,17 @@ test("snapshot writes are revision guarded, chunked, and isolated from legacy pr
   assert.deepEqual(data.get("progress"),{old:true});
   assert.equal([...data.keys()].filter(k=>k.startsWith("account-v1:chunk:")).length,1);
 });
+
+test("deployment readiness exposes only booleans and fails closed without schema",async()=>{
+ const origin="https://example.test",request=()=>new Request(origin+"/api/account/v1/health");
+ const db={prepare(){return {all:async()=>({success:true,results:[{name:"learner_accounts"},{name:"learner_sessions"},{name:"learner_snapshot_chunks"}]})};}};
+ const ready={...env,LEARNERS_DB:db};
+ const r=await accountCloud(request(),ready);
+ assert.equal(r.status,200);
+ assert.deepEqual(await r.json(),{ready:true,schemaReady:true,loginConfigured:true,legacyBinding:true});
+ const missing=await accountCloud(request(),{...ready,LEARNERS_DB:{prepare(){throw Error("database missing");}}});
+ assert.equal(missing.status,503);
+ assert.equal((await missing.json()).schemaReady,false);
+ assert.equal((await accountCloud(request(),{...ready,ACCOUNT_D1_ENABLED:"false"})).status,503);
+ assert.equal((await accountCloud(new Request("https://other.test/api/account/v1/health"),ready)).status,403);
+});
