@@ -55,6 +55,14 @@ export class LearningPathsPageComponent implements OnInit {
     return this.appearance.locale() === "en" ? course.titleEn : course.title;
   }
 
+  shortTitle(track: CourseTrack): string {
+    const labels: Record<CourseTrack, [string, string]> = {
+      html: ["HTML", "HTML"], css: ["CSS", "CSS"], js: ["JavaScript", "JavaScript"],
+      database: ["قواعد البيانات وSQL", "Databases & SQL"], angular: ["Angular", "Angular"], csharp: ["C#", "C#"]
+    };
+    return this.appearance.text(...labels[track]);
+  }
+
   shortDescription(track: CourseTrack): string {
     const descriptions: Record<CourseTrack, [string, string]> = {
       html: ["ابنِ هيكل صفحة ويب.", "Build the structure of a web page."],
