@@ -62,7 +62,15 @@ with sync_playwright() as pw:
       expect(page.locator("html")).to_have_attribute("data-theme","ocean")
       page.get_by_label("نوع الخط" if lang=="ar" else "Font",exact=True).select_option("system")
       page.get_by_label("حجم النص" if lang=="ar" else "Text size",exact=True).select_option("extra-large")
+      page.get_by_label("تباعد السطور" if lang=="ar" else "Line spacing",exact=True).select_option("roomy")
+      # Verify persistence independently from the native select's initial render.
+      saved=page.evaluate("JSON.parse(localStorage.getItem('learnstep-preferences-v1'))")
+      assert all(saved[k]==v for k,v in {"font":"system","size":"extra-large","spacing":"roomy","theme":"ocean","language":lang}.items()),saved
       page.reload()
+      expect(page.locator("html")).to_have_attribute("data-site-font","system")
+      expect(page.locator("html")).to_have_attribute("data-site-size","extra-large")
+      expect(page.locator("html")).to_have_attribute("data-site-spacing","roomy")
+      expect(page.get_by_label("تباعد السطور" if lang=="ar" else "Line spacing",exact=True)).to_have_value("roomy")
       expect(page.locator('[data-theme-option="ocean"] input')).to_be_checked()
       expect(page.get_by_label("نوع الخط" if lang=="ar" else "Font",exact=True)).to_have_value("system")
       expect(page.get_by_label("حجم النص" if lang=="ar" else "Text size",exact=True)).to_have_value("extra-large")
@@ -74,6 +82,9 @@ with sync_playwright() as pw:
        panel.locator(":scope > summary").click()
       page.get_by_role("button",name="استرجاع الإعدادات الأصلية" if lang=="ar" else "Restore defaults").click()
       expect(page.locator('[data-theme-option="classic"] input')).to_be_checked()
+      expect(page.get_by_label("نوع الخط",exact=True)).to_have_value("cairo")
+      expect(page.get_by_label("حجم النص",exact=True)).to_have_value("normal")
+      expect(page.get_by_label("تباعد السطور",exact=True)).to_have_value("normal")
       assert page.locator(".header-actions a").evaluate_all("a=>a.map(el=>el.pathname)")==["/home","/learning-paths","/practice","/project","/progress","/settings"]
       for path in ["/home","/learning-paths","/practice","/project","/progress","/settings"]:
        page.locator(f'.header-actions a[href="{path}"]').click()
