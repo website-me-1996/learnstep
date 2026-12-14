@@ -12,6 +12,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '24.15.0'
@@ -36,6 +37,20 @@ jobs:
       - name: Angular interaction regression
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: python scripts/check-angular-interactions.py
+      - name: Home UX baseline and candidate (real browser metrics)
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/home-ux-baseline" f92289849d6bdd18db1db97141d5dec659102bb2
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/home-ux-baseline/node_modules"
+          (cd "$RUNNER_TEMP/home-ux-baseline" && npm run build:angular)
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-home-ux.py
+      - name: Upload measured home UX evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: home-ux-evidence
+          path: build/home-ux/
+          if-no-files-found: ignore
       - name: Angular four-agent network and explicit peer consent
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: python scripts/check-angular-agent-network.py
