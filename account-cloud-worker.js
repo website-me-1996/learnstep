@@ -45,8 +45,14 @@ class OAuthFailure extends Error {
 }
 async function requestJson(url,options,stage){
   let response;
-  try{response=await fetch(url,{...options,redirect:"error",signal:AbortSignal.timeout(10000)});}
-  catch{throw new OAuthFailure(stage+"_network");}
+  // Workers with older compatibility dates do not support redirect:"error".
+  // Manual mode never follows a redirect carrying OAuth credentials.
+  try{response=await fetch(url,{...options,redirect:"manual",signal:AbortSignal.timeout(10000)});}
+  catch(error){throw new OAuthFailure(stage+(error?.name==="TimeoutError"||error?.name==="AbortError"?"_timeout":"_network"));}
+  if(response.status>=300&&response.status<400){
+    await response.body?.cancel().catch(()=>{});
+    throw new OAuthFailure(stage+"_redirect");
+  }
   if(!response.ok){
     if(stage==="token"){
       let error;
