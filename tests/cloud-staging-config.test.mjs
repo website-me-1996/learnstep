@@ -29,7 +29,10 @@ test("explicit activation requires all three runtime secrets, not values, and re
  assert.equal(bound.vars.ACCOUNT_D1_ENABLED,"true");
  assert.deepEqual(bound.secrets.required,["GOOGLE_CLIENT_ID","GOOGLE_CLIENT_SECRET","ACCOUNT_SESSION_SECRET"]);
  assert.equal(bound.preview_urls,false);
- assert.equal(prod.vars?.ACCOUNT_D1_ENABLED,undefined);
+ assert.equal(prod.vars.ACCOUNT_D1_ENABLED,"false");
+ assert.equal(prod.vars.ACCOUNT_ORIGIN,"https://learn-step.dev");
+ assert.equal(prod.previews.vars.ACCOUNT_D1_ENABLED,"false");
+ assert.ok(!prod.previews.d1_databases?.length);
  assert.throws(()=>stagingConfig(stage,prod,id,origin,"true"));
  assert.throws(()=>stagingConfig(stage,prod,prod.d1_databases[0].database_id,origin,true));
 });
