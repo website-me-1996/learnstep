@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/course-database.mjs --publish",
+    "build": "vite build && node scripts/course-database.mjs --publish && node scripts/prepare-cloudflare-assets.mjs",
     "angular:catalog": "node scripts/generate-angular-catalog.mjs",
     "angular:assets": "npm run angular:catalog && node scripts/build-angular-tutor.mjs",
     "dev:angular": "npm run angular:assets && ng serve learnstep-angular",
