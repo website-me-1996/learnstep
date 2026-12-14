@@ -6,7 +6,8 @@
     @if(lesson().command){
       <p>{{a.text('التشغيل اختياري. يفتح WebContainer ويتصل بسجل npm لتنزيل الحزم داخل المتصفح. يمكنك بدلًا من ذلك تنزيل ZIP والبناء محليًا.','Optional WebContainer build connects to npm to install packages in your browser. You can also export ZIP and build locally.')}}</p>
       <pre dir="ltr">npm install
-npm run build</pre>
+npm run build -- --configuration production</pre>
+      <p>{{a.text('يستخدم البناء داخل المتصفح إصدارات Angular 22 مثبتة مسبقًا للتوافق، دون تعديل ملفاتك المحفوظة.','Browser builds use pinned Angular 22 package versions for compatibility without changing your saved files.')}}</p>
       @if(building()){
         <button (click)="cancelBuild()">{{a.text('إلغاء البناء','Cancel build')}}</button>
       } @else {

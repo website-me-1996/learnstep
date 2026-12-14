@@ -66,7 +66,12 @@ export class AngularSessionComponent implements OnInit {
       this.message.set("");
       const reason=error instanceof Error?error.message:"";
       this.warning.set(controller.signal.aborted ? this.a.text("توقف البناء.","Build cancelled.") :
-        reason==="boot_timeout"?this.a.text("لم تستجب بيئة البناء خلال ١٥ ثانية. نزّل ZIP أو أعد المحاولة.","Build environment did not start in 15 seconds. Export ZIP or retry.") :
+        reason==="boot_timeout"?this.a.text("لم تبدأ بيئة البناء خلال 60 ثانية. أعد المحاولة أو نزّل ZIP.","Build environment did not start in 60 seconds. Retry or export ZIP.") :
+        reason==="boot_failed"?this.a.text("تعذر تشغيل WebContainer. تحقق من دعم المتصفح واتصالك.","WebContainer could not start. Check browser support and connection.") :
+        reason==="install_failed"?this.a.text("فشل تثبيت الحزم قبل بناء الكود. راجع سجل npm؛ لم تُحتسب الخطوة.","Package installation failed before compilation. Check npm output; no progress awarded.") :
+        reason==="compile_failed"?this.a.text("رفض مترجم Angular البناء. راجع رسالة الخطأ في السجل.","Angular compilation failed. Review the error in the log.") :
+        reason==="output"?this.a.text("لم نجد ملفات البناء المطلوبة. لم تُحتسب الخطوة.","Required build output is missing. No progress awarded.") :
+        reason==="timeout"?this.a.text("انتهت مهلة التثبيت والبناء. أعد المحاولة أو نزّل ZIP.","Install/build timed out. Retry or export ZIP.") :
         reason==="config"?this.a.text("تغيّرت ملفات إعداد المشروع. راجعها وشغّل البناء محليًا.","Modified configuration. Review it and build locally.") :
         this.a.text("تعذر تأكيد البناء. راجع السجل أو نزّل ZIP للتجربة محليًا.","Build unverified. Check the log or export ZIP to build locally."));
     }finally{this.building.set(false);}
