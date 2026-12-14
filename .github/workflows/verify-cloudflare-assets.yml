@@ -1,0 +1,43 @@
+name: Verify Cloudflare assets
+on:
+  pull_request:
+    paths:
+      - '.nvmrc'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'wrangler.json'
+      - 'sync-worker.js'
+      - 'cloudflare-wasm-assets.js'
+      - 'scripts/prepare-cloudflare-assets.mjs'
+      - 'tests/cloudflare-assets.test.mjs'
+      - '.github/workflows/verify-cloudflare-assets.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  cloudflare-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: node --test tests/cloudflare-assets.test.mjs tests/progress-sync.test.mjs
+      - run: npm run build
+      - name: Enforce Workers static asset size limit
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          root = Path("build/cloudflare-assets")
+          assert (root / "index.html").is_file()
+          oversize = [str(p) for p in root.rglob("*") if p.is_file() and p.stat().st_size > 25*1024*1024]
+          assert not oversize, oversize
+          print("All staged assets within Cloudflare limit")
+          PY
