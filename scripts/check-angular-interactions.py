@@ -28,6 +28,17 @@ with preview() as base,sync_playwright() as pw:
  p.locator('.tokens button').first.wait_for()
  p.locator('learnstep-web-editor input[type=checkbox]').check()
  p.locator('learnstep-web-editor iframe').wait_for()
+ editor=p.locator('learnstep-web-editor')
+ assert editor.locator('learnstep-run-benefit').count()==0
+ editor.get_by_role('button',name='تشغيل',exact=True).click()
+ benefit=editor.locator('learnstep-run-benefit')
+ benefit.locator('[data-run-benefit]').wait_for()
+ first=benefit.locator('[data-run-benefit]').inner_text()
+ benefit.get_by_role('button',name='توضيح أكثر',exact=True).click()
+ assert benefit.locator('[data-run-benefit]').inner_text()!=first
+ benefit.get_by_role('button',name='شرح مختصر',exact=True).click()
+ assert benefit.locator('[data-run-benefit]').inner_text()==first
+ assert not requests
  h=p.locator('learnstep-public-hint')
  h.locator('summary').click()
  assert not requests
