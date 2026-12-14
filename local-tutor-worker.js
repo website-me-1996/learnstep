@@ -33,11 +33,14 @@ let model;
 let tokenizer;
 let choices;
 let activeRequest;
+let startupStage="worker";
 
 async function loadModel(profile) {
   if (model) return;
   const { repository, revision } = tutorModels[profile];
+  startupStage="tokenizer";
   tokenizer = await AutoTokenizer.from_pretrained(repository, { revision, env: { fetch: env.fetch } });
+  startupStage="model";
   model = await AutoModelForCausalLM.from_pretrained(repository, {
     revision,
     env: { fetch: env.fetch },
@@ -49,6 +52,7 @@ async function loadModel(profile) {
       }
     }
   });
+  startupStage="ready";
   choices = ["1", "2", "3"].map(number => tokenizer.encode(number, { add_special_tokens: false })[0]);
 }
 
@@ -152,7 +156,10 @@ self.addEventListener("message", async ({ data }) => {
       }
       self.postMessage({ id, choice, text });
     } else self.postMessage({ id, choice });
-  } catch {
-    self.postMessage({ id, failed: true });
+  } catch (error) {
+    // Never log learner input, raw URLs, or upstream exception text.
+    const reason=/^(?:metadata_(?:http_\d{3}|length|html|json|failed)|static_manifest_invalid|range_(?:http_\d{3}|missing|invalid|integrity|failed|total_changed)|asset_html)$/.test(error?.message||"")?error.message:
+      ["TypeError","AbortError","NetworkError","RangeError"].includes(error?.name)?error.name:"runtime_error";
+    self.postMessage({ id, failed: true, stage:startupStage, reason });
   } finally { if (activeRequest === active) activeRequest = undefined; }
 });
