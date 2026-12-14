@@ -1,3 +1,4 @@
+import {distinctStars} from "../../../../reward-identity.js";
 import { Injectable } from "@angular/core";
 import {
   LearnerWeeklyEvent,
@@ -9,22 +10,7 @@ import { parseLearnerState } from "../../shared/models/learner-records";
 import { LearnerStorageService } from "./learner-storage.service";
 import { WeeklyAnalyticsService } from "./weekly-analytics.service";
 
-const TRACKS = new Set(["html", "css", "js", "database", "angular", "csharp"]);
 const MAX_STARS = 16_000;
-
-function isStarReward(value: unknown): value is string {
-  if (typeof value !== "string" || value.length > 480) return false;
-  try {
-    const parsed: unknown = JSON.parse(value);
-    if (!Array.isArray(parsed) || parsed.length !== 4) return false;
-    const [kind, track, lessonId, stepId] = parsed;
-    return (kind === "attempt" || kind === "prediction") &&
-      typeof track === "string" && TRACKS.has(track) &&
-      [lessonId, stepId].every(id => typeof id === "string" && id.length > 0 && id.length <= 180);
-  } catch {
-    return false;
-  }
-}
 
 function weeklyActivity(events: readonly LearnerWeeklyEvent[], now: number): { attempts: number; days: { at: number; attempts: number }[] } {
   const days = Array.from({ length: 7 }, (_, index) => {
@@ -73,7 +59,7 @@ export class LearnerProgressService {
       earnedStars = null;
       unavailableSources.push("stars");
     } else if (Array.isArray(starsResult.value)) {
-      earnedStars = new Set(starsResult.value.slice(0, MAX_STARS).filter(isStarReward)).size;
+      earnedStars = Math.min(MAX_STARS,distinctStars(starsResult.value).length);
     }
 
     let journal: LearnerProgressSnapshot["journal"];
