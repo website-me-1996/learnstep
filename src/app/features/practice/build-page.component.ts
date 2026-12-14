@@ -34,7 +34,7 @@ export class BuildPageComponent {
   readonly max=maxInputLength;
   readonly steps=buildSteps;
   readonly phases=Object.keys(buildPhases) as (keyof typeof buildPhases)[];
-  phaseLabel(phase:keyof typeof buildPhases){return this.label(buildPhases[phase]);}
+  phaseLabel(phase:keyof typeof buildPhases){const pair=buildPhases[phase];return this.a.text(pair[0],pair[1]);}
   phaseState(phase:keyof typeof buildPhases){
     const steps=buildSteps.map((step,index)=>({step,index})).filter(x=>x.step.phase===phase);
     if(this.step?.phase===phase)return "current";
