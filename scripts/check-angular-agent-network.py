@@ -41,8 +41,8 @@ with preview() as base,sync_playwright() as pw:
     page.evaluate("""()=>{localStorage.setItem('learnstep-preferences-v1',JSON.stringify({language:'en'}));localStorage.setItem('test-private-record','PRIVATE_LEARNER_SENTINEL')}""")
     page.goto(base+"/settings")
     panel=page.locator("learnstep-model-panel")
-    panel.locator("summary").first.click()
-    panel.locator("input[type=url]").first.fill("https://models.example/v1")
+    panel.locator(":scope > details > summary").click()
+    panel.get_by_label("Provider URL",exact=True).fill("https://models.example/v1")
     panel.locator("input[type=password]").fill("fixture-key")
     panel.get_by_role("button",name="Enable for this session").click()
     assert not calls and not peers
