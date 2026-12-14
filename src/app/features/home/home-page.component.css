@@ -256,3 +256,30 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Goal-first home: one action, quiet disclosures, existing theme tokens. */
+.home-main { max-width: 940px; margin-inline: auto; gap: clamp(18px,3vw,30px); }
+.home-hero { display: block; }
+.home-intro { align-items:flex-start; gap:12px; padding:clamp(22px,5vw,52px); min-height:clamp(220px,30vw,340px); }
+.home-intro h1 { margin:0; max-width: 24ch; font-size:clamp(1.8rem,4vw,2.8rem); }
+.home-intro > p { margin:0; max-width:48ch; overflow-wrap:anywhere; }
+.home-intro [data-home-primary] { display:inline-flex; align-items:center; justify-content:center; gap:.65rem; min-height:48px; max-width:100%; margin-block-start:6px; padding:.7rem 1.25rem; border:1px solid var(--app-accent); border-radius:12px; font:inherit; font-weight:800; text-decoration:none; overflow-wrap:anywhere; }
+.home-secondary-sections { display:grid; gap:10px; }
+.home-disclosure { min-width:0; border:1px solid var(--app-line); border-radius:14px; background:var(--app-surface); padding:0 clamp(12px,2vw,20px); }
+.home-disclosure > summary { min-height:50px; padding-block:12px; cursor:pointer; font-weight:750; color:var(--app-ink); overflow-wrap:anywhere; }
+.home-disclosure > summary small { color:var(--app-muted); font-weight:500; margin-inline-start:.6rem; }
+.home-disclosure[open] > summary { border-bottom:1px solid var(--app-line); margin-block-end:16px; }
+.home-disclosure[open] { padding-block-end:16px; }
+.home-disclosure > .home-progress { padding:0; border:0; background:none; }
+.home-disclosure > .home-progress h2 { font-size:1rem; }
+.home-disclosure .home-course-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); }
+.home-disclosure .home-course-card { padding:16px; }
+.home-resume-note { font-size:.9rem; line-height:1.6; }
+.home-quick-links { gap:18px; }
+.home-quick-links a,.home-text-link { border:0; background:none; text-decoration:underline; text-underline-offset:.2em; color:var(--app-muted); font-weight:600; }
+@media (max-width:520px) {
+ .home-main { padding-block:18px 28px; }
+ .home-intro { min-height:0; padding:22px 18px; }
+ .home-intro [data-home-primary] { width:100%; }
+ .home-disclosure > summary small { display:block; margin-inline-start:0; font-size:.82em; }
+}
