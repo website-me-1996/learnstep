@@ -3,19 +3,13 @@
     <div class="star-toast" role="status" aria-live="polite">★ {{appearance.text('نجمة جديدة','Star earned')}}</div>
   }
   <button type="button" class="skip" (click)="focusPage()">{{appearance.text('تخطَّ التنقّل إلى المحتوى','Skip to content')}}</button>
-  <header class="preview-header">
+  <header class="preview-header" (keydown.escape)="menuOpen() && menuOpen.set(false); menuButton.focus()">
     <a class="brand" routerLink="/home" [attr.aria-label]="appearance.text('Learn Step — الرئيسية', 'Learn Step — Home')">
       <img src="/favicon.svg" alt="" width="34" height="34">
       <span><strong>Learn Step</strong></span>
     </a>
-    <nav class="header-actions" [attr.aria-label]="appearance.text('التنقّل الرئيسي','Main navigation')">
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/home">{{ appearance.text('الرئيسية', 'Home') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/learning-paths">{{ appearance.text('المسارات', 'Learning paths') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/practice" data-nav-view="practice">{{ appearance.text('التطبيق', 'Practice') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/project">{{ appearance.text("مشروعاتي", "Projects") }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/progress">{{ appearance.text('التقدم', 'Progress') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
-    </nav>
+
+    <div class="header-tools">
     <div class="header-account">
       @if(cloud.account()){
         <a class="account-control" routerLink="/settings" data-header-account="manage">
@@ -34,6 +28,32 @@
         </a>
       }
     </div>
+    <div class="header-utilities">
+      <button type="button" class="utility-button" data-header-language (click)="appearance.setLanguage(appearance.locale() === 'ar' ? 'en' : 'ar')" [attr.aria-label]="appearance.text('التبديل إلى الإنجليزية','Switch to Arabic')">
+        <span dir="ltr">{{ appearance.locale() === 'ar' ? 'EN' : 'عربي' }}</span>
+      </button>
+      <button type="button" class="utility-button" data-header-theme (click)="toggleLight()" [attr.aria-label]="appearance.preferences().theme === 'paper' ? appearance.text('الوضع الداكن','Dark mode') : appearance.text('الوضع الفاتح','Light mode')">
+        @if(appearance.preferences().theme === 'paper'){
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg>
+        }@else{
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/></svg>
+        }
+      </button>
+      <button #menuButton type="button" class="utility-button mobile-menu" data-header-menu [attr.aria-expanded]="menuOpen()" aria-controls="main-navigation" [attr.aria-label]="appearance.text('قائمة التنقل','Navigation menu')" (click)="menuOpen.set(!menuOpen())">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          @if(menuOpen()){<path d="m6 6 12 12M18 6 6 18"/>}@else{<path d="M4 6h16M4 12h16M4 18h16"/>}
+        </svg>
+      </button>
+    </div>
+    </div>
+    <nav id="main-navigation" class="header-actions" [class.is-open]="menuOpen()" [attr.aria-label]="appearance.text('التنقّل الرئيسي','Main navigation')">
+      <a (click)="menuOpen.set(false)" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/home">{{ appearance.text('الرئيسية', 'Home') }}</a>
+      <a (click)="menuOpen.set(false)" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/learning-paths">{{ appearance.text('المسارات', 'Learning paths') }}</a>
+      <a (click)="menuOpen.set(false)" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/practice" data-nav-view="practice">{{ appearance.text('التطبيق', 'Practice') }}</a>
+      <a (click)="menuOpen.set(false)" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/project">{{ appearance.text("مشروعاتي", "Projects") }}</a>
+      <a (click)="menuOpen.set(false)" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/progress">{{ appearance.text('التقدم', 'Progress') }}</a>
+      <a (click)="menuOpen.set(false)" routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
+    </nav>
   </header>
   <router-outlet></router-outlet>
   <learnstep-practice-host></learnstep-practice-host>
