@@ -1,3 +1,4 @@
+import {AccountCloudService} from "./core/services/account-cloud.service";
 import {LearningFeedbackService} from "./core/services/learning-feedback.service";
 import {LinkedProgressService} from "./features/settings/linked-progress.service";
 import { ConfirmationComponent } from "./shared/confirmation.component";
@@ -31,8 +32,11 @@ export class App {
     });
     const ref=inject(DestroyRef);
     const sync=inject(LinkedProgressService);
+    const cloud=inject(AccountCloudService);
+    cloud.start(()=>!ref.destroyed && !document.hidden && ["/home","/learning-paths","/progress","/settings"].includes(this.path),()=>this.path==="/settings");
+    ref.onDestroy(()=>cloud.stop());
     // Do not replace stored progress while an editor or exercise is open.
-    const available=()=>!ref.destroyed && !document.hidden && navigator.onLine &&
+    const available=()=>!cloud.isBound() && !cloud.account() && !ref.destroyed && !document.hidden && navigator.onLine &&
       ["/home","/learning-paths","/progress"].includes(this.path);
     const refresh=()=>{void sync.background(available).then(changed=>{
       if(changed && !ref.destroyed) this.appearance.refreshStars();
@@ -63,7 +67,7 @@ export class App {
       if (!(event instanceof NavigationEnd)) return;
       const previous = this.path;
       this.path = event.urlAfterRedirects.split(/[?#]/)[0];
-      if(previous!==this.path) refresh();
+      if(previous!==this.path){refresh();void cloud.sync();}
       // Query-only step and filter changes must not steal keyboard focus.
       if (previous && previous !== this.path) this.focusPage(previous);
     });

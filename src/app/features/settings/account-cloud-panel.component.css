@@ -1,0 +1,1 @@
+button,a,label{display:block;margin-block:.6rem}button,a{min-height:44px;color:var(--app-accent);font:inherit}button{background:var(--app-raised);border:1px solid var(--app-line);border-radius:.65rem;padding:.5rem}input{width:auto}

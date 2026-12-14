@@ -1,0 +1,23 @@
+<h2>{{a.text('حسابك وحفظ التعلّم سحابيًا','Account and cloud learning backup')}}</h2>
+<p>{{a.text('سجّل الدخول بالحساب نفسه على أجهزتك لاستعادة بيانات التعلّم المحفوظة سحابيًا، دون رمز ربط. تشمل النسخة الأكواد والمشروعات والصور والإعدادات. لا تُرفع رموز الربط ومفاتيح النماذج. النسخة ليست مشفرة من طرف إلى طرف.','Sign in with the same account on your devices to restore your cloud learning data without a link code. The backup includes code, projects, photos and settings, not link codes or model keys. It is not end-to-end encrypted.')}}</p>
+@switch(cloud.phase()){
+ @case('unconfigured'){<p role="status">{{a.text('تسجيل الدخول السحابي غير مهيأ على الخادم بعد.','Cloud sign-in is not configured on the server yet.')}}</p>}
+ @case('guest'){<a href="/api/account/v1/login">{{a.text('تسجيل الدخول باستخدام Google','Sign in with Google')}}</a>}
+ @case('needs-consent'){<p>{{a.text('هل تريد رفع بيانات هذا المتصفح إلى حسابك؟','Upload this browser’s learning data to your account?')}}</p><button type="button" (click)="cloud.sync(true)">{{a.text('أوافق على حفظ بياناتي سحابيًا','Allow cloud backup')}}</button>}
+ @case('conflict'){<p role="alert">{{a.text('هناك نسختان مختلفتان. لم نستبدل أي بيانات تلقائيًا. نزّل نسخة الجهاز قبل اختيار استعادة السحابة.','There are different copies. Nothing was automatically overwritten. Download this device’s backup before choosing cloud restore.')}}</p>
+ <button type="button" (click)="backup()">{{a.text('تنزيل نسخة الجهاز','Download local backup')}}</button>
+ <label><input type="checkbox" [checked]="confirm()" (change)="confirm.set(!confirm())">{{a.text('أفهم أن استعادة السحابة قد تستبدل البيانات المحلية','I understand cloud restore may replace local data')}}</label>
+ <button type="button" [disabled]="!confirm()||!exported()" (click)="cloud.sync(false,true)">{{a.text('استعادة نسخة السحابة','Restore cloud copy')}}</button>}
+ @case('other-account'){<p role="alert">{{a.text('هذا المتصفح مرتبط بحساب آخر. استخدم ملف متصفح منفصلًا حتى لا تختلط البيانات.','This browser is linked to another account. Use a separate browser profile to avoid mixing data.')}}</p>}
+ @case('ready'){<p role="status">{{a.text('النسخة السحابية متزامنة. تُفحص التغييرات تلقائيًا كل 30 ثانية وعند عودة الاتصال.','Cloud copy synchronized. Changes are checked every 30 seconds and on reconnect.')}}</p>}
+ @case('restore-waiting'){<p role="status">{{a.text('استعادة النسخة تنتظر مغادرة محرر الدرس.','Restore waits until you leave the lesson editor.')}}</p>}
+ @case('offline'){<p role="status">{{a.text('لا يوجد اتصال. التعديلات المحلية لم تُرفع بعد.','Offline. Local changes have not been uploaded yet.')}}</p>}
+ @case('error'){<p role="alert">{{a.text('تعذّرت المزامنة. لم يُؤكّد الحفظ السحابي؛ أعد المحاولة.','Cloud sync could not be confirmed. Retry.')}}</p>}
+ @default{<p role="status">{{a.text('جارٍ التحقق من المزامنة…','Checking cloud sync…')}}</p>}
+}
+@if(cloud.savedAt();as saved){<p>{{a.text('آخر حفظ سحابي','Last cloud save')}} · {{format(saved)}}</p>}
+@if(cloud.account()){
+ <button type="button" (click)="cloud.sync()">{{a.text('زامن الآن','Sync now')}}</button>
+ <button type="button" (click)="cloud.logout()">{{a.text('تسجيل الخروج (تبقى نسخة الجهاز)','Sign out (device copy remains)')}}</button>
+}
+<p role="status">{{notice()}}</p>

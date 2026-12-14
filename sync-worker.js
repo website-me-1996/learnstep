@@ -1,3 +1,4 @@
+import {accountCloud, accountSnapshot} from "./account-cloud-worker.js";
 // The hosting worker stores sealed progress and a revision in one SQLite-backed
 // Durable Object per linking code. The encryption key stays in the browser.
 const endpoint = "/api/progress/v1";
@@ -46,6 +47,7 @@ export class LearnerProgress {
   constructor(context) { this.storage = context.storage; }
 
   async fetch(request) {
+    if (new URL(request.url).pathname === "/internal/account-snapshot") return accountSnapshot(request,this.storage);
     if (request.method === "GET") {
       const current = await this.storage.get("progress");
       return json(current || { revision: 0, sealed: null, savedAt: null });
@@ -76,6 +78,7 @@ export class LearnerProgress {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname.startsWith("/api/account/")) return accountCloud(request,env);
     if (!url.pathname.startsWith("/api/progress/")) return env.ASSETS.fetch(request);
     if (url.pathname === `${endpoint}/status` && request.method === "GET") {
       return json({ available: Boolean(env.LEARNER_PROGRESS), maxBytes: maxEnvelope });
