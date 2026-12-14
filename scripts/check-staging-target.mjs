@@ -15,6 +15,9 @@ console.log("Staging target verified: separate database, no production routes, l
 
 const assets=new URL("../build/cloudflare-angular/",import.meta.url);
 assert.ok(statSync(new URL("index.html",assets)).isFile(),"Angular staging build missing index.html");
+const release=JSON.parse(readFileSync(new URL("learnstep-release.json",assets),"utf8"));
+assert.equal(release.schema,1);assert.equal(release.mode,"angular");assert.match(release.commit,/^[a-f0-9]{40}$/);
+console.log("Candidate build identity:",release.commit);
 let count=0;
 function verifyAssets(dir){
   for(const entry of readdirSync(dir,{withFileTypes:true})){
