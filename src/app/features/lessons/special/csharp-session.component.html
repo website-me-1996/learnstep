@@ -57,6 +57,10 @@
     @if(output()){<pre class="result" dir="ltr">{{output()}}</pre>}
   }
   <p role="status">{{message()}}</p>
+  @if(runBenefit();as context){
+    @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
+  }
+
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
         <learnstep-attempt-coach [attempt]="attempt" (hintShown)="hint()" />
