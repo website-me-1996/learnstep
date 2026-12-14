@@ -49,3 +49,19 @@ for(const file of ["config.json","tokenizer_config.json","tokenizer.json"]){
  const value=JSON.parse(bytes.toString("utf8"));
  assert.ok(value&&typeof value==="object"&&!Array.isArray(value),"Invalid Qwen metadata "+file);
 }
+
+const light=assetInfo("light","onnx/model_quantized.onnx");
+const lightRoot=new URL("."+publishedWeightRoot(light)+"/",assets);
+const lightManifest=JSON.parse(readFileSync(new URL("manifest.json",lightRoot),"utf8"));
+assert.ok(validPublishedManifest(lightManifest,light),"Missing or invalid light model package");
+const lightHash=createHash("sha256");
+for(const part of lightManifest.parts){
+ const bytes=readFileSync(new URL(part.name,lightRoot));assert.equal(bytes.length,part.bytes);
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),part.sha256);lightHash.update(bytes);
+}
+assert.equal(lightHash.digest("hex"),lightManifest.sha256);
+for(const file of ["config.json","tokenizer_config.json","tokenizer.json"]){
+ const bytes=readFileSync(new URL("metadata/"+file,lightRoot));assert.ok(bytes.length>0&&bytes.length<=16*1024*1024);
+ const value=JSON.parse(bytes.toString("utf8"));assert.ok(value&&typeof value==="object"&&!Array.isArray(value));
+}
+console.log("Staging light package verified:",lightManifest.parts.length,"parts",lightManifest.bytes,"bytes");
