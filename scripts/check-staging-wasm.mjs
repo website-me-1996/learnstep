@@ -7,6 +7,17 @@ const assets=[
  {name:"ort-wasm-simd-threaded.jsep-Dt1SEu-e.wasm",bytes:28352885,sha:"62ff86b2f2fa3a79eb87a7e4720e8ea9051942bf975f314181bf7dcef2feac06"}
 ];
 const get=(path,method="GET")=>fetch(origin+path,{method,redirect:"error",headers:{"Accept-Encoding":"identity"},signal:AbortSignal.timeout(120000)});
+// GitHub PR checks and Workers Builds start concurrently. Do not judge an
+// older deployment. Wait a bounded interval for the new handler marker.
+let ready=false;
+for(let attempt=0;attempt<24;attempt++){
+ const probe=await get("/assets/"+assets[0].name,"HEAD");
+ const marker=probe.headers.get("X-Learnstep-Wasm-Version");
+ if(marker==="2"){ready=true;break;}
+ console.log("Staging handler not yet deployed",attempt+1,probe.status,marker);
+ await new Promise(resolve=>setTimeout(resolve,10000));
+}
+assert.ok(ready,"Expected WASM handler version 2 was not deployed");
 const page=await get("/learning-paths/angular/ng-ts-03");
 assert.equal(page.status,200);
 assert.match(page.headers.get("content-type")||"",/text\/html/);
@@ -22,7 +33,7 @@ for(const {name,bytes,sha} of assets){
  assert.equal(manifest.sha256,sha);
  assert.equal(manifest.parts.reduce((n,p)=>n+p.bytes,0),bytes);
  const response=await get(path);
- assert.equal(response.status,200,name);
+ assert.equal(response.status,200,name+" "+(response.headers.get("X-Learnstep-Wasm-Error")||""));
  assert.match(response.headers.get("content-type")||"",/^application\/wasm\b/);
  assert.equal(response.headers.get("cross-origin-resource-policy"),"same-origin");
  const data=Buffer.from(await response.arrayBuffer());
@@ -30,7 +41,7 @@ for(const {name,bytes,sha} of assets){
  assert.equal(data.subarray(0,4).toString("hex"),"0061736d");
  assert.equal(createHash("sha256").update(data).digest("hex"),sha,name);
  const head=await get(path,"HEAD");
- assert.equal(head.status,200,name);
+ assert.equal(head.status,200,name+" "+(head.headers.get("X-Learnstep-Wasm-Error")||""));
  assert.match(head.headers.get("content-type")||"",/^application\/wasm\b/);
  console.log("LIVE WASM verified",name,bytes,sha,"HEAD",head.status);
 }

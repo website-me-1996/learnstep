@@ -15,7 +15,7 @@ permissions:
 jobs:
   wasm-live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +26,7 @@ jobs:
       - name: Verify both deployed WASM files against original SHA-256
         run: node scripts/check-staging-wasm.mjs
   model-live:
+    needs: wasm-live
     strategy:
       fail-fast: false
       matrix:

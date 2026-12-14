@@ -16,20 +16,24 @@ if target is not None:
 with (nullcontext(target) if target else preview()) as base,sync_playwright() as pw:
     browser=pw.chromium.launch()
     context=browser.new_context(viewport={"width":1280,"height":800})
-    # A fresh, anonymous browser; do not write to the account or progress API.
-    # No lesson/model/worker response is mocked.
+    # No global route interception: it can interfere with cross-origin redirects.
+    # Fresh anonymous context with no cloud consent; record any unexpected writes.
+    writes=[]
     if target:
-        def protect(route):
-            req=route.request
+        def audit(req):
             parsed=urlsplit(req.url)
             if parsed.netloc==urlsplit(STAGING).netloc and parsed.path.startswith("/api/") and req.method not in ("GET","HEAD","OPTIONS"):
-                route.abort()
-            else:
-                route.continue_()
-        context.route("**/*",protect)
+                writes.append((req.method,parsed.path))
+        context.on("request",audit)
     page=context.new_page()
     page.set_default_timeout(10000)
-    page.on("requestfailed",lambda req: print("requestfailed",req.url.split("?")[0],req.failure,flush=True))
+    context.on("requestfailed",lambda req: print("requestfailed",req.url.split("?")[0],req.failure,flush=True))
+    page.on("console",lambda msg: print("browser",msg.type,msg.text.split("?")[0][:700],flush=True) if msg.type=="error" else None)
+    def response_log(response):
+        path=urlsplit(response.url)
+        if response.status>=400 and (path.hostname=="huggingface.co" or path.hostname==urlsplit(STAGING).hostname):
+            print("HTTP",response.status,path.hostname,path.path,flush=True)
+    context.on("response",response_log)
     page.goto(base+"/favicon.svg")
     page.evaluate("""profile=>{
       localStorage.setItem('learnstep-tutor-profile',profile);
@@ -73,5 +77,6 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     expect(panel.locator("learnstep-attempt-coach")).to_have_count(0)
     panel.locator(".advance").click()
     expect(panel.locator("h2")).to_contain_text("4 /")
+    assert not writes,"Unexpected cloud API mutations in anonymous test: "+repr(writes)
     browser.close()
 print(profile,"real inference grounded in two different validator errors; solution still judged by validator", "target:",target or "local preview",flush=True)
