@@ -78,9 +78,9 @@
       <div class="settings-fields">
         <label>
           <span>{{ preferences.text('نوع الخط', 'Font') }}</span>
-          <select [attr.aria-label]="preferences.text('نوع الخط', 'Font')" [value]="preferences.preferences().font" (change)="setFont($event)">
+          <select [attr.aria-label]="preferences.text('نوع الخط', 'Font')" (change)="setFont($event)">
             @for (font of fonts; track font.id) {
-              <option [value]="font.id" [disabled]="font.stars > preferences.stars()">
+              <option [value]="font.id" [selected]="preferences.preferences().font === font.id" [disabled]="font.stars > preferences.stars()">
                 {{ preferences.fontLabel(font) }}{{ font.stars > preferences.stars() ? ' · ' + lockedLabel(font.stars) : '' }}
               </option>
             }
@@ -88,18 +88,18 @@
         </label>
         <label>
           <span>{{ preferences.text('حجم النص', 'Text size') }}</span>
-          <select [attr.aria-label]="preferences.text('حجم النص', 'Text size')" [value]="preferences.preferences().size" (change)="setSize($event)">
-            <option value="small">{{ preferences.text('صغير', 'Small') }}</option>
-            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
-            <option value="large">{{ preferences.text('كبير', 'Large') }}</option>
-            <option value="extra-large">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
+          <select [attr.aria-label]="preferences.text('حجم النص', 'Text size')" (change)="setSize($event)">
+            <option value="small" [selected]="preferences.preferences().size === 'small'">{{ preferences.text('صغير', 'Small') }}</option>
+            <option value="normal" [selected]="preferences.preferences().size === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="large" [selected]="preferences.preferences().size === 'large'">{{ preferences.text('كبير', 'Large') }}</option>
+            <option value="extra-large" [selected]="preferences.preferences().size === 'extra-large'">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
           </select>
         </label>
         <label>
           <span>{{ preferences.text('تباعد السطور', 'Line spacing') }}</span>
-          <select [attr.aria-label]="preferences.text('تباعد السطور', 'Line spacing')" [value]="preferences.preferences().spacing" (change)="setSpacing($event)">
-            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
-            <option value="roomy">{{ preferences.text('مريح', 'Comfortable') }}</option>
+          <select [attr.aria-label]="preferences.text('تباعد السطور', 'Line spacing')" (change)="setSpacing($event)">
+            <option value="normal" [selected]="preferences.preferences().spacing === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="roomy" [selected]="preferences.preferences().spacing === 'roomy'">{{ preferences.text('مريح', 'Comfortable') }}</option>
           </select>
         </label>
       </div>
@@ -110,9 +110,9 @@
       <legend>{{ preferences.text('اللغة والصوت', 'Language and sound') }}</legend>
       <label class="field-label">
         <span>{{ preferences.text('لغة الواجهة', 'Interface language') }}</span>
-        <select [attr.aria-label]="preferences.text('لغة الواجهة', 'Interface language')" [value]="preferences.preferences().language" (change)="setLanguage($event)">
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
+        <select [attr.aria-label]="preferences.text('لغة الواجهة', 'Interface language')" (change)="setLanguage($event)">
+          <option value="ar" [selected]="preferences.preferences().language === 'ar'">العربية</option>
+          <option value="en" [selected]="preferences.preferences().language === 'en'">English</option>
         </select>
       </label>
       <p class="settings-note">{{ preferences.text('تُعرض الدروس باللغة الإنجليزية عند توفر ترجمتها؛ وتبقى الشيفرة باتجاهها الأصلي.', 'Lessons use their published English translation when available; code keeps its original direction.') }}</p>
@@ -135,9 +135,9 @@
       @let model = tutor.status();
       <label>
         {{ preferences.text('اختر النموذج', 'Choose a model') }}
-        <select #picker [value]="model.profile" (change)="tutor.select(picker.value)">
+        <select #picker (change)="tutor.select(picker.value)">
           @for (key of ['light','balanced']; track key) {
-            <option [value]="key">{{ key === 'light' ? tutor.models.light.name : tutor.models.balanced.name }} ·
+            <option [value]="key" [selected]="model.profile === key">{{ key === 'light' ? tutor.models.light.name : tutor.models.balanced.name }} ·
               {{ key === 'light' ? tutor.models.light.megabytes : tutor.models.balanced.megabytes }} MB</option>
           }
         </select>
