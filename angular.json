@@ -65,6 +65,46 @@
                 "glob": "tutor-offline-sw.js",
                 "input": "public",
                 "output": "/"
+              },
+              {
+                "glob": "agent-manifest.json",
+                "input": "public",
+                "output": "/"
+              },
+              {
+                "glob": "learnstep.network.json",
+                "input": "public",
+                "output": "/"
+              },
+              {
+                "glob": "links.json",
+                "input": "public",
+                "output": "/"
+              },
+              {
+                "glob": "oaw-runtime.js",
+                "input": "public",
+                "output": "/"
+              },
+              {
+                "glob": "oaw-protocol.js",
+                "input": "public",
+                "output": "/"
+              },
+              {
+                "glob": "ai-catalog.json",
+                "input": "public",
+                "output": "/"
+              },
+              {
+                "glob": "robots.txt",
+                "input": "public",
+                "output": "/"
+              },
+              {
+                "glob": "ai-catalog.json",
+                "input": "public/.well-known",
+                "output": "/.well-known"
               }
             ],
             "styles": [

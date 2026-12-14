@@ -60,3 +60,17 @@ assert.ok(read("assets/sql-wasm-browser.wasm").equals(readFileSync("node_modules
 assert.ok(read("local-tutor-worker.js").length);
 console.log("Verified 614 mirrored lessons, six English packs and",runtime.files.length,".NET file hashes.");
 console.table(metrics);
+
+const discoveryFiles=["agent-manifest.json","learnstep.network.json","links.json","oaw-runtime.js","oaw-protocol.js","ai-catalog.json",".well-known/ai-catalog.json","robots.txt"];
+for(const name of discoveryFiles)assert.ok(read(name).equals(readFileSync("public/"+name)),name+" differs from public source");
+const discovery=json("agent-manifest.json");
+const entry=discovery.networks.find(network=>network.name==="learnstep");
+assert.ok(entry);
+assert.equal(entry.front_man,"next_step");
+assert.equal(entry.hocon,"./learnstep.network.json");
+assert.equal(discovery.deployment.runtime,"./oaw-runtime.js");
+const network=json("learnstep.network.json");
+assert.equal(network.metadata.front_man,entry.front_man);
+assert.deepEqual(network.tools.map(tool=>tool.name).sort(),["evaluation","exercise","next_step","placement"]);
+assert.ok(read("oaw-runtime.js").toString().includes('"./oaw-protocol.js"'));
+console.log("Public agent discovery, four roles and original runtime preserved in Angular output.");
