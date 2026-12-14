@@ -66,4 +66,17 @@ with preview() as base, sync_playwright() as pw:
     assert saved["revision"]==2
     assert first.evaluate("JSON.parse(localStorage.getItem('khotwa-v1')).lessons")==14
     print("Divergent devices refused blind overwrite")
+    # An explicit backup must not authorize restoring a different, newer remote revision.
+    with first.expect_download() as downloaded:
+        first.locator("learnstep-account-cloud").get_by_role("button",name="Download local backup").click()
+    downloaded.value.delete()
+    saved["revision"]+=1
+    saved["snapshot"]["local"]["khotwa-v1"]=json.dumps({"statsVersion":2,"lessons":15})
+    first.locator("learnstep-account-cloud").get_by_role("checkbox").check()
+    first.locator("learnstep-account-cloud").get_by_role("button",name="Restore cloud copy").click()
+    expect(first.locator("learnstep-account-cloud").get_by_text("There are different copies.",exact=False)).to_be_visible()
+    expect(first.locator("learnstep-account-cloud").get_by_role("button",name="Restore cloud copy")).to_be_disabled()
+    assert first.evaluate("JSON.parse(localStorage.getItem('khotwa-v1')).lessons")==14
+    assert saved["revision"]==3
+    print("A stale restore confirmation cannot overwrite divergent local data")
     browser.close()
