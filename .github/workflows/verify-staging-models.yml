@@ -4,6 +4,12 @@ on:
     paths:
       - '.github/workflows/verify-staging-models.yml'
       - 'scripts/check-staging-wasm.mjs'
+      - 'scripts/check-published-candidate.mjs'
+      - 'public/_headers'
+      - 'src/app/features/**'
+      - 'src/app/app.*'
+      - 'wrangler.production-angular.json'
+      - 'wrangler.json'
       - 'scripts/check-local-tutor-real.py'
       - 'local-tutor*.js'
       - 'tutor-models.js'
@@ -30,9 +36,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: '24.15.0'
+      - name: Require exact candidate and isolated account health
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/check-published-candidate.mjs "$EXPECTED_SHA"
       - name: Verify both deployed WASM files against original SHA-256
         run: node scripts/check-staging-wasm.mjs
   model-live:
@@ -47,7 +58,24 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Install Chromium
         run: bash scripts/install-playwright-chromium.sh
       - name: Real local inference on published staging
         run: python scripts/check-local-tutor-real.py ${{ matrix.profile }} https://learnstep-staging.ahmed-esssam-ashour.workers.dev
+  exact-candidate-after-inference:
+    needs: model-live
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: Ensure staging was not replaced during inference
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: node scripts/check-published-candidate.mjs "$EXPECTED_SHA"
