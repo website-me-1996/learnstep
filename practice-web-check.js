@@ -43,7 +43,7 @@ function htmlNodes(parent) {
       const val = htmlBoolean.has(name) ? true
         : name === "class" ? words(trimmed).split(" ").filter(Boolean).sort().join(" ")
         : htmlEnumAttrs.has(name) ? trimmed.toLowerCase()
-        : trimmed;
+        : value;
       return [name, val];
     }).sort(([a], [b]) => a.localeCompare(b));
     return [[node.localName, attributes, htmlNodes(node)]];
@@ -267,7 +267,10 @@ function normalizeConditional(test, consequent, alternate) {
   if (same(consequent, ["BooleanLiteral", "false"]) && same(alternate, ["BooleanLiteral", "true"])) {
     return ["UnaryExpression", ["LogicOp", "!"], test];
   }
-  if (same(consequent, ["BooleanLiteral", "true"]) && same(alternate, ["BooleanLiteral", "false"])) {
+  // A ternary explicitly returning booleans is not equivalent to an arbitrary truthy value.
+  if (same(consequent, ["BooleanLiteral", "true"]) && same(alternate, ["BooleanLiteral", "false"]) &&
+      (test?.[0] === "BooleanLiteral" || test?.[0] === "UnaryExpression" && test[1]?.[1] === "!" ||
+       test?.[0] === "BinaryExpression" && ["===","!==","==","!=",">","<",">=","<="].includes(test[2]?.[1]))) {
     return test;
   }
   // Canonicalize `a >= b ? x : y` vs `b > a ? y : x` by normalizing `>=` to `>` with swapped branches.
@@ -590,6 +593,23 @@ export function isValidJsSyntax(source) {
   }
 }
 
+// Report a differing checked token without disclosing the reference answer.
+function scriptDifference(actual, expected) {
+  if (same(actual,expected) || !Array.isArray(actual) || !Array.isArray(expected)) return null;
+  if (actual[0] === expected[0] && ["VariableName","PropertyName","VariableDefinition","ArithOp","CompareOp","LogicOp","Number","String","BooleanLiteral"].includes(actual[0]) &&
+      typeof actual[1] !== "object" && actual[1] !== undefined && !String(actual[1]).startsWith("$")) {
+    const value=String(actual[1]).slice(0,60);
+    return /Op$/.test(actual[0]) ? ["راجع المعامل "+value+" في محاولتك.","Check the operator "+value+" in your attempt."] :
+      ["راجع القيمة أو الاسم «"+value+"» في محاولتك.","Check the value or name “"+value+"” in your attempt."];
+  }
+  for(let i=0;i<Math.min(actual.length,expected.length);i++){
+    if(!same(actual[i],expected[i])){
+      const detail=scriptDifference(actual[i],expected[i]);
+      if(detail)return detail;
+    }
+  }
+  return null;
+}
 function checkScript(step, input) {
   const typed = step.kind === "angular";
   const template = typed && /^(?:<|@(?:if|else|for|empty|switch|defer|placeholder)\b)/.test(step.canonical);
@@ -601,7 +621,7 @@ function checkScript(step, input) {
     code => "const exercise = {\n" + code + "\n};", code => "const exercise = (" + code + ");",
     code => code + "\nclass Exercise {}"
   ] : [code => code];
-  let expected, shape;
+  let expected, shape, actual;
   if (template) shape = source => angularMarkupShape(source, canonicalHasButtonType);
   else {
     for (const wrap of wrappers) {
@@ -613,7 +633,8 @@ function checkScript(step, input) {
     : { error: ["راجع الجزء المطلوب في الكود المحيط.", "Check the requested edit in the surrounding code."] };
   try {
     expected ??= shape(step.canonical);
-    if (same(expected, shape(input))) return { code: input.trim() };
+    actual=shape(input);
+    if (same(expected, actual)) return { code: input.trim() };
   } catch {
     return {
       syntaxError: true,
@@ -622,6 +643,8 @@ function checkScript(step, input) {
         : ["راجع الأقواس والاقتباسات وتركيب السطر قبل تشغيله.", "Check the statement, brackets, and quotes before running."]
     };
   }
+  const difference=scriptDifference(actual,expected);
+  if(difference)return {error:difference};
   return { error: [
     "المقطع اتقرأ. راجع القيمة أو العملية المحددة في السؤال. " + step.task[0],
     "The snippet was read. Check the value or operation specified by the task. " + step.task[1]

@@ -109,7 +109,7 @@ export class AngularSessionComponent implements OnInit {
   edit(code:string){
     this.verifiedBuild="";
     this.files[this.path]=code;
-    this.message.set(""); this.failedAttempt.set(null);
+    this.message.set(""); this.failedAttempt.set(null); this.hints.set(0);
     this.dirty.set(true);
   }
 
@@ -173,10 +173,10 @@ export class AngularSessionComponent implements OnInit {
       await this.save(this.index+1);
       return;
     }
-    const log=(pass:boolean,line?:number,kind?:string)=>{
+    const log=(pass:boolean,line?:number,kind?:string,observed?:[string,string])=>{
       if(!pass) this.failedAttempt.set({
         profile:this.store.profile,track:"angular",line,kind:kind??(quiz?"concept":"snippet"),
-        task:step.instruction,excerpt:quiz?"":line?code.split("\n")[line-1]:code
+        task:step.instruction,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code
       });
       const result=this.rewards.record(this.store.profile,"angular",{
         lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id
@@ -202,7 +202,7 @@ export class AngularSessionComponent implements OnInit {
       const where=issue.line ? this.a.text(" · السطر "," · line ")+issue.line : "";
       const detail=issue.field ? " · "+issue.field : "";
       this.message.set(this.a.text("راجع الصياغة وأكمل الجزء المطلوب في ","Check syntax and complete the required part in ")+this.target+where+detail);
-      log(false,issue.line,issue.kind);
+      log(false,issue.line,issue.kind,["راجع "+this.target+where+detail,"Check "+this.target+(issue.line?" · line "+issue.line:"")+detail]);
       return;
     }
     if(!matchesExpectedSnippet(code,lesson.expected)){
@@ -216,7 +216,7 @@ export class AngularSessionComponent implements OnInit {
         return;
       }
     } else if(!practice && lesson.id!=="final-review" && clean(code)===clean(this.session.snapshots[this.key]??code)){
-      this.failedAttempt.set({profile:this.store.profile,track:"angular",kind:"unchanged",task:step.instruction});
+      this.failedAttempt.set({profile:this.store.profile,track:"angular",kind:"unchanged",task:step.instruction,observed:["لم يتغير الملف "+this.target,"No change in "+this.target]});
       this.message.set(this.a.text("جرّب تعديل الكود نفسه في الملف المطلوب.","Change the actual code in the target file."));
       return;
     }

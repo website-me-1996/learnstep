@@ -21,7 +21,7 @@ function checkHtml(step, source) {
     || Array.from(element.childNodes).some(node => node.nodeType !== 3)) return invalid;
 
   const [name, value] = step.attribute || [];
-  if (name && !matchesHtmlAttribute(name, (element.getAttribute(name) || "").trim(), value)) {
+  if (name && !matchesHtmlAttribute(name, (element.getAttribute(name) || ""), value)) {
     return { error: ["اكتب " + name + '="' + value + '" في وسم الفتح.', 'Put ' + name + '="' + value + '" in the opening tag.'] };
   }
   const extra = Array.from(element.attributes).find(attr => attr.name !== name
@@ -110,7 +110,8 @@ function checkCss(step, source, answers) {
     }
     if (step.id === "adjust") {
       const initial = answers[buildSteps.findIndex(item => item.id === "padding")];
-      const previous = parseFloat(initial?.split(":")[1]);
+      const prior = /^\s*(\d+(?:\.\d+)?)(px|rem)\s*;?\s*$/i.exec(initial?.split(":")[1] ?? "");
+      const previous = prior ? Number(prior[1]) * (prior[2].toLowerCase() === "rem" ? 16 : 1) : NaN;
       if (amount < 8 || !(amount < previous)) {
         return { error: ["اختار قيمة أقل من " + previous + "px وعلى الأقل 8px.", "Choose a value below " + previous + "px and at least 8px."] };
       }

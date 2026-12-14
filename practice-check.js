@@ -62,6 +62,9 @@ function sqlRequest(lab, step, snippets, query, test) {
 
 async function evaluateSql(lab, step, code, snippets, runners, signal) {
   const cases = step.cases || [{ rows: step.rows }];
+  if (!Array.isArray(cases) || !cases.length || cases.some(test => !Array.isArray(test?.rows))) {
+    return { error: ["تعذّر التحقق: لا توجد حالات اختبار صالحة لهذه الخطوة.", "Cannot verify: this step has no valid test cases."] };
+  }
   let result;
   for (const [index, test] of cases.entries()) {
     signal?.throwIfAborted();
@@ -81,7 +84,7 @@ async function evaluateSql(lab, step, code, snippets, runners, signal) {
     );
     if (!columnsMatch || !sameRows(actual.rows, test.rows, step.ordered)) {
       const expected = { columns: test.columns || actual.columns, rows: test.rows };
-      return { error: sqlMismatch(actual, test), result: actual, expected, evidence };
+      return { error: sqlMismatch(actual, test, step.ordered), result: actual, expected, evidence };
     }
   }
   return { code, result };
@@ -151,6 +154,9 @@ function mapCsharpDiagnostic(item, { codeLines, editStartLine, editStartColumnOf
 }
 
 async function evaluateCsharp(lab, step, code, snippets, runners, signal) {
+  if (!Array.isArray(step.cases) || !step.cases.length || step.cases.some(test => typeof test?.output !== "string")) {
+    return { error: ["تعذّر التحقق: لا توجد حالات اختبار صالحة لهذه الخطوة.", "Cannot verify: this step has no valid test cases."] };
+  }
   const source = expandPracticeTemplate(step.template, { ...snippets, edit: code });
   const beforeEdit = typeof step.template === "string" && step.template.includes("{{edit}}")
     ? expandPracticeTemplate(step.template.split("{{edit}}")[0], snippets)
@@ -219,7 +225,7 @@ async function evaluateCsharp(lab, step, code, snippets, runners, signal) {
       }
       if (index === 0) result = { ...table, params: testParams.params };
       if (!sameRows(table.rows, test.rows, queryStep.ordered)) {
-        return { error: sqlMismatch(table, test), result: table, expected: { columns: table.columns, rows: test.rows }, evidence: { ...evidence, params: testParams.params } };
+        return { error: sqlMismatch(table, test, queryStep.ordered), result: table, expected: { columns: table.columns, rows: test.rows }, evidence: { ...evidence, params: testParams.params } };
       }
     }
   }

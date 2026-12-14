@@ -54,12 +54,14 @@
   @if (error()) { <p class="diagnostic" role="alert" dir="auto">{{ diagnostic }}</p> }
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
-        <learnstep-attempt-coach [attempt]="attempt" />
+        <learnstep-attempt-coach [attempt]="attempt" (hintShown)="hint()" />
       }
     }
+  @if (!failedAttempt()) {
   @if (task()?.step?.hints; as hints) {
     @for (tip of hints.slice(0,detail()); track $index) { <p dir="auto">{{ translate(tip) }}</p> }
     @if (detail()<hints.length) { <button class="coach" (click)="hint()">{{ detail() ? a.text('وضح أكتر','More detail') : a.text('تلميح للتعديل','Edit hint') }}</button> }
+  }
   }
   @if (solution && (phase==='edit' || phase==='repair')) {
     <button (click)="showSolution.set(!showSolution())">{{ showSolution() ? a.text('إخفاء الحل','Hide solution') : a.text('عرض الحل','Show solution') }}</button>

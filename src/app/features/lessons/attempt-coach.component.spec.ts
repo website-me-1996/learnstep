@@ -20,3 +20,11 @@ it("uses the failed line, error category and track for the candidate hints",()=>
   expect(adviceFor({...failed,kind:"concept"})[2][1]).toContain("choice");
   expect(adviceFor({...failed,kind:"constructor"})[0][1]).toContain("difference");
 });
+
+it("keeps every selectable hint anchored to the actual failure, never a stale task",()=>{
+ const actual={...failed,observed:["راجع id في السطر 7","Check the id on line 7"] as const};
+ for(const pair of adviceFor(actual))expect(pair[1]).toContain("Check the id on line 7");
+ const next={...actual,observed:["راجع color","Check the color"] as const};
+ expect(adviceFor(next)[0][1]).toBe("Check the color");
+ expect(JSON.stringify(attemptInput(next))).not.toContain("Check the id");
+});

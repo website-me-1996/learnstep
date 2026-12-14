@@ -68,7 +68,7 @@
       }
       @if(step && !accepted && !busy() && !blocked()){
         @if(coach();as failed){
-          @for(item of [failed];track item){<learnstep-attempt-coach [attempt]="item" />}
+          @for(item of [failed];track item){<learnstep-attempt-coach [attempt]="item" [builtIn]="false" />}
         }
         @if(hints()){<p class="hint-text" aria-live="polite">{{guidance}}</p>}
         @if(hints()<2){

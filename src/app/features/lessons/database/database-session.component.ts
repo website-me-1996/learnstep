@@ -124,7 +124,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   }
   edit(value: string) {
     this.answer.draft = value;
-    this.feedback.set(""); this.failedAttempt.set(null);
+    this.feedback.set(""); this.failedAttempt.set(null); this.hint.set(0);
     this.result.set(null);
     this.save();
   }
@@ -178,9 +178,13 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       };
       this.feedback.set([this.label(outcome.feedback) || messages[outcome.status] || this.label(this.scene.retry || this.scene.hint) || this.a.text("جرّب تاني","Try again"),outcome.diagnostic].filter(Boolean).join(" · "));
       this.save();
-      if(outcome.status!=="correct" && outcome.status!=="partial") this.failedAttempt.set({
+      if(outcome.status!=="correct") this.failedAttempt.set({
         profile:this.learner,track:"database",task:this.label(this.scene.prompt),
-        kind:outcome.errorType || outcome.status,excerpt:String(attempt)
+        kind:outcome.errorType || outcome.status,excerpt:String(attempt),
+        observed:Array.isArray(outcome.feedback)?outcome.feedback:
+          outcome.status==="partial"?["كمّل الخانة المظلّلة؛ الخانات السابقة صحيحة.","Complete the highlighted cell; the confirmed cells are correct."]:
+          outcome.status==="order"?["الصفوف صحيحة لكن ترتيبها مختلف.","The rows are correct but in the wrong order."]:
+          outcome.status==="extra"?["راجع الصف الزائد في محاولتك.","Review the extra row in your attempt."]:[this.feedback(),this.feedback()]
       });
       this.record(outcome);
     } catch {

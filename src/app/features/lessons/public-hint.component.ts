@@ -7,7 +7,8 @@ import {AppearancePreferencesService} from "../../core/services/appearance-prefe
   template:`
     @if(config){
       <details>
-        <summary>{{a.text("تلميح خارجي اختياري","Optional external hint")}}</summary>
+        <summary>{{a.text("تلميح خارجي عام عن الدرس (اختياري)","General external topic hint (optional)")}}</summary>
+        <p>{{a.text("هذا التلميح لا يفحص محاولتك ولا يتحقق من صحة الحل.","This hint does not inspect your attempt or verify a solution.")}}</p>
         <p>{{a.text("سيُرسل اسم المسار وعنوان الدرس فقط إلى","Only the track and lesson title will be sent to")}} <bdi>{{config.endpoint}}</bdi></p>
         @if(busy()){
           <button (click)="cancel()">{{a.text("إلغاء الطلب","Cancel request")}}</button>

@@ -1526,14 +1526,19 @@ export function checkChallenge(source,challenge,baselineOutput=null,stdin=challe
   let result;try{result=runProgram(source,{},stdin);}catch(error){return {passed:false,message:error.message,error};}
   const statements=allStatements(result.statements);
   const fail=message=>({passed:false,result,message});
-  if(challenge.output!==undefined&&result.output!==challenge.output)return fail('شُغّل الكود، لكن الناتج يحتاج مراجعة. قارن كل سطر بالناتج المطلوب.');
+  const outputDifference=(actual,expected)=>{
+    const got=actual.split('\n'),wanted=expected.split('\n');
+    let i=0;while(i<Math.max(got.length,wanted.length)&&got[i]===wanted[i])i++;
+    return 'أول اختلاف في سطر الناتج رقم '+(i+1)+'. راجع القيمة أو أمر الطباعة في محاولتك.';
+  };
+  if(challenge.output!==undefined&&result.output!==challenge.output)return fail(outputDifference(result.output,challenge.output));
   if(challenge.differentOutput&&result.output===baselineOutput)return fail('غيّر قيمة تؤثر في الناتج، ثم شغّل. تغيير المسافات أو التعليقات وحده لا يغيّر التنفيذ.');
   for(const name of challenge.declared||[])if(!statements.some(s=>s.kind==='declare'&&s.name===name))return fail('أنشئ المتغير «'+name+'» واستخدمه في الحل.');
   for(const[name,type]of Object.entries(challenge.types||{}))if(result.variables[name]?.type!==type)return fail('استخدم النوع '+type+' للمتغير «'+name+'» كما تطلب الخطوة؛ تشابه المخرجات لا يثبت النوع.');
   for(const name of challenge.read||[])if(!result.trace.some(t=>t.reads.includes(name)))return fail('استخدم قيمة المتغير «'+name+'» في التنفيذ؛ كتابة الناتج مباشرة لا تثبت الفكرة.');
   for(const name of challenge.printed||[])if(!result.trace.some(t=>t.kind==='print'&&t.reads.includes(name)))return fail('اطبع قيمة المتغير «'+name+'» باسمه؛ كتابة الناتج يدويًا لا تثبت قراءة المتغير.');
   if(challenge.minPrints&&result.trace.filter(t=>t.kind==='print').length<challenge.minPrints)return fail('أضف أوامر الطباعة المطلوبة، ثم راقب ترتيبها.');
-  for(const name of challenge.updated||[])if(!statements.some(s=>s.kind==='assign'&&s.name===name))return fail('المطلوب تحديث المتغير «'+name+'» بعد تعريفه.');
+
   for(const[name,expected]of Object.entries(challenge.values||{}))if(result.variables[name]?.value!==expected)return fail('راجع القيمة النهائية للمتغير «'+name+'».');
   for (const [name, count] of Object.entries(challenge.calls || {})) {
     const reached = result.trace.reduce((total, step) => total + Number(step.kind === 'call' && step.call.name === name) +
@@ -1553,7 +1558,7 @@ export function checkChallenge(source,challenge,baselineOutput=null,stdin=challe
   if(challenge.methods&&!challenge.methods.every(m=>statements.some(s=>s.method===m)))return fail('استخدم أمر الطباعة المطلوب في هذه الخطوة.');
   if(challenge.branching&&!statements.some(s=>s.kind==='if'))return fail('استخدم if ليختار البرنامج متى ينفذ الأمر.');
   if(challenge.elseRequired&&!statements.some(s=>s.kind==='if'&&s.alternate))return fail('أضف مسار else عندما لا يتحقق الشرط.');
-  const conditionReads = new Set();
+  const conditionReads = new Set(), executedUpdates = new Set();
   const loopReads = new Set(), loopJumps = new Set();
   let hasLoopEffect = false;
   let testedElseIf = false;
@@ -1561,6 +1566,7 @@ export function checkChallenge(source,challenge,baselineOutput=null,stdin=challe
   let reachedField = false;
   const observe = trace => {
     for (const step of trace) {
+      if(step.kind==='assign' && step.name) executedUpdates.add(step.name);
       const required = challenge.indexAccess;
       if (required && step.accesses?.some(access => access.name === required.name &&
         access.mode === required.mode && access.indices.length === required.rank)) reachedIndex = true;
@@ -1578,15 +1584,17 @@ export function checkChallenge(source,challenge,baselineOutput=null,stdin=challe
     }
   };
   observe(result.trace);
-  for (const example of challenge.cases || []) {
+  for (const [caseIndex,example] of (challenge.cases || []).entries()) {
     try {
       const alternate = runProgram(source, example.inputs, example.stdin ?? stdin);
-      if (alternate.output !== example.output) return fail('الناتج الحالي صحيح، لكن الحل لم ينجح بقيم أخرى. راجع المتغيرات والحد الفاصل.');
+      if (alternate.output !== example.output) return fail('الناتج الحالي صحيح، لكن الحل لم ينجح في حالة الاختبار الإضافية رقم '+(caseIndex+1)+'. '+outputDifference(alternate.output,example.output));
       observe(alternate.trace);
     } catch {
       return fail('لم تنجح إحدى حالات الاختبار. راجع الأنواع واعتماد القرار على المتغيرات.');
     }
   }
+  // An update may intentionally occur only on another authored input (zero-iteration lessons).
+  for(const name of challenge.updated||[])if(!executedUpdates.has(name))return fail('المطلوب تنفيذ تحديث المتغير «'+name+'» بعد تعريفه. راجع هل يصل التنفيذ إلى سطر الإسناد في إحدى حالات الاختبار.');
   if (challenge.elseIfRequired && !testedElseIf) return fail('استخدم else if لفحص شرط بديل عند تجاوز الشرط الأول.');
   if (challenge.indexAccess && !reachedIndex) {
     const {name, mode} = challenge.indexAccess;

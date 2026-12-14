@@ -6,7 +6,7 @@ permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
@@ -23,13 +23,111 @@ jobs:
       - run: npm run build
       - run: npm run verify:angular
       - name: Install isolated browser test runner
+        id: browser_setup
         run: |
           python -m pip install playwright==1.58.0
           python -m playwright install --with-deps chromium
       - name: Account restore in two isolated browsers
         run: python scripts/check-angular-account-cloud.py
-      - name: Angular editor and answer interaction regression
+      - name: Angular answer and hint regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-answers.py
+      - name: Angular source editor regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-editors.py
+      - name: Angular interaction regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-interactions.py
+      - name: Cloudflare generated asset limits (no deployment)
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: |
-          python scripts/check-angular-answers.py
-          python scripts/check-angular-editors.py
-          python scripts/check-angular-interactions.py
+          node scripts/prepare-cloudflare-assets.mjs legacy
+          node scripts/prepare-cloudflare-assets.mjs angular
+          node scripts/audit-cloudflare-assets.mjs
+  practice-dotnet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.204'
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - name: Actual .NET compiler and SQLite Practice verification
+        run: node scripts/check-practice-dotnet.mjs
+  local-models:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [light, balanced]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Real on-device model inference (not a mocked response)
+        run: python scripts/check-local-tutor-real.py ${{ matrix.profile }}
+  practice-browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [web, sql, csharp, combined, angular]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Practice actual choices and trusted iframe interaction
+        run: python scripts/check-practice-browser.py ${{ matrix.track }}
+  webcontainer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Real WebContainer lesson build
+        run: python scripts/check-webcontainer-build.py

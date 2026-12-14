@@ -96,11 +96,13 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     } else this.r.drafts[this.step.id]=this.code=value;
     this.r.verified[this.step.id]=false;
     this.clear();
+    this.hints.set(0);
     this.save();
   }
   grade(pass:boolean,kind="output",stage?:number,line?:number){
     if(!stage) this.failedAttempt.set(pass ? null : {
       profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,
+      observed:[this.message(),this.message()],
       excerpt:line ? this.code.split("\n")[line-1] : this.code
     });
     if(!stage) this.r.verified[this.step.id]=pass;

@@ -56,13 +56,15 @@
   <p role="status">{{message()}}</p>
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
-        <learnstep-attempt-coach [attempt]="attempt" />
+        <learnstep-attempt-coach [attempt]="attempt" (hintShown)="hint()" />
       }
     }
   @if(warning()){<p role="alert">{{warning()}}</p>}
+  @if(!failedAttempt()){
   @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
   @if(hints() < (step.hints?.length||0)){
     <button [disabled]="busy()" (click)="hint()">{{a.text('تلميح','Hint')}}</button>
+  }
   }
   @if(step.solution){
     <button (click)="solution.set(!solution())">{{a.text('عرض أو إخفاء الحل','Toggle solution')}}</button>
