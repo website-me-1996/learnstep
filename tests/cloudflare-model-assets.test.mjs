@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {serveModelAsset} from "../cloudflare-model-assets.js";
-import {assetInfo,hubAsset,stagingModelOrigin,modelChunkBytes} from "../model-asset-paths.js";
+import {assetInfo,hubAsset,routeAsset,isPublishedModelOrigin,stagingModelOrigin,productionModelOrigin,modelChunkBytes} from "../model-asset-paths.js";
 const info=assetInfo("light","tokenizer_config.json");
 const req=(path=info.path,options)=>new Request(stagingModelOrigin+path,options);
 test("only the two pinned public model files are downloadable",async()=>{
@@ -13,7 +13,20 @@ test("only the two pinned public model files are downloadable",async()=>{
   assert.equal((await serveModelAsset(req(path),()=>{throw Error("unexpected");})).status,404);
  }
  assert.equal((await serveModelAsset(req(info.path,{method:"POST"}))).status,405);
- assert.equal((await serveModelAsset(new Request("https://learn-step.dev"+info.path))).status,404);
+ for(const origin of ["https://preview.example","https://learn-step.dev.evil.example","https://1.ahmed-esssam-ashour.workers.dev","http://learn-step.dev"]){
+  assert.equal(isPublishedModelOrigin(origin),false);
+  assert.equal((await serveModelAsset(new Request(origin+info.path),()=>{throw Error("unexpected");})).status,404);
+ }
+ for(const origin of [stagingModelOrigin,productionModelOrigin]){
+  assert.equal(isPublishedModelOrigin(origin),true);
+  assert.equal(routeAsset(new URL(origin+info.path)).path,info.path);
+  const response=await serveModelAsset(new Request(origin+info.path),async(url,options)=>{
+   assert.equal(url,info.url);assert.deepEqual(options.headers,{"Accept-Encoding":"identity"});
+   return Response.json({ok:true});
+  });
+  assert.deepEqual(await response.json(),{ok:true});
+  assert.equal((await serveModelAsset(new Request(origin+info.path,{headers:{"Sec-Fetch-Site":"cross-site"}}),()=>{throw Error("unexpected");})).status,403);
+ }
  assert.equal(await serveModelAsset(req("/api/account/v1/status")),null);
 });
 test("follows bounded Hub CDN redirects without passing incoming secrets",async()=>{
