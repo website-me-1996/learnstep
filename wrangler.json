@@ -8,9 +8,9 @@
   },
   "migrations": [{ "tag": "learner-progress-v1", "new_sqlite_classes": ["LearnerProgress"] }],
   "assets": {
-    "directory": "./dist",
+    "directory": "./build/cloudflare-assets",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/progress/*"],
+    "run_worker_first": ["/api/progress/*", "/assets/ort-wasm-*.wasm"],
     "html_handling": "none",
     "not_found_handling": "single-page-application"
   }
