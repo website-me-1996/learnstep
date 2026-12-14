@@ -1,7 +1,7 @@
 import { uiNumber, uiText } from "./site-preferences.js";
 
 import { recommendTutor, tutorModels } from "./tutor-models.js";
-import {stagingModelOrigin} from "./model-asset-paths.js";
+import {isPublishedModelOrigin} from "./model-asset-paths.js";
 
 const modelKey = "learnstep-tutor-profile";
 let profile = "light";
@@ -151,7 +151,7 @@ async function drain() {
 let runtimePreparation;
 function prepareOfflineRuntime(){
   const serviceWorker=globalThis.navigator?.serviceWorker;
-  if(globalThis.location?.origin!==stagingModelOrigin||!serviceWorker||globalThis.navigator.onLine===false)return;
+  if(!isPublishedModelOrigin(globalThis.location?.origin)||!serviceWorker||globalThis.navigator.onLine===false)return;
   if(runtimePreparation)return runtimePreparation;
   const pending=(async()=>{
     let timeout;
