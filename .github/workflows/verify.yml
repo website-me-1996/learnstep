@@ -44,12 +44,15 @@ jobs:
           ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/home-ux-baseline/node_modules"
           (cd "$RUNNER_TEMP/home-ux-baseline" && npm run build:angular)
           HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-home-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-paths-ux.py
       - name: Upload measured home UX evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: home-ux-evidence
-          path: build/home-ux/
+          path: |
+            build/home-ux/
+            build/paths-ux/
           if-no-files-found: ignore
       - name: Angular four-agent network and explicit peer consent
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
