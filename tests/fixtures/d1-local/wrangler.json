@@ -1,0 +1,13 @@
+{
+  "name": "learnstep-d1-local-fixture",
+  "main": "worker.js",
+  "compatibility_date": "2024-11-01",
+  "d1_databases": [
+    {
+      "binding": "LEARNERS_DB",
+      "database_name": "learnstep-local-fixture",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "../../../migrations/learners"
+    }
+  ]
+}
