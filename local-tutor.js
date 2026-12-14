@@ -160,9 +160,12 @@ async function load() {
   if (startup) return startup;
   publish("loading");
   const currentGeneration=generation;
-  const pending=(async()=>{
+  let settle;
+  const pending=new Promise(resolve=>{settle=resolve;});
+  startup=pending;
+  const start=async()=>{
     try{
-      await prepareOfflineRuntime();
+      if(globalThis.location?.origin===stagingModelOrigin && globalThis.navigator?.serviceWorker)await prepareOfflineRuntime();
       if(currentGeneration!==generation||!enabled)return false;
       worker = new Worker(new URL("./local-tutor-worker.js", import.meta.url), { type: "module" });
       const activeWorker=worker;
@@ -184,8 +187,8 @@ async function load() {
       if(currentGeneration===generation){closeWorker();publish(enabled?"failed":"off");}
       return false;
     }
-  })();
-  startup=pending;
+  };
+  void start().then(settle,()=>settle(false));
   return pending;
 }
 
