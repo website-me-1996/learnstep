@@ -27,25 +27,32 @@ export async function buildCourse(files:Files, starter:Files, signal:AbortSignal
   let pending:ReturnType<typeof setTimeout>;
   let stopped=false;
   const stop=()=>{stopped=true;vm?.teardown();vm=undefined;};
+  const ensureActive=()=>{if(stopped) throw new Error("cancelled");signal.throwIfAborted();};
   const work=async()=>{
     const instance=await boot();
     clearTimeout(bootTimer);
     if(stopped){instance.teardown();return;}
     vm=instance;
     for(const [path,text] of entries){
+      ensureActive();
       const slash=path.lastIndexOf("/");
       if(slash>0) await instance.fs.mkdir(path.slice(0,slash),{recursive:true});
+      ensureActive();
       await instance.fs.writeFile(path,text);
     }
     for(const args of [["install","--ignore-scripts","--no-audit","--no-fund"],["run","build"]]){
-      signal.throwIfAborted();
+      ensureActive();
       const proc=await instance.spawn("npm",args);
-      const output=proc.output.pipeTo(new WritableStream({write:log}));
+      ensureActive();
+      const output=proc.output.pipeTo(new WritableStream({write:text=>{if(!stopped) log(text);}}));
       const [exit]=await Promise.all([proc.exit,output]);
+      ensureActive();
       if(exit!==0) throw new Error("build");
     }
     // This is a fresh container with no pre-existing output tree.
+    ensureActive();
     const index=await instance.fs.readFile("dist/cinema/browser/index.html","utf-8");
+    ensureActive();
     if(!index.trim()) throw new Error("output");
   };
   let abort!:()=>void;

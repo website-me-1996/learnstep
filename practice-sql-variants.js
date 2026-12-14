@@ -38,7 +38,7 @@ export const sqlPracticeVariants = {
     ]
   },
   "student-filter/filter": {
-    "setup": "INSERT INTO Students(Id, Name, DepartmentId, Score) VALUES (7, 'Youssef', 3, 95), (8, 'Lina', NULL, 60);",
+    "setup": "INSERT INTO Students(Id, Name, DepartmentId, Score) VALUES (7, 'Youssef', 3, 95), (8, 'Lina', NULL, 60), (9, 'BoundaryBelow', NULL, 79);",
     "rows": [
       [
         "Mariam",
@@ -63,7 +63,7 @@ export const sqlPracticeVariants = {
     ]
   },
   "student-filter/order": {
-    "setup": "INSERT INTO Students(Id, Name, DepartmentId, Score) VALUES (7, 'Youssef', 3, 95), (8, 'Lina', NULL, 60);",
+    "setup": "INSERT INTO Students(Id, Name, DepartmentId, Score) VALUES (7, 'Youssef', 3, 95), (8, 'Lina', NULL, 60), (9, 'BoundaryBelow', NULL, 79);",
     "rows": [
       [
         "Youssef",

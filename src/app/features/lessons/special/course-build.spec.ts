@@ -51,3 +51,27 @@ it("bounds startup time and tears down a late container without running commands
     expect(vm.spawn).not.toHaveBeenCalled();
   }finally{vi.useRealTimers();}
 });
+
+// Teardown does not guarantee an already pending operation settles immediately.
+it("does not start a build after a timed-out installation eventually resolves",async()=>{
+  vi.useFakeTimers();
+  try {
+    const vm=container();
+    let finish!:(exit:number)=>void;
+    vm.spawn.mockImplementationOnce(async()=>({
+      exit:new Promise<number>(resolve=>{finish=resolve;}),
+      output:new ReadableStream({start(c){c.close();}})
+    }));
+    const run=buildCourse(files,files,new AbortController().signal,vi.fn(),vm.boot);
+    const failed=expect(run).rejects.toThrow("timeout");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vm.spawn).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(180000);
+    await failed;
+    finish(0);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(vm.spawn).toHaveBeenCalledTimes(1);
+    expect(vm.fs.readFile).not.toHaveBeenCalled();
+    expect(vm.teardown).toHaveBeenCalledOnce();
+  } finally {vi.useRealTimers();}
+});
