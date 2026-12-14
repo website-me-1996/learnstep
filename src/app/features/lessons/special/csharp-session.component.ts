@@ -1,3 +1,4 @@
+import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
@@ -14,7 +15,7 @@ import { runProgram, checkChallenge, Run } from "../../../../../csharp-runtime.j
 import { DotnetRunner } from "../../../../../csharp-dotnet-client.js";
 
 @Component({
-  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink],
+  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink,LessonAgentGuideComponent],
   templateUrl:"./csharp-session.component.html",styleUrl:"./special.css"
 })
 export class CsharpSessionComponent implements OnInit,OnDestroy {
@@ -109,7 +110,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     if(!this.save() || this.step.id==="trace") return;
     const result=this.rewards.record(this.store.profile,"csharp",{
       lessonId:this.lesson().id,lessonIndex:this.course().lessons.indexOf(this.lesson()),
-      stepId:this.step.id,publicConcept:this.lesson().title,activity:this.step.type??this.step.id
+      stepId:this.step.id,publicConcept:this.lesson().title,activity:this.step.type??this.step.id,line
     },pass,kind,stage);
     if(result==="failed") this.warning.set(this.a.text("تعذّر حفظ التقييم الأسبوعي أو النجمة","Could not save journal or star"));
     if(result==="star") this.message.update(v=>v+this.a.text(" · نجمة جديدة"," · Star earned"));

@@ -1,3 +1,4 @@
+import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { LearnerActivityService } from "../../../core/services/learner-activity.service";
 import { lessonComplete } from "../../../shared/models/web-progress";
@@ -14,7 +15,7 @@ import { Label, Outcome, Plan, Session, Table } from "./database-types";
 
 @Component({
   selector:"learnstep-db-session",
-  imports:[AttemptCoachComponent,NgTemplateOutlet],
+  imports:[AttemptCoachComponent,NgTemplateOutlet,LessonAgentGuideComponent],
   templateUrl:"./database-session.component.html",
   styleUrl:"./database-session.component.css"
 })

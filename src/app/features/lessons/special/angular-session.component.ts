@@ -1,3 +1,4 @@
+import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
 import { answerIssue } from "../../../../../angular-answer.js";
@@ -14,7 +15,7 @@ import { workspace, Mode } from "./angular-session";
 import { isAllowedProjectPath, matchesExpectedSnippet, normalizeWhitespace, stripAngularComments } from "./angular-snippets";
 
 @Component({
-  selector:"learnstep-angular", imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,RouterLink], providers:[SpecialStorage],
+  selector:"learnstep-angular", imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,RouterLink,LessonAgentGuideComponent], providers:[SpecialStorage],
   templateUrl:"./angular-session.component.html",styleUrl:"./special.css"
 })
 export class AngularSessionComponent implements OnInit {
@@ -184,7 +185,7 @@ export class AngularSessionComponent implements OnInit {
         task:step.instruction,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code
       });
       const result=this.rewards.record(this.store.profile,"angular",{
-        lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id
+        lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id,line
       },pass,kind??(quiz?"concept":"output"));
       if(result==="failed") this.warning.set(this.a.text("تعذر حفظ التقييم","Feedback save failed"));
       if(result==="star") this.message.update(v=>v+this.a.text(" · نجمة جديدة"," · Star earned"));
@@ -221,8 +222,8 @@ export class AngularSessionComponent implements OnInit {
         return;
       }
     } else if(!practice && lesson.id!=="final-review" && clean(code)===clean(this.session.snapshots[this.key]??code)){
-      this.failedAttempt.set({profile:this.store.profile,track:"angular",kind:"unchanged",task:step.instruction,observed:["لم يتغير الملف "+this.target,"No change in "+this.target]});
       this.message.set(this.a.text("جرّب تعديل الكود نفسه في الملف المطلوب.","Change the actual code in the target file."));
+      log(false,undefined,"unchanged",["لم يتغير الملف "+this.target,"No change in "+this.target]);
       return;
     }
     if(quiz && answer!==step.correct){

@@ -1,4 +1,5 @@
 import { Injectable, inject, signal, DestroyRef } from "@angular/core";
+import { LessonAgentsService } from "./lesson-agents.service";
 import { createWeeklyJournal } from "../../../../weekly-coach.js";
 import { AppearancePreferencesService } from "./appearance-preferences.service";
 import { LEARNER_STORAGE, LearnerStorageService } from "./learner-storage.service";
@@ -9,6 +10,7 @@ interface Evidence {
   publicConcept: string;
   stepId: string;
   activity: string;
+  line?:number;
 }
 
 @Injectable({providedIn:"root"})
@@ -16,6 +18,7 @@ export class LearningFeedbackService {
   private readonly reader = inject(LearnerStorageService);
   private readonly storage = inject(LEARNER_STORAGE) as Storage | null;
   private readonly appearance = inject(AppearancePreferencesService);
+  private readonly agents=inject(LessonAgentsService);
   private audio?: AudioContext;
   private timeout?:ReturnType<typeof setTimeout>;
   readonly celebrating=signal(false);
@@ -76,6 +79,11 @@ export class LearningFeedbackService {
       const kind = stage ? "hint" : task.activity === "predict" ? "prediction" : "attempt";
       journal.record(profile,{...task,track},kind,{passed,errorType,stage});
       if (next !== undefined) store.setItem(weekly,next);
+      // Hint requests are not attempts. The agent never grants progress or stars.
+      if(!stage) this.agents.record(profile,{
+        track,lessonId:task.lessonId,stepId:task.stepId,concept:task.publicConcept,
+        activity:task.activity
+      },passed,errorType,task.line);
       let earned = false;
       if (reward && passed && !stage) {
         const raw = store.getItem(stars);

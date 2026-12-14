@@ -16,6 +16,9 @@ npm run build -- --configuration production</pre>
       @if(terminal()){<pre dir="ltr" tabindex="0">{{terminal()}}</pre>}
     }
     <p>{{tr(step.instruction)}}</p>
+    <learnstep-lesson-agent-guide track="angular" [lessonId]="lesson().id" [stepId]="step.id"
+      [concept]="tr(lesson().title)" [task]="tr(step.instruction)" [activity]="step.type || step.id"
+      [failed]="!!failedAttempt()" />
     @if(step.id==='quiz'){
       <p>{{tr(step.question||'')}}</p>
       @for(option of step.options;track $index){
