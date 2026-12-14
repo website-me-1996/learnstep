@@ -84,6 +84,17 @@ function declarations({tree,source}) {
   return result;
 }
 
+// Preserve offsets while excluding comments and literal strings from active-code checks.
+function activeSource({tree,source}) {
+  const parts=source.split("");
+  tree.iterate({enter(node){
+    if (!/Comment|String|RegExp/.test(node.name)) return;
+    for(let i=node.from;i<node.to;i++) if(parts[i]!=="\n") parts[i]=" ";
+    return false;
+  }});
+  return parts.join("");
+}
+
 // Called in addition to the lesson-specific matcher. Never run learner code.
 export function answerIssue(content,lesson) {
   const {file,code,expected}=lesson;
@@ -95,7 +106,7 @@ export function answerIssue(content,lesson) {
     const reference=typescript(code,code);
     const required=declarations(reference);
     const actualParts=structure(actual);
-    if(lesson.id==="ng-signal-01" && !/\bselectedSeat\s*=\s*signal\s*\(/.test(content)) return {kind:"incomplete",field:"selectedSeat"};
+    if(lesson.id==="ng-signal-01" && !/\bselectedSeat\s*=\s*signal\s*\(/.test(activeSource(actual))) return {kind:"incomplete",field:"selectedSeat"};
     for(const part of structure(reference)){
       if(!actualParts.has(part)) return {kind:"incomplete",field:part};
     }

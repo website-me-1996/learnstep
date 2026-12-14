@@ -43,7 +43,7 @@ function htmlNodes(parent) {
       const val = htmlBoolean.has(name) ? true
         : name === "class" ? words(trimmed).split(" ").filter(Boolean).sort().join(" ")
         : htmlEnumAttrs.has(name) ? trimmed.toLowerCase()
-        : trimmed;
+        : value;
       return [name, val];
     }).sort(([a], [b]) => a.localeCompare(b));
     return [[node.localName, attributes, htmlNodes(node)]];
@@ -267,7 +267,10 @@ function normalizeConditional(test, consequent, alternate) {
   if (same(consequent, ["BooleanLiteral", "false"]) && same(alternate, ["BooleanLiteral", "true"])) {
     return ["UnaryExpression", ["LogicOp", "!"], test];
   }
-  if (same(consequent, ["BooleanLiteral", "true"]) && same(alternate, ["BooleanLiteral", "false"])) {
+  // A ternary explicitly returning booleans is not equivalent to an arbitrary truthy value.
+  if (same(consequent, ["BooleanLiteral", "true"]) && same(alternate, ["BooleanLiteral", "false"]) &&
+      (test?.[0] === "BooleanLiteral" || test?.[0] === "UnaryExpression" && test[1]?.[1] === "!" ||
+       test?.[0] === "BinaryExpression" && ["===","!==","==","!=",">","<",">=","<="].includes(test[2]?.[1]))) {
     return test;
   }
   // Canonicalize `a >= b ? x : y` vs `b > a ? y : x` by normalizing `>=` to `>` with swapped branches.
