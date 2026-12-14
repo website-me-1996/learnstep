@@ -134,7 +134,7 @@
             }
           }
           @case ('ready') { {{ preferences.text('جاهز على جهازك', 'Ready on this device') }} }
-          @case ('failed') { {{ preferences.text('تعذر تشغيل النموذج. التدريب العادي متاح.', 'Model unavailable. Standard practice remains available.') }} }
+          @case ('failed') { {{ preferences.text('تعذر تشغيل النموذج. أعد المحاولة؛ الأجزاء المحفوظة يمكن استكمالها على البيئة التجريبية. التدريب العادي متاح.', 'Model unavailable. Retry to resume saved chunks on staging. Standard practice remains available.') }} }
           @case ('standby') { {{ preferences.text('مفعّل عند الطلب', 'Enabled on demand') }} }
           @default { {{ preferences.text('متوقف', 'Off') }} }
         }

@@ -4,9 +4,24 @@ import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-si
 import { databaseTutorMessages } from "./database-lesson-coach.js";
 
 import { tutorModels } from "./tutor-models.js";
+import { hubAsset, stagingModelOrigin } from "./model-asset-paths.js";
+import {createModelDownloader} from "./model-resumable-download.js";
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
+// Staging uses a dedicated revision-keyed cache of bounded model ranges.
+// Do not duplicate the entire model in Transformers' own cache here.
+if(self.location.origin===stagingModelOrigin){
+  env.useBrowserCache=false;
+  const nativeFetch=self.fetch.bind(self);
+  const download=createModelDownloader({fetcher:nativeFetch,cacheStorage:self.caches,usePublishedWeights:true});
+  env.fetch=async(input,init)=>{
+    const info=hubAsset(input);
+    const method=(init?.method??input?.method??"GET").toUpperCase();
+    if(!info||!["GET","HEAD"].includes(method))return nativeFetch(input,init);
+    return download(info,method,stagingModelOrigin);
+  };
+}
 env.backends.onnx.wasm.wasmPaths = {
   wasm: new URL(wasmUrl, self.location.href).href,
   mjs: new URL(loaderUrl, self.location.href).href
@@ -22,9 +37,10 @@ let activeRequest;
 async function loadModel(profile) {
   if (model) return;
   const { repository, revision } = tutorModels[profile];
-  tokenizer = await AutoTokenizer.from_pretrained(repository, { revision });
+  tokenizer = await AutoTokenizer.from_pretrained(repository, { revision, env: { fetch: env.fetch } });
   model = await AutoModelForCausalLM.from_pretrained(repository, {
     revision,
+    env: { fetch: env.fetch },
     device: "wasm",
     dtype: "q8",
     progress_callback(event) {

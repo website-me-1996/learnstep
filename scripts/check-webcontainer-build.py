@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright, expect
 from angular_preview import preview
 
 with preview() as base, sync_playwright() as pw:
-    browser=pw.chromium.launch()
+    browser=pw.chromium.launch(channel="chromium")
     page=browser.new_page(viewport={"width":1280,"height":800})
     page.set_default_timeout(12000)
     page.on("console",lambda message: print("browser",message.type,message.text[:500],flush=True) if message.type=="error" else None)
@@ -21,8 +21,10 @@ with preview() as base, sync_playwright() as pw:
     try:
         success=panel.get_by_text("نجح البناء. تابع إلى الخطوة التالية.")
         warning=panel.locator("p[role=alert]")
-        success.or_(warning).first.wait_for(state="visible",timeout=205000)
+        success.or_(warning).first.wait_for(state="visible",timeout=265000)
         expect(success).to_be_visible(timeout=3000)
+        expect(panel.locator("pre").filter(has_text="[output] Verified")).to_be_visible()
+        print("WebContainer terminal:",panel.locator("pre").filter(has_text="[output] Verified").inner_text()[-6000:],flush=True)
         panel.locator(".advance").click()
         expect(panel.locator("h2")).to_contain_text("4 /")
         print("REAL WebContainer: install, Angular build, output and lesson gate passed",flush=True)

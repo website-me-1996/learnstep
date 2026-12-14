@@ -1,3 +1,4 @@
+import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
@@ -15,7 +16,7 @@ import { CourseLesson } from "../../../shared/models/curriculum";
 import { previewDocument } from "./web-preview";
 
 @Component({
-  imports:[AttemptCoachComponent],
+  imports:[AttemptCoachComponent,LessonAgentGuideComponent],
   selector:"learnstep-web-editor",
   templateUrl:"./web-editor.component.html",
   styleUrl:"./web-editor.component.css"
@@ -70,7 +71,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     const {phase,index}=this.position();
     return this.rewards.record(this.learner,this.track(),{
       lessonId:this.lesson().legacyId!, lessonIndex:Number(this.lesson().legacyId!.split(":")[1]),
-      publicConcept:this.lesson().title,stepId:phase==="edit" ? "edit-"+index : phase,activity:phase
+      publicConcept:this.lesson().title,stepId:phase==="edit" ? "edit-"+index : phase,activity:phase,line:this.error()?.line
     },passed,errorType,stage);
   }
 

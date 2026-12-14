@@ -15,10 +15,11 @@ with preview() as base,sync_playwright() as pw:
  p.route('https://example.org/**',mock)
  p.goto(base+'/settings')
  panel=p.locator('learnstep-model-panel')
- panel.locator('summary').click()
- panel.locator('input').nth(0).fill('https://example.org/v1')
- panel.locator('[type=password]').fill('test-only')
- panel.locator('button').first.click()
+ # Scope to the provider's own disclosure, not nested peer/trace sections.
+ panel.locator(':scope > details > summary').click()
+ panel.get_by_label('عنوان المزوّد',exact=True).fill('https://example.org/v1')
+ panel.get_by_label('المفتاح',exact=True).fill('test-only')
+ panel.get_by_role('button',name='تفعيل لهذه الجلسة',exact=True).click()
  assert not requests
  assert 'test-only' not in p.evaluate('JSON.stringify(localStorage)')
  p.locator('a[href="/learning-paths"]').first.click()

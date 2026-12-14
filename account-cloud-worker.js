@@ -1,3 +1,4 @@
+import {accountD1Snapshot,startAccountSession,hasAccountSession,endAccountSession} from "./account-d1-storage.js";
 import {MAX_ACCOUNT_BYTES,validSnapshot} from "./account-cloud-data.js";
 const prefix="/api/account/v1";
 const encoder=new TextEncoder(), decoder=new TextDecoder("utf-8",{fatal:true});
@@ -6,7 +7,7 @@ const b64=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
 const random=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
 const hash=async value=>b64(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(value))));
-const configured=env=>typeof env.ACCOUNT_SESSION_SECRET==="string" && env.ACCOUNT_SESSION_SECRET.length>=43 &&
+const configured=env=>env.ACCOUNT_D1_ENABLED==="true" && !!env.LEARNERS_DB && typeof env.ACCOUNT_SESSION_SECRET==="string" && env.ACCOUNT_SESSION_SECRET.length>=43 &&
   !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET && /^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(env.ACCOUNT_ORIGIN||"");
 const cookie=(name,value,age)=>name+"="+value+"; Path=/; Max-Age="+age+"; HttpOnly; Secure; SameSite=Lax";
 function readCookie(request,name){
@@ -34,15 +35,49 @@ const redirect=(url,cookies=[])=>{
 const loginName="__Host-learnstep-login", sessionName="__Host-learnstep-account";
 async function session(request,env){
   const value=await readSigned(readCookie(request,sessionName),env.ACCOUNT_SESSION_SECRET,"session");
-  return value && typeof value.sub==="string" && value.sub.length<=255 && typeof value.account==="string"?value:null;
+  if(!value||typeof value.sub!=="string"||value.sub.length>255||typeof value.account!=="string")return null;
+  return await hasAccountSession(env.LEARNERS_DB,value.account,value.sid)?value:null;
 }
-async function requestJson(url,options){
-  const response=await fetch(url,{...options,redirect:"error",signal:AbortSignal.timeout(10000)});
-  if(!response.ok) throw Error("provider");
-  return response.json();
+// Provider failures are reduced to fixed codes. Never expose descriptions,
+// response bodies, credentials, authorization codes or account identifiers.
+class OAuthFailure extends Error {
+  constructor(reason){super("OAuth request failed");this.reason=reason;}
+}
+async function requestJson(url,options,stage){
+  let response;
+  // Workers with older compatibility dates do not support redirect:"error".
+  // Manual mode never follows a redirect carrying OAuth credentials.
+  try{response=await fetch(url,{...options,redirect:"manual",signal:AbortSignal.timeout(10000)});}
+  catch(error){throw new OAuthFailure(stage+(error?.name==="TimeoutError"||error?.name==="AbortError"?"_timeout":"_network"));}
+  if(response.status>=300&&response.status<400){
+    await response.body?.cancel().catch(()=>{});
+    throw new OAuthFailure(stage+"_redirect");
+  }
+  if(!response.ok){
+    if(stage==="token"){
+      let error;
+      try{error=(await response.json()).error;}catch{}
+      if(["invalid_client","invalid_grant","redirect_uri_mismatch","unauthorized_client"].includes(error))throw new OAuthFailure("token_"+error);
+    }
+    throw new OAuthFailure(stage+"_rejected");
+  }
+  try{return await response.json();}catch{throw new OAuthFailure(stage+"_response");}
 }
 export async function accountCloud(request,env){
   const url=new URL(request.url), path=url.pathname;
+  // Read-only deployment readiness. Never return identity, table data or secrets.
+  if(path===prefix+"/health" && request.method==="GET"){
+    if(url.origin!==env.ACCOUNT_ORIGIN)return json({error:"origin"},403);
+    let schemaReady=false;
+    try{
+      if(env.LEARNERS_DB){
+        const result=await env.LEARNERS_DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name IN ('learner_accounts','learner_snapshot_chunks','learner_sessions')").all();
+        schemaReady=result.success&&result.results.length===3;
+      }
+    }catch{}
+    const ready=Boolean(schemaReady&&configured(env)&&env.LEARNER_PROGRESS);
+    return json({ready,schemaReady,loginConfigured:Boolean(configured(env)),legacyBinding:Boolean(env.LEARNER_PROGRESS)},ready?200:503);
+  }
   if(path===prefix+"/status" && request.method==="GET" && !configured(env)) return json({configured:false,account:null});
   if(!configured(env)||!env.LEARNER_PROGRESS) return json({error:"account_unavailable"},503);
   if(url.origin!==env.ACCOUNT_ORIGIN) return json({error:"origin"},403);
@@ -58,32 +93,60 @@ export async function accountCloud(request,env){
     return redirect(target.href,[cookie(loginName,signed,600)]);
   }
   if(path===prefix+"/callback" && request.method==="GET"){
-    const finish=(ok,c=[])=>redirect(url.origin+"/settings?cloud="+(ok?"signed-in":"error"),[cookie(loginName,"",0),...c]);
+    const finish=(ok,c=[],reason="unexpected")=>{
+      const target=new URL("/settings",url.origin);
+      target.searchParams.set("cloud",ok?"signed-in":"error");
+      if(!ok){
+        target.searchParams.set("reason",reason);
+        console.warn("learnstep_oauth_failure",reason);
+      }
+      return redirect(target.href,[cookie(loginName,"",0),...c]);
+    };
+    let stage="callback";
     try{
-      const login=await readSigned(readCookie(request,loginName),secret,"login");
+      if(url.searchParams.has("error"))return finish(false,[],url.searchParams.get("error")==="access_denied"?"access_denied":"provider_callback");
+      const raw=readCookie(request,loginName);
+      if(!raw)return finish(false,[],"login_cookie_missing");
+      const login=await readSigned(raw,secret,"login");
+      if(!login)return finish(false,[],"login_cookie_invalid");
       const code=url.searchParams.get("code");
-      if(!login || !code || code.length>4096 || login.state!==url.searchParams.get("state")) return finish(false);
-      const tokens=await requestJson("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({code,client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,redirect_uri:url.origin+prefix+"/callback",grant_type:"authorization_code",code_verifier:login.verifier})});
-      if(typeof tokens.access_token!=="string") return finish(false);
-      const user=await requestJson("https://openidconnect.googleapis.com/v1/userinfo",{headers:{Authorization:"Bearer "+tokens.access_token}});
-      if(typeof user.sub!=="string"||!user.sub||user.sub.length>255||user.email_verified!==true) return finish(false);
+      if(!code||code.length>4096)return finish(false,[],"code_missing");
+      if(login.state!==url.searchParams.get("state"))return finish(false,[],"state_mismatch");
+      stage="token";
+      const tokens=await requestJson("https://oauth2.googleapis.com/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({code,client_id:env.GOOGLE_CLIENT_ID,client_secret:env.GOOGLE_CLIENT_SECRET,redirect_uri:url.origin+prefix+"/callback",grant_type:"authorization_code",code_verifier:login.verifier})},"token");
+      if(typeof tokens?.access_token!=="string"||!tokens.access_token)return finish(false,[],"token_response");
+      stage="userinfo";
+      const user=await requestJson("https://openidconnect.googleapis.com/v1/userinfo",{headers:{Authorization:"Bearer "+tokens.access_token}},"userinfo");
+      if(typeof user?.sub!=="string"||!user.sub||user.sub.length>255||user.email_verified!==true)return finish(false,[],"userinfo_identity");
+      stage="session";
       const account=await hash("learnstep-account:google:"+user.sub);
-      const signed=await sign({kind:"session",sub:user.sub,account,exp:Date.now()+7*86400000},secret);
+      const sid=random(),exp=Date.now()+7*86400000;
+      await startAccountSession(env.LEARNERS_DB,account,sid,exp);
+      const signed=await sign({kind:"session",sub:user.sub,account,sid,exp},secret);
       return finish(true,[cookie(sessionName,signed,7*86400)]);
-    }catch{return finish(false);}
+    }catch(error){return finish(false,[],error instanceof OAuthFailure?error.reason:stage==="session"?"session_failed":"unexpected");}
   }
-  const active=await session(request,env);
+  let active;
+  try{active=await session(request,env);}catch{return json({error:"unavailable"},503);}
   if(path===prefix+"/status" && request.method==="GET") return json({configured:true,account:active?.account??null});
-  if(path===prefix+"/logout" && request.method==="POST") return json({ok:true},200,{"Set-Cookie":cookie(sessionName,"",0)});
+  if(path===prefix+"/logout" && request.method==="POST"){
+    try{if(active)await endAccountSession(env.LEARNERS_DB,active.account,active.sid);}
+    catch{return json({error:"unavailable"},503);}
+    return json({ok:true},200,{"Set-Cookie":cookie(sessionName,"",0)});
+  }
   if(path!==prefix+"/snapshot") return json({error:"not_found"},404);
   if(!active) return json({error:"login_required"},401);
   if(request.headers.get("X-Learnstep-Account")!==active.account) return json({error:"account_changed"},409);
   if(!["GET","PUT"].includes(request.method)) return json({error:"method"},405);
   if(request.method==="PUT" && !/^application\/json(?:;|$)/i.test(request.headers.get("Content-Type")||"")) return json({error:"content_type"},415);
   try{
-    // Account objects have a distinct namespace from all existing link-code objects.
-    const stub=env.LEARNER_PROGRESS.get(env.LEARNER_PROGRESS.idFromName("account-v1:"+active.account));
-    return await stub.fetch(new Request(url.origin+"/internal/account-snapshot",request));
+    const legacy=async()=>{
+      const stub=env.LEARNER_PROGRESS.get(env.LEARNER_PROGRESS.idFromName("account-v1:"+active.account));
+      const response=await stub.fetch(new Request(url.origin+"/internal/account-snapshot"));
+      if(!response.ok)throw Error("legacy unavailable");
+      return response.json();
+    };
+    return await accountD1Snapshot(request,env.LEARNERS_DB,active.account,legacy);
   }catch{return json({error:"unavailable"},503);}
 }
 async function boundedBody(request){

@@ -30,6 +30,12 @@
         @case ('complete') { <h3>{{ a.text('الدرس مكتمل','Lesson complete') }}</h3> }
       }
     </div>
+    @if(phase!=='complete' && phase!=='project'){
+      <learnstep-lesson-agent-guide [track]="track()" [lessonId]="lesson().legacyId || lesson().id"
+        [stepId]="phase==='edit'?'edit-'+position().index:phase" [concept]="translate(lesson().title)"
+        [task]="task()?.step?.instruction ? translate(task()!.step.instruction) : translate(lesson().title)"
+        [activity]="phase" [failed]="!!failedAttempt()" />
+    }
   }
   @if(phase!=="diagnose"){
     <div dir="ltr" class="tokens" role="group" [attr.aria-label]="a.text('رموز الكود','Coding shortcuts')">

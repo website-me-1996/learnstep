@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {accountCloud,accountSnapshot} from "../account-cloud-worker.js";
 import {validSnapshot,isLearningKey,emptySnapshot} from "../account-cloud-data.js";
-const env={ACCOUNT_SESSION_SECRET:"x".repeat(64),ACCOUNT_ORIGIN:"https://example.test",GOOGLE_CLIENT_ID:"id",GOOGLE_CLIENT_SECRET:"secret",LEARNER_PROGRESS:{get(){throw Error("must not access without login");}}};
+const env={ACCOUNT_D1_ENABLED:"true",LEARNERS_DB:{},ACCOUNT_SESSION_SECRET:"x".repeat(64),ACCOUNT_ORIGIN:"https://example.test",GOOGLE_CLIENT_ID:"id",GOOGLE_CLIENT_SECRET:"secret",LEARNER_PROGRESS:{get(){throw Error("must not access without login");}}};
 const url="https://example.test/api/account/v1";
 test("cloud status reports missing configuration; snapshot rejects anonymous and cross-origin writes",async()=>{
   assert.deepEqual(await (await accountCloud(new Request(url+"/status"),{})).json(),{configured:false,account:null});
@@ -35,4 +35,82 @@ test("snapshot writes are revision guarded, chunked, and isolated from legacy pr
   assert.equal((await accountSnapshot(request(emptySnapshot(),1),storage)).status,200);
   assert.deepEqual(data.get("progress"),{old:true});
   assert.equal([...data.keys()].filter(k=>k.startsWith("account-v1:chunk:")).length,1);
+});
+
+test("deployment readiness exposes only booleans and fails closed without schema",async()=>{
+ const origin="https://example.test",request=()=>new Request(origin+"/api/account/v1/health");
+ const db={prepare(){return {all:async()=>({success:true,results:[{name:"learner_accounts"},{name:"learner_sessions"},{name:"learner_snapshot_chunks"}]})};}};
+ const ready={...env,LEARNERS_DB:db};
+ const r=await accountCloud(request(),ready);
+ assert.equal(r.status,200);
+ assert.deepEqual(await r.json(),{ready:true,schemaReady:true,loginConfigured:true,legacyBinding:true});
+ const missing=await accountCloud(request(),{...ready,LEARNERS_DB:{prepare(){throw Error("database missing");}}});
+ assert.equal(missing.status,503);
+ assert.equal((await missing.json()).schemaReady,false);
+ assert.equal((await accountCloud(request(),{...ready,ACCOUNT_D1_ENABLED:"false"})).status,503);
+ assert.equal((await accountCloud(new Request("https://other.test/api/account/v1/health"),ready)).status,403);
+});
+
+test("OAuth callback reports only fixed diagnostic codes without leaking provider data",async()=>{
+ const original=globalThis.fetch;
+ const invoke=async({mode="invalid_client",missingCookie=false,wrongState=false,denied=false}={})=>{
+  const login=await accountCloud(new Request(url+"/login"),env);
+  const state=new URL(login.headers.get("Location")).searchParams.get("state");
+  const cookie=login.headers.get("Set-Cookie").split(";")[0];
+  globalThis.fetch=async (input,options)=>{
+   assert.equal(options.redirect,"manual");
+   if(input==="https://oauth2.googleapis.com/token"){
+    if(mode==="network")throw Error("sensitive network details");
+    if(mode==="timeout")throw new DOMException("sensitive timeout details","TimeoutError");
+    if(mode==="redirect")return new Response(null,{status:307,headers:{Location:"https://unexpected.example/private-secret"}});
+    if(mode==="invalid_client")return Response.json({error:"invalid_client",error_description:"private secret"}, {status:401});
+    if(mode==="unknown")return Response.json({error:"private secret"},{status:400});
+    if(mode==="invalid_grant")return Response.json({error:"invalid_grant"},{status:400});
+    return Response.json({access_token:"private token"});
+   }
+   if(input==="https://openidconnect.googleapis.com/v1/userinfo")return Response.json({sub:"fixture",email_verified:mode!=="unverified"});
+   throw Error("unexpected");
+  };
+  const res=await accountCloud(new Request(url+"/callback?code=private-code&state="+(wrongState?"wrong":state)+(denied?"&error=access_denied":""),{headers:missingCookie?{}:{Cookie:cookie}}),env);
+  const target=new URL(res.headers.get("Location"));
+  assert.equal(target.searchParams.get("cloud"),"error");
+  assert.equal(target.pathname,"/settings");
+  assert.doesNotMatch(target.href,/private|sensitive|fixture/);
+  assert.match(res.headers.get("Set-Cookie"),/Max-Age=0/);
+  return target.searchParams.get("reason");
+ };
+ try{
+  assert.equal(await invoke({missingCookie:true}),"login_cookie_missing");
+  assert.equal(await invoke({wrongState:true}),"state_mismatch");
+  assert.equal(await invoke({denied:true}),"access_denied");
+  assert.equal(await invoke(),"token_invalid_client");
+  assert.equal(await invoke({mode:"invalid_grant"}),"token_invalid_grant");
+  assert.equal(await invoke({mode:"unknown"}),"token_rejected");
+  assert.equal(await invoke({mode:"network"}),"token_network");
+  assert.equal(await invoke({mode:"timeout"}),"token_timeout");
+  assert.equal(await invoke({mode:"redirect"}),"token_redirect");
+  assert.equal(await invoke({mode:"unverified"}),"userinfo_identity");
+  assert.equal(await invoke({mode:"session"}),"session_failed");
+ }finally{globalThis.fetch=original;}
+});
+
+test("Google token and userinfo calls refuse redirects without forwarding credentials",async()=>{
+ const original=globalThis.fetch;
+ let calls=[];
+ try{
+   const login=await accountCloud(new Request(url+"/login"),env);
+   const state=new URL(login.headers.get("Location")).searchParams.get("state");
+   const cookie=login.headers.get("Set-Cookie").split(";")[0];
+   globalThis.fetch=async(input,options)=>{
+      calls.push(input);
+      assert.equal(options.redirect,"manual");
+      if(input==="https://oauth2.googleapis.com/token")return Response.json({access_token:"fixture-secret"});
+      if(input==="https://openidconnect.googleapis.com/v1/userinfo")return new Response(null,{status:302,headers:{Location:"https://unexpected.example/"}});
+      throw Error("unexpected destination");
+   };
+   const result=await accountCloud(new Request(url+"/callback?code=fixture&state="+state,{headers:{Cookie:cookie}}),env);
+   assert.equal(new URL(result.headers.get("Location")).searchParams.get("reason"),"userinfo_redirect");
+   assert.deepEqual(calls,["https://oauth2.googleapis.com/token","https://openidconnect.googleapis.com/v1/userinfo"]);
+   assert.doesNotMatch(result.headers.get("Location"),/fixture-secret|unexpected.example/);
+ }finally{globalThis.fetch=original;}
 });

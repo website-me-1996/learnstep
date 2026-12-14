@@ -24,6 +24,9 @@
       @if (scene.context) { <p>{{ label(scene.context) }}</p> }
       <h3>{{ label(scene.prompt) }}</h3>
     </div>
+    <learnstep-lesson-agent-guide track="database" [lessonId]="lesson().legacyId || lesson().id"
+      [stepId]="'visual-'+scene.id" [concept]="lesson().title" [task]="label(scene.prompt)"
+      [activity]="scene.kind" [failed]="!!failedAttempt()" [verified]="done" />
     @if (scene.focus && !done) { <p>{{ label(scene.focus) }}</p> }
     @for (t of scene.tables; track $index) {
       <ng-container *ngTemplateOutlet="grid; context: {$implicit:t}" />

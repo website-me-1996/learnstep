@@ -1,6 +1,9 @@
 <section>
   <h2>{{r.step+1}} / {{lesson().steps.length}} · {{tr(step.title)}}</h2>
   <p>{{tr(step.instruction)}}</p>
+  <learnstep-lesson-agent-guide track="csharp" [lessonId]="lesson().id" [stepId]="step.id"
+    [concept]="tr(lesson().title)" [task]="tr(step.instruction)" [activity]="step.type || step.id"
+    [failed]="!!failedAttempt()" [verified]="!!r.verified[step.id]" />
   @if(step.id==='diagnose'){
     <pre dir="ltr">{{code}}</pre>
     <p>{{tr(step.question||'')}}</p>

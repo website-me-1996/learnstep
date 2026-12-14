@@ -25,6 +25,8 @@ def check(browser, base, track, lang):
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("response", lambda r: errors.append((r.status, r.url)) if r.status >= 400 else None)
     page.on("request", lambda r: requests.append(urlsplit(r.url).path))
+    mutations = []
+    page.on("request", lambda r: mutations.append((r.method,urlsplit(r.url).path)) if urlsplit(r.url).path.startswith("/api/") and r.method not in ("GET","HEAD","OPTIONS") else None)
     page.goto(base + "/favicon.svg")
     page.evaluate("lang=>localStorage.setItem('learnstep-preferences-v1', JSON.stringify({language:lang}))",lang)
     page.goto(base + path)
@@ -48,13 +50,15 @@ def check(browser, base, track, lang):
             print("Failed", url, lang, errors, flush=True)
             raise
     assert requests.count("/curriculum/" + track + "-lessons.json") == 1
-    assert not any(p.startswith("/api/") for p in requests)
+    assert not any(p.startswith("/api/") and p!="/api/account/v1/status" for p in requests), requests
+    assert not mutations, mutations
     page.reload()
     page.wait_for_selector(".lesson-list a")
     page.goto(base + urls[-1])
     page.reload()
     page.wait_for_selector(READY[track], state="attached")
     assert not errors, errors
+    assert not mutations, mutations
     page.close()
     print(track, lang, len(urls), "readers opened, one curriculum request before reload", flush=True)
 

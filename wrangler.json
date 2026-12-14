@@ -1,17 +1,41 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "1",
-  "main": "sync-worker.js",
+  "main": "cloudflare-staging-worker.js",
   "compatibility_date": "2024-11-01",
   "durable_objects": {
-    "bindings": [{ "name": "LEARNER_PROGRESS", "class_name": "LearnerProgress" }]
+    "bindings": [
+      {
+        "name": "LEARNER_PROGRESS",
+        "class_name": "LearnerProgress"
+      }
+    ]
   },
-  "migrations": [{ "tag": "learner-progress-v1", "new_sqlite_classes": ["LearnerProgress"] }],
+  "migrations": [
+    {
+      "tag": "learner-progress-v1",
+      "new_sqlite_classes": [
+        "LearnerProgress"
+      ]
+    }
+  ],
   "assets": {
-    "directory": "./dist",
+    "directory": "./build/cloudflare-legacy",
     "binding": "ASSETS",
-    "run_worker_first": ["/api/progress/*", "/api/account/*"],
+    "run_worker_first": [
+      "/api/progress/*",
+      "/api/account/*",
+      "/assets/ort-wasm-simd-threaded*"
+    ],
     "html_handling": "none",
     "not_found_handling": "single-page-application"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "LEARNERS_DB",
+      "database_name": "learnstep-learners-v1",
+      "database_id": "e5ccdba0-044f-4a4b-92a3-3f702d890c42",
+      "migrations_dir": "migrations/learners"
+    }
+  ]
 }

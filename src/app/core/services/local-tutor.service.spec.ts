@@ -4,7 +4,7 @@ import { LocalTutorService, weeklyInput } from "./local-tutor.service";
 import { WeeklyAnalyticsService } from "./weekly-analytics.service";
 
 class TestWorker {
-  static latest: TestWorker;
+  static latest: TestWorker | undefined;
   onmessage?: (event: {data:object}) => void;
   postMessage = vi.fn();
   terminate = vi.fn();
@@ -23,6 +23,7 @@ function summary() {
 afterEach(() => {
   TestBed.inject(LocalTutorService).toggle(false);
   vi.unstubAllGlobals();
+  TestWorker.latest=undefined;
 });
 
 it("uses a bounded plan without learner identifiers or excerpts",()=>{
@@ -38,8 +39,9 @@ it("does not start downloads on selection and terminates an active download",()=
   const tutor = TestBed.inject(LocalTutorService);
   tutor.select("balanced");
   expect(tutor.status()).toMatchObject({profile:"balanced",enabled:false,state:"off"});
+  expect(TestWorker.latest).toBeUndefined();
   tutor.toggle(true);
-  const worker = TestWorker.latest;
+  const worker = TestWorker.latest!;
   expect(worker.postMessage).toHaveBeenCalledWith(expect.objectContaining({profile:"balanced"}));
   worker.reply({progress:48});
   expect(tutor.status().percent).toBe(48);
@@ -55,7 +57,7 @@ it("uses only a valid local choice for the active profile",async()=>{
   const coach=summary();
   expect(await tutor.choose(coach,()=>true)).toBeNull();
   tutor.toggle(true);
-  const worker=TestWorker.latest;
+  const worker=TestWorker.latest!;
   worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
   await vi.waitFor(()=>expect(tutor.status().state).toBe("ready"));
   for (const [choice,stale] of [[1,false],[8,false],[2,true]] as const) {
@@ -67,4 +69,39 @@ it("uses only a valid local choice for the active profile",async()=>{
     worker.reply({id:worker.postMessage.mock.calls[count][0].id,choice});
     expect(await selected).toEqual(stale || choice===8 ? null : coach.plan[choice]);
   }
+});
+
+it("cancels pending staging runtime registration before creating a worker",async()=>{
+  vi.stubGlobal("Worker",TestWorker);
+  // Preserve full Location semantics used by the Angular/Vitest worker URL.
+  vi.stubGlobal("location",new URL("https://learnstep-staging.ahmed-esssam-ashour.workers.dev/settings"));
+  let registered!:()=>void;
+  const registration=new Promise<void>(resolve=>{registered=resolve;});
+  const register=vi.fn(()=>registration);
+  const serviceWorker={register,ready:Promise.resolve({}),controller:{}};
+  vi.stubGlobal("navigator",{onLine:true,serviceWorker});
+  const tutor=TestBed.inject(LocalTutorService);
+  tutor.select("balanced");
+  tutor.toggle(true);
+  expect(tutor.status().state).toBe("loading");
+  expect(register).toHaveBeenCalledOnce();
+  expect(TestWorker.latest).toBeUndefined();
+  tutor.select("light");
+  expect(tutor.status()).toMatchObject({profile:"light",enabled:false,state:"off"});
+  // Re-enable while the original registration is still pending. It must be
+  // shared, and only the new generation may create a model worker.
+  tutor.toggle(true);
+  expect(register).toHaveBeenCalledOnce();
+  expect(TestWorker.latest).toBeUndefined();
+  registered();
+  await registration;
+  await vi.waitFor(()=>{
+    expect(tutor.status().state).not.toBe("failed");
+    expect(TestWorker.latest).toBeDefined();
+    expect(TestWorker.latest!.postMessage).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({profile:"light"}));
+  },{timeout:3000});
+  const worker=TestWorker.latest!;
+  worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
+  await vi.waitFor(()=>expect(tutor.status().state).toBe("ready"));
+  expect(worker.terminate).not.toHaveBeenCalled();
 });

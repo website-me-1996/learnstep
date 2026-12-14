@@ -1,0 +1,34 @@
+name: D1 local integration
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  d1-local:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      CI: 'true'
+      WRANGLER_SEND_METRICS: 'false'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: Actual production SQL on SQLite
+        run: node --test tests/account-d1-storage.test.mjs tests/account-cloud.test.mjs
+      - name: Run migration and D1 Worker using local emulator only
+        shell: bash
+        run: |
+          set -euo pipefail
+          config=tests/fixtures/d1-local/wrangler.json
+          state="$(mktemp -d)"
+          log="$(mktemp)"
+          npx --yes wrangler@4 d1 migrations apply learnstep-local-fixture --config "$config" --local --persist-to "$state"
+          npx --yes wrangler@4 dev --config "$config" --local --persist-to "$state" --ip 127.0.0.1 --port 8796 >"$log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true; cat "$log"; rm -rf "$state" "$log"' EXIT
+          node scripts/check-d1-local.mjs
