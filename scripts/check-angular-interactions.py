@@ -1,7 +1,7 @@
 """Local checks for mobile preview, saved experiments and explicit provider consent."""
 import os
 from angular_preview import preview
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 with preview() as base,sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'))
  p=b.new_page(viewport={'width':390,'height':844})
@@ -35,9 +35,11 @@ with preview() as base,sync_playwright() as pw:
  benefit.locator('[data-run-benefit]').wait_for()
  first=benefit.locator('[data-run-benefit]').inner_text()
  benefit.get_by_role('button',name='توضيح أكثر',exact=True).click()
- assert benefit.locator('[data-run-benefit]').inner_text()!=first
+ expect(benefit.get_by_role('button',name='شرح مختصر',exact=True)).to_have_attribute('aria-pressed','true')
+ expect(benefit.locator('[data-run-benefit]')).not_to_have_text(first)
  benefit.get_by_role('button',name='شرح مختصر',exact=True).click()
- assert benefit.locator('[data-run-benefit]').inner_text()==first
+ expect(benefit.get_by_role('button',name='توضيح أكثر',exact=True)).to_have_attribute('aria-pressed','false')
+ expect(benefit.locator('[data-run-benefit]')).to_have_text(first)
  assert not requests
  h=p.locator('learnstep-public-hint')
  h.locator('summary').click()
