@@ -142,7 +142,7 @@ async function drain() {
 }
 
 async function prepareOfflineRuntime(){
-  if(location.origin!==stagingModelOrigin||!navigator.serviceWorker)return;
+  if(globalThis.location?.origin!==stagingModelOrigin||!globalThis.navigator?.serviceWorker)return;
   try{
     if(navigator.onLine!==false){
       await navigator.serviceWorker.register("/tutor-offline-sw.js",{scope:"/"});

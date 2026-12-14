@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {createModelDownloader} from "../model-resumable-download.js";
-import {assetInfo,modelChunkBytes,stagingModelOrigin} from "../model-asset-paths.js";
+import {assetInfo,modelChunkBytes,stagingModelOrigin,publishedQwenBytes,publishedWeightRoot,publishedPartName,validPublishedManifest} from "../model-asset-paths.js";
 function storage(){
  const map=new Map();
  return {async open(){return {async match(key){return map.get(key)?.clone();},async put(key,value){map.set(key,new Response(await value.arrayBuffer(),{headers:value.headers}));},async delete(key){map.delete(key);}};}};
@@ -36,5 +36,27 @@ test("truncated range is retried, never stored as complete",async()=>{
   return new Response(new Uint8Array(calls===1?2:3),{status:206,headers:{"Content-Range":"bytes 0-2/3"}});
  }});
  assert.equal((await (await download(info,"GET",stagingModelOrigin)).arrayBuffer()).byteLength,3);
+ assert.equal(calls,2);
+});
+
+test("published Qwen chunk validates digest and retries without using the Worker range route",async()=>{
+ const info=assetInfo("balanced","onnx/model_quantized.onnx");
+ const bytes=new Uint8Array(modelChunkBytes).fill(17);
+ const hash=[...new Uint8Array(await crypto.subtle.digest("SHA-256",bytes))].map(x=>x.toString(16).padStart(2,"0")).join("");
+ const manifest={version:1,revision:info.revision,bytes:publishedQwenBytes,chunkBytes:modelChunkBytes,sha256:"a".repeat(64),
+  parts:Array.from({length:Math.ceil(publishedQwenBytes/modelChunkBytes)},(_,i)=>({name:publishedPartName(i),bytes:Math.min(modelChunkBytes,publishedQwenBytes-i*modelChunkBytes),sha256:hash}))};
+ assert.ok(validPublishedManifest(manifest,info));
+ assert.equal(validPublishedManifest({...manifest,revision:"wrong"},info),false);
+ let calls=0;
+ const download=createModelDownloader({cacheStorage:storage(),usePublishedWeights:true,pause:async()=>{},fetcher:async(url,options)=>{
+  assert.ok(url.startsWith(stagingModelOrigin+publishedWeightRoot(info)));
+  assert.equal(options.headers?.Range,undefined);
+  if(url.endsWith("manifest.json"))return Response.json(manifest);
+  assert.ok(url.endsWith("/part-000.bin"));
+  calls++;
+  return new Response(calls===1?new Uint8Array(modelChunkBytes):bytes);
+ }});
+ const result=await download(info,"HEAD",stagingModelOrigin);
+ assert.equal(result.headers.get("Content-Length"),String(publishedQwenBytes));
  assert.equal(calls,2);
 });

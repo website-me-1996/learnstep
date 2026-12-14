@@ -31,7 +31,7 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     page.on("console",lambda msg: print("browser",msg.type,msg.text.split("?")[0][:700],flush=True) if msg.type in ("error","warning") else None)
     def response_log(response):
         path=urlsplit(response.url)
-        if path.hostname==urlsplit(STAGING).hostname and path.path.startswith("/api/model-assets/v1/"):
+        if path.hostname==urlsplit(STAGING).hostname and path.path.startswith(("/api/model-assets/v1/","/model-weights/")):
             print("Model asset",response.status,path.path,flush=True)
         if response.status>=400 and (path.hostname=="huggingface.co" or path.hostname==urlsplit(STAGING).hostname):
             print("HTTP",response.status,path.hostname,path.path,flush=True)

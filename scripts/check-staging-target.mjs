@@ -1,5 +1,7 @@
 import {readFileSync,readdirSync,statSync} from "node:fs";
 import assert from "node:assert/strict";
+import {assetInfo,publishedWeightRoot,validPublishedManifest} from "../model-asset-paths.js";
+import {createHash} from "node:crypto";
 import {stagingConfig} from "./configure-cloud-staging.mjs";
 const load=name=>JSON.parse(readFileSync(new URL("../"+name,import.meta.url),"utf8"));
 const config=load("wrangler.staging.bound.json"),prod=load("wrangler.json");
@@ -26,3 +28,17 @@ function verifyAssets(dir){
 verifyAssets(assets);
 assert.ok(count<=20000,"Cloudflare Free asset count exceeded");
 console.log("Angular staging artifacts verified:",count,"files, each within 25 MiB.");
+
+const qwen=assetInfo("balanced","onnx/model_quantized.onnx");
+const qwenRoot=new URL("."+publishedWeightRoot(qwen)+"/",assets);
+const manifest=JSON.parse(readFileSync(new URL("manifest.json",qwenRoot),"utf8"));
+assert.ok(validPublishedManifest(manifest,qwen),"Missing or invalid Qwen static package");
+const whole=createHash("sha256");
+for(const part of manifest.parts){
+ const bytes=readFileSync(new URL(part.name,qwenRoot));
+ assert.equal(bytes.length,part.bytes);
+ assert.equal(createHash("sha256").update(bytes).digest("hex"),part.sha256);
+ whole.update(bytes);
+}
+assert.equal(whole.digest("hex"),manifest.sha256);
+console.log("Staging Qwen package verified:",manifest.parts.length,"parts",manifest.bytes,"bytes");

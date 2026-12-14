@@ -30,3 +30,19 @@ export function routeAsset(url){
  const info=assetInfo(profile,file.join("/"));
  return info&&info.revision===revision&&info.path===url.pathname?info:null;
 }
+
+// Only the previously measured Qwen q8 artifact is published as static chunks.
+export const publishedQwenBytes=512096557;
+export function publishedWeightRoot(info){
+ if(info.profile!=="balanced"||info.file!=="onnx/model_quantized.onnx"||info.revision!==tutorModels.balanced.revision)return null;
+ return "/model-weights/balanced/"+info.revision;
+}
+export function publishedPartName(index){return "part-"+String(index).padStart(3,"0")+".bin";}
+export function validPublishedManifest(value,info){
+ const total=publishedQwenBytes;
+ return !!publishedWeightRoot(info)&&value?.version===1&&value.revision===info.revision&&value.bytes===total&&
+  value.chunkBytes===modelChunkBytes&&/^[a-f0-9]{64}$/.test(value.sha256)&&Array.isArray(value.parts)&&
+  value.parts.length===Math.ceil(total/modelChunkBytes)&&value.parts.every((p,i)=>p&&
+   p.name===publishedPartName(i)&&p.bytes===Math.min(modelChunkBytes,total-i*modelChunkBytes)&&
+   /^[a-f0-9]{64}$/.test(p.sha256));
+}

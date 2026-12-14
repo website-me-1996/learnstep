@@ -11,6 +11,9 @@ on:
       - 'cloudflare-model-assets.js'
       - 'model-asset-paths.js'
       - 'model-resumable-download.js'
+      - 'scripts/package-staging-qwen.mjs'
+      - 'scripts/check-staging-target.mjs'
+      - 'package.json'
       - 'public/tutor-offline-sw.js'
       - 'angular.json'
       - 'cloudflare-staging-worker.js'
@@ -22,7 +25,7 @@ permissions:
 jobs:
   wasm-live:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:

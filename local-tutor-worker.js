@@ -14,7 +14,7 @@ env.useBrowserCache = true;
 if(self.location.origin===stagingModelOrigin){
   env.useBrowserCache=false;
   const nativeFetch=self.fetch.bind(self);
-  const download=createModelDownloader({fetcher:nativeFetch,cacheStorage:self.caches});
+  const download=createModelDownloader({fetcher:nativeFetch,cacheStorage:self.caches,usePublishedWeights:true});
   env.fetch=async(input,init)=>{
     const info=hubAsset(input);
     const method=(init?.method??input?.method??"GET").toUpperCase();
