@@ -9,3 +9,9 @@ progress {accent-color:var(--app-accent);max-width:65%;margin-inline-end:.7rem}
 button,select {padding:.45rem .9rem;font:inherit;min-height:44px;cursor:pointer;color:var(--app-accent);background:var(--app-surface);border:1px solid currentColor;border-radius:.7rem}
 small {color:var(--app-muted)}
 summary {font-weight:bold;cursor:pointer;padding-block:1rem}
+
+:host-context(.weekly-recommendation) section {margin:0;padding:0;border:0;background:none}
+:host-context(.weekly-recommendation) .entry {padding:.5rem 0;border:0;gap:.5rem}
+:host-context(.weekly-recommendation) .entry > div {display:none}
+:host-context(.weekly-recommendation) .entry button {background:var(--app-accent);color:var(--app-surface);font-weight:750;min-height:44px}
+[role=status]:empty {display:none}
