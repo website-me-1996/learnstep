@@ -50,5 +50,9 @@
         }
       ]
     }
+  },
+  "vars": {
+    "ACCOUNT_ORIGIN": "https://learn-step.dev",
+    "ACCOUNT_D1_ENABLED": "false"
   }
 }
