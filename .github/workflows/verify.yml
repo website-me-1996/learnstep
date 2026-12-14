@@ -63,3 +63,27 @@ jobs:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
       - name: Actual .NET compiler and SQLite Practice verification
         run: node scripts/check-practice-dotnet.mjs
+  local-models:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [light, balanced]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: |
+          python -m pip install playwright==1.58.0
+          python -m playwright install --with-deps chromium
+      - name: Real on-device model inference (not a mocked response)
+        run: python scripts/check-local-tutor-real.py ${{ matrix.profile }}

@@ -63,7 +63,7 @@ export function attemptInput(attempt:Attempt){
       <button type="button" [disabled]="busy()" (click)="ask()">
         {{a.text("تلميح محلي لمحاولتي","Local hint for this attempt")}}
       </button>
-      <div role="status">
+      <div role="status" class="model-hint-result" [attr.data-source]="answer() ? (fallback() ? 'rules' : 'local-model') : null">
         @if(busy()){ {{a.text("جارٍ اختيار التلميح على جهازك…","Choosing a hint locally…")}} }
         @if(answer(); as pair){
           @if(fallback()){ {{a.text("النموذج غير متاح. تلميح من قواعد الدرس","Model unavailable. Lesson hint")}} · }

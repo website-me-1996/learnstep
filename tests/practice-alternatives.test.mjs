@@ -41,3 +41,14 @@ test("authored web/Angular/SQL practice steps accept reference and bounded equiv
   for(const kind of ["html","css","js","angular","sql"])assert.ok(counts[kind]>0,kind);
   console.log("Practice alternative coverage:",JSON.stringify(counts));
 });
+
+test("choice and interaction hints preserve the current failed action at both levels",()=>{
+ for(const kind of ["choice","interact"]){
+  const lab=practiceLabs.find(l=>l.steps?.some(s=>s.kind===kind));
+  const step=lab.steps.find(s=>s.kind===kind);
+  const error=["هذا الاختيار لم يحقق المطلوب","This action did not meet the task"];
+  const hints=practiceGuidance(lab,step,{error});
+  assert.deepEqual(hints[0],error);
+  assert.match(hints[1][1],/This action did not meet the task/);
+ }
+});

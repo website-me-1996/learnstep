@@ -103,7 +103,7 @@ export function runnerFeedback(kind, diagnostic = "") {
 
 export function practiceGuidance(lab, step, attempt) {
   const observed = attempt?.error;
-  if (observed?.length === 2 && observed.every(Boolean) && step.kind !== "choice" && step.kind !== "interact") {
+  if (observed?.length === 2 && observed.every(Boolean)) {
     const [, detail] = practiceGuidance(lab, step);
     return [observed, observed.map((message, i) => message + " " + detail[i])];
   }

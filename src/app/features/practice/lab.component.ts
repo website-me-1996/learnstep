@@ -171,6 +171,7 @@ export class LabComponent {
     const kind=classifyPracticeError(s,result,this.code);
     const diag=s.kind==="csharp"?diagnoseCsharpAttempt({lab:this.lab(),step:s,userCode:this.code,
       snippets:snippets(this.state()),attempt:result,language:this.a.locale()}):null;
+    this.hints.set(0);
     this.attempt.set(diag?{...result,error:diag.summary}:result);
     this.before.set(false);
     this.status.set([this.label(diag?.pinpointLabel),this.label(this.attempt()?.error)].filter(Boolean).join(" · "));
@@ -239,7 +240,7 @@ export class LabComponent {
     if(typeof data.value==="string") this.measurement.set(data.value.slice(0,120));
     if(this.step?.kind==="interact" && !this.accepted){
       if(data.interacted===true) this.approve({code:null});
-      else if(data.interactionFailed) this.reject({error:["راجع أثر الضغط وجرّب تاني.","Check the effect of the click and retry."]});
+      else if(data.interactionFailed) this.reject({error:["الضغط لم ينتج التغيير المطلوب. "+this.step.task[0],"The click did not produce the required change. "+this.step.task[1]]});
     }
   }
 }
