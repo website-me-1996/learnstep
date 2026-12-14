@@ -59,6 +59,7 @@ export class LessonReadingPageComponent implements OnInit {
   readonly index = computed(() => readingPosition(this.params()?.get("step") ?? null, this.selection()?.lesson.steps.length ?? 0));
   readonly step = computed(() => this.selection()?.lesson.steps[this.index()]);
   readonly allSteps = computed(() => this.params()?.get("view") === "all");
+  readonly readingRequested = computed(() => this.allSteps() || this.params()?.has("step") === true);
 
   readonly hintCount = linkedSignal({ source:this.step, computation:() => 0 });
   readonly web = computed(() => ["html","css","js"].includes(this.selection()?.course.track ?? ""));
