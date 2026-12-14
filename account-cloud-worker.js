@@ -1,3 +1,4 @@
+import {accountD1Snapshot,startAccountSession,hasAccountSession,endAccountSession} from "./account-d1-storage.js";
 import {MAX_ACCOUNT_BYTES,validSnapshot} from "./account-cloud-data.js";
 const prefix="/api/account/v1";
 const encoder=new TextEncoder(), decoder=new TextDecoder("utf-8",{fatal:true});
@@ -6,7 +7,7 @@ const b64=bytes=>btoa(String.fromCharCode(...bytes)).replace(/\+/g,"-").replace(
 const unb64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/").padEnd(Math.ceil(s.length/4)*4,"=")),c=>c.charCodeAt(0));
 const random=()=>b64(crypto.getRandomValues(new Uint8Array(32)));
 const hash=async value=>b64(new Uint8Array(await crypto.subtle.digest("SHA-256",encoder.encode(value))));
-const configured=env=>typeof env.ACCOUNT_SESSION_SECRET==="string" && env.ACCOUNT_SESSION_SECRET.length>=43 &&
+const configured=env=>env.ACCOUNT_D1_ENABLED==="true" && !!env.LEARNERS_DB && typeof env.ACCOUNT_SESSION_SECRET==="string" && env.ACCOUNT_SESSION_SECRET.length>=43 &&
   !!env.GOOGLE_CLIENT_ID && !!env.GOOGLE_CLIENT_SECRET && /^https:\/\/[a-z0-9.-]+(?::\d+)?$/i.test(env.ACCOUNT_ORIGIN||"");
 const cookie=(name,value,age)=>name+"="+value+"; Path=/; Max-Age="+age+"; HttpOnly; Secure; SameSite=Lax";
 function readCookie(request,name){
@@ -34,7 +35,8 @@ const redirect=(url,cookies=[])=>{
 const loginName="__Host-learnstep-login", sessionName="__Host-learnstep-account";
 async function session(request,env){
   const value=await readSigned(readCookie(request,sessionName),env.ACCOUNT_SESSION_SECRET,"session");
-  return value && typeof value.sub==="string" && value.sub.length<=255 && typeof value.account==="string"?value:null;
+  if(!value||typeof value.sub!=="string"||value.sub.length>255||typeof value.account!=="string")return null;
+  return await hasAccountSession(env.LEARNERS_DB,value.account,value.sid)?value:null;
 }
 async function requestJson(url,options){
   const response=await fetch(url,{...options,redirect:"error",signal:AbortSignal.timeout(10000)});
@@ -68,22 +70,33 @@ export async function accountCloud(request,env){
       const user=await requestJson("https://openidconnect.googleapis.com/v1/userinfo",{headers:{Authorization:"Bearer "+tokens.access_token}});
       if(typeof user.sub!=="string"||!user.sub||user.sub.length>255||user.email_verified!==true) return finish(false);
       const account=await hash("learnstep-account:google:"+user.sub);
-      const signed=await sign({kind:"session",sub:user.sub,account,exp:Date.now()+7*86400000},secret);
+      const sid=random(),exp=Date.now()+7*86400000;
+      await startAccountSession(env.LEARNERS_DB,account,sid,exp);
+      const signed=await sign({kind:"session",sub:user.sub,account,sid,exp},secret);
       return finish(true,[cookie(sessionName,signed,7*86400)]);
     }catch{return finish(false);}
   }
-  const active=await session(request,env);
+  let active;
+  try{active=await session(request,env);}catch{return json({error:"unavailable"},503);}
   if(path===prefix+"/status" && request.method==="GET") return json({configured:true,account:active?.account??null});
-  if(path===prefix+"/logout" && request.method==="POST") return json({ok:true},200,{"Set-Cookie":cookie(sessionName,"",0)});
+  if(path===prefix+"/logout" && request.method==="POST"){
+    try{if(active)await endAccountSession(env.LEARNERS_DB,active.account,active.sid);}
+    catch{return json({error:"unavailable"},503);}
+    return json({ok:true},200,{"Set-Cookie":cookie(sessionName,"",0)});
+  }
   if(path!==prefix+"/snapshot") return json({error:"not_found"},404);
   if(!active) return json({error:"login_required"},401);
   if(request.headers.get("X-Learnstep-Account")!==active.account) return json({error:"account_changed"},409);
   if(!["GET","PUT"].includes(request.method)) return json({error:"method"},405);
   if(request.method==="PUT" && !/^application\/json(?:;|$)/i.test(request.headers.get("Content-Type")||"")) return json({error:"content_type"},415);
   try{
-    // Account objects have a distinct namespace from all existing link-code objects.
-    const stub=env.LEARNER_PROGRESS.get(env.LEARNER_PROGRESS.idFromName("account-v1:"+active.account));
-    return await stub.fetch(new Request(url.origin+"/internal/account-snapshot",request));
+    const legacy=async()=>{
+      const stub=env.LEARNER_PROGRESS.get(env.LEARNER_PROGRESS.idFromName("account-v1:"+active.account));
+      const response=await stub.fetch(new Request(url.origin+"/internal/account-snapshot"));
+      if(!response.ok)throw Error("legacy unavailable");
+      return response.json();
+    };
+    return await accountD1Snapshot(request,env.LEARNERS_DB,active.account,legacy);
   }catch{return json({error:"unavailable"},503);}
 }
 async function boundedBody(request){

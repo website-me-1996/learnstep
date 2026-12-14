@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {accountCloud,accountSnapshot} from "../account-cloud-worker.js";
 import {validSnapshot,isLearningKey,emptySnapshot} from "../account-cloud-data.js";
-const env={ACCOUNT_SESSION_SECRET:"x".repeat(64),ACCOUNT_ORIGIN:"https://example.test",GOOGLE_CLIENT_ID:"id",GOOGLE_CLIENT_SECRET:"secret",LEARNER_PROGRESS:{get(){throw Error("must not access without login");}}};
+const env={ACCOUNT_D1_ENABLED:"true",LEARNERS_DB:{},ACCOUNT_SESSION_SECRET:"x".repeat(64),ACCOUNT_ORIGIN:"https://example.test",GOOGLE_CLIENT_ID:"id",GOOGLE_CLIENT_SECRET:"secret",LEARNER_PROGRESS:{get(){throw Error("must not access without login");}}};
 const url="https://example.test/api/account/v1";
 test("cloud status reports missing configuration; snapshot rejects anonymous and cross-origin writes",async()=>{
   assert.deepEqual(await (await accountCloud(new Request(url+"/status"),{})).json(),{configured:false,account:null});

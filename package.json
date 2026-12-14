@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "vite build && node scripts/course-database.mjs --publish",
+    "build": "vite build && node scripts/course-database.mjs --publish && node scripts/prepare-cloudflare-assets.mjs legacy",
     "angular:catalog": "node scripts/generate-angular-catalog.mjs",
     "angular:assets": "npm run angular:catalog && node scripts/build-angular-tutor.mjs",
     "dev:angular": "npm run angular:assets && ng serve learnstep-angular",
@@ -24,7 +24,7 @@
     "test:csharp:dotnet": "node scripts/verify-csharp-compiler.mjs",
     "test:sync": "node --test tests/progress-sync.test.mjs",
     "build:cloudflare:angular": "npm run build:angular && node scripts/prepare-cloudflare-assets.mjs angular",
-    "build:cloudflare:legacy": "npm run build && node scripts/prepare-cloudflare-assets.mjs legacy"
+    "build:cloudflare:legacy": "npm run build"
   },
   "dependencies": {
     "@angular/common": "22.3.3",
