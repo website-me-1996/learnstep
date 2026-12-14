@@ -4,14 +4,14 @@ import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-si
 import { databaseTutorMessages } from "./database-lesson-coach.js";
 
 import { tutorModels } from "./tutor-models.js";
-import { hubAsset, stagingModelOrigin } from "./model-asset-paths.js";
+import { hubAsset, isPublishedModelOrigin } from "./model-asset-paths.js";
 import {createModelDownloader} from "./model-resumable-download.js";
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
-// Staging uses a dedicated revision-keyed cache of bounded model ranges.
+// Only the two published Angular origins use the revision-keyed bounded model cache.
 // Do not duplicate the entire model in Transformers' own cache here.
-if(self.location.origin===stagingModelOrigin){
+if(isPublishedModelOrigin(self.location.origin)){
   env.useBrowserCache=false;
   const nativeFetch=self.fetch.bind(self);
   const download=createModelDownloader({fetcher:nativeFetch,cacheStorage:self.caches,usePublishedWeights:true});
@@ -19,7 +19,7 @@ if(self.location.origin===stagingModelOrigin){
     const info=hubAsset(input);
     const method=(init?.method??input?.method??"GET").toUpperCase();
     if(!info||!["GET","HEAD"].includes(method))return nativeFetch(input,init);
-    return download(info,method,stagingModelOrigin);
+    return download(info,method,self.location.origin);
   };
 }
 env.backends.onnx.wasm.wasmPaths = {
