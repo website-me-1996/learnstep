@@ -16,11 +16,13 @@ with preview() as base, sync_playwright() as pw:
     expect(panel.locator("h2")).to_contain_text("3 /")
     assert page.evaluate("window.crossOriginIsolated && window.isSecureContext"),"WebContainer isolation required"
     panel.locator(".build").click()
-    # A successful message is set only after real npm install, npm run build,
-    # and checking the generated index in a fresh container.
+    # Wait for the actual build outcome, never the re-render of the button.
+    # A warning is a failed run, not a verified output.
     try:
-        panel.locator(".build").wait_for(state="visible",timeout=205000)
-        expect(panel.get_by_text("نجح البناء. تابع إلى الخطوة التالية.")).to_be_visible(timeout=3000)
+        success=panel.get_by_text("نجح البناء. تابع إلى الخطوة التالية.")
+        warning=panel.locator("p[role=alert]")
+        success.or_(warning).first.wait_for(state="visible",timeout=205000)
+        expect(success).to_be_visible(timeout=3000)
         panel.locator(".advance").click()
         expect(panel.locator("h2")).to_contain_text("4 /")
         print("REAL WebContainer: install, Angular build, output and lesson gate passed",flush=True)

@@ -40,7 +40,10 @@ jobs:
         run: python scripts/check-angular-interactions.py
       - name: Cloudflare generated asset limits (no deployment)
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
-        run: node scripts/audit-cloudflare-assets.mjs
+        run: |
+          node scripts/prepare-cloudflare-assets.mjs legacy
+          node scripts/prepare-cloudflare-assets.mjs angular
+          node scripts/audit-cloudflare-assets.mjs
   practice-dotnet:
     runs-on: ubuntu-24.04
     timeout-minutes: 20

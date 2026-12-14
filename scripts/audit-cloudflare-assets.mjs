@@ -11,11 +11,11 @@ async function inventory(root,dir=root){
   return files;
 }
 let failures=0;
-for(const root of ["dist","build/angular-app/browser"]){
+for(const root of ["dist","build/angular-app/browser","build/cloudflare-legacy","build/cloudflare-angular"]){
   const files=(await inventory(root)).sort((a,b)=>b.bytes-a.bytes);
   const oversized=files.filter(f=>f.bytes>25*1024*1024);
   const tooMany=files.length>20000;
   console.log("Cloudflare asset audit",JSON.stringify({root,files:files.length,largest:files.slice(0,6),oversized,tooMany}));
-  if(oversized.length||tooMany)failures++;
+  if(root.startsWith("build/cloudflare-")&&(oversized.length||tooMany))failures++;
 }
 if(failures)process.exitCode=1;
