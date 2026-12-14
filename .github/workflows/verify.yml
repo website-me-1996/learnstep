@@ -48,6 +48,7 @@ jobs:
           HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-lesson-ux.py
           HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-practice-ux.py
           HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-project-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-progress-ux.py
       - name: Upload measured home UX evidence
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
@@ -59,6 +60,7 @@ jobs:
             build/lesson-ux/
             build/practice-ux/
             build/project-ux/
+            build/progress-ux/
           if-no-files-found: ignore
       - name: Angular four-agent network and explicit peer consent
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
@@ -195,3 +197,21 @@ jobs:
           else
             python scripts/check-angular-practice.py "$TRACK"
           fi
+  staging-model-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - name: Build and validate both pinned staging model packages (no deployment)
+        run: |
+          npm run build:cloudflare:angular
+          node scripts/check-staging-target.mjs
