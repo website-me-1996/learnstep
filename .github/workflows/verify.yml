@@ -38,3 +38,28 @@ jobs:
       - name: Angular interaction regression
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
         run: python scripts/check-angular-interactions.py
+      - name: Practice choice and interaction coverage
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-practice-browser.py
+      - name: Real WebContainer lesson build
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-webcontainer-build.py
+  practice-dotnet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.204'
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - name: Actual .NET compiler and SQLite Practice verification
+        run: node scripts/check-practice-dotnet.mjs

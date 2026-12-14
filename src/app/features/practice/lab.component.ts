@@ -147,7 +147,14 @@ export class LabComponent {
   choose(index:number){
     if(this.step?.kind!=="choice" || this.accepted) return;
     if(this.step.correct===index) this.approve({code:null});
-    else this.reject({error:["راجع السؤال واختار إجابة تانية.","Review the question and try another choice."]});
+    else {
+      const choice=this.step.options?.[index];
+      const hint=choice ? [
+        "اختيارك «"+choice[0]+"» لا يحقق المطلوب. قارن أثره بالسؤال.",
+        "Your choice “"+choice[1]+"” does not meet the task. Compare its effect with the question."
+      ] as Pair : ["راجع السؤال واختار إجابة تانية.","Review the question and try another choice."] as Pair;
+      this.reject({error:hint});
+    }
   }
   private approve(result:Result){
     const s=this.step,state=this.state();
