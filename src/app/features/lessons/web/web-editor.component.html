@@ -67,6 +67,9 @@
       }
     </div>
   </div>
+  @if (available() && phase!=='diagnose' && phase!=='complete' && phase!=='project') {
+    <p class="action-caption">{{ a.text('شغّل للمعاينة، وتحقّق لحفظ الخطوة الصحيحة.', 'Run to preview; check to save a correct step.') }}</p>
+  }
   <div class="editor-actions">
   @if (available() && phase!=='diagnose' && phase!=='complete') {
     <button class="check" [disabled]="blocked() || checking() || saving()" (click)="check()">
