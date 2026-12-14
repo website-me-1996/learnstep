@@ -30,3 +30,11 @@ test("retry is bounded and a failed runtime is not cached",async()=>{
  let attempts=0;const {request,stored}=setup(async()=>{attempts++;throw Error("network");});
  await assert.rejects(request(),/network/);assert.equal(attempts,3);assert.equal(stored.size,0);
 });
+
+test("hashed model runtime chunks are available offline without caching unrelated application scripts",async()=>{
+ let attempts=0;const {request}=setup(async()=>{attempts++;if(attempts>1)throw Error("offline");return new Response("export const test=1;",{headers:{"Content-Type":"application/javascript"}});});
+ const path="https://staging.example/assets/tutor-runtime-onnx-Abc123.js";
+ assert.equal(await (await request(path)).text(),"export const test=1;");
+ assert.equal(await (await request(path)).text(),"export const test=1;");
+ assert.equal(attempts,1);assert.equal(request("https://staging.example/assets/main-Abc.js"),undefined);
+});
