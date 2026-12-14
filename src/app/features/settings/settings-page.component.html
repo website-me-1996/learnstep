@@ -17,7 +17,7 @@
     <section class="settings-group" id="settings-account" aria-labelledby="account-title">
       <h2 id="account-title">{{preferences.text('الحساب والبيانات','Account and data')}}</h2>
       <learnstep-account-cloud class="settings-panel account-panel" />
-      <details class="settings-disclosure">
+      <details class="settings-disclosure" data-settings-section="profiles">
         <summary>{{preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device')}}</summary>
     <fieldset class="settings-panel theme-panel">
       <legend>{{ preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device') }}</legend>
@@ -42,7 +42,7 @@
 
       </details>
       @if(!cloud.account()&&!cloud.isBound()) {
-        <details class="settings-disclosure"><summary>{{preferences.text('الربط برمز (اختياري)','Link by code (optional)')}}</summary>
+        <details class="settings-disclosure" data-settings-section="sync"><summary>{{preferences.text('الربط برمز (اختياري)','Link by code (optional)')}}</summary>
           <learnstep-sync-panel class="settings-panel" />
         </details>
       }
