@@ -194,11 +194,13 @@ async function load() {
       worker.onmessage=({data})=>{
         if(worker!==activeWorker)return;
         if(Number.isFinite(data.progress)&&state==="loading")publish("loading",data.progress);
+        if(data.failed)console.warn("learnstep_model_failure",profile,data.stage||"unknown",data.reason||"unknown");
         requests.get(data.id)?.(data);
       };
       worker.onerror=event=>{
         event.preventDefault();
         if(worker!==activeWorker)return;
+        console.warn("learnstep_model_failure",profile,"worker_start","worker_error");
         closeWorker();publish(enabled?"failed":"off");
       };
       const result=await send({profile},profile==="balanced"?600_000:180_000);
