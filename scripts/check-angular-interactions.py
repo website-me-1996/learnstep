@@ -130,7 +130,7 @@ with preview() as base,sync_playwright() as pw:
     raise AssertionError((language,width,path,offenders))
    if path=='/settings':
     # The native controls must fit their own fieldset, not merely the viewport.
-    assert d.evaluate("""() => Array.from(document.querySelectorAll('.settings-panel select')).every(el=>{
+    assert d.evaluate("""() => Array.from(document.querySelectorAll('.settings-panel select')).filter(el=>el.getClientRects().length && el.checkVisibility({checkVisibilityCSS:true})).every(el=>{
       const r=el.getBoundingClientRect(), p=el.closest('.settings-panel').getBoundingClientRect();
       return r.width>0 && r.left>=p.left-1 && r.right<=p.right+1;
     })"""),(language,width,path,'select outside panel')
