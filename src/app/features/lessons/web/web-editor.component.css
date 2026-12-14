@@ -14,3 +14,26 @@ pre { white-space:pre-wrap; overflow-wrap:anywhere; background:var(--app-soft); 
   .tokens { display:flex; flex-wrap:wrap; gap:.3rem; margin-block:.6rem }
   .tokens button { margin:0; min-width:44px; padding:.45rem; font:1rem monospace }
 }
+
+/* Keep the two surfaces in one workspace; switching panes never recreates an editor or iframe. */
+section {padding:clamp(.65rem,2vw,1rem)}
+.pane-controls,.editor-actions {display:flex;flex-wrap:wrap;gap:.5rem;margin-block:.75rem}
+.pane-controls button,.editor-actions button {margin:0}
+.pane-controls button {flex:1;min-width:0}
+.pane-controls button[aria-pressed="true"] {background:var(--app-accent);color:var(--app-bg);border-color:var(--app-accent)}
+.editor-workspace {display:grid;gap:.75rem;min-width:0}
+.code-pane,.preview-pane {min-width:0}
+.preview-pane h3 {font-size:1rem;margin:0 0 .5rem}
+.preview-empty {min-height:5rem;display:grid;align-content:center;padding:.75rem;border:1px dashed var(--app-line);border-radius:.5rem;color:var(--app-muted)}
+.editor {min-height:10rem}
+iframe {display:block;height:clamp(16rem,42vh,28rem)}
+iframe[hidden],.preview-pane[hidden],.editor[hidden] {display:none}
+.editor-workspace.diagnose {display:none}
+@media (min-width: 820px), (min-width:720px) and (orientation:landscape) {
+  .pane-controls {display:none}
+  .editor-workspace {grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+}
+@media (max-width:819px) and (orientation:portrait), (max-width:719px) {
+  .editor-workspace[data-pane="code"] .preview-pane,
+  .editor-workspace[data-pane="preview"] .code-pane {display:none}
+}

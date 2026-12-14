@@ -38,6 +38,14 @@
     }
   }
   @if(phase!=="diagnose"){
+    <div class="pane-controls" role="group" [attr.aria-label]="a.text('الكود والمعاينة','Code and preview')">
+      <button type="button" [attr.aria-pressed]="pane()==='code'" (click)="pane.set('code')">{{a.text('الكود','Code')}}</button>
+      <button type="button" [attr.aria-pressed]="pane()==='preview'" (click)="pane.set('preview')">{{a.text('المعاينة','Preview')}}</button>
+    </div>
+  }
+  <div class="editor-workspace" [attr.data-pane]="pane()" [class.diagnose]="phase==='diagnose'">
+    <div class="code-pane">
+  @if(phase!=="diagnose"){
     <div dir="ltr" class="tokens" role="group" [attr.aria-label]="a.text('رموز الكود','Coding shortcuts')">
       @for(symbol of symbols();track symbol){
         <button type="button" [disabled]="checking() || saving()" (click)="insert(symbol)">{{symbol}}</button>
@@ -48,6 +56,18 @@
     }
   }
   <div dir="ltr" #host class="editor" [hidden]="phase==='diagnose'" [attr.inert]="checking() ? '' : null"></div>
+    </div>
+    <div class="preview-pane" [hidden]="phase==='diagnose'">
+      <h3>{{a.text('نتيجة التشغيل','Run output')}}</h3>
+      @if(!visible()){<p class="preview-empty">{{a.text('اضغط تشغيل لعرض النتيجة.','Press Run to see the result.')}}</p>}
+      @if (track() === 'js') {
+        <iframe #preview sandbox="allow-scripts" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('نتيجة التشغيل','Code output')"></iframe>
+      } @else {
+        <iframe #preview sandbox="" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('المعاينة','Preview')"></iframe>
+      }
+    </div>
+  </div>
+  <div class="editor-actions">
   @if (available() && phase!=='diagnose' && phase!=='complete') {
     <button class="check" [disabled]="blocked() || checking() || saving()" (click)="check()">
       {{ phase==='project' ? a.text('أضف لمشروعي وأكمل الدرس','Add to project and finish') : a.text('تحقق من إجابتي','Check my answer') }}
@@ -57,6 +77,7 @@
   <button type="button" (click)="run()">{{ a.text('تشغيل','Run') }}</button>
   <button type="button" [disabled]="blocked() || saving() || checking()" (click)="save()">{{ a.text('حفظ المسودة','Save draft') }}</button>
   }
+  </div>
   @if (error()) { <p class="diagnostic" role="alert" dir="auto">{{ diagnostic }}</p> }
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
@@ -75,9 +96,8 @@
   }
   @if (blocked()) { <p role="alert">{{ a.text('الحفظ متوقف لوجود اختلاف في النسخة أو تعذّر قراءة السجل.','Saving disabled due to a version mismatch or unreadable record.') }}</p> }
   <p role="status">{{ feedback() }}</p>
-  @if (track() === 'js') {
-    <iframe #preview sandbox="allow-scripts" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('نتيجة التشغيل','Code output')"></iframe>
-  } @else {
-    <iframe #preview sandbox="" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('المعاينة','Preview')"></iframe>
+  @if(runBenefit();as context){
+    @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
   }
+
 </section>

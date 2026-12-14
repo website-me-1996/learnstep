@@ -79,4 +79,27 @@ describe("Shared lesson agents",()=>{
     expect(saved.answers).toHaveLength(1);
     expect(saved.answers[0].correct).toBe(false);
   });
+  it("keeps a duplicate award silent and maps SQL partial evidence",()=>{
+    const {service,values}=init();
+    const chime=vi.spyOn(service,"chime").mockResolvedValue(false);
+    service.database("default",task,false,"partial");
+    expect(JSON.parse(values.get("learnstep-weekly-v1:default")!)[0].error).toBe("incomplete");
+    expect(service.database("default",task,true)).toBe("star");
+    expect(service.database("default",task,true)).toBe("recorded");
+    expect(chime).toHaveBeenCalledTimes(1);
+    expect(JSON.parse(values.get("learnstep-stars-v1:default")!)).toHaveLength(1);
+  });
+  it("does not reward a hint even when passed is accidentally true",()=>{
+    const {service,values}=init();
+    service.record("default","angular",task,true,undefined,1);
+    expect(values.has("learnstep-stars-v1:default")).toBe(false);
+  });
+  it("does not award again for a verified historical alias",()=>{
+    const {service,values}=init();
+    const prior=JSON.stringify(["attempt","html","html-01-introduction","edit-0"],null,1);
+    values.set("learnstep-stars-v1:default",JSON.stringify([prior]));
+    expect(service.record("default","html",{...task,lessonId:"html:0",stepId:"edit-0"},true)).toBe("recorded");
+    expect(JSON.parse(values.get("learnstep-stars-v1:default")!)).toEqual([prior]);
+    expect(service.record("default","html",{...task,lessonId:"html:0",stepId:"edit-1"},true)).toBe("star");
+  });
 });

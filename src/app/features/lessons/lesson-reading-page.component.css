@@ -107,3 +107,9 @@ pre {
 .crumbs {display:flex;align-items:center;flex-wrap:wrap;gap:.25rem .6rem;overflow-wrap:anywhere}
 .crumbs a {display:inline-flex;align-items:center;min-height:44px;color:var(--app-accent);text-decoration:underline;text-underline-offset:.25em}
 .crumbs [aria-current] {color:var(--app-muted)}
+
+/* Give the interactive workspace more room on wide displays, without widening reading paragraphs excessively. */
+@media (min-width: 960px) {
+  .learning-main {max-width: 1060px}
+  .lesson-content > section {max-width: 850px}
+}

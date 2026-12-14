@@ -41,8 +41,9 @@ export class ProgressPageComponent implements OnInit {
     try {
       const plan = await this.tutor.choose(data.weeklyCoaching, current);
       if (current()) this.recommendation.set(plan);
-      this.fallback.set(!plan || !current());
-    } finally { this.thinking.set(false); }
+      if(current())this.fallback.set(!plan);
+    } catch { if(current())this.fallback.set(true); }
+    finally { if(!this.ref.destroyed)this.thinking.set(false); }
   }
   readonly appearance = inject(AppearancePreferencesService);
   private readonly progress = inject(LearnerProgressService);
@@ -52,6 +53,8 @@ export class ProgressPageComponent implements OnInit {
   ngOnInit(): void { this.refresh(); }
 
   @HostListener("window:steplearn:progress-imported")
+  @HostListener("window:steplearn:progress-saved")
+  @HostListener("window:storage")
   refresh(): void {
     this.recommendation.set(null);
     this.fallback.set(false);

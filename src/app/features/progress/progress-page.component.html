@@ -65,7 +65,7 @@
             <strong>{{ formatCount(coach.tasks) }}</strong>
           </div>
           <div>
-            <span>{{ appearance.text('محاولات مسجلة', 'Recorded attempts') }}</span>
+            <span>{{ appearance.text('محاولات قابلة للتقييم', 'Scored attempts') }}</span>
             <strong>{{ formatCount(coach.attempts) }}</strong>
           </div>
           <div>
@@ -80,6 +80,8 @@
 
         @if (coach.focus && coach.plan.length) {
           <div class="weekly-recommendation">
+            <p><strong>{{appearance.text("ركّز على","Focus on")}}:</strong> <bdi>{{coach.focus.concept}}</bdi></p>
+            <p>{{appearance.text("نفّذ تدريبًا واحدًا، مش كل التدريبات مرة واحدة.","Complete one workout, not every option at once.")}}</p>
             <h3>{{ appearance.text('تدريب مقترح · ٥ دقائق', 'Suggested 5-minute practice') }}</h3>
             <p>{{ appearance.text(coach.plan[0].instruction, coach.plan[0].label + '.') }}</p>
             @if (coach.plan.length === 3) {
@@ -105,6 +107,11 @@
           </div>
         }
 
+        <div class="weekly-coaching-stats">
+          <div><span>{{appearance.text("خطوات تحتاج مراجعة","Steps needing review")}}</span><strong>{{formatCount(coach.unresolved)}}</strong></div>
+          <div><span>{{appearance.text("تلميحات استُخدمت","Hints used")}}</span><strong>{{formatCount(coach.hints)}}</strong></div>
+          <div><span>{{appearance.text("توقعات صحيحة","Correct predictions")}}</span><strong>{{formatCount(coach.correctPredictions)}} / {{formatCount(coach.predictions)}}</strong></div>
+        </div>
         @if (coach.topErrors.length) {
           <details class="weekly-error-details">
             <summary>{{ appearance.text('تفاصيل الأنماط المسجلة', 'Recorded error patterns') }}</summary>

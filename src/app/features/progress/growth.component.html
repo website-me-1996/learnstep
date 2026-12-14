@@ -1,4 +1,10 @@
 <section>
+  @if(data().weeklyCoaching?.focus;as focus){
+    <div class="entry">
+      <div><strong>{{a.text('ابدأ التدريب المقترح','Start the suggested workout')}}</strong><div dir="auto">{{focus.concept}} · {{track(focus.track)}}</div></div>
+      <button [disabled]="busy()" (click)="open(focus)">{{a.text('افتح النشاط المقترح','Open suggested activity')}}</button>
+    </div>
+  }
   <h2>{{a.text('خطوات للمراجعة','Steps to revisit')}}</h2>
   @if(report().pending.length){
     <p>{{a.text('آخر محاولة في كل خطوة هنا لسه محتاجة تصحيح. افتح النشاط وجرّب من جديد.','The latest attempt for each step below needs another try. Open the activity to practise.')}}</p>

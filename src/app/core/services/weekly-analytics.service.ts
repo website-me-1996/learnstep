@@ -21,7 +21,11 @@ export class WeeklyAnalyticsService {
     if (!Array.isArray(value)) return null;
 
     const events = cleanWeeklyEvents(value, now);
-    const summary = summarizeWeek(events, now);
+    // Runtime restrictions and empty submissions remain in the journal, but must not
+    // masquerade as skill gaps, failed scored steps or suggested remediation.
+    const scoredEvents = events.filter(event => event.kind !== "attempt" || event.passed ||
+      !["empty", "limit", "unsupported"].includes(event.error ?? ""));
+    const summary = summarizeWeek(scoredEvents, now);
     const plans = weeklyPlanOptions(summary);
     return {
       events,

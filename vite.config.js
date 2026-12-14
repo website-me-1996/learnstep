@@ -58,7 +58,16 @@ export default defineConfig({
       configureServer: addDiscoveryHeaders,
       configurePreviewServer: addDiscoveryHeaders
     },
-    versionClassicScripts()
+    versionClassicScripts(),
+    {
+      name:"learnstep-chunk-diagnostics",
+      generateBundle(_,bundle){
+        for(const item of Object.values(bundle))if(item.type==="chunk"&&Buffer.byteLength(item.code)>500000){
+          const modules=Object.entries(item.modules).sort((a,b)=>b[1].renderedLength-a[1].renderedLength).slice(0,5).map(([id,m])=>({module:id.split("/").slice(-3).join("/"),bytes:m.renderedLength}));
+          console.log("Large JS chunk",JSON.stringify({file:item.fileName,bytes:Buffer.byteLength(item.code),modules}));
+        }
+      }
+    }
   ],
   // The SQLite dependency first appears in a lazily created worker.
   optimizeDeps: { include: ["sql.js"] },
@@ -66,10 +75,18 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
+        // Keep existing C# behavior and isolate the largest independent data/editor modules.
+        // Explicit ownership avoids dragging shared dependencies into a feature's chunk.
+        onlyExplicitManualChunks: true,
         manualChunks(id) {
-          if (id.includes("csharp-") || id.includes("csharp_") || id.includes("csharp")) {
-            return "csharp";
-          }
+          const file=id.replaceAll("\\","/").split("?")[0];
+          const name=file.split("/").at(-1);
+          if (/\/node_modules\/@codemirror\/(?:lang-[^/]+|legacy-modes)\//.test(file) || /\/node_modules\/@lezer\/(?:css|html|javascript)\//.test(file)) return "editor-languages";
+          if (/\/node_modules\/(?:@codemirror\/|@lezer\/|codemirror\/)/.test(file)) return "editor-core";
+          const practice=/^practice-(?:expanded-)?(web|sql|csharp|combined|angular)-(?:content|variants)\.js$/.exec(name) ||
+            /^practice-expanded-(web|sql|csharp|combined|angular)\.js$/.exec(name);
+          if(practice) return "practice-data-"+practice[1];
+          if (file.includes("csharp-") || file.includes("csharp_") || file.includes("csharp")) return "csharp";
         }
       }
     }

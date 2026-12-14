@@ -1,3 +1,4 @@
+import {distinctStars} from "../../../../reward-identity.js";
 import { Inject, Injectable, InjectionToken, computed, signal } from "@angular/core";
 import {
   APPEARANCE_FONTS,
@@ -144,7 +145,7 @@ export class AppearancePreferencesService {
       const profileId = this.storage.getItem(ACTIVE_PROFILE_KEY) || "default";
       const saved = JSON.parse(this.storage.getItem(STAR_KEY_PREFIX + profileId) || "[]") as unknown;
       if (!Array.isArray(saved)) return 0;
-      return new Set(saved.slice(0, MAX_STARS).filter(item => typeof item === "string" && item.length <= 480)).size;
+      return Math.min(MAX_STARS,distinctStars(saved).length);
     } catch {
       return 0;
     }

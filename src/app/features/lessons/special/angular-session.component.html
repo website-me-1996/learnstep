@@ -61,14 +61,18 @@ npm run build -- --configuration production</pre>
     @if(!lesson().command){<p>{{a.text('الفحص يطابق المقطع المطلوب ويتأكد من وجود تعديل في التجربة. راجع النتيجة بتشغيل المشروع محليًا.','Checks compare the required snippet and detect experimental edits. Run locally to verify behavior.')}}</p>}
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
-        <learnstep-attempt-coach [attempt]="attempt" (hintShown)="hints.set($event)" />
+        <learnstep-attempt-coach [attempt]="attempt" (hintShown)="showHint($event)" />
       }
     }
     <p role="status">{{message()}}</p>
+  @if(runBenefit();as context){
+    @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
+  }
+
       @if(!failedAttempt()){
       @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
       @if(hints() < (step.hints?.length||0)){
-        <button (click)="hints.set(hints()+1)">{{a.text('تلميح','Hint')}}</button>
+        <button (click)="showHint(hints()+1)">{{a.text('تلميح','Hint')}}</button>
       }
       }
       <button [disabled]="busy() || building() || !index" (click)="save(index-1)">{{a.text('السابق','Back')}}</button>

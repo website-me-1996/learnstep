@@ -1,3 +1,4 @@
+import {RunBenefitComponent, RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
@@ -16,7 +17,7 @@ import { CourseLesson } from "../../../shared/models/curriculum";
 import { previewDocument } from "./web-preview";
 
 @Component({
-  imports:[AttemptCoachComponent,LessonAgentGuideComponent],
+  imports:[AttemptCoachComponent,LessonAgentGuideComponent,RunBenefitComponent],
   selector:"learnstep-web-editor",
   templateUrl:"./web-editor.component.html",
   styleUrl:"./web-editor.component.css"
@@ -31,9 +32,11 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   readonly lesson = input.required<CourseLesson>();
   readonly track = input.required<string>();
   readonly feedback = signal("");
+  readonly runBenefit = signal<RunBenefitContext|null>(null);
   readonly blocked = signal(false);
   readonly saving = signal(false);
   readonly visible = signal(false);
+  readonly pane = signal<"code"|"preview">("code");
   private editor!: EditorView;
   private learner = "";
   private previous?: string;
@@ -138,6 +141,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       this.feedback.set(this.a.text("راجع السطر المعطوب واختر سببًا آخر.","Inspect the broken code and try another cause."));
     }
     if (failure) {
+      this.pane.set("code");
       const line=this.error()?.line;
       if(failure!=="empty" && failure!=="limit") this.failedAttempt.set({
         profile:this.learner,track:this.track(),kind:failure,line,
@@ -157,6 +161,9 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         this.a.text("تعذّر حفظ الخطوة. انسخ الكود وراجع الملف ثم أعد التحميل.","Could not save this step. Copy the code, check the profile and reload."));
       return;
     }
+    this.runBenefit.set(null);
+    this.pane.set("code");
+    this.visible.set(false);
     const reward=phase==="project" ? null : this.record(true);
     this.attempts=0;
     this.detail.set(0);
@@ -203,12 +210,14 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         EditorView.theme({
           "&": {maxHeight:"26rem"},
           ".cm-scroller": {overflow:"auto"},
-          ".cm-activeLine": {backgroundColor:"#fff", boxShadow:"inset 3px 0 #176745"}
+          ".cm-activeLine": {backgroundColor:"#e9f4ed", boxShadow:"inset 3px 0 #176745"},
+          ".cm-content": {fontSize:"max(16px, 1rem)", lineHeight:"1.65"}
         }),
         EditorView.updateListener.of(update => { if (update.docChanged) {
+          this.runBenefit.set(null);
           if(this.live()){
             clearTimeout(this.previewTimer);
-            this.previewTimer=setTimeout(()=>this.run(),300);
+            this.previewTimer=setTimeout(()=>this.run(false),300);
           }
           this.error.set(null); this.failedAttempt.set(null);
           this.feedback.set(this.a.text("تغييرات غير محفوظة","Unsaved changes"));
@@ -228,14 +237,22 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   setLive(value:boolean){
     clearTimeout(this.previewTimer);
     this.live.set(value && this.track()!=="js");
-    if(this.live()) this.run();
+    if(this.live()) this.run(false);
   }
-  run() {
+  run(explain=true) {
     const code = this.editor.state.doc.toString();
-    if (code.length > 30000) { this.feedback.set(this.a.text("الحد ٣٠ ألف حرف","Limit: 30,000 characters")); return; }
+    if (code.length > 30000) { this.runBenefit.set(null); this.feedback.set(this.a.text("الحد ٣٠ ألف حرف","Limit: 30,000 characters")); return; }
     // The static sandbox never grants same-origin privileges. Only the JS frame permits scripts.
     this.frame.nativeElement.srcdoc = previewDocument(this.track(),code,this.a.locale()==="en");
     this.visible.set(true);
+    if(explain){
+      clearTimeout(this.previewTimer);
+      this.pane.set("preview");
+      const lesson=this.lesson(), task=this.task()?.step?.instruction || lesson.title;
+      this.runBenefit.set(code.trim()?{track:this.track(),concept:lesson.title,task,
+        lessonFact:lesson.whyUse || lesson.summary || lesson.concept || "",
+        conceptEn:this.translate(lesson.title),submission:code.slice(0,4000)}:null);
+    }
   }
 
   async save() {
