@@ -94,4 +94,12 @@ describe("Shared lesson agents",()=>{
     service.record("default","angular",task,true,undefined,1);
     expect(values.has("learnstep-stars-v1:default")).toBe(false);
   });
+  it("does not award again for a verified historical alias",()=>{
+    const {service,values}=init();
+    const prior=JSON.stringify(["attempt","html","html-01-introduction","edit-0"],null,1);
+    values.set("learnstep-stars-v1:default",JSON.stringify([prior]));
+    expect(service.record("default","html",{...task,lessonId:"html:0",stepId:"edit-0"},true)).toBe("recorded");
+    expect(JSON.parse(values.get("learnstep-stars-v1:default")!)).toEqual([prior]);
+    expect(service.record("default","html",{...task,lessonId:"html:0",stepId:"edit-1"},true)).toBe("star");
+  });
 });
