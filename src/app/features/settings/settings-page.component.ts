@@ -7,7 +7,6 @@ import { LearningFeedbackService } from "../../core/services/learning-feedback.s
 import { ProfileManagerService, ProfileResult } from "../../core/services/profile-manager.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { Component, inject, signal } from "@angular/core";
-import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import {
   APPEARANCE_FONTS,
@@ -30,7 +29,7 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
 }
 
 @Component({
-  imports: [RouterLink, SyncPanelComponent, ModelPanelComponent, AccountCloudPanelComponent],
+  imports: [SyncPanelComponent, ModelPanelComponent, AccountCloudPanelComponent],
   selector: "learnstep-settings-page",
   styleUrl: "./settings-page.component.css",
   templateUrl: "./settings-page.component.html"
