@@ -1,4 +1,4 @@
-import {readFileSync} from "node:fs";
+import {readFileSync,readdirSync,statSync} from "node:fs";
 import assert from "node:assert/strict";
 import {stagingConfig} from "./configure-cloud-staging.mjs";
 const load=name=>JSON.parse(readFileSync(new URL("../"+name,import.meta.url),"utf8"));
@@ -8,3 +8,19 @@ assert.equal(config.d1_databases[0].database_name,"learnstep-learners-staging");
 assert.equal(config.vars.ACCOUNT_D1_ENABLED,"false");
 if(process.env.WRANGLER_CI_OVERRIDE_NAME && process.env.WRANGLER_CI_OVERRIDE_NAME!==config.name)throw Error("Refusing deployment: connected Worker is not learnstep-staging");
 console.log("Staging target verified: separate database, no production routes, login disabled.");
+
+const assets=new URL("../build/cloudflare-angular/",import.meta.url);
+assert.ok(statSync(new URL("index.html",assets)).isFile(),"Angular staging build missing index.html");
+let count=0;
+function verifyAssets(dir){
+  for(const entry of readdirSync(dir,{withFileTypes:true})){
+    const target=new URL(encodeURIComponent(entry.name)+(entry.isDirectory()?"/":""),dir);
+    if(entry.isDirectory()){verifyAssets(target);continue;}
+    assert.ok(entry.isFile(),"Unexpected asset type: "+entry.name);
+    assert.ok(statSync(target).size<=25*1024*1024,"Oversized Cloudflare asset: "+entry.name);
+    count++;
+  }
+}
+verifyAssets(assets);
+assert.ok(count<=20000,"Cloudflare Free asset count exceeded");
+console.log("Angular staging artifacts verified:",count,"files, each within 25 MiB.");
