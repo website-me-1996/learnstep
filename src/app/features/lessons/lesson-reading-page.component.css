@@ -113,3 +113,21 @@ pre {
   .learning-main {max-width: 1060px}
   .lesson-content > section {max-width: 850px}
 }
+
+/* Active exercise first; supplementary reading stays accessible without resetting the workspace. */
+.learning-main { margin-inline:auto; padding-block:clamp(14px,3vw,36px); }
+.lesson-content { padding-block:8px 32px; }
+.lesson-content > h1 { margin-block-end:14px; }
+.crumbs { margin-block-end:4px; }
+.crumbs .back-link { gap:.5rem; font-size:.9rem; }
+:host-context([dir="ltr"]) .crumbs .back-link > span { transform:rotate(180deg); }
+.lesson-workspace { min-width:0; }
+.lesson-reference { border:1px solid var(--app-line); border-radius:12px; background:var(--app-surface); margin-block:10px; padding-inline:clamp(12px,2vw,20px); }
+.lesson-reference > summary { cursor:pointer; padding-block:12px; min-height:44px; color:var(--app-ink); font-weight:750; }
+.lesson-reference[open] { padding-block-end:14px; }
+.lesson-reference[open] > summary { border-bottom:1px solid var(--app-line); margin-block-end:12px; }
+.lesson-reference .reference-block { background:none; border:0; padding:0; margin-block:12px; }
+.reference-block h2 { margin-block:0 6px; }
+.reference-block p,.lesson-reference > p { margin-block:0 12px; line-height:1.8; white-space:pre-line; }
+.reference-skill,.reference-caption { color:var(--app-muted); font-size:.9rem; }
+@media(max-width:520px){.lesson-content > h1 { font-size:clamp(1.45rem,5.8vw,1.85rem); margin-block-end:10px; }}
