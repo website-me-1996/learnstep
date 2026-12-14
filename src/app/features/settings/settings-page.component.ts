@@ -1,3 +1,4 @@
+import {AccountCloudService} from "../../core/services/account-cloud.service";
 import {AccountCloudPanelComponent} from "./account-cloud-panel.component";
 import {ModelPanelComponent} from "./model-panel.component";
 import { SyncPanelComponent } from "./sync-panel.component";
@@ -35,6 +36,7 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
   templateUrl: "./settings-page.component.html"
 })
 export class SettingsPageComponent {
+  readonly cloud=inject(AccountCloudService);
   readonly tutor = inject(LocalTutorService);
   constructor() { void this.tutor.recommend(); }
   readonly preferences = inject(AppearancePreferencesService);

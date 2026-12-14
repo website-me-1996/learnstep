@@ -33,11 +33,14 @@ export class AccountCloudService {
   readonly detail=signal("");
   private busy=false;
   private safeRestore:()=>boolean=()=>false;
+  private mayDiscover:()=>boolean=()=>false;
+  private exportedHash:string|null=null;
   private timer?:number;
   private readonly refresh=()=>{void this.sync();};
-  start(safeRestore:()=>boolean){
+  start(safeRestore:()=>boolean,mayDiscover:()=>boolean){
     if(this.timer!==undefined)return;
     this.safeRestore=safeRestore;
+    this.mayDiscover=mayDiscover;
     this.timer=window.setInterval(this.refresh,30000);
     window.addEventListener("online",this.refresh);
     window.addEventListener("steplearn:progress-saved",this.refresh);
@@ -51,6 +54,7 @@ export class AccountCloudService {
     window.removeEventListener("steplearn:progress-saved",this.refresh);
     document.removeEventListener("visibilitychange",this.refresh);
   }
+  isBound(){try{return !!this.metadata();}catch{return true;}}
   private metadata():Meta|null{
     const raw=localStorage.getItem(metaKey);if(!raw)return null;
     const m=JSON.parse(raw);
@@ -87,6 +91,8 @@ export class AccountCloudService {
   }
   async sync(adopt=false,replace=false){
     if(this.busy||document.hidden)return;
+    // Guests on ordinary lesson pages must not contact the account API.
+    if(!this.account()&&!this.isBound()&&!this.mayDiscover()&&!adopt&&!replace)return;
     if(!navigator.onLine){this.phase.set("offline");return;}
     this.busy=true;
     try{
@@ -105,6 +111,7 @@ export class AccountCloudService {
       if(decision==="consent"){this.phase.set("needs-consent");return;}
       if(decision==="conflict"&&!replace){this.phase.set("conflict");return;}
       if(decision==="restore" || (replace&&decision==="conflict"&&remote.snapshot)){
+        if(replace && decision==="conflict" && this.exportedHash!==lh){this.phase.set("conflict");return;}
         if(!this.safeRestore()){this.phase.set("restore-waiting");return;}
         if(await fingerprint(await this.snapshot())!==lh){this.phase.set("conflict");return;}
         if(!remote.snapshot||!rh)throw Error("invalid_snapshot");
@@ -146,6 +153,7 @@ export class AccountCloudService {
   }
   async exportLocal(){
     const value=await this.snapshot();
+    this.exportedHash=await fingerprint(value);
     const url=URL.createObjectURL(new Blob([JSON.stringify(value)],{type:"application/json"}));
     const link=document.createElement("a");link.href=url;link.download="learnstep-local-backup.json";link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   }

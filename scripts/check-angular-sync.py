@@ -27,6 +27,9 @@ def run(browser, app, worker):
 
     def proxy(route):
         request = route.request
+        if urlsplit(request.url).path == "/api/account/v1/status":
+            route.fulfill(json={"configured":False,"account":None})
+            return
         assert urlsplit(request.url).path == ENDPOINT
         headers = {k: v for k, v in request.headers.items() if k in
                    ("authorization", "content-type", "if-match")}
