@@ -75,6 +75,9 @@
   }
   @if (blocked()) { <p role="alert">{{ a.text('الحفظ متوقف لوجود اختلاف في النسخة أو تعذّر قراءة السجل.','Saving disabled due to a version mismatch or unreadable record.') }}</p> }
   <p role="status">{{ feedback() }}</p>
+  @if(runBenefit();as context){
+    @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
+  }
   @if (track() === 'js') {
     <iframe #preview sandbox="allow-scripts" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('نتيجة التشغيل','Code output')"></iframe>
   } @else {
