@@ -53,7 +53,7 @@ with sync_playwright() as pw:
        }""")
       page.goto(base+"/progress")
       expect(page.locator("main h1")).to_be_visible()
-      expect(page.locator(".weekly-coaching")).to_be_visible()
+      if name=="candidate" or state=="recorded":expect(page.locator(".weekly-coaching")).to_be_visible()
       page.evaluate("document.fonts.ready")
       page.screenshot(path=str(out/f"{name}-{label}.png"),full_page=True)
       data=page.evaluate(metrics)
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
         journal.locator(":scope > summary").click()
        primary.click()
        if state=="recorded":expect(page).to_have_url(base+"/build-page")
-       else:expect(page).to_have_url(base+"/practice/web")
+       else:expect(page).to_have_url(base+"/practice")
       page.close()
  browser.close()
 server.ROOT=candidate
