@@ -21,16 +21,23 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Verify published release before testing
-        run: |
-          python - <<'PY'
-          import json, os, urllib.request
-          with urllib.request.urlopen('https://learn-step.dev/learnstep-release.json',timeout=30) as r:
-              data=json.load(r)
-          assert data=={'schema':1,'commit':os.environ['EXPECTED_RELEASE'],'mode':'angular'},data
-          print('Verified production release',data['commit'])
-          PY
       - name: Install Chromium
         run: bash scripts/install-playwright-chromium.sh
+      - name: Verify published release in normal Chromium before testing
+        run: |
+          python - <<'PY'
+          import json, os
+          from playwright.sync_api import sync_playwright
+          with sync_playwright() as pw:
+              browser=pw.chromium.launch()
+              page=browser.new_page()
+              response=page.goto('https://learn-step.dev/learnstep-release.json',timeout=30000)
+              print('Release HTTP status:',response.status,flush=True)
+              assert response.ok, 'Production release endpoint denied browser access'
+              data=response.json()
+              assert data=={'schema':1,'commit':os.environ['EXPECTED_RELEASE'],'mode':'angular'},data
+              print('Verified production release',data['commit'])
+              browser.close()
+          PY
       - name: Anonymous actual inference and offline restart
         run: python scripts/check-local-tutor-real.py ${{ matrix.profile }} https://learn-step.dev
