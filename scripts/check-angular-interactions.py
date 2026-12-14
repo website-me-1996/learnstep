@@ -61,6 +61,7 @@ with preview() as base,sync_playwright() as pw:
  assert len(requests)==1 and 'test-only' not in requests[0]
  print('Mobile keyboard, preview, provider consent, mock response OK')
  p.goto(base+'/home')
+ p.locator('[data-home-section=activity] > summary').click()
  p.locator('#idea').fill('Sample')
  p.locator('#idea').press('Enter')
  item=p.locator('learnstep-home-activity details').first
@@ -72,6 +73,7 @@ with preview() as base,sync_playwright() as pw:
  assert item.locator('iframe').get_attribute('sandbox')==''
  assert '<p>preview</p>' in item.locator('iframe').get_attribute('srcdoc')
  p.reload()
+ p.locator('[data-home-section=activity] > summary').click()
  item.locator('summary').click()
  assert item.locator('textarea').input_value()=='<p>preview</p>'
  print('Idea preview and saved experiment OK')
