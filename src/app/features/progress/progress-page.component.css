@@ -233,3 +233,18 @@ h1 {
   border: 1px solid currentColor;
 }
 .ask-local:disabled { opacity: .65; cursor: wait; }
+
+.progress-main {max-width:960px;margin-inline:auto;padding-block:clamp(14px,3vw,34px)}
+.progress-heading {margin-block:4px 14px}
+.progress-heading p {margin-block:0}
+.weekly-coaching {margin-block:10px 16px}
+.weekly-coaching h2 {font-size:1.2rem}
+.weekly-recommendation {margin-block:12px}
+.weekly-recommendation p {margin-block:.4rem}
+.progress-disclosure,.weekly-ai-options {border:1px solid var(--app-line);border-radius:12px;background:var(--app-surface);padding-inline:clamp(12px,2vw,20px);margin-block:12px}
+.progress-disclosure > summary,.weekly-ai-options > summary {cursor:pointer;min-height:44px;padding-block:12px;font-weight:700}
+.progress-disclosure[open],.weekly-ai-options[open] {padding-block-end:12px}
+.progress-disclosure[open] > summary {border-bottom:1px solid var(--app-line);margin-block-end:12px}
+.progress-primary {display:inline-flex;min-height:44px;align-items:center;background:var(--app-accent);color:var(--app-surface);border-radius:.75rem;padding:.5rem 1rem;font-weight:750;text-decoration:none}
+.progress-note {font-size:.85rem}
+.weekly-ai-options [role=status]:empty {display:none}
