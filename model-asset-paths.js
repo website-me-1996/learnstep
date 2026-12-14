@@ -1,5 +1,7 @@
 import {tutorModels} from "./tutor-models.js";
 export const stagingModelOrigin="https://learnstep-staging.ahmed-esssam-ashour.workers.dev";
+export const productionModelOrigin="https://learn-step.dev";
+export function isPublishedModelOrigin(origin){return origin===stagingModelOrigin||origin===productionModelOrigin;}
 export const modelAssetPrefix="/api/model-assets/v1/";
 export const modelChunkBytes=8*1024*1024;
 const metadata=new Set(["config.json","tokenizer_config.json","tokenizer.json","generation_config.json","special_tokens_map.json","added_tokens.json","vocab.json","merges.txt","chat_template.jinja","quantize_config.json"]);
@@ -25,7 +27,7 @@ export function hubAsset(input){
  return null;
 }
 export function routeAsset(url){
- if(url.origin!==stagingModelOrigin||url.search||!url.pathname.startsWith(modelAssetPrefix))return null;
+ if(!isPublishedModelOrigin(url.origin)||url.search||!url.pathname.startsWith(modelAssetPrefix))return null;
  const [profile,revision,...file]=url.pathname.slice(modelAssetPrefix.length).split("/");
  const info=assetInfo(profile,file.join("/"));
  return info&&info.revision===revision&&info.path===url.pathname?info:null;
