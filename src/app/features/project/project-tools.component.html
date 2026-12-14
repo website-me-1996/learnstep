@@ -85,13 +85,14 @@
       }
     </details>
   }
-  <h2>{{a.text('تنزيل المشروع','Download project')}}</h2>
+  <details class="project-export"><summary>{{a.text('تنزيل المشروع','Download project')}}</summary>
   <p>{{a.text('الملف يشمل البطاقة الحالية وقسم الصفحة والصور المحفوظة. الأدوات المفتوحة تعمل محليًا. احفظ التعديلات أولًا.','Includes the current card, saved page section and gallery. Unlocked demos work offline. Save edits first.')}}</p>
   <label><input type="checkbox" #personal> {{a.text('أدرج المهام والملاحظات الخاصة في الملف','Include private tasks and notes in the file')}}</label>
   <button class="export" [disabled]="!ready() || busy()" (click)="exportProject(personal.checked)">{{a.text('تنزيل المشروع بصيغة HTML','Download project as HTML')}}</button>
   <button class="archive" [disabled]="!ready() || busy()" (click)="exportProject(personal.checked,true)">{{a.text('تنزيل الصفحة ومقاطع الكود المحفوظة بصيغة ZIP','Download page and saved code snippets as ZIP')}}</button>
   <p>{{a.text('ملف ZIP يضم مقاطع الكود كنصوص. راجعها قبل المشاركة.','ZIP includes code snippets as text. Review them before sharing.')}}</p>
   @if (!ready()) { <p>{{a.text('أكمل البطاقة أولًا.','Finish the card first.')}}</p> }
+  </details>
   @if (saved.projectParts.length) {
     <details><summary>{{a.text('أجزاء المشروع المحفوظة','Saved project parts')}}</summary>
       @for (part of parts().slice().reverse(); track $index) {
