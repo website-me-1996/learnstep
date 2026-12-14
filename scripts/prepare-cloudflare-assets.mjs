@@ -2,6 +2,7 @@
 import {cp,mkdir,readdir,stat,readFile,writeFile,rm,copyFile} from "node:fs/promises";
 import path from "node:path";
 import {createHash} from "node:crypto";
+import {execFileSync} from "node:child_process";
 const variants={legacy:"dist",angular:"build/angular-app/browser"};
 const mode=process.argv[2];
 if(!Object.hasOwn(variants,mode))throw Error("Use legacy or angular");
@@ -36,4 +37,9 @@ async function visit(dir){
   }
 }
 await visit(dest);
+if(mode==="angular"){
+  const commit=execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+  if(!/^[a-f0-9]{40}$/.test(commit))throw Error("Invalid build commit");
+  await writeFile(path.join(dest,"learnstep-release.json"),JSON.stringify({schema:1,commit,mode}));
+}
 console.log("Cloudflare package",JSON.stringify({mode,dest,packed}));
