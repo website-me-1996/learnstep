@@ -90,3 +90,8 @@ test("Database prediction keeps partial rows incomplete and rejects a wrong orde
   assert.equal(evaluateDatabaseAnswer(scene,"Ali | 90\nMona | 85").status,"order");
   assert.equal(evaluateDatabaseAnswer(scene,"Mona | 85\nAli | 90").status,"correct");
 });
+
+test("C#: an intentionally skipped branch can prove the update with another test input",()=>{
+  const challenge={output:"5\n",updated:["count"],cases:[{inputs:{enabled:true},output:"7\n"}]};
+  assert.equal(checkChallenge("bool enabled=false; int count=5; if (enabled) { count=7; } Console.WriteLine(count);",challenge).passed,true);
+});
