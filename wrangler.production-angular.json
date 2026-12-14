@@ -54,7 +54,7 @@
   },
   "vars": {
     "ACCOUNT_ORIGIN": "https://learn-step.dev",
-    "ACCOUNT_D1_ENABLED": "false"
+    "ACCOUNT_D1_ENABLED": "true"
   },
   "secrets": {
     "required": [
