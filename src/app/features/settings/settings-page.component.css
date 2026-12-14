@@ -227,3 +227,38 @@ h1 {
 }
 .settings-panel form { margin-block-start:1rem; display:grid; gap:.75rem }
 .settings-panel .field-label input { max-width:100%; box-sizing:border-box }
+
+/* Native select intrinsic widths (including long model names and locked font
+   labels) must not enlarge fieldsets or grid tracks at 320px / large type. */
+.settings-main,.settings-grid,.settings-panel,.settings-panel form,
+.settings-fields,.settings-fields label,.field-label,.tutor-panel label {
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+.settings-panel {overflow-wrap:anywhere}
+.settings-panel legend {max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+.settings-fields {grid-template-columns:minmax(0,1fr)}
+.settings-fields select,.field-label input,.field-label select,.tutor-panel select {
+  display:block;
+  inline-size:100%;
+  min-inline-size:0;
+  max-inline-size:100%;
+}
+.tutor-panel select {
+  min-height:44px;
+  padding:8px 10px;
+  border:1px solid var(--app-line);
+  border-radius:9px;
+  background:var(--app-raised);
+  color:var(--app-ink);
+  font:inherit;
+}
+.tutor-panel progress {max-inline-size:100%}
+.sound-switch span {min-inline-size:0}
+.sound-switch input {flex:none}
+.secondary-button {white-space:normal;overflow-wrap:anywhere}
+.theme-swatch i {min-width:0}
+@media (max-width:360px) {
+  .settings-panel {padding:12px}
+  .theme-options {grid-template-columns:minmax(0,1fr)}
+}
