@@ -51,16 +51,18 @@
           }
         </form>
       }
+      @if (!failedAttempt()) {
       @if (scene.hint && !hint()) { <button (click)="showHint(1)">{{ a.text('تلميح','Hint') }}</button> }
       @if (hint()) {
         <p>{{ label(scene.hint) }}</p>
         @if (scene.detail && hint() === 1) { <button (click)="showHint(2)">{{ a.text('وضح أكتر','More detail') }}</button> }
         @if (hint() === 2) { <p>{{ label(scene.detail) }}</p> }
       }
+      }
     }
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
-        <learnstep-attempt-coach [attempt]="attempt" />
+        <learnstep-attempt-coach [attempt]="attempt" (hintShown)="showHint($event)" />
       }
     }
     <p role="status">{{ feedback() || (done ? a.text('إجابة صحيحة','Correct') : '') }}</p>

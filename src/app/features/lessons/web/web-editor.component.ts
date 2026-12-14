@@ -85,6 +85,15 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     return this.position().phase==="repair" ? this.lesson().bugRepair?.fixedCode : this.task()?.target;
   }
 
+  private observed():[string,string] {
+    const e=this.error();
+    if(!e) return [this.feedback(),this.feedback()];
+    const ar="السطر "+e.line+" · ",en="Line "+e.line+" · ";
+    if(e.kind==="syntax")return [ar+"راجع الصياغة قرب "+(e.found||"نهاية السطر"),en+"Check syntax near "+(e.found||"the end of the line")];
+    if(e.kind==="unchanged")return [ar+"التعديل المطلوب لم يحدث.",en+"The requested edit is missing."];
+    if(e.found){const field=e.found.split("=")[0];return [ar+"راجع "+e.found+(field!==e.found?" داخل الخاصية "+field:""),en+"Check "+e.found+(field!==e.found?" in attribute "+field:"")];}
+    return [ar+"جزء من التعديل ناقص.",en+"Part of the edit is missing."];
+  }
   get diagnostic() {
     const e=this.error();
     if (!e) return "";
@@ -130,6 +139,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       if(failure!=="empty" && failure!=="limit") this.failedAttempt.set({
         profile:this.learner,track:this.track(),kind:failure,line,
         task:phase==="edit" ? task!.step.instruction : phase==="experiment" ? lesson.title : repair.question,
+        observed:this.observed(),
         excerpt:line ? this.editor.state.doc.line(Math.min(line,this.editor.state.doc.lines)).text : ""
       });
       if (this.record(false,failure)==="failed") this.feedback.update(v=>v+this.a.text(" تعذّر تسجيل المحاولة."," Attempt could not be recorded."));

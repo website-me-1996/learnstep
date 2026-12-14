@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject, input, signal } from "@angular/core";
+import { Component, DestroyRef, inject, input, output, signal } from "@angular/core";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
@@ -10,6 +10,7 @@ export interface Attempt {
   task: string;
   line?: number;
   excerpt?: string;
+  observed?: readonly [string,string];
 }
 
 export function adviceFor(attempt:Attempt) {
@@ -36,8 +37,11 @@ export function adviceFor(attempt:Attempt) {
     snippet:["قارن الجزء المطلوب بمحتوى الملف المحدد خارج التعليقات.","Compare the required snippet with active code in the target file."]
   };
   const specific=Object.hasOwn(byError,kind) ? byError[kind] : byError["output"];
-  return [specific,trace,kind==="concept" ?
+  const grounded=[specific,trace,kind==="concept" ?
     ["توقّع أثر كل اختيار قبل ما تقرر.","Predict the effect of each choice before deciding."] : focus];
+  // Every candidate stays anchored to checked evidence, even when AI selects a different option.
+  const observed=attempt.observed?.map(text=>text.trim().slice(0,400));
+  return observed?.every(Boolean) ? [observed, ...grounded.slice(0,2).map(pair=>pair.map((text,i)=>observed[i]+" "+text))] : grounded;
 }
 
 export function attemptInput(attempt:Attempt){
@@ -51,6 +55,10 @@ export function attemptInput(attempt:Attempt){
 @Component({
   selector:"learnstep-attempt-coach",
   template:`
+    @if(builtIn()){
+      @if(stage()>0){<p role="status" dir="auto" class="attempt-hint">{{a.text(...pairForStage())}}</p>}
+      @if(stage()<2){<button type="button" (click)="showHint()">{{stage() ? a.text("تلميح أوضح","More detail") : a.text("تلميح لمحاولتي","Hint for my attempt")}}</button>}
+    }
     @if(tutor.status().enabled){
       <button type="button" [disabled]="busy()" (click)="ask()">
         {{a.text("تلميح محلي لمحاولتي","Local hint for this attempt")}}
@@ -72,6 +80,11 @@ export function attemptInput(attempt:Attempt){
 })
 export class AttemptCoachComponent {
   readonly attempt=input.required<Attempt>();
+  readonly builtIn=input(true);
+  readonly hintShown=output<number>();
+  readonly stage=signal(0);
+  pairForStage():[string,string]{const pair=adviceFor(this.attempt())[Math.max(0,this.stage()-1)];return [pair[0],pair[1]];}
+  showHint(){if(this.stage()>=2)return;this.stage.update(v=>v+1);this.hintShown.emit(this.stage());}
   readonly tutor=inject(LocalTutorService);
   readonly a=inject(AppearancePreferencesService);
   readonly answer=signal<string[]|null>(null);

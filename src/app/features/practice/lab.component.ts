@@ -168,7 +168,7 @@ export class LabComponent {
     this.before.set(false);
     this.status.set([this.label(diag?.pinpointLabel),this.label(this.attempt()?.error)].filter(Boolean).join(" · "));
     this.coach.set({profile:this.profile,track:practiceJournalContext(this.lab(),s,this.a.locale(),
-      practiceTracks[this.lab().track].reward).track,task:this.label(s.task),kind,excerpt:this.code});
+      practiceTracks[this.lab().track].reward).track,task:this.label(s.task),kind,excerpt:this.code,observed:this.attempt()?.error});
     this.record(s,false,kind);
   }
   async check(){
