@@ -31,16 +31,17 @@ export function routeAsset(url){
  return info&&info.revision===revision&&info.path===url.pathname?info:null;
 }
 
-// Only the previously measured Qwen q8 artifact is published as static chunks.
+// Both pinned q8 artifacts are packaged from verified Hub LFS entries.
 export const publishedQwenBytes=512096557;
 export function publishedWeightRoot(info){
- if(info.profile!=="balanced"||info.file!=="onnx/model_quantized.onnx"||info.revision!==tutorModels.balanced.revision)return null;
- return "/model-weights/balanced/"+info.revision;
+ if(!Object.hasOwn(tutorModels,info.profile)||info.file!=="onnx/model_quantized.onnx"||info.revision!==tutorModels[info.profile].revision)return null;
+ return "/model-weights/"+info.profile+"/"+info.revision;
 }
 export function publishedPartName(index){return "part-"+String(index).padStart(3,"0")+".bin";}
 export function validPublishedManifest(value,info){
- const total=publishedQwenBytes;
- return !!publishedWeightRoot(info)&&value?.version===1&&value.revision===info.revision&&value.bytes===total&&
+ const total=value?.bytes;
+ const sizeOk=info.profile==="balanced"?total===publishedQwenBytes:Number.isSafeInteger(total)&&total>0&&total<=200*1024*1024;
+ return !!publishedWeightRoot(info)&&sizeOk&&value?.version===1&&value.revision===info.revision&&
   value.chunkBytes===modelChunkBytes&&/^[a-f0-9]{64}$/.test(value.sha256)&&Array.isArray(value.parts)&&
   value.parts.length===Math.ceil(total/modelChunkBytes)&&value.parts.every((p,i)=>p&&
    p.name===publishedPartName(i)&&p.bytes===Math.min(modelChunkBytes,total-i*modelChunkBytes)&&
@@ -50,6 +51,6 @@ export function validPublishedManifest(value,info){
 // Metadata is pinned to the same revision as the published balanced weights.
 export const publishedMetadataFiles=["config.json","tokenizer_config.json","tokenizer.json","generation_config.json"];
 export function publishedMetadataPath(info){
- return info.profile==="balanced"&&info.revision===tutorModels.balanced.revision&&publishedMetadataFiles.includes(info.file)
-  ? "/model-weights/balanced/"+info.revision+"/metadata/"+info.file:null;
+ return Object.hasOwn(tutorModels,info.profile)&&info.revision===tutorModels[info.profile].revision&&publishedMetadataFiles.includes(info.file)
+  ? "/model-weights/"+info.profile+"/"+info.revision+"/metadata/"+info.file:null;
 }
