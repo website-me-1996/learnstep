@@ -4,52 +4,83 @@
     <h2>{{index+1}} / {{lesson().steps.length}} · {{tr(step.title)}}</h2>
     @if(step.explanation && step.id!=='quiz'){<p>{{tr(step.explanation)}}</p>}
     @if(lesson().command){
-      <p>{{a.text('نزّل المشروع وفك الضغط. بعد مراجعة الملفات شغّل الأوامر محليًا. التحقق الآلي من البناء غير متاح هنا.','Download and extract the project. Review files before running locally. Automatic build verification is unavailable.')}}</p>
+      <p>{{a.text('التشغيل اختياري. يفتح WebContainer ويتصل بسجل npm لتنزيل الحزم داخل المتصفح. يمكنك بدلًا من ذلك تنزيل ZIP والبناء محليًا.','Optional WebContainer build connects to npm to install packages in your browser. You can also export ZIP and build locally.')}}</p>
       <pre dir="ltr">npm install
-{{lesson().command}}</pre>
-    } @else {
-      <p>{{tr(step.instruction)}}</p>
-      @if(step.id==='quiz'){
-        <p>{{tr(step.question||'')}}</p>
-        @for(option of step.options;track $index){
-          <button class="choice" [disabled]="busy()" (click)="advance($index)">{{tr(option)}}</button>
-        }
+npm run build -- --configuration production</pre>
+      <p>{{a.text('يستخدم البناء داخل المتصفح إصدارات Angular 22 مثبتة مسبقًا للتوافق، دون تعديل ملفاتك المحفوظة.','Browser builds use pinned Angular 22 package versions for compatibility without changing your saved files.')}}</p>
+      @if(building()){
+        <button (click)="cancelBuild()">{{a.text('إلغاء البناء','Cancel build')}}</button>
+      } @else {
+        <button class="build" [disabled]="busy() || building()" (click)="runBuild()">{{a.text('شغّل البناء وافحص','Build and verify')}}</button>
+      }
+      @if(terminal()){<pre dir="ltr" tabindex="0">{{terminal()}}</pre>}
+    }
+    <p>{{tr(step.instruction)}}</p>
+    <learnstep-lesson-agent-guide track="angular" [lessonId]="lesson().id" [stepId]="step.id"
+      [concept]="tr(lesson().title)" [task]="tr(step.instruction)" [activity]="step.type || step.id"
+      [failed]="!!failedAttempt()" />
+    @if(step.id==='quiz'){
+      <p>{{tr(step.question||'')}}</p>
+      @for(option of step.options;track $index){
+        <button class="choice" [disabled]="busy() || building()" (click)="advance($index)">{{tr(option)}}</button>
       }
     }
     <p>{{mode==='project'?a.text('المشروع المشترك بين الدروس','Shared course project'):a.text('تجربة خاصة بالدرس','Lesson playground')}}</p>
-    <button class="mode" [disabled]="busy()" (click)="save(index>2?2:index,mode==='project'?'playground':'project')">
+    <button class="mode" [disabled]="busy() || building()" (click)="save(index>2?2:index,mode==='project'?'playground':'project')">
       {{mode==='project'?a.text('احفظ وافتح التجربة','Save and open playground'):a.text('احفظ وافتح المشروع','Save and open project')}}
     </button>
     <label>{{a.text('ملف','File')}}
-      <select dir="ltr" #pick (change)="path=pick.value" [disabled]="busy()">
+      <select dir="ltr" #pick (change)="path=pick.value" [disabled]="busy() || building()">
         @for(file of paths;track file){<option [value]="file" [selected]="file===path">{{file}}</option>}
       </select>
     </label>
+    <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
+      {{a.text('المحرر البسيط','Plain editor')}}
+    </button>
+    <ng-template #fallback>
     <label dir="ltr">{{path}}
-      <textarea dir="ltr" #editor [readOnly]="busy()" rows="12" spellcheck="false" maxlength="500000" [value]="files[path]" (input)="edit(editor.value)"></textarea>
+      <textarea dir="ltr" #editor [readOnly]="busy() || building()" rows="12" spellcheck="false" maxlength="500000" [value]="files[path]" (input)="edit(editor.value)"></textarea>
     </label>
-    <button class="save" [disabled]="busy()" (click)="save()">{{a.text('حفظ الملفات','Save files')}}</button>
+    </ng-template>
+    @if(plain()){
+      <ng-container [ngTemplateOutlet]="fallback" />
+    }@else{
+      @defer(on immediate){
+        @for(identity of [mode+'|'+path];track identity){
+          <learnstep-source-editor [path]="path" [source]="files[path]" [limit]="500000" [locked]="busy() || building()" (edited)="edit($event)" />
+        }
+      }@placeholder {
+        <p role="status">{{a.text('جارٍ فتح المحرر…','Loading editor…')}}</p>
+      }@error {
+        <ng-container [ngTemplateOutlet]="fallback" />
+      }
+    }
+    <button class="save" [disabled]="busy() || building()" (click)="save()">{{a.text('حفظ الملفات','Save files')}}</button>
     <button class="zip" (click)="download()">{{a.text('تنزيل ZIP','Download ZIP')}}</button>
     @if(dirty()){<p>{{a.text('احفظ التغييرات قبل مغادرة الصفحة','Save changes before leaving')}}</p>}
-    <p>{{a.text('الفحص يطابق المقطع المطلوب ويتأكد من وجود تعديل في التجربة. راجع النتيجة بتشغيل المشروع محليًا.','Checks compare the required snippet and detect experimental edits. Run locally to verify behavior.')}}</p>
+    @if(!lesson().command){<p>{{a.text('الفحص يطابق المقطع المطلوب ويتأكد من وجود تعديل في التجربة. راجع النتيجة بتشغيل المشروع محليًا.','Checks compare the required snippet and detect experimental edits. Run locally to verify behavior.')}}</p>}
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
-        <learnstep-attempt-coach [attempt]="attempt" />
+        <learnstep-attempt-coach [attempt]="attempt" (hintShown)="showHint($event)" />
       }
     }
     <p role="status">{{message()}}</p>
-    @if(!lesson().command){
+  @if(runBenefit();as context){
+    @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
+  }
+
+      @if(!failedAttempt()){
       @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
       @if(hints() < (step.hints?.length||0)){
-        <button (click)="hints.set(hints()+1)">{{a.text('تلميح','Hint')}}</button>
+        <button (click)="showHint(hints()+1)">{{a.text('تلميح','Hint')}}</button>
       }
-      <button [disabled]="busy() || !index" (click)="save(index-1)">{{a.text('السابق','Back')}}</button>
+      }
+      <button [disabled]="busy() || building() || !index" (click)="save(index-1)">{{a.text('السابق','Back')}}</button>
       @if(step.id!=='quiz'){
-        <button [disabled]="busy()" class="primary advance" (click)="advance()">
+        <button [disabled]="busy() || building()" class="primary advance" (click)="advance()">
           {{index<2?a.text('التالي','Next'):a.text('افحص واحفظ','Check and save')}}
         </button>
       }
-    }
     @if(done()){<p>{{a.text('أكملت الدرس','Lesson complete')}}</p>}
     @if((done() || lesson().command) && next){<a [routerLink]="['/learning-paths','angular',next.id]">{{a.text('الدرس التالي','Next lesson')}}</a>}
   }

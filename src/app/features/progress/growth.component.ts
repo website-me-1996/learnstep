@@ -29,6 +29,7 @@ const errors:Record<string,[string,string]>={
 })
 export class GrowthComponent {
   readonly data=input.required<LearnerProgressSnapshot>();
+  readonly mode=input<"all"|"focus"|"details">("all");
   readonly a=inject(AppearancePreferencesService);
   private readonly curriculum=inject(CurriculumDataService);
   private readonly reader=inject(LearnerStorageService);

@@ -5,7 +5,7 @@ import { LinkedProgressService } from "./linked-progress.service";
 
 @Component({
   selector:"learnstep-sync-panel",
-  providers:[LinkedProgressService],
+
   templateUrl:"./sync-panel.component.html",
   styles:[`
     :host { display:block; min-width:0; line-height:1.7 }
@@ -28,6 +28,17 @@ export class SyncPanelComponent {
   readonly busy=signal(false);
   readonly warning=signal("");
   readonly notice=signal("");
+  readonly automatic=signal(false);
+  toggleAutomatic(enabled:boolean,expected:string){
+    try{
+      this.service.setAutomatic(enabled,expected);
+      this.automatic.set(enabled);
+      this.warning.set("");
+    }catch{
+      this.warning.set(this.a.text("تعذر حفظ إعداد المزامنة.","Could not save sync preference."));
+      this.refresh();
+    }
+  }
   readonly blocked=signal(false);
 
   constructor(){ this.refresh(); }
@@ -37,6 +48,7 @@ export class SyncPanelComponent {
       const link=this.service.link();
       this.code.set(link.code);
       this.time.set(link.time);
+      this.automatic.set(this.service.automatic());
     } catch {
       this.code.set(null);
       this.blocked.set(true);
@@ -58,6 +70,7 @@ export class SyncPanelComponent {
       const link=await this.service.sync(mode,mode==="now"?this.code()??"":input,()=>!this.ref.destroyed);
       this.code.set(link.code);
       this.time.set(link.time);
+      this.automatic.set(this.service.automatic());
       this.a.refreshStars();
       this.notice.set(this.a.text("تمت مزامنة التقدم.","Progress synced."));
     } catch(error){

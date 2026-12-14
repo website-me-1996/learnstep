@@ -147,7 +147,14 @@ export class LabComponent {
   choose(index:number){
     if(this.step?.kind!=="choice" || this.accepted) return;
     if(this.step.correct===index) this.approve({code:null});
-    else this.reject({error:["راجع السؤال واختار إجابة تانية.","Review the question and try another choice."]});
+    else {
+      const choice=this.step.options?.[index];
+      const hint=choice ? [
+        "اختيارك «"+choice[0]+"» لا يحقق المطلوب. قارن أثره بالسؤال.",
+        "Your choice “"+choice[1]+"” does not meet the task. Compare its effect with the question."
+      ] as Pair : ["راجع السؤال واختار إجابة تانية.","Review the question and try another choice."] as Pair;
+      this.reject({error:hint});
+    }
   }
   private approve(result:Result){
     const s=this.step,state=this.state();
@@ -164,11 +171,12 @@ export class LabComponent {
     const kind=classifyPracticeError(s,result,this.code);
     const diag=s.kind==="csharp"?diagnoseCsharpAttempt({lab:this.lab(),step:s,userCode:this.code,
       snippets:snippets(this.state()),attempt:result,language:this.a.locale()}):null;
+    this.hints.set(0);
     this.attempt.set(diag?{...result,error:diag.summary}:result);
     this.before.set(false);
     this.status.set([this.label(diag?.pinpointLabel),this.label(this.attempt()?.error)].filter(Boolean).join(" · "));
     this.coach.set({profile:this.profile,track:practiceJournalContext(this.lab(),s,this.a.locale(),
-      practiceTracks[this.lab().track].reward).track,task:this.label(s.task),kind,excerpt:this.code});
+      practiceTracks[this.lab().track].reward).track,task:this.label(s.task),kind,excerpt:this.code,observed:this.attempt()?.error});
     this.record(s,false,kind);
   }
   async check(){
@@ -232,7 +240,7 @@ export class LabComponent {
     if(typeof data.value==="string") this.measurement.set(data.value.slice(0,120));
     if(this.step?.kind==="interact" && !this.accepted){
       if(data.interacted===true) this.approve({code:null});
-      else if(data.interactionFailed) this.reject({error:["راجع أثر الضغط وجرّب تاني.","Check the effect of the click and retry."]});
+      else if(data.interactionFailed) this.reject({error:["الضغط لم ينتج التغيير المطلوب. "+this.step.task[0],"The click did not produce the required change. "+this.step.task[1]]});
     }
   }
 }

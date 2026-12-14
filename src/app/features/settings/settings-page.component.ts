@@ -1,10 +1,12 @@
+import {AccountCloudService} from "../../core/services/account-cloud.service";
+import {AccountCloudPanelComponent} from "./account-cloud-panel.component";
+import {ModelPanelComponent} from "./model-panel.component";
 import { SyncPanelComponent } from "./sync-panel.component";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
 import { ProfileManagerService, ProfileResult } from "../../core/services/profile-manager.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { Component, inject, signal } from "@angular/core";
-import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import {
   APPEARANCE_FONTS,
@@ -27,12 +29,13 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
 }
 
 @Component({
-  imports: [RouterLink, SyncPanelComponent],
+  imports: [SyncPanelComponent, ModelPanelComponent, AccountCloudPanelComponent],
   selector: "learnstep-settings-page",
   styleUrl: "./settings-page.component.css",
   templateUrl: "./settings-page.component.html"
 })
 export class SettingsPageComponent {
+  readonly cloud=inject(AccountCloudService);
   readonly tutor = inject(LocalTutorService);
   constructor() { void this.tutor.recommend(); }
   readonly preferences = inject(AppearancePreferencesService);

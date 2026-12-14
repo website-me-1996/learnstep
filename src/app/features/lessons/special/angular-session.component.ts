@@ -1,3 +1,8 @@
+import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
+import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
+import { NgTemplateOutlet } from "@angular/common";
+import { SourceEditorComponent } from "./source-editor.component";
+import { answerIssue } from "../../../../../angular-answer.js";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
@@ -11,10 +16,12 @@ import { workspace, Mode } from "./angular-session";
 import { isAllowedProjectPath, matchesExpectedSnippet, normalizeWhitespace, stripAngularComments } from "./angular-snippets";
 
 @Component({
-  selector:"learnstep-angular", imports:[AttemptCoachComponent,RouterLink], providers:[SpecialStorage],
+  selector:"learnstep-angular", imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,RouterLink,LessonAgentGuideComponent,RunBenefitComponent], providers:[SpecialStorage],
   templateUrl:"./angular-session.component.html",styleUrl:"./special.css"
 })
 export class AngularSessionComponent implements OnInit {
+  readonly plain=signal(false);
+  readonly runBenefit=signal<RunBenefitContext|null>(null);
   readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson=input.required<CourseLesson>();
   readonly course=input.required<CourseDocument>();
@@ -33,6 +40,47 @@ export class AngularSessionComponent implements OnInit {
   readonly done=signal(false);
   readonly hints=signal(0);
   private exported="";
+  readonly building=signal(false);
+  readonly terminal=signal("");
+  private buildController?:AbortController;
+  private verifiedBuild="";
+  constructor(){ this.ref.onDestroy(()=>this.cancelBuild()); }
+  cancelBuild(){this.buildController?.abort();}
+
+  async runBuild(){
+    if(this.busy() || this.building() || this.lesson().command!=="npm run build") return;
+    this.runBenefit.set(null);
+    this.warning.set(""); this.terminal.set(""); this.verifiedBuild="";
+    if(!window.crossOriginIsolated || !window.isSecureContext){
+      this.warning.set(this.a.text("التشغيل يحتاج متصفحًا يدعم العزل. نزّل ZIP وشغّل البناء محليًا.","Browser isolation required. Export ZIP and build locally."));
+      return;
+    }
+    const controller=this.buildController=new AbortController();
+    const snapshot=JSON.stringify(this.files);
+    this.building.set(true);
+    this.message.set(this.a.text("جارٍ تثبيت الحزم وبناء المشروع…","Installing packages and building…"));
+    try{
+      const {buildCourse}=await import("./course-build");
+      await buildCourse(this.files,this.course().starterFiles!,controller.signal,
+        text=>this.terminal.update(old=>(old+text).slice(-12000)));
+      if(this.ref.destroyed || controller.signal.aborted || snapshot!==JSON.stringify(this.files)) return;
+      this.verifiedBuild=snapshot;
+      this.explainStep(this.step.instruction,this.files[this.target]||"",["البناء نجح وملفات الخرج اتأكدت. ده مش اختبار كامل لسلوك الواجهة.","Build and required output verified. This is not a full interface behavior test."]);
+      this.message.set(this.a.text("نجح البناء. تابع إلى الخطوة التالية.","Build succeeded. Continue to the next step."));
+    }catch(error){
+      this.message.set("");
+      const reason=error instanceof Error?error.message:"";
+      this.warning.set(controller.signal.aborted ? this.a.text("توقف البناء.","Build cancelled.") :
+        reason==="boot_timeout"?this.a.text("لم تبدأ بيئة البناء خلال 60 ثانية. أعد المحاولة أو نزّل ZIP.","Build environment did not start in 60 seconds. Retry or export ZIP.") :
+        reason==="boot_failed"?this.a.text("تعذر تشغيل WebContainer. تحقق من دعم المتصفح واتصالك.","WebContainer could not start. Check browser support and connection.") :
+        reason==="install_failed"?this.a.text("فشل تثبيت الحزم قبل بناء الكود. راجع سجل npm؛ لم تُحتسب الخطوة.","Package installation failed before compilation. Check npm output; no progress awarded.") :
+        reason==="compile_failed"?this.a.text("رفض مترجم Angular البناء. راجع رسالة الخطأ في السجل.","Angular compilation failed. Review the error in the log.") :
+        reason==="output"?this.a.text("لم نجد ملفات البناء المطلوبة. لم تُحتسب الخطوة.","Required build output is missing. No progress awarded.") :
+        reason==="timeout"?this.a.text("انتهت مهلة التثبيت والبناء. أعد المحاولة أو نزّل ZIP.","Install/build timed out. Retry or export ZIP.") :
+        reason==="config"?this.a.text("تغيّرت ملفات إعداد المشروع. راجعها وشغّل البناء محليًا.","Modified configuration. Review it and build locally.") :
+        this.a.text("تعذر تأكيد البناء. راجع السجل أو نزّل ZIP للتجربة محليًا.","Build unverified. Check the log or export ZIP to build locally."));
+    }finally{this.building.set(false);}
+  }
   readonly dirty=signal(false);
   mode:Mode="playground";
   index=0;
@@ -60,7 +108,7 @@ export class AngularSessionComponent implements OnInit {
       this.files[this.target]??="";
       const id=p.stepByLesson?.[lesson.id];
       this.index=Math.max(0,lesson.steps.findIndex(s=>s.id===id));
-      if(this.index>2 && typeof this.session.snapshots[this.key]!=="string") this.index=2;
+      if(this.index>2 && (lesson.command || typeof this.session.snapshots[this.key]!=="string")) this.index=2;
       this.done.set(p.completed?.includes(lesson.id)??false);
       this.ready.set(true);
     } catch {
@@ -68,15 +116,23 @@ export class AngularSessionComponent implements OnInit {
     }
   }
 
+  private explainStep(task:string,code:string,evidence:readonly [string,string]){
+    const lesson=this.lesson();
+    this.runBenefit.set({track:"angular",concept:lesson.title,conceptEn:this.tr(lesson.title),task,
+      lessonFact:lesson.whyUse||lesson.summary||lesson.concept||"",submission:code.slice(0,4000),evidence});
+  }
   edit(code:string){
+    this.runBenefit.set(null);
+    this.verifiedBuild="";
     this.files[this.path]=code;
-    this.message.set(""); this.failedAttempt.set(null);
+    this.message.set(""); this.failedAttempt.set(null); this.hints.set(0);
     this.dirty.set(true);
   }
 
   async save(index=this.index,mode=this.mode,finish=false,practice=false){
-    if(this.busy()) return false;
+    if(this.busy() || this.building()) return false;
     this.busy.set(true);
+    this.runBenefit.set(null);
     this.warning.set("");
     this.message.set(""); this.failedAttempt.set(null);
     try{
@@ -121,9 +177,20 @@ export class AngularSessionComponent implements OnInit {
     } finally {this.busy.set(false);}
   }
 
+  showHint(stage:number){
+    if(this.busy()||this.building()||stage<=this.hints())return;
+    this.hints.set(stage);
+    const result=this.rewards.record(this.store.profile,"angular",{
+      lessonId:this.lesson().id,lessonIndex:this.order,publicConcept:this.lesson().title,
+      stepId:this.step.id,activity:this.step.type??this.step.id
+    },false,undefined,stage,false);
+    if(result==="failed")this.warning.set(this.a.text("تعذّر تسجيل التلميح","Could not record hint"));
+  }
+
   async advance(answer?:number){
-    if(this.busy()) return;
+    if(this.busy() || this.building()) return;
     this.failedAttempt.set(null);
+    this.runBenefit.set(null);
     const step=this.step;
     const quiz=step.id==="quiz";
     const practice=step.id==="practice";
@@ -134,18 +201,38 @@ export class AngularSessionComponent implements OnInit {
       await this.save(this.index+1);
       return;
     }
-    const log=(pass:boolean)=>{
+    const log=(pass:boolean,line?:number,kind?:string,observed?:[string,string])=>{
       if(!pass) this.failedAttempt.set({
-        profile:this.store.profile,track:"angular",kind:quiz?"concept":"snippet",
-        task:step.instruction,excerpt:quiz?"":code
+        profile:this.store.profile,track:"angular",line,kind:kind??(quiz?"concept":"snippet"),
+        task:step.instruction,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code
       });
       const result=this.rewards.record(this.store.profile,"angular",{
-        lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id
-      },pass,quiz?"concept":"output");
+        lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id,line
+      },pass,kind??(quiz?"concept":"output"));
       if(result==="failed") this.warning.set(this.a.text("تعذر حفظ التقييم","Feedback save failed"));
       if(result==="star") this.message.update(v=>v+this.a.text(" · نجمة جديدة"," · Star earned"));
     };
+    if(lesson.command){
+      if(this.verifiedBuild!==JSON.stringify(this.files)){
+        this.message.set(this.a.text("شغّل البناء بنجاح بعد آخر تعديل أولًا.","Build successfully after your last edit first."));
+        return;
+      }
+      if(quiz && answer!==step.correct){
+        this.message.set(this.a.text("راجع نتيجة البناء وحاول مجددًا.","Review the build output and retry."));
+        log(false); return;
+      }
+      if(await this.save(quiz?this.index:this.index+1,this.mode,quiz,practice) && (quiz || practice)) log(true);
+      return;
+    }
     if(!lesson.file || !lesson.expected) return;
+    const issue=answerIssue(code,lesson);
+    if(issue){
+      const where=issue.line ? this.a.text(" · السطر "," · line ")+issue.line : "";
+      const detail=issue.field ? " · "+issue.field : "";
+      this.message.set(this.a.text("راجع الصياغة وأكمل الجزء المطلوب في ","Check syntax and complete the required part in ")+this.target+where+detail);
+      log(false,issue.line,issue.kind,["راجع "+this.target+where+detail,"Check "+this.target+(issue.line?" · line "+issue.line:"")+detail]);
+      return;
+    }
     if(!matchesExpectedSnippet(code,lesson.expected)){
       this.message.set(this.a.text("راجع الصيغة المطلوبة في ","Check the required snippet in ")+this.target);
       log(false);
@@ -157,8 +244,8 @@ export class AngularSessionComponent implements OnInit {
         return;
       }
     } else if(!practice && lesson.id!=="final-review" && clean(code)===clean(this.session.snapshots[this.key]??code)){
-      this.failedAttempt.set({profile:this.store.profile,track:"angular",kind:"unchanged",task:step.instruction});
       this.message.set(this.a.text("جرّب تعديل الكود نفسه في الملف المطلوب.","Change the actual code in the target file."));
+      log(false,undefined,"unchanged",["لم يتغير الملف "+this.target,"No change in "+this.target]);
       return;
     }
     if(quiz && answer!==step.correct){
@@ -169,6 +256,7 @@ export class AngularSessionComponent implements OnInit {
     if(await this.save(quiz?this.index:this.index+1,this.mode,quiz,practice)){
       if(quiz) this.message.set(this.tr(step.explanation||this.a.text("صحيح","Correct")));
       if(quiz || practice) log(true);
+      if(!quiz)this.explainStep(step.instruction,code,["اتحقق المقطع المطلوب في الخطوة السابقة واتحفظت. تشغيل المشروع مطلوب للتأكد من سلوك الواجهة.","The previous step passed the snippet check and was saved. Run the project to confirm interface behavior."]);
     }
   }
 

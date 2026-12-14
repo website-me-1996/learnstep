@@ -10,21 +10,21 @@ The checkboxes below track migration and parity work, not whether a feature exis
 - An Angular settings route now applies and persists the existing appearance preferences (language, themes, font, size, spacing, sound toggle) under `learnstep-preferences-v1`. Theme/font star locks use the active learner's existing star ledger. The sound toggle controls the Settings sample, new daily completions and correct visual database answers.
 - An Angular progress route presents read-only per-profile counters, valid earned stars, a seven-day attempt chart, and an assessment/practice plan from the existing deterministic weekly coach through a typed adapter. An optional local model can choose a five-minute workout. The retained journal now drives per-track first-pass comparisons, corrections and links to revisit activities. Broader remediation remains pending.
 - Angular renders the exercise catalog, track filters and the 17-step guided invitation. Individual labs default to Angular. The classic view remains available through ?classic=1. The guided workspace uses the existing checker and isolated preview. Full lab and project parity remains open.
-- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Automatic background sync, complete practice hint parity, full editor parity, full lesson coaching, and remaining settings integrations stay uncompleted below.
+- The generic learner reader remains read-only. Home activity writes are limited to the scope below. The Angular course now uses the IndexedDB adapter and its storage fallback. Full practice hints, editor parity and lesson coaching across every activity still need review.
 
 ## Routes and views
 - [x] Catalog and per-track filters, stable lesson order, focused step reading, all-steps option and reloadable step links (no completion credit).
 
-- [x] Home daily submission and project refresh, CSS color and JS task variants, and pending idea add/tried/remove for default or resolved standard topics. Tested separately from lesson completion. Opening an idea in the sandbox remains pending.
+- [x] Home daily submission and project refresh, CSS color and JS task variants, and pending idea add/tried/remove for default or resolved standard topics. Tested separately from lesson completion. HTML, CSS and JavaScript ideas open in sandboxed previews with explicit local save.
 
-- [ ] Full legacy home dashboard and resume-learning entry points (`#home`); `/home` has a tested read-only resume bridge for four tracks, validated new lesson links and legacy track fallbacks for Angular/C#, and a read-only view of actual saved project data. Full curiosity editor integration, older special-track records without IDs, and interactive editor behavior remain pending.
+- [ ] Full legacy home dashboard and resume-learning entry points (`#home`); `/home` has a tested read-only resume bridge for four tracks, validated new lesson links and legacy track fallbacks for Angular/C#, and a read-only view of actual saved project data. Older special-track records without IDs and integration of ideas from other tracks still need review.
 - [x] Read-only learner counter, star, and recent-attempt summary from the active profile (`/progress`).
 - [x] Deterministic weekly assessment and evidence-based practice plan from the active learner's recorded journal (`/progress`).
 - [x] Filter the retained journal by track, compare two seven-day windows and revisit recently failed activities.
 - [x] Edit, preview, save and download the active learner’s profile card at /project, including optional local photos.
 - [ ] Full learner dashboard, skill-growth analytics, optional local-AI coaching, and broader weakness-remediation suggestions (`#progress`).
 - [x] Appearance preference controls and persistence (`#settings`, six existing fields only).
-- [ ] Remaining settings: external AI configuration, full reward coverage, and background progress sync (`#settings`).
+- [ ] Remaining settings include full reward coverage and cross-tab sync verification (`#settings`).
 - [ ] Course catalog, search/filter, roadmap, and lesson selection (`#courses`).
 - [ ] Lesson reader, step navigation, saved drafts, and track-specific course modules (`#lesson`, `#angular`, `#csharp`).
 - [x] Native exercise catalog with 350 entries, topic and level filters, profile checkpoints and filtered lab navigation.
@@ -54,7 +54,7 @@ The checkboxes below track migration and parity work, not whether a feature exis
 
 ## Editors, execution, and projects
 
-- [x] CodeMirror in HTML/CSS/JS with explicit local save, restored drafts and sandboxed manual preview, plus curriculum hints in focused step mode. Full legacy preview fixtures, mobile toolbar and full semantic equivalence remain pending.
+- [x] CodeMirror in HTML/CSS/JS with explicit local save, restored drafts and sandboxed manual preview, plus curriculum hints in focused step mode. Mobile shortcuts and opt-in live HTML/CSS previews are available. Full fixture coverage and semantic equivalence remain pending.
 - [x] Angular database exercise sessions using existing lesson plans, SQLite worker, scene checks, local draft and cursor. Explicit completion rechecks the saved scene states. Full help parity and visual regression remain pending.
 
 - [ ] Preserve CodeMirror editing, language modes, completion, editor settings, mobile controls, and saved drafts.
@@ -125,7 +125,7 @@ Node 24 workspace check covered 105 reference snippets and one manual build less
 ## 2026-12-13 · Device linking
 
 - [x] Manual create, join, sync, reveal/copy and unlink controls use the profile's existing encrypted sync client. Private drafts and Angular workspace files remain local.
-- [ ] Background scheduling, cross-tab races and production-host verification remain open.
+- [ ] Cross-tab races and production-host verification remain open.
 
 ## 2026-12-13 · Attempt coaching
 
@@ -136,3 +136,16 @@ Node 24 workspace check covered 105 reference snippets and one manual build less
 
 - [x] Angular lab routes for all 349 exercises, two-stage hints, solution reveal, profile checkpoints, result tables, error feedback, native navigation, web interaction and completion rewards. Shared validators and isolated runtimes remain in use.
 - [ ] Complete equivalence testing of every executable case, local model coaching, assistive technology, device layouts and visual comparisons. Retain the classic lab fallback.
+
+
+## Lesson validation and Angular follow-up
+
+- [x] Apply shared structural checks in both lesson editors. Exercise incomplete declarations, missing fields and valid reordered Movie properties in tests/angular-answer.test.mjs and scripts/check-angular-answers.py.
+- [x] Check all 105 Angular file examples, 585 C# reference answers and 801 web edits. Reject empty submissions in the curriculum checks and prevent deletion-only web experiments.
+- [x] Restore opt-in background sync on supported read views with a per-profile setting, cooldown and overlap guard. Unlink disables the setting.
+- [x] Offer session-only external model settings and explicit per-request consent for a public topic hint. The provider receives the track and public title. Tests intercept provider traffic.
+- [x] Show a short celebration on a newly earned star, with reduced-motion support.
+- [ ] Verify real WebContainer installation and build in a supported browser. Local CLI compilation passed. The new in-browser path checks exit codes and the generated index before granting credit. ZIP remains available.
+- [ ] Complete end-to-end equivalence testing of non-reference answers, coaching, editor behavior and recovery on different devices. Opening the reader alone does not establish correctness.
+- [x] Use lazy CodeMirror for Angular project files and C# exercises, including mobile symbols, trace locking, separate undo histories and a plain editor fallback. Covered by scripts/check-angular-editors.py.
+- [x] Refresh progress and home after encrypted imports, including other tabs. Local Firefox sessions use the repository Worker with SQLite Durable Objects in scripts/check-angular-sync.py.

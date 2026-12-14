@@ -23,6 +23,7 @@ import { ConfirmationService } from "../core/services/confirmation.service";
       border-radius:1rem;font:inherit;line-height:1.7;overflow-wrap:anywhere}
     dialog::backdrop {background:rgba(5,17,13,.72)}
     h2 {font-size:1.2rem;margin:0}
+    #confirm-copy {white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
     footer {display:flex;flex-wrap:wrap;gap:.75rem}
     button {min-height:44px;padding:.5rem 1rem;border:1px solid var(--app-accent);
       border-radius:.65rem;cursor:pointer;font:inherit;background:transparent;color:var(--app-accent)}

@@ -1,14 +1,22 @@
-<main>
-  <a queryParamsHandling="preserve" routerLink="/practice/web">{{a.text('العودة للتمارين','Back to exercises')}}</a>
+<main class="practice-exercise">
+  <a class="practice-back" queryParamsHandling="preserve" routerLink="/practice/web">{{a.text('العودة للتمارين','Back to exercises')}}</a>
   <h1>{{a.text('ابنِ صفحة من الصفر','Build a page from scratch')}}</h1>
   <progress [max]="steps.length" [value]="state().answers.length" [attr.aria-label]="a.text('الخطوات المكتملة','Completed steps')"></progress>
+  <ol class="build-phases" [attr.aria-label]="a.text('مراحل بناء المشروع','Project phases')">
+    @for(phase of phases;track phase){
+      <li [attr.data-phase-state]="phaseState(phase)" [attr.aria-current]="phaseState(phase)==='current'?'step':null">
+        <span aria-hidden="true">{{phaseState(phase)==='done'?'✓':$index+1}}</span>
+        <span>{{phaseLabel(phase)}}</span>
+      </li>
+    }
+  </ol>
   @if(warning()){<p role="alert">{{warning()}}</p>}
-  <div class="workspace">
+  <div class="workspace guided-workspace">
     <article>
       @if(step;as s){
-        <small>{{state().cursor+1}} / {{steps.length}} · {{s.phase}}</small>
+        <small class="practice-step-count">{{a.text('الخطوة','Step')}} {{state().cursor+1}} / {{steps.length}}</small>
         <h2 aria-live="polite">{{label(s.title)}}</h2>
-        <p>{{label(s.task)}}</p>
+        <p class="practice-task">{{label(s.task)}}</p>
         @if(passed){
           <p role="status">{{label(s.done)}}</p>
           @if(s.kind==='css'){
@@ -56,9 +64,13 @@
       <iframe #frame sandbox="allow-scripts" referrerpolicy="no-referrer" [title]="a.text('صفحة الدعوة','Invitation')"
         [hidden]="!files.html || step?.id==='container'" [style.max-width]="step?.id==='adjust'?'320px':null"></iframe>
       @if(step?.kind==='css'){<p>{{measure()}}</p>}
+      @if(files.html || files.css || files.js){
+      <details class="build-source"><summary>{{a.text('ملفات المشروع','Project files')}}</summary>
       @for(file of ['html','css','js'];track file){
         @let content=file==='html'?files.html:file==='css'?files.css:files.js;
         @if(content){<details><summary>{{file}}</summary><pre dir="ltr">{{content}}</pre></details>}
+      }
+      </details>
       }
     </aside>
   </div>

@@ -1,4 +1,4 @@
-import { Injectable, inject } from "@angular/core";
+import { Injectable, inject, signal } from "@angular/core";
 import { readLinkCode } from "../../../../progress-sync-client.js";
 import { createProgressStore, mergeProgress, sameProgress } from "../../../../progress-sync-data.js";
 import { AngularWorkspaceStorageService } from "../../core/services/angular-workspace-storage.service";
@@ -27,7 +27,7 @@ function readRecords(storage:Storage, keys:LearnerStorageKeys) {
   return records;
 }
 
-@Injectable()
+@Injectable({providedIn:"root"})
 export class LinkedProgressService {
   private readonly reader=inject(LearnerStorageService);
   private readonly db=inject(AngularWorkspaceStorageService);
@@ -37,6 +37,36 @@ export class LinkedProgressService {
   private readonly storage=inject(LEARNER_STORAGE) as Storage|null;
   private readonly key="learnstep-sync-code-v1:"+this.profile?.id;
   private readonly timeKey="learnstep-sync-time-v1:"+this.profile?.id;
+
+  private readonly autoKey="learnstep-auto-sync-v1:"+this.profile?.id;
+  readonly running=signal(false);
+  readonly automaticError=signal(false);
+
+  automatic(){
+    return !!this.link().code && this.device().getItem(this.autoKey)==="1";
+  }
+
+  setAutomatic(enabled:boolean,expected:string){
+    if(!expected || this.link().code!==expected) throw new Error("changed");
+    if(enabled) this.device().setItem(this.autoKey,"1");
+    else this.device().removeItem(this.autoKey);
+    this.automaticError.set(false);
+  }
+
+  async background(current:()=>boolean){
+    if(this.running() || !current()) return false;
+    try{
+      if(!this.automatic()) return false;
+      const {code,time}=this.link();
+      if(!code || (time && Date.now()>=time && Date.now()-time<60000)) return false;
+      await this.sync("now",code,()=>current() && this.automatic());
+      this.automaticError.set(false);
+      return true;
+    }catch{
+      if(current()) this.automaticError.set(true);
+      return false;
+    }
+  }
 
   private device() {
     const now=this.reader.activeProfile();
@@ -56,7 +86,9 @@ export class LinkedProgressService {
   unlink(expected:string){
     if(this.link().code!==expected) throw new Error("changed");
     const storage=this.device();
+    storage.removeItem(this.autoKey);
     storage.removeItem(this.timeKey);
+    this.automaticError.set(false);
     storage.removeItem(this.key);
   }
 
@@ -73,6 +105,16 @@ export class LinkedProgressService {
   }
 
   async sync(mode:"create"|"join"|"now",input:string,current:()=>boolean){
+    if(this.running()) throw new Error("changed");
+    this.running.set(true);
+    try{
+      const link=await this.exchange(mode,input,current);
+      this.automaticError.set(false);
+      return link;
+    }finally{this.running.set(false);}
+  }
+
+  private async exchange(mode:"create"|"join"|"now",input:string,current:()=>boolean){
     if(!this.active.ok) throw new Error("device_storage");
     const {profile:{id},keys}=this.active.value;
     const storage=this.device();
@@ -112,6 +154,7 @@ export class LinkedProgressService {
     const {progress,savedAt}=await session.sync(local,{join:mode==="join"});
     ensure(original);
     // Retain a successful link even if a device runs out of space during import.
+    if(mode!=="now") storage.removeItem(this.autoKey);
     storage.setItem(this.key,code);
     const latest=await snapshot();
     ensure(code);
@@ -135,7 +178,9 @@ export class LinkedProgressService {
       }
       window.dispatchEvent(new Event("steplearn:progress-imported"));
     }
-    if(savedAt) storage.setItem(this.timeKey,String(savedAt));
+    // A read-only merge returns the old server timestamp. Throttle from
+    // the successful local check so navigation does not poll on every click.
+    if(savedAt) storage.setItem(this.timeKey,String(Date.now()));
     return this.link();
   }
 }

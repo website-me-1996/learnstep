@@ -1,3 +1,4 @@
+import {canonicalStar, distinctStars} from "./reward-identity.js";
 import { sitePreferences, uiNumber, uiText } from "./site-preferences.js";
 
 const storagePrefix = "learnstep-stars-v1:";
@@ -10,7 +11,7 @@ let toastTimeout;
 function activeId() { return window.LearnerProfiles?.active().id || "default"; }
 function rewardKey(context, kind) {
   if (!tracks.has(context?.track) || ![context.lessonId, context.stepId].every(id => typeof id === "string" && id.length && id.length <= 180)) return null;
-  return JSON.stringify([kind, context.track, context.lessonId, context.stepId]);
+  return canonicalStar(JSON.stringify([kind, context.track, context.lessonId, context.stepId]));
 }
 
 export function createStarLedger(storage) {
@@ -21,7 +22,7 @@ export function createStarLedger(storage) {
     try {
       const saved = JSON.parse(storage?.getItem(key) || "[]");
       if (Array.isArray(saved)) {
-        for (const item of saved.slice(0, maxStars)) if (typeof item === "string" && item.length <= 480) found.add(item);
+        for (const item of distinctStars(saved).slice(0, maxStars)) found.add(item);
       }
     } catch {}
     return found;
@@ -37,7 +38,10 @@ export function createStarLedger(storage) {
       items.add(item);
       const key = storagePrefix + profile;
       inMemory.set(key, items);
-      try { storage?.setItem(key, JSON.stringify([...items])); } catch {}
+      try {
+        const prior = JSON.parse(storage?.getItem(key) || "[]");
+        if (Array.isArray(prior)) storage?.setItem(key, JSON.stringify([...new Set([...prior,...items])]));
+      } catch {}
       return true;
     }
   };

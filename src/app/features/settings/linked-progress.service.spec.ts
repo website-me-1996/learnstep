@@ -80,3 +80,33 @@ it("rolls back localStorage changes on quota failure and keeps the link for retr
   expect(service.link().code).toBeTruthy();
   expect(service.link().time).toBeNull();
 });
+
+it("requires explicit opt-in, skips inactive views, and forgets opt-in on unlink",async()=>{
+  const {service,sync,records}=setup();
+  const {code}=await service.sync("create","",()=>true);
+  expect(await service.background(()=>true)).toBe(false);
+  service.setAutomatic(true,code!);
+  records.delete("learnstep-sync-time-v1:default");
+  expect(await service.background(()=>false)).toBe(false);
+  expect(sync).toHaveBeenCalledTimes(1);
+  expect(await service.background(()=>true)).toBe(true);
+  expect(sync).toHaveBeenCalledTimes(2);
+  service.unlink(code!);
+  expect(service.automatic()).toBe(false);
+  expect(await service.background(()=>true)).toBe(false);
+});
+
+it("prevents concurrent automatic and manual transfers and respects the cooldown",async()=>{
+  const {service,records,sync}=setup();
+  const {code}=await service.sync("create","",()=>true);
+  service.setAutomatic(true,code!);
+  records.set("learnstep-sync-time-v1:default",String(Date.now()));
+  expect(await service.background(()=>true)).toBe(false);
+  records.delete("learnstep-sync-time-v1:default");
+  const pending=service.background(()=>true);
+  expect(await service.background(()=>true)).toBe(false);
+  await expect(service.sync("now",code!,()=>true)).rejects.toThrow("changed");
+  expect(await pending).toBe(true);
+  expect(await service.background(()=>true)).toBe(false);
+  expect(sync).toHaveBeenCalledTimes(2);
+});

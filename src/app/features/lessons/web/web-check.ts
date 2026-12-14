@@ -119,6 +119,16 @@ export function experimentValid(language:string, code:string, before:string, bas
   const parsed=tokens(language,code,false);
   if (parsed.error !== undefined || !parsed.result.length) return false;
   const signature = (items:Token[]) => JSON.stringify(items.map(t=>[t.value,t.attrs && [...t.attrs].sort()]));
+  // Removing content alone is not a new experiment. Require at least one
+  // changed or inserted token, including HTML attributes.
+  const original=tokens(language,before,false).result;
+  let cursor=0;
+  const onlyRemoved=parsed.result.every(token=>{
+    const value=signature([token]);
+    while(cursor<original.length) if(signature([original[cursor++]])===value) return true;
+    return false;
+  });
+  if (onlyRemoved) return false;
   const changed=signature(parsed.result);
   return [before,base].every(source=>signature(tokens(language,source,false).result)!==changed);
 }

@@ -4,9 +4,24 @@ import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-si
 import { databaseTutorMessages } from "./database-lesson-coach.js";
 
 import { tutorModels } from "./tutor-models.js";
+import { hubAsset, isPublishedModelOrigin } from "./model-asset-paths.js";
+import {createModelDownloader} from "./model-resumable-download.js";
 
 env.allowLocalModels = false;
 env.useBrowserCache = true;
+// Only the two published Angular origins use the revision-keyed bounded model cache.
+// Do not duplicate the entire model in Transformers' own cache here.
+if(isPublishedModelOrigin(self.location.origin)){
+  env.useBrowserCache=false;
+  const nativeFetch=self.fetch.bind(self);
+  const download=createModelDownloader({fetcher:nativeFetch,cacheStorage:self.caches,usePublishedWeights:true});
+  env.fetch=async(input,init)=>{
+    const info=hubAsset(input);
+    const method=(init?.method??input?.method??"GET").toUpperCase();
+    if(!info||!["GET","HEAD"].includes(method))return nativeFetch(input,init);
+    return download(info,method,self.location.origin);
+  };
+}
 env.backends.onnx.wasm.wasmPaths = {
   wasm: new URL(wasmUrl, self.location.href).href,
   mjs: new URL(loaderUrl, self.location.href).href
@@ -18,13 +33,17 @@ let model;
 let tokenizer;
 let choices;
 let activeRequest;
+let startupStage="worker";
 
 async function loadModel(profile) {
   if (model) return;
   const { repository, revision } = tutorModels[profile];
-  tokenizer = await AutoTokenizer.from_pretrained(repository, { revision });
+  startupStage="tokenizer";
+  tokenizer = await AutoTokenizer.from_pretrained(repository, { revision, env: { fetch: env.fetch } });
+  startupStage="model";
   model = await AutoModelForCausalLM.from_pretrained(repository, {
     revision,
+    env: { fetch: env.fetch },
     device: "wasm",
     dtype: "q8",
     progress_callback(event) {
@@ -33,6 +52,7 @@ async function loadModel(profile) {
       }
     }
   });
+  startupStage="ready";
   choices = ["1", "2", "3"].map(number => tokenizer.encode(number, { add_special_tokens: false })[0]);
 }
 
@@ -136,7 +156,10 @@ self.addEventListener("message", async ({ data }) => {
       }
       self.postMessage({ id, choice, text });
     } else self.postMessage({ id, choice });
-  } catch {
-    self.postMessage({ id, failed: true });
+  } catch (error) {
+    // Never log learner input, raw URLs, or upstream exception text.
+    const reason=/^(?:metadata_(?:http_\d{3}|length|html|json|failed)|static_manifest_invalid|range_(?:http_\d{3}|missing|invalid|integrity|failed|total_changed)|asset_html)$/.test(error?.message||"")?error.message:
+      ["TypeError","AbortError","NetworkError","RangeError"].includes(error?.name)?error.name:"runtime_error";
+    self.postMessage({ id, failed: true, stage:startupStage, reason });
   } finally { if (activeRequest === active) activeRequest = undefined; }
 });

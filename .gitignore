@@ -80,3 +80,8 @@ Desktop.ini
 # .NET compiler build intermediates (published browser assets are tracked separately)
 **/bin/
 **/obj/
+
+# Private staging configuration and Cloudflare local state
+wrangler.staging.local.json
+.dev.vars*
+.wrangler/

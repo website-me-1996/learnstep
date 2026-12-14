@@ -1,19 +1,19 @@
-<main>
-  <h1>{{a.text('مشروعاتي','My projects')}}</h1>
-  @if(active.ok){<p>{{a.text('ملف المتعلّم','Learner')}} · <bdi>{{active.value.profile.name}}</bdi></p>}
-  <nav>
-    <a routerLink="/build-page">{{a.text('كمّل مشروع الدعوة','Workshop invitation')}}</a>
-    <a routerLink="/learning-paths/angular">{{a.text('مشروع Angular','Angular project')}}</a>
-    <a routerLink="/learning-paths/csharp">{{a.text('تطبيقات C#','C# exercises')}}</a>
-  </nav>
-  <h2>{{a.text('بطاقتي الشخصية','My profile card')}}</h2>
+<main class="project-main">
+  <header class="project-heading">
+    <h1>{{a.text('مشروعاتي','My projects')}}</h1>
+    <p>{{a.text('حوّل ما تعلمته إلى مشروع يمكنك عرضه.','Turn what you learn into a project you can share.')}}</p>
+  </header>
+  <h2 class="card-heading">{{a.text('بطاقتي الشخصية','My profile card')}}</h2>
   @if(error()){<p role="alert">{{error()}}</p>}
   @if(!blocked()){
-    <section>
-      <div>
+    <section class="card-workspace">
+      <div class="card-fields">
+        <h3>{{a.text('١. عرّف بنفسك','1. Introduce yourself')}}</h3>
         <label>{{a.text('الاسم','Name')}}<input #person maxlength="40" [value]="card().name" (input)="edit('name',person.value)"></label>
         <label>{{a.text('المجال','Field')}}<input #field maxlength="55" [value]="card().role" (input)="edit('role',field.value)"></label>
         <label>{{a.text('نبذة قصيرة','Short bio')}}<textarea #bio maxlength="180" rows="3" [value]="card().about" (input)="edit('about',bio.value)"></textarea></label>
+        <details class="card-customization">
+          <summary>{{a.text('٢. خصّص شكل البطاقة (اختياري)','2. Customize your card (optional)')}}</summary>
         <label>{{a.text('لون البطاقة','Card color')}}<select #theme (change)="edit('color',theme.value)">
           @for(name of choices;track name){<option [value]="name" [selected]="name===card().color">{{a.text(labels[name][0],labels[name][1])}}</option>}
         </select></label>
@@ -23,11 +23,15 @@
         @if(card().image){
           <button class="remove" [disabled]="processing()" (click)="edit('image','')">{{a.text('إزالة الصورة','Remove photo')}}</button>
         }
-        <button [disabled]="processing()" class="save" (click)="save()">{{a.text('حفظ','Save')}}</button>
-        <button [disabled]="processing()" class="finish" (click)="save(true)">{{a.text('إكمال البطاقة','Finish card')}}</button>
+        </details>
+        <div class="card-actions">
+          <button [disabled]="processing()" class="finish" (click)="save(true)">{{a.text('إكمال البطاقة','Finish card')}}</button>
+          <button [disabled]="processing()" class="save" (click)="save()">{{a.text('حفظ','Save')}}</button>
+        </div>
         <p role="status">{{notice()}}</p>
       </div>
-      <div>
+      <div class="card-preview">
+        <h3>{{a.text('معاينة بطاقتك','Your card preview')}}</h3>
         <article [style.border-top-color]="colors[card().color]">
           @if(card().image){<img [src]="card().image" alt="">}
           <h2 dir="auto">{{card().name||a.text('اسمك','Your name')}}</h2>
@@ -41,9 +45,21 @@
     </section>
   }
   @if(active.ok){
+    <details class="project-disclosure" data-project-section="tools">
+      <summary>{{a.text('طوّر مشروعك','Extend your project')}}</summary>
     <learnstep-project-tools [profile]="active.value.profile.id" [color]="colors[card().color]"
       [ready]="!blocked() && !processing() && !exporting() && card().completed && !!card().name.trim() && !!card().about.trim() && !!card().role.trim()"
       (download)="download($event)" />
+    </details>
   }
   @if(exportError()){ <p role="alert">{{exportError()}}</p> }
+  <details class="project-disclosure" data-project-section="other">
+    <summary>{{a.text('مشروعات أخرى','Other projects')}}</summary>
+    <nav [attr.aria-label]="a.text('مشروعات أخرى','Other projects')">
+      <a routerLink="/build-page">{{a.text('ابنِ صفحة دعوة','Build a workshop invitation')}}</a>
+      <a routerLink="/learning-paths/angular">{{a.text('مشروع Angular','Angular project')}}</a>
+      <a routerLink="/learning-paths/csharp">{{a.text('تطبيقات C#','C# exercises')}}</a>
+    </nav>
+    @if(active.ok){<p class="project-profile">{{a.text('ملف المتعلّم','Learner')}} · <bdi>{{active.value.profile.name}}</bdi></p>}
+  </details>
 </main>

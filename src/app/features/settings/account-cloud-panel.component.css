@@ -1,0 +1,6 @@
+button,a,label{display:block;margin-block:.6rem}button,a{min-height:44px;color:var(--app-accent);font:inherit}button{background:var(--app-raised);border:1px solid var(--app-line);border-radius:.65rem;padding:.5rem}input{width:auto}
+
+:host{display:block;min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+button,a{max-inline-size:100%;white-space:normal;overflow-wrap:anywhere}
+
+h3{margin:0;font-size:1.12rem}.cloud-privacy summary{cursor:pointer;min-height:44px;padding-block:.6rem;color:var(--app-muted)}.test-environment{border-inline-start:3px solid var(--app-accent);padding:.5rem .75rem;background:var(--app-soft)}.google-signin{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--app-line);border-radius:.75rem;padding:.65rem 1rem;text-decoration:none;background:var(--app-raised);font-weight:700}button{padding:.6rem .9rem} [role=status]:empty{display:none}

@@ -1,16 +1,24 @@
 <main class="settings-main">
-  <a class="back-link" routerLink="/learning-paths">{{ preferences.text('← مسارات التعلّم', 'Learning paths →') }}</a>
   <header class="section-heading">
-    <p class="eyebrow">{{ preferences.text('التخصيص', 'Personalization') }}</p>
-    <h1>{{ preferences.text('إعدادات الموقع', 'Site settings') }}</h1>
-    <p>{{ preferences.text('اضبط شكل مساحة التعلّم بما يناسبك. تظل الإعدادات محفوظة في المفتاح المحلي نفسه.', 'Adjust the learning space to your preference. Settings remain in the existing local storage key.') }}</p>
+    <h1>{{ preferences.text('الإعدادات', 'Settings') }}</h1>
+    <p>{{ preferences.text('خصّص تجربتك وأدِر حسابك وأدوات التعلّم.', 'Personalize learning and manage your account and tools.') }}</p>
   </header>
 
   @if (preferences.loadError()) {
     <p class="settings-warning" role="status">{{ preferences.text('تعذّرت قراءة الإعدادات المحفوظة؛ عُرضت القيم الافتراضية دون تعديل بيانات التعلّم.', 'Saved preferences could not be read; defaults are shown without changing learning data.') }}</p>
   }
 
-  <section class="settings-grid" [attr.aria-label]="preferences.text('إعدادات المظهر', 'Appearance settings')">
+  <nav class="settings-index" [attr.aria-label]="preferences.text('أقسام الإعدادات','Settings sections')">
+    <a href="#settings-account">{{preferences.text('الحساب','Account')}}</a>
+    <a href="#settings-appearance">{{preferences.text('المظهر','Appearance')}}</a>
+    <a href="#settings-ai">{{preferences.text('المدرّب','Tutor')}}</a>
+  </nav>
+  <section class="settings-grid" [attr.aria-label]="preferences.text('خيارات الإعدادات','Settings options')">
+    <section class="settings-group" id="settings-account" aria-labelledby="account-title">
+      <h2 id="account-title">{{preferences.text('الحساب والبيانات','Account and data')}}</h2>
+      <learnstep-account-cloud class="settings-panel account-panel" />
+      <details class="settings-disclosure" data-settings-section="profiles">
+        <summary>{{preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device')}}</summary>
     <fieldset class="settings-panel theme-panel">
       <legend>{{ preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device') }}</legend>
       @if (profiles.ok) {
@@ -31,8 +39,19 @@
         <p role="status">{{ profileNotice() }}</p>
       } @else { <p role="alert">{{ preferences.text('تعذّر قراءة الملفات','Unable to read profiles') }}</p> }
     </fieldset>
+
+      </details>
+      @if(!cloud.account()&&!cloud.isBound()) {
+        <details class="settings-disclosure" data-settings-section="sync"><summary>{{preferences.text('الربط برمز (اختياري)','Link by code (optional)')}}</summary>
+          <learnstep-sync-panel class="settings-panel" />
+        </details>
+      }
+    </section>
+    <section class="settings-group" id="settings-appearance" aria-labelledby="appearance-title">
+      <h2 id="appearance-title">{{preferences.text('المظهر والقراءة','Appearance and reading')}}</h2>
+      <div class="appearance-grid">
     <fieldset class="settings-panel theme-panel">
-      <legend>{{ preferences.text('الثيم', 'Theme') }}</legend>
+      <legend>{{ preferences.text('الألوان والثيمات', 'Themes') }}</legend>
       <div class="theme-options">
         @for (theme of themes; track theme.id) {
           <label class="theme-option" [attr.data-locked]="theme.stars > preferences.stars() ? 'true' : null" [attr.data-theme-option]="theme.id">
@@ -51,7 +70,7 @@
           </label>
         }
       </div>
-      <p class="settings-note">{{ preferences.text('تُفتح بعض الثيمات بعد جمع النجوم من التمارين.', 'Some themes unlock as you earn stars from practice.') }}</p>
+      <p class="settings-note">{{ preferences.text("الثيمات المقفلة تُفتح بالنجوم.", "Earn stars to unlock themes.") }}</p>
     </fieldset>
 
     <fieldset class="settings-panel">
@@ -59,9 +78,9 @@
       <div class="settings-fields">
         <label>
           <span>{{ preferences.text('نوع الخط', 'Font') }}</span>
-          <select [value]="preferences.preferences().font" (change)="setFont($event)">
+          <select [attr.aria-label]="preferences.text('نوع الخط', 'Font')" (change)="setFont($event)">
             @for (font of fonts; track font.id) {
-              <option [value]="font.id" [disabled]="font.stars > preferences.stars()">
+              <option [value]="font.id" [selected]="preferences.preferences().font === font.id" [disabled]="font.stars > preferences.stars()">
                 {{ preferences.fontLabel(font) }}{{ font.stars > preferences.stars() ? ' · ' + lockedLabel(font.stars) : '' }}
               </option>
             }
@@ -69,38 +88,36 @@
         </label>
         <label>
           <span>{{ preferences.text('حجم النص', 'Text size') }}</span>
-          <select [value]="preferences.preferences().size" (change)="setSize($event)">
-            <option value="small">{{ preferences.text('صغير', 'Small') }}</option>
-            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
-            <option value="large">{{ preferences.text('كبير', 'Large') }}</option>
-            <option value="extra-large">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
+          <select [attr.aria-label]="preferences.text('حجم النص', 'Text size')" (change)="setSize($event)">
+            <option value="small" [selected]="preferences.preferences().size === 'small'">{{ preferences.text('صغير', 'Small') }}</option>
+            <option value="normal" [selected]="preferences.preferences().size === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="large" [selected]="preferences.preferences().size === 'large'">{{ preferences.text('كبير', 'Large') }}</option>
+            <option value="extra-large" [selected]="preferences.preferences().size === 'extra-large'">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
           </select>
         </label>
         <label>
           <span>{{ preferences.text('تباعد السطور', 'Line spacing') }}</span>
-          <select [value]="preferences.preferences().spacing" (change)="setSpacing($event)">
-            <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
-            <option value="roomy">{{ preferences.text('مريح', 'Comfortable') }}</option>
+          <select [attr.aria-label]="preferences.text('تباعد السطور', 'Line spacing')" (change)="setSpacing($event)">
+            <option value="normal" [selected]="preferences.preferences().spacing === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
+            <option value="roomy" [selected]="preferences.preferences().spacing === 'roomy'">{{ preferences.text('مريح', 'Comfortable') }}</option>
           </select>
         </label>
       </div>
       <p class="type-preview">{{ preferences.text('فكرة واحدة. جرّبها وشاهد أثرها.', 'One idea. Try it and see the effect.') }}</p>
     </fieldset>
 
-    <fieldset class="settings-panel">
-      <legend>{{ preferences.text('اللغة', 'Language') }}</legend>
+    <fieldset class="settings-panel language-sound">
+      <legend>{{ preferences.text('اللغة والصوت', 'Language and sound') }}</legend>
       <label class="field-label">
         <span>{{ preferences.text('لغة الواجهة', 'Interface language') }}</span>
-        <select [value]="preferences.preferences().language" (change)="setLanguage($event)">
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
+        <select [attr.aria-label]="preferences.text('لغة الواجهة', 'Interface language')" (change)="setLanguage($event)">
+          <option value="ar" [selected]="preferences.preferences().language === 'ar'">العربية</option>
+          <option value="en" [selected]="preferences.preferences().language === 'en'">English</option>
         </select>
       </label>
       <p class="settings-note">{{ preferences.text('تُعرض الدروس باللغة الإنجليزية عند توفر ترجمتها؛ وتبقى الشيفرة باتجاهها الأصلي.', 'Lessons use their published English translation when available; code keeps its original direction.') }}</p>
-    </fieldset>
-
-    <fieldset class="settings-panel">
-      <legend>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</legend>
+      <div class="settings-separator"></div>
+      <h3>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</h3>
       <label class="sound-switch">
         <span>{{ preferences.text('تشغيل النغمة عند الإجابة الصحيحة', 'Play a chime after a correct answer') }}</span>
         <input type="checkbox" [checked]="preferences.preferences().sound" (change)="setSound($event)">
@@ -108,21 +125,26 @@
       <button type="button" class="secondary-button" [disabled]="!preferences.preferences().sound" (click)="sampleSound()">{{ preferences.text("جرّب النغمة", "Test chime") }}</button>
       <p role="status">{{ soundNotice() }}</p>
     </fieldset>
-    <learnstep-sync-panel class="settings-panel" />
+
+      </div>
+    </section>
+    <section class="settings-group" id="settings-ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">{{preferences.text('المدرّب الذكي','AI tutor')}}</h2>
     <fieldset class="settings-panel tutor-panel">
       <legend>{{ preferences.text('المدرّب المحلي', 'On-device tutor') }}</legend>
       @let model = tutor.status();
       <label>
         {{ preferences.text('اختر النموذج', 'Choose a model') }}
-        <select #picker [value]="model.profile" (change)="tutor.select(picker.value)">
+        <select #picker (change)="tutor.select(picker.value)">
           @for (key of ['light','balanced']; track key) {
-            <option [value]="key">{{ key === 'light' ? tutor.models.light.name : tutor.models.balanced.name }} ·
+            <option [value]="key" [selected]="model.profile === key">{{ key === 'light' ? tutor.models.light.name : tutor.models.balanced.name }} ·
               {{ key === 'light' ? tutor.models.light.megabytes : tutor.models.balanced.megabytes }} MB</option>
           }
         </select>
       </label>
       <p>{{ preferences.text('المقترح لجهازك', 'Recommended for this device') }} · <bdi>{{ tutor.models[tutor.suggested()].name }}</bdi></p>
-      <p class="settings-note">{{ preferences.text('التفعيل ينزّل ملفات النموذج من Hugging Face عند الحاجة. التحليل على جهازك، ولا يتم إرسال الكود أو سجلّك. الإعداد مشترك بين ملفات المتعلمين على هذا المتصفح.', 'Enabling downloads model files from Hugging Face when needed. Analysis stays on this device. Code and history are not uploaded. All learners in this browser share this setting.') }}</p>
+      <details class="settings-disclosure tutor-info"><summary>{{preferences.text('الخصوصية والتنزيل','Privacy and downloads')}}</summary>
+      <p class="settings-note">{{ preferences.text('يُنزَّل النموذج عند الحاجة. التحليل على جهازك، ولا يُرسَل الكود أو سجلّك إلى النموذج الخارجي. الإعداد مشترك بين ملفات المتعلمين في هذا المتصفح.', 'Model files download when needed. Inference stays on this device; code and history are not sent to an external model. All learners in this browser share this preference.') }}</p></details>
       <p role="status">
         @switch(model.state) {
           @case ('loading') {
@@ -132,7 +154,7 @@
             }
           }
           @case ('ready') { {{ preferences.text('جاهز على جهازك', 'Ready on this device') }} }
-          @case ('failed') { {{ preferences.text('تعذر تشغيل النموذج. التدريب العادي متاح.', 'Model unavailable. Standard practice remains available.') }} }
+          @case ('failed') { {{ preferences.text('تعذّر تشغيل النموذج. جرّب التحميل مجددًا؛ التدريب العادي متاح.', 'Model unavailable. Retry loading; standard practice remains available.') }} }
           @case ('standby') { {{ preferences.text('مفعّل عند الطلب', 'Enabled on demand') }} }
           @default { {{ preferences.text('متوقف', 'Off') }} }
         }
@@ -148,6 +170,9 @@
       }
       @if(tutor.unsaved()){<p role="alert">{{ preferences.text('تعذّر حفظ الإعداد على الجهاز.', 'Could not persist this preference.') }}</p>}
     </fieldset>
+
+      <learnstep-model-panel class="settings-panel" />
+    </section>
   </section>
 
   <footer class="settings-footer">

@@ -6,6 +6,9 @@ import { AppearancePreferencesService } from "../../core/services/appearance-pre
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
 
+// UI labels only; the authored step list remains the source of phase and completion state.
+const buildPhases={plan:['خطّط','Plan'],html:['HTML','HTML'],css:['CSS','CSS'],js:['JavaScript','JavaScript']} as const;
+
 export function restoreProject(raw:string|null){
   const saved=raw===null ? {answers:[]} : JSON.parse(raw);
   if(!Array.isArray(saved?.answers)) throw new Error("Invalid project");
@@ -33,6 +36,13 @@ export class BuildPageComponent {
   private previous:string|null=null;
   readonly max=maxInputLength;
   readonly steps=buildSteps;
+  readonly phases=Object.keys(buildPhases) as (keyof typeof buildPhases)[];
+  phaseLabel(phase:keyof typeof buildPhases){const pair=buildPhases[phase];return this.a.text(pair[0],pair[1]);}
+  phaseState(phase:keyof typeof buildPhases){
+    const steps=buildSteps.map((step,index)=>({step,index})).filter(x=>x.step.phase===phase);
+    if(this.step?.phase===phase)return "current";
+    return steps.every(x=>x.index<this.state().answers.length)?"done":"pending";
+  }
   readonly warning=signal("");
   readonly feedback=signal("");
   readonly state=signal(restoreProject(null));

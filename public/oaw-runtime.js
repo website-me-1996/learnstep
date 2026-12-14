@@ -582,3 +582,23 @@ export async function getLessonCoaching({ track, concept }) {
   }
   return hint;
 }
+
+// One explicit public-topic request. No network tools, drafts or learner records.
+export async function publicTopicHint({ track, title, english, signal }) {
+  if (!activeProfile || !["html","css","js","database","angular","csharp"].includes(track) ||
+      typeof title !== "string" || !title.trim()) throw new Error("topic");
+  const profile = activeProfile;
+  const run = createRun(globalThis.location?.origin, globalThis.fetch, async () => false,
+    () => {}, MAXIMUM, [profileAbort.signal, signal].filter(Boolean), []);
+  try {
+    const messages = [
+      {role:"system",content:english ? "Give one short beginner hint in English without code." :
+        "اكتب تلميحًا عربيًا قصيرًا للمبتدئ عن الفكرة في جملة واحدة دون كود."},
+      {role:"user",content:JSON.stringify({track,title:title.trim().slice(0,220)})}
+    ];
+    const response = await run.bounded(() => askModel(run,profile,messages,[]));
+    const hint = response.content.trim();
+    if (!hint || response.toolCalls.length || hint.length>320 || /[<>{}`;\r\n\u202a-\u202e\u2066-\u2069]/.test(hint)) throw new Error("invalid_hint");
+    return hint;
+  } finally { run.finish(); }
+}

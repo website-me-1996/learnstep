@@ -13,10 +13,10 @@
     <pre dir="ltr">{{output.text??a.text('لا توجد صفوف','No rows')}}</pre>
   }
 </ng-template>
-<main>
-  <a [routerLink]="['/practice',lab().track]" queryParamsHandling="preserve">{{a.text('العودة للتمارين','Back to exercises')}}</a>
+<main class="practice-exercise">
+  <a class="practice-back" [routerLink]="['/practice',lab().track]" queryParamsHandling="preserve">{{a.text('العودة للتمارين','Back to exercises')}}</a>
   <h1>{{label(lab().title)}}</h1>
-  <p>{{label(lab().goal)}}</p>
+  <details class="practice-reference"><summary>{{a.text('هدف التمرين','Exercise goal')}}</summary><p>{{label(lab().goal)}}</p></details>
   <progress [max]="lab().steps.length" [value]="state().answers.length" [attr.aria-label]="a.text('الخطوات المكتملة','Completed steps')"></progress>
   @if(warning()){<p role="alert">{{warning()}}</p>}
   @if(lab().fixture;as fixture){
@@ -30,9 +30,9 @@
   <div class="workspace">
     <article>
       @if(step;as s){
-        <small>{{state().cursor+1}} / {{lab().steps.length}} · {{s.kind}}</small>
+        <small class="practice-step-count">{{a.text('الخطوة','Step')}} {{state().cursor+1}} / {{lab().steps.length}}</small>
         <h2 aria-live="polite">{{label(s.title)}}</h2>
-        <p>{{label(s.task)}}</p>
+        <p class="practice-task">{{label(s.task)}}</p>
         @if(accepted;as answer){
           @if(answer.code){<pre dir="ltr">{{answer.code}}</pre>}
           @if(!status()){<b>{{a.text('اجتزت الخطوة','Step passed')}}</b>}
@@ -43,7 +43,7 @@
             }
           } @else if(s.kind!=='interact'){
             @if(context){<details><summary>{{a.text('الكود المحيط','Surrounding code')}}</summary><pre dir="ltr">{{context}}</pre></details>}
-            <label>{{a.text('كود الخطوة','Step code')}} · {{s.kind}}
+            <label>{{a.text('كود الخطوة','Step code')}}
               <textarea #editor dir="ltr" rows="6" spellcheck="false" [value]="code" [readOnly]="busy()" [maxLength]="limit"
                 (input)="edit(editor.value)" (keydown.control.enter)="$event.preventDefault(); check()" (keydown.meta.enter)="$event.preventDefault(); check()"></textarea>
             </label>
@@ -57,7 +57,7 @@
       } @else {
         <h2>{{a.text('أكملت التمرين','Exercise complete')}}</h2>
         @if(next();as item){
-          <a [routerLink]="item.href?['/build-page']:['/practice',item.track,item.id]" queryParamsHandling="preserve">{{a.text('التمرين التالي','Next exercise')}} · {{label(item.title)}}</a>
+          <a class="practice-next-link" [routerLink]="item.href?['/build-page']:['/practice',item.track,item.id]" queryParamsHandling="preserve">{{a.text('التمرين التالي','Next exercise')}} · {{label(item.title)}}</a>
         } @else {
           <a [routerLink]="['/practice',lab().track]" queryParamsHandling="preserve">{{a.text('اختار تمرينًا آخر','Choose another exercise')}}</a>
         }
@@ -68,7 +68,7 @@
       }
       @if(step && !accepted && !busy() && !blocked()){
         @if(coach();as failed){
-          @for(item of [failed];track item){<learnstep-attempt-coach [attempt]="item" />}
+          @for(item of [failed];track item){<learnstep-attempt-coach [attempt]="item" [builtIn]="false" />}
         }
         @if(hints()){<p class="hint-text" aria-live="polite">{{guidance}}</p>}
         @if(hints()<2){

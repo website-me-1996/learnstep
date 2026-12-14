@@ -1,10 +1,19 @@
 <section>
+  @if(mode()!=='details'){
+  @if(data().weeklyCoaching?.focus;as focus){
+    <div class="entry">
+      <div><strong>{{a.text('ابدأ التدريب المقترح','Start the suggested workout')}}</strong><div dir="auto">{{focus.concept}} · {{track(focus.track)}}</div></div>
+      <button [disabled]="busy()" (click)="open(focus)">{{a.text('افتح النشاط المقترح','Open suggested activity')}}</button>
+    </div>
+  }
+  }
+  @if(mode()!=='focus'){
   <h2>{{a.text('خطوات للمراجعة','Steps to revisit')}}</h2>
   @if(report().pending.length){
     <p>{{a.text('آخر محاولة في كل خطوة هنا لسه محتاجة تصحيح. افتح النشاط وجرّب من جديد.','The latest attempt for each step below needs another try. Open the activity to practise.')}}</p>
     @for(e of report().pending.slice(0,3);track $index){
       <div class="entry">
-        <div><strong dir="auto">{{e.concept||track(e.track)}}</strong> · <bdi>{{e.stepId}}</bdi>
+        <div><strong dir="auto">{{e.concept||track(e.track)}}</strong>
           <div>{{description(e)}}</div>
         </div>
         <button [disabled]="busy()" (click)="open(e)">{{a.text('افتح النشاط','Open activity')}}</button>
@@ -13,7 +22,6 @@
   } @else {
     <p>{{a.text('مفيش خطوات معلّقة في المحاولات القابلة للتقييم خلال آخر ٧ أيام.','No unresolved scored steps in the last seven days.')}}</p>
   }
-  <p role="status">{{warning()}}</p>
   <h2>{{a.text('النجاح من أول محاولة','First-attempt success')}}</h2>
   <p>{{a.text('كل خطوة مختلفة تُحسب مرة في كل فترة. نستبعد المحاولات الفارغة وقيود التشغيل. نقارن فترتين مدة كل منهما ٧ أيام عند توفر ٣ خطوات على الأقل في كل فترة.','Each distinct step counts once per period. Empty submissions and runtime limits are excluded. We compare two seven-day periods with at least three steps each.')}}</p>
   @if(report().capped){<p>{{a.text('السجل وصل لحد ٦٠٠ حدث. المقارنة متوقفة لأن بعض المحاولات الأقدم ممكن تكون ناقصة.','The 600-event limit was reached. Comparison is paused because earlier attempts may be missing.')}}</p>}
@@ -52,4 +60,6 @@
     }
     @if(limit()<events().length){<button (click)="limit.set(limit()+10)">{{a.text('عرض المزيد','Show more')}}</button>}
   </details>
+  }
+  <p role="status">{{warning()}}</p>
 </section>

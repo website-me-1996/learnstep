@@ -1,0 +1,220 @@
+name: Learn Step verification
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify:angular
+      - name: Install isolated browser test runner
+        id: browser_setup
+        run: bash scripts/install-playwright-chromium.sh
+      - name: Account restore in two isolated browsers
+        run: python scripts/check-angular-account-cloud.py
+      - name: Angular answer and hint regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-answers.py
+      - name: Angular source editor regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-editors.py
+      - name: Angular interaction regression
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-interactions.py
+      - name: Home UX baseline and candidate (real browser metrics)
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: |
+          git worktree add --detach "$RUNNER_TEMP/home-ux-baseline" f92289849d6bdd18db1db97141d5dec659102bb2
+          ln -s "$GITHUB_WORKSPACE/node_modules" "$RUNNER_TEMP/home-ux-baseline/node_modules"
+          (cd "$RUNNER_TEMP/home-ux-baseline" && npm run build:angular)
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-home-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-paths-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-lesson-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-practice-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-project-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-progress-ux.py
+          HOME_UX_BASELINE="$RUNNER_TEMP/home-ux-baseline/build/angular-app/browser" python scripts/check-settings-ux.py
+      - name: Upload measured home UX evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: home-ux-evidence
+          path: |
+            build/home-ux/
+            build/paths-ux/
+            build/lesson-ux/
+            build/practice-ux/
+            build/project-ux/
+            build/progress-ux/
+            build/settings-ux/
+          if-no-files-found: ignore
+      - name: Angular four-agent network and explicit peer consent
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: python scripts/check-angular-agent-network.py
+      - name: Cloudflare generated asset limits (no deployment)
+        if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}
+        run: |
+          node scripts/prepare-cloudflare-assets.mjs legacy
+          node scripts/prepare-cloudflare-assets.mjs angular
+          node scripts/audit-cloudflare-assets.mjs
+  practice-dotnet:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.204'
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - name: Actual .NET compiler and SQLite Practice verification
+        run: node scripts/check-practice-dotnet.mjs
+  local-models:
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [light, balanced]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: bash scripts/install-playwright-chromium.sh
+      - name: Real on-device model inference (not a mocked response)
+        run: python scripts/check-local-tutor-real.py ${{ matrix.profile }}
+  practice-browser:
+    strategy:
+      fail-fast: false
+      matrix:
+        track: [web, sql, csharp, combined, angular]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: bash scripts/install-playwright-chromium.sh
+      - name: Practice actual choices and trusted iframe interaction
+        run: python scripts/check-practice-browser.py ${{ matrix.track }}
+  webcontainer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: bash scripts/install-playwright-chromium.sh
+      - name: Native Cinema production build (independent diagnosis)
+        id: cinema_native
+        run: node scripts/check-cinema-native-build.mjs
+      - name: Real WebContainer lesson build
+        if: ${{ !cancelled() && (steps.cinema_native.conclusion == 'success' || steps.cinema_native.conclusion == 'failure') }}
+        run: python scripts/check-webcontainer-build.py
+  bilingual-routes:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { kind: lessons, track: html }
+          - { kind: lessons, track: css }
+          - { kind: lessons, track: js }
+          - { kind: lessons, track: database }
+          - { kind: lessons, track: angular }
+          - { kind: lessons, track: csharp }
+          - { kind: practice, track: web }
+          - { kind: practice, track: sql }
+          - { kind: practice, track: csharp }
+          - { kind: practice, track: combined }
+          - { kind: practice, track: angular }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: bash scripts/install-playwright-chromium.sh
+      - name: Open every route in Arabic and English on an isolated mobile viewport
+        env:
+          KIND: ${{ matrix.kind }}
+          TRACK: ${{ matrix.track }}
+        run: |
+          if [[ "$KIND" == lessons ]]; then
+            python scripts/check-angular-routes.py "$TRACK"
+          else
+            python scripts/check-angular-practice.py "$TRACK"
+          fi
+  staging-model-package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - name: Build and validate both pinned staging model packages (no deployment)
+        run: |
+          npm run build:cloudflare:angular
+          node scripts/check-staging-target.mjs
+          node scripts/check-production-target.mjs

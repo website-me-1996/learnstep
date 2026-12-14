@@ -1,3 +1,5 @@
+import {RunBenefitComponent, RunBenefitContext} from "../run-benefit.component";
+import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
@@ -15,7 +17,7 @@ import { CourseLesson } from "../../../shared/models/curriculum";
 import { previewDocument } from "./web-preview";
 
 @Component({
-  imports:[AttemptCoachComponent],
+  imports:[AttemptCoachComponent,LessonAgentGuideComponent,RunBenefitComponent],
   selector:"learnstep-web-editor",
   templateUrl:"./web-editor.component.html",
   styleUrl:"./web-editor.component.css"
@@ -30,9 +32,11 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   readonly lesson = input.required<CourseLesson>();
   readonly track = input.required<string>();
   readonly feedback = signal("");
+  readonly runBenefit = signal<RunBenefitContext|null>(null);
   readonly blocked = signal(false);
   readonly saving = signal(false);
   readonly visible = signal(false);
+  readonly pane = signal<"code"|"preview">("code");
   private editor!: EditorView;
   private learner = "";
   private previous?: string;
@@ -70,7 +74,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     const {phase,index}=this.position();
     return this.rewards.record(this.learner,this.track(),{
       lessonId:this.lesson().legacyId!, lessonIndex:Number(this.lesson().legacyId!.split(":")[1]),
-      publicConcept:this.lesson().title,stepId:phase==="edit" ? "edit-"+index : phase,activity:phase
+      publicConcept:this.lesson().title,stepId:phase==="edit" ? "edit-"+index : phase,activity:phase,line:this.error()?.line
     },passed,errorType,stage);
   }
 
@@ -85,6 +89,17 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     return this.position().phase==="repair" ? this.lesson().bugRepair?.fixedCode : this.task()?.target;
   }
 
+  private observed():[string,string] {
+    const e=this.error();
+    if(!e) return [this.feedback(),this.feedback()];
+    const ar="السطر "+e.line+" · ",en="Line "+e.line+" · ";
+    if(e.kind==="syntax")return [ar+"راجع الصياغة قرب "+(e.found||"نهاية السطر"),en+"Check syntax near "+(e.found||"the end of the line")];
+    if(e.kind==="unchanged")return [ar+"التعديل المطلوب لم يحدث.",en+"The requested edit is missing."];
+    if(e.found){const field=e.found.split("=")[0];return [ar+"راجع "+e.found+(field!==e.found?" داخل الخاصية "+field:""),en+"Check "+e.found+(field!==e.found?" in attribute "+field:"")];}
+    const missing=/^([\w:-]+)=/.exec(e.expected)?.[1];
+    if(missing)return [ar+"الخاصية "+missing+" ناقصة من الوسم.",en+"The "+missing+" attribute is missing from the tag."];
+    return [ar+"جزء من التعديل ناقص.",en+"Part of the edit is missing."];
+  }
   get diagnostic() {
     const e=this.error();
     if (!e) return "";
@@ -126,10 +141,12 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       this.feedback.set(this.a.text("راجع السطر المعطوب واختر سببًا آخر.","Inspect the broken code and try another cause."));
     }
     if (failure) {
+      this.pane.set("code");
       const line=this.error()?.line;
       if(failure!=="empty" && failure!=="limit") this.failedAttempt.set({
         profile:this.learner,track:this.track(),kind:failure,line,
         task:phase==="edit" ? task!.step.instruction : phase==="experiment" ? lesson.title : repair.question,
+        observed:this.observed(),
         excerpt:line ? this.editor.state.doc.line(Math.min(line,this.editor.state.doc.lines)).text : ""
       });
       if (this.record(false,failure)==="failed") this.feedback.update(v=>v+this.a.text(" تعذّر تسجيل المحاولة."," Attempt could not be recorded."));
@@ -144,6 +161,9 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         this.a.text("تعذّر حفظ الخطوة. انسخ الكود وراجع الملف ثم أعد التحميل.","Could not save this step. Copy the code, check the profile and reload."));
       return;
     }
+    this.runBenefit.set(null);
+    this.pane.set("code");
+    this.visible.set(false);
     const reward=phase==="project" ? null : this.record(true);
     this.attempts=0;
     this.detail.set(0);
@@ -190,21 +210,49 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         EditorView.theme({
           "&": {maxHeight:"26rem"},
           ".cm-scroller": {overflow:"auto"},
-          ".cm-activeLine": {backgroundColor:"#fff", boxShadow:"inset 3px 0 #176745"}
+          ".cm-activeLine": {backgroundColor:"#e9f4ed", boxShadow:"inset 3px 0 #176745"},
+          ".cm-content": {fontSize:"max(16px, 1rem)", lineHeight:"1.65"}
         }),
         EditorView.updateListener.of(update => { if (update.docChanged) {
+          this.runBenefit.set(null);
+          if(this.live()){
+            clearTimeout(this.previewTimer);
+            this.previewTimer=setTimeout(()=>this.run(false),300);
+          }
           this.error.set(null); this.failedAttempt.set(null);
           this.feedback.set(this.a.text("تغييرات غير محفوظة","Unsaved changes"));
         } })]
     });
   }
 
-  run() {
+  readonly live=signal(false);
+  private previewTimer?:ReturnType<typeof setTimeout>;
+  readonly symbols=computed(()=>this.track()==="html" ? ["<",">","/","=",'"'] :
+    this.track()==="css" ? ["{","}",":",";","#","."] : ["(",")","{","}","=",";",'"']);
+  insert(symbol:string) {
+    if(this.checking() || this.saving()) return;
+    this.editor.dispatch(this.editor.state.replaceSelection(symbol));
+    this.editor.focus();
+  }
+  setLive(value:boolean){
+    clearTimeout(this.previewTimer);
+    this.live.set(value && this.track()!=="js");
+    if(this.live()) this.run(false);
+  }
+  run(explain=true) {
     const code = this.editor.state.doc.toString();
-    if (code.length > 30000) { this.feedback.set(this.a.text("الحد ٣٠ ألف حرف","Limit: 30,000 characters")); return; }
+    if (code.length > 30000) { this.runBenefit.set(null); this.feedback.set(this.a.text("الحد ٣٠ ألف حرف","Limit: 30,000 characters")); return; }
     // The static sandbox never grants same-origin privileges. Only the JS frame permits scripts.
     this.frame.nativeElement.srcdoc = previewDocument(this.track(),code,this.a.locale()==="en");
     this.visible.set(true);
+    if(explain){
+      clearTimeout(this.previewTimer);
+      this.pane.set("preview");
+      const lesson=this.lesson(), task=this.task()?.step?.instruction || lesson.title;
+      this.runBenefit.set(code.trim()?{track:this.track(),concept:lesson.title,task,
+        lessonFact:lesson.whyUse || lesson.summary || lesson.concept || "",
+        conceptEn:this.translate(lesson.title),submission:code.slice(0,4000)}:null);
+    }
   }
 
   async save() {
@@ -218,5 +266,5 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       if (this.editor.state.doc.toString() === code) this.feedback.set(this.a.text("تم حفظ المسودة على الجهاز","Draft saved locally"));
     } else this.feedback.set(this.a.text("تعذّر الحفظ. انسخ تعديلاتك وراجع الملف والتخزين.","Save failed. Copy your edits and check profile and storage."));
   }
-  ngOnDestroy() { this.destroyed=true; this.editor?.destroy(); }
+  ngOnDestroy() { this.destroyed=true; clearTimeout(this.previewTimer); this.editor?.destroy(); }
 }

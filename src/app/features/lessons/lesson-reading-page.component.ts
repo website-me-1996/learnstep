@@ -1,3 +1,4 @@
+import {PublicHintComponent} from "./public-hint.component";
 import { ConfirmationService } from "../../core/services/confirmation.service";
 import { AngularSessionComponent } from "./special/angular-session.component";
 import { CsharpSessionComponent } from "./special/csharp-session.component";
@@ -19,7 +20,7 @@ interface LessonSelection {
 }
 
 @Component({
-  imports: [RouterLink, AngularSessionComponent, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent],
+  imports: [RouterLink, PublicHintComponent, AngularSessionComponent, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent],
   selector: "learnstep-lesson-reading-page",
   styleUrl: "./lesson-reading-page.component.css",
   templateUrl: "./lesson-reading-page.component.html"
@@ -29,7 +30,13 @@ export class LessonReadingPageComponent implements OnInit {
   // Query the template reference so other tracks do not eagerly import CodeMirror.
   private readonly session = viewChild<{hasChanges(): boolean}>("webSession");
 
+  private readonly angularSession=viewChild<{dirty():boolean;building():boolean}>("angularSession");
   canLeave() {
+    const ng=this.angularSession();
+    if(ng?.dirty() || ng?.building()) return this.confirmation.ask(
+      this.appearance.text("مغادرة مساحة Angular؟","Leave Angular workspace?"),
+      this.appearance.text("سيتوقف البناء وستفقد أي تغييرات غير محفوظة.","Any running build will stop and unsaved edits will be lost."),
+      this.appearance.text("مغادرة","Leave"));
     if (!this.session()?.hasChanges()) return true;
     return this.confirmation.ask(
       this.appearance.text("مغادرة الدرس دون حفظ؟", "Leave the lesson without saving?"),
@@ -52,6 +59,7 @@ export class LessonReadingPageComponent implements OnInit {
   readonly index = computed(() => readingPosition(this.params()?.get("step") ?? null, this.selection()?.lesson.steps.length ?? 0));
   readonly step = computed(() => this.selection()?.lesson.steps[this.index()]);
   readonly allSteps = computed(() => this.params()?.get("view") === "all");
+  readonly readingRequested = computed(() => this.allSteps() || this.params()?.has("step") === true);
 
   readonly hintCount = linkedSignal({ source:this.step, computation:() => 0 });
   readonly web = computed(() => ["html","css","js"].includes(this.selection()?.course.track ?? ""));

@@ -1,6 +1,9 @@
 <section>
   <h2>{{r.step+1}} / {{lesson().steps.length}} · {{tr(step.title)}}</h2>
   <p>{{tr(step.instruction)}}</p>
+  <learnstep-lesson-agent-guide track="csharp" [lessonId]="lesson().id" [stepId]="step.id"
+    [concept]="tr(lesson().title)" [task]="tr(step.instruction)" [activity]="step.type || step.id"
+    [failed]="!!failedAttempt()" [verified]="!!r.verified[step.id]" />
   @if(step.id==='diagnose'){
     <pre dir="ltr">{{code}}</pre>
     <p>{{tr(step.question||'')}}</p>
@@ -8,9 +11,27 @@
       <button class="choice" (click)="choose($index)">{{tr(option)}}</button>
     }
   } @else if(step.id!=='idea'){
+    <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
+      {{a.text('المحرر البسيط','Plain editor')}}
+    </button>
+    <ng-template #fallback>
     <label>C#
       <textarea #src dir="ltr" maxlength="16000" rows="10" spellcheck="false" [readOnly]="busy() || step.id==='trace'" [value]="code" (input)="edit(src.value)"></textarea>
     </label>
+    </ng-template>
+    @if(plain()){
+      <ng-container [ngTemplateOutlet]="fallback" />
+    }@else{
+      @defer(on immediate){
+        @for(identity of [step.id];track identity){
+          <learnstep-source-editor path="Program.cs" [source]="code" [limit]="16000" [locked]="busy() || step.id==='trace'" (edited)="edit($event)" />
+        }
+      }@placeholder {
+        <p role="status">{{a.text('جارٍ فتح المحرر…','Loading editor…')}}</p>
+      }@error {
+        <ng-container [ngTemplateOutlet]="fallback" />
+      }
+    }
     <label>{{a.text('المدخلات، قيمة في كل سطر','Input, one value per line')}}
       <textarea #inputText maxlength="16000" dir="ltr" rows="2" [readOnly]="busy()" [value]="stdin" (input)="edit(inputText.value,true)"></textarea>
     </label>
@@ -36,15 +57,21 @@
     @if(output()){<pre class="result" dir="ltr">{{output()}}</pre>}
   }
   <p role="status">{{message()}}</p>
+  @if(runBenefit();as context){
+    @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
+  }
+
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
-        <learnstep-attempt-coach [attempt]="attempt" />
+        <learnstep-attempt-coach [attempt]="attempt" (hintShown)="hint()" />
       }
     }
   @if(warning()){<p role="alert">{{warning()}}</p>}
+  @if(!failedAttempt()){
   @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
   @if(hints() < (step.hints?.length||0)){
     <button [disabled]="busy()" (click)="hint()">{{a.text('تلميح','Hint')}}</button>
+  }
   }
   @if(step.solution){
     <button (click)="solution.set(!solution())">{{a.text('عرض أو إخفاء الحل','Toggle solution')}}</button>

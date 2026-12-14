@@ -1,15 +1,14 @@
 <main class="learning-main" [attr.aria-busy]="loading()" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   <header class="section-heading">
-    <p class="eyebrow">{{ appearance.text('مساحة التعلّم · مسارات التعلّم', 'Learning space · Learning paths') }}</p>
     <h1>{{ appearance.text('مسارات التعلّم', 'Learning paths') }}</h1>
-    <p>{{ appearance.text('استعرض المناهج المنشورة مباشرة من ملفات الدروس الحالية. هذه المعاينة مستقلة ولا تستبدل التطبيق القائم.', 'Browse published curricula directly from the current lesson files. This independent preview does not replace the existing application.') }}</p>
+    <p>{{ appearance.text('جديد في البرمجة؟ ابدأ بـ HTML، أو اختر المهارة التي تريد تعلمها.', 'New to coding? Start with HTML, or choose a skill.') }}</p>
   </header>
 
   @if (loading()) {
     <p class="status-message" role="status">{{ appearance.text('جارٍ تحميل المسارات…', 'Loading learning paths…') }}</p>
   } @else if (loadError()) {
     <div class="error-message" role="alert">
-      <p>{{ appearance.text('تعذّر تحميل بيانات المسارات. لم يتم استبدالها ببيانات تجريبية.', 'Learning paths could not be loaded. No sample content was substituted.') }}</p>
+      <p>{{ appearance.text('تعذّر تحميل المسارات.', 'Learning paths could not be loaded.') }}</p>
       <button type="button" class="secondary-button" (click)="loadCatalog()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
     </div>
   } @else {
@@ -17,15 +16,20 @@
       {{ appearance.text('ابحث عن مسار', 'Search learning paths') }}
       <input type="search" dir="auto" #search [value]="query()" (input)="query.set(search.value)" maxlength="100">
     </label>
-    <p role="status">{{ results().length ? appearance.text('عدد النتائج', 'Results') + ' · ' + formatCount(results().length) : appearance.text('لا توجد نتائج. جرّب كلمة أخرى.', 'No matches. Try another term.') }}</p>
+    @if (query().trim()) {
+      <p role="status">{{ results().length ? appearance.text('عدد النتائج', 'Results') + ' · ' + formatCount(results().length) : appearance.text('لا توجد نتائج. جرّب كلمة أخرى.', 'No matches. Try another term.') }}</p>
+    }
     <section class="course-grid" [attr.aria-label]="appearance.text('مسارات التعلّم', 'Learning paths')">
       @for (course of results(); track course.track) {
-        <article class="course-card">
-          <p class="track-label">{{ course.track }}</p>
-          <h2>{{ courseTitle(course) }}</h2>
-          <p class="course-description">{{ courseDescription(course) }}</p>
-          <p class="course-count"><strong>{{ formatCount(course.totalLessons) }}</strong> {{ appearance.text('درسًا', 'lessons') }}</p>
-          <a class="course-link" [attr.aria-label]="appearance.text('استعرض دروس المسار', 'Browse lessons') + ' · ' + courseTitle(course)" [routerLink]="[course.track]">{{ appearance.text('استعرض دروس المسار', 'Browse lessons') }} <span aria-hidden="true">←</span></a>
+        <article class="course-card" [class.recommended]="course.track === 'html' && !query().trim()">
+          <a class="course-link" [attr.data-track]="course.track" [attr.title]="courseTitle(course)" [routerLink]="[course.track]">
+            @if (course.track === 'html' && !query().trim()) {
+              <span class="recommendation">{{ appearance.text('بداية مقترحة', 'Suggested start') }}</span>
+            }
+            <h2><bdi>{{ shortTitle(course.track) }}</bdi></h2>
+            <p class="course-description">{{ shortDescription(course.track) }}</p>
+            <span class="course-count">{{ formatCount(course.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }} <span class="course-arrow" aria-hidden="true">←</span></span>
+          </a>
         </article>
       }
     </section>

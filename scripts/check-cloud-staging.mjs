@@ -1,0 +1,22 @@
+// Read-only smoke test for a deployed staging Worker. No credentials or writes.
+import assert from "node:assert/strict";
+const origin=process.argv[2];
+const url=new URL(origin);
+assert.equal(url.origin,origin);
+assert.match(origin,/^https:\/\/learnstep-staging\.[a-z0-9-]+\.workers\.dev$/);
+const req=(path,opts={})=>fetch(origin+path,{redirect:"manual",signal:AbortSignal.timeout(15000),...opts});
+const health=await req("/api/account/v1/health");
+assert.equal(health.status,200,await health.clone().text());
+assert.deepEqual(await health.json(),{ready:true,schemaReady:true,loginConfigured:true,legacyBinding:true});
+const status=await req("/api/account/v1/status");assert.equal(status.status,200);
+assert.deepEqual(await status.json(),{configured:true,account:null});
+assert.equal((await req("/api/account/v1/snapshot")).status,401);
+const login=await req("/api/account/v1/login");
+assert.equal(login.status,303);
+const target=new URL(login.headers.get("Location"));
+assert.equal(target.origin,"https://accounts.google.com");
+assert.equal(target.searchParams.get("redirect_uri"),origin+"/api/account/v1/callback");
+assert.equal(target.searchParams.get("code_challenge_method"),"S256");
+assert.ok(target.searchParams.get("state"));
+assert.match(login.headers.get("Set-Cookie"),/HttpOnly; Secure; SameSite=Lax/);
+console.log("Staging readiness, anonymous protection and Google redirect passed. Real user sign-in remains manual.");

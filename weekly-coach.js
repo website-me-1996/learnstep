@@ -1,3 +1,4 @@
+import {canonicalLessonId} from "./reward-identity.js";
 import { teachingTracks, teachingFact } from "./tutor-content.js";
 
 const DAY = 86_400_000;
@@ -30,7 +31,7 @@ function normalize(raw) {
   if (!lessonId || !stepId || !Number.isFinite(raw.at) || raw.at <= 0) return null;
   if (raw.kind !== "hint" && typeof raw.passed !== "boolean") return null;
   return {
-    kind: raw.kind, at: raw.at, track: raw.track, lessonId, stepId,
+    kind: raw.kind, at: raw.at, track: raw.track, lessonId: canonicalLessonId(raw.track,lessonId), stepId,
     lessonIndex: Number.isInteger(raw.lessonIndex) && raw.lessonIndex >= 0 && raw.lessonIndex < 10_000 ? raw.lessonIndex : null,
     concept: short(raw.concept, 180) || labels[raw.track],
     activity: short(raw.activity, 30),

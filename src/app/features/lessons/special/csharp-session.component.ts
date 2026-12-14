@@ -1,3 +1,7 @@
+import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
+import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
+import { NgTemplateOutlet } from "@angular/common";
+import { SourceEditorComponent } from "./source-editor.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
 import { JsonPipe, KeyValuePipe } from "@angular/common";
@@ -12,10 +16,12 @@ import { runProgram, checkChallenge, Run } from "../../../../../csharp-runtime.j
 import { DotnetRunner } from "../../../../../csharp-dotnet-client.js";
 
 @Component({
-  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink],
+  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink,LessonAgentGuideComponent,RunBenefitComponent],
   templateUrl:"./csharp-session.component.html",styleUrl:"./special.css"
 })
 export class CsharpSessionComponent implements OnInit,OnDestroy {
+  readonly plain=signal(false);
+  readonly runBenefit=signal<RunBenefitContext|null>(null);
   readonly failedAttempt=signal<Attempt|null>(null);
   readonly lesson=input.required<CourseLesson>();
   readonly course=input.required<CourseDocument>();
@@ -65,6 +71,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     this.solution.set(false);
   }
   clear(){
+    this.runBenefit.set(null);
     this.failedAttempt.set(null);
     this.cursor=-1; this.trace=undefined; this.message.set(""); this.output.set("");
   }
@@ -93,18 +100,20 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     } else this.r.drafts[this.step.id]=this.code=value;
     this.r.verified[this.step.id]=false;
     this.clear();
+    this.hints.set(0);
     this.save();
   }
   grade(pass:boolean,kind="output",stage?:number,line?:number){
     if(!stage) this.failedAttempt.set(pass ? null : {
       profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,
+      observed:[this.message(),this.message()],
       excerpt:line ? this.code.split("\n")[line-1] : this.code
     });
     if(!stage) this.r.verified[this.step.id]=pass;
     if(!this.save() || this.step.id==="trace") return;
     const result=this.rewards.record(this.store.profile,"csharp",{
       lessonId:this.lesson().id,lessonIndex:this.course().lessons.indexOf(this.lesson()),
-      stepId:this.step.id,publicConcept:this.lesson().title,activity:this.step.type??this.step.id
+      stepId:this.step.id,publicConcept:this.lesson().title,activity:this.step.type??this.step.id,line
     },pass,kind,stage);
     if(result==="failed") this.warning.set(this.a.text("تعذّر حفظ التقييم الأسبوعي أو النجمة","Could not save journal or star"));
     if(result==="star") this.message.update(v=>v+this.a.text(" · نجمة جديدة"," · Star earned"));
@@ -119,14 +128,21 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     const baseline=this.lesson().steps.find(s=>s.id==="edit")?.challenge?.output??null;
     return checkChallenge(this.code,this.step.challenge!,baseline,this.stdin);
   }
+  private explainRun(evidence:readonly [string,string]){
+    const lesson=this.lesson();
+    this.runBenefit.set({track:"csharp",concept:lesson.title,conceptEn:this.tr(lesson.title),task:this.step.instruction,
+      lessonFact:lesson.whyUse||lesson.summary||lesson.concept||"",submission:this.code.slice(0,4000),evidence});
+  }
   run(single=false){
     if(this.busy()) return;
+    this.runBenefit.set(null);
     try {
       this.trace??=runProgram(this.code,{},this.stdin);
       const last=this.trace.trace.length-1;
       this.cursor=single ? Math.min(last,this.cursor+1) : last;
       this.output.set(this.trace.trace[this.cursor]?.output??this.trace.output);
       if(this.cursor<last) return;
+      this.explainRun(["وصل التنفيذ لنهاية التتبّع المعروض. قارن الناتج في المحرر بالمطلوب.","The displayed trace reached its end. Compare the editor output with the target."]);
       if(this.step.id==="trace"){
         this.message.set(this.a.text("وصلت لنهاية التنفيذ","Trace complete"));
         this.grade(true);
@@ -136,6 +152,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
         this.grade(check.passed,check.error?.code,undefined,check.error?.line);
       }
     } catch(e) {
+      this.runBenefit.set(null);
       const error=e as {message:string;line?:number;code?:string};
       this.message.set((error.line?this.a.text("السطر ","Line ")+error.line+" · ":"")+error.message);
       this.grade(false,error.code??"syntax",undefined,error.line);
@@ -152,12 +169,13 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
       const result=await this.runner.run(this.code,this.stdin);
       if(version!==this.generation) return;
       this.output.set(result.output??"");
+      if(result.ok)this.explainRun(["انتهى تشغيل .NET بنجاح. الناتج الفعلي ظاهر في المحرر؛ ده مش معناه إن الحل مطابق للمطلوب.","The .NET run succeeded. Actual output is in the editor; success does not establish that the answer meets the task."]);
       this.message.set(result.ok ? this.a.text("تم التشغيل. استخدم التحقق لتقييم الإجابة.","Run complete. Use Check for grading.") :
         result.diagnostics?.map(d=>d.id+" · "+d.line+" · "+d.message).join("\n") || result.message || this.a.text("تعذّر التشغيل","Execution failed"));
     } catch(e) { if(version===this.generation) this.message.set((e as Error).message); }
     finally {if(version===this.generation) this.busy.set(false);}
   }
-  stop(){this.generation++;this.runner?.stop();this.busy.set(false);this.message.set(this.a.text("توقف التنفيذ","Execution stopped"));}
+  stop(){this.runBenefit.set(null);this.generation++;this.runner?.stop();this.busy.set(false);this.message.set(this.a.text("توقف التنفيذ","Execution stopped"));}
   move(delta:number){
     if(this.busy() || (delta>0 && !this.canAdvance) || this.r.step+delta<0) return;
     if(this.r.step+delta===this.lesson().steps.length){

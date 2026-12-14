@@ -37,6 +37,18 @@ public static class Verification
     {
         var root=Path.GetFullPath(args[0]);
         foreach(var file in Directory.GetFiles(Path.Combine(root,"public/csharp-dotnet/refs"),"*.dll")) CompilerBridge.AddReference(await File.ReadAllBytesAsync(file));
+        // Test-only JSON-lines adapter for the actual Roslyn compiler bridge.
+        // Only checked-in curriculum fixtures are supplied by the Node audit.
+        if(args.Length==2 && args[1]=="--practice-rpc")
+        {
+            string? line;
+            while((line=Console.ReadLine()) is not null)
+            {
+                try { Console.WriteLine(await CompilerBridge.Run(line)); }
+                catch(Exception error) { Console.WriteLine(JsonSerializer.Serialize(new {ok=false,kind="runtime",message=error.Message})); }
+            }
+            return 0;
+        }
         using var data=JsonDocument.Parse(await File.ReadAllTextAsync(Path.Combine(root,"csharp-lessons.json")));
         var expectedOutputs=JsonSerializer.Deserialize<Dictionary<string,string>>(await File.ReadAllTextAsync(args[2]))!;
         foreach(var lesson in data.RootElement.GetProperty("lessons").EnumerateArray())

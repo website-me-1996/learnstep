@@ -58,6 +58,12 @@ export class CatalogComponent {
   readonly warning=computed(()=>this.rows().some(row=>!row.state));
   readonly filtered=computed(()=>this.rows().filter(({lab})=>
     (!this.level() || lab.level===this.level()) && (!this.topic() || lab.topic===this.topic())));
+  // Never recommend an unknown or already completed checkpoint. Respect active filters.
+  readonly recommended=computed(()=>{
+    const rows=this.filtered();
+    return (rows.find(row=>row.state?.started && !row.state.done) ??
+      rows.find(row=>row.state && !row.state.done))?.lab.id ?? null;
+  });
   valid(key:string,options:string[]){
     const value=this.query().get(key)??"";
     return options.includes(value)?value:"";

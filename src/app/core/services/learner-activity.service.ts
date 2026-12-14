@@ -221,6 +221,16 @@ export class LearnerActivityService {
     });
   }
 
+  saveIdeaCode(profile:string,id:string,previous:string,code:string){
+    return this.edit(profile,get=>{
+      const items=list(get("growth")["ideaQueue"]).filter(i=>i["id"]===id);
+      if(items.length!==1 || (items[0]["starterCode"]??"")!==previous || code.length>2000 ||
+         !["html","css","js"].includes(String(items[0]["course"]))) throw new Error("Changed idea");
+      items[0]["starterCode"]=code;
+      return "save";
+    });
+  }
+
   idea(profile: string, action: { add: string; topic: Topic } | { id: string; mode: "tried" | "remove" }) {
     return this.edit(profile, get => {
       const growth = get("growth");

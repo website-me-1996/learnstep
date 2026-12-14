@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { AppearancePreferencesService, normalizeAppearancePreferences } from "./appearance-preferences.service";
 
+const reward=(id:string)=>JSON.stringify(["attempt","html","html:0",id]);
+
 function memoryStorage(entries: Record<string, string> = {}) {
   const values = new Map(Object.entries(entries));
   return {
@@ -50,7 +52,7 @@ describe("appearance preferences compatibility", () => {
     const storage = memoryStorage({
       "learnstep-preferences-v1": JSON.stringify({ language: "en", theme: "ocean", font: "plex", sound: false }),
       "khotwa-active-learner-v1": "learner-a",
-      "learnstep-stars-v1:learner-a": JSON.stringify(["a", "b", "b", "c", "d", "e", "f"])
+      "learnstep-stars-v1:learner-a": JSON.stringify(["a", "b", "b", "c", "d", "e", "f"].map(reward))
     });
     const service = new AppearancePreferencesService(storage);
     expect(service.preferences()).toEqual({
@@ -86,7 +88,7 @@ describe("appearance preferences compatibility", () => {
   it("uses the active learner's exact star thresholds for themes and fonts", () => {
     const storage = memoryStorage({
       "khotwa-active-learner-v1": "learner-a",
-      "learnstep-stars-v1:learner-a": JSON.stringify(["a", "b", "c", "d", "e"])
+      "learnstep-stars-v1:learner-a": JSON.stringify(["a", "b", "c", "d", "e"].map(reward))
     });
     const service = new AppearancePreferencesService(storage);
 
@@ -94,7 +96,7 @@ describe("appearance preferences compatibility", () => {
     expect(service.setTheme("violet")).toEqual({ ok: true, persisted: true });
     expect(service.setFont("plex")).toEqual({ ok: false, error: "locked-option" });
     service.refreshStars();
-    storage.setItem("learnstep-stars-v1:learner-a", JSON.stringify(["a", "b", "c", "d", "e", "f"]));
+    storage.setItem("learnstep-stars-v1:learner-a", JSON.stringify(["a", "b", "c", "d", "e", "f"].map(reward)));
     service.refreshStars();
     expect(service.setFont("plex")).toEqual({ ok: true, persisted: true });
   });
@@ -103,7 +105,7 @@ describe("appearance preferences compatibility", () => {
     const storage = memoryStorage({
       "learnstep-preferences-v1": JSON.stringify({ theme: "violet", font: "plex" }),
       "khotwa-active-learner-v1": "learner-a",
-      "learnstep-stars-v1:learner-a": JSON.stringify(["a", "b", "c", "d"])
+      "learnstep-stars-v1:learner-a": JSON.stringify(["a", "b", "c", "d"].map(reward))
     });
     const service = new AppearancePreferencesService(storage);
 
@@ -116,7 +118,7 @@ describe("appearance preferences compatibility", () => {
       language: "en"
     });
 
-    storage.setItem("learnstep-stars-v1:learner-a", JSON.stringify(["a", "b", "c", "d", "e", "f"]));
+    storage.setItem("learnstep-stars-v1:learner-a", JSON.stringify(["a", "b", "c", "d", "e", "f"].map(reward)));
     service.refreshStars();
     expect(service.preferences().theme).toBe("violet");
     expect(service.preferences().font).toBe("plex");

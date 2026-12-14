@@ -1,30 +1,34 @@
 <main class="learning-main" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   @if (selection(); as current) {
     <nav class="crumbs" [attr.aria-label]="appearance.text('مسار التنقّل','Breadcrumb')">
-      <a routerLink="/learning-paths">{{appearance.text('المسارات','Learning paths')}}</a>
-      <span aria-hidden="true">/</span>
-      <a class="back-link" [routerLink]="['/learning-paths', current.course.track]">{{ translate(current.course.track, current.course.title) }}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{{translate(current.course.track, current.lesson.title)}}</span>
+      <a class="back-link" [routerLink]="['/learning-paths', current.course.track]"><span aria-hidden="true">←</span> {{ translate(current.course.track, current.course.title) }}</a>
     </nav>
     @if (localeUnavailable()) {
       <p class="status-message" role="status">{{ appearance.text('تعذّر تحميل الترجمة الإنجليزية؛ تظهر بيانات المنهج بلغتها الأصلية.', 'English translation could not be loaded; curriculum content remains in its source language.') }}</p>
     }
     <article class="lesson-content">
-      <p class="eyebrow" [attr.dir]="direction(current.course.track, current.lesson.skill || current.course.track)">{{ translate(current.course.track, current.lesson.skill || current.course.track) }}</p>
       <h1 [attr.dir]="direction(current.course.track, current.lesson.title)">{{ translate(current.course.track, current.lesson.title) }}</h1>
+      @if (current.lesson.concept || current.lesson.whyUse || current.lesson.skill) {
+        <details class="lesson-reference" data-lesson-reference="concept">
+          <summary>{{ appearance.text('افهم الفكرة', 'Understand the idea') }}</summary>
+          @if (current.lesson.skill) {
+            <p class="reference-skill" dir="auto">{{ translate(current.course.track,current.lesson.skill) }}</p>
+          }
       @if (current.lesson.concept) {
-        <section>
+        <section class="reference-block">
           <h2>{{ appearance.text('الفكرة', 'The concept') }}</h2>
           <p [attr.dir]="direction(current.course.track, current.lesson.concept)">{{ translate(current.course.track, current.lesson.concept) }}</p>
         </section>
       }
       @if (current.lesson.whyUse) {
-        <section>
+        <section class="reference-block">
           <h2>{{ appearance.text('لماذا نستخدمها؟', 'Why use it?') }}</h2>
           <p [attr.dir]="direction(current.course.track, current.lesson.whyUse)">{{ translate(current.course.track, current.lesson.whyUse) }}</p>
         </section>
       }
+        </details>
+      }
+      <div class="lesson-workspace" data-lesson-workspace>
       @if (current.course.track === 'csharp') {
         @defer (on immediate) {
           @for (selected of [current.lesson]; track selected.id) {
@@ -37,7 +41,7 @@
       @if (current.course.track === 'angular') {
         @defer (on immediate) {
           @for (selected of [current.lesson]; track selected.id) {
-          <learnstep-angular [lesson]="selected" [course]="current.course" />
+          <learnstep-angular #angularSession [lesson]="selected" [course]="current.course" />
           }
         } @error {
           <p role="alert">{{ appearance.text('تعذّر تحميل التدريب', 'Exercise could not load') }}</p>
@@ -60,15 +64,17 @@
         } @placeholder { <p role="status">{{ appearance.text('جارٍ تجهيز المحرر','Loading editor') }}</p> }
         @error { <p role="alert">{{ appearance.text('تعذّر فتح المحرر','Editor could not load') }}</p> }
       }
+      </div>
       @if (current.lesson.code) {
-        <section>
-          <h2>{{ appearance.text('مثال من المنهج', 'Curriculum example') }}</h2>
+        <details class="lesson-reference" data-lesson-reference="example">
+          <summary>{{ appearance.text('مثال من المنهج', 'Curriculum example') }}</summary>
           <pre dir="ltr" tabindex="0" role="region" [attr.aria-label]="appearance.text('مثال من المنهج','Curriculum example')"><code>{{ current.lesson.code }}</code></pre>
-        </section>
+        </details>
       }
       @if (current.lesson.steps.length) {
-        <section>
-          <h2>{{ appearance.text('خطوات الدرس', 'Lesson steps') }}</h2>
+        <details class="lesson-reference" data-lesson-reference="steps" [open]="readingRequested()">
+          <summary>{{ appearance.text('خطوات الشرح', 'Reading steps') }}</summary>
+          <p class="reference-caption">{{ appearance.text('مرجع للشرح؛ لا يغيّر تقدم التدريب.', 'Reading reference; does not change exercise progress.') }}</p>
           <a class="back-link" [routerLink]="[]" queryParamsHandling="merge" [queryParams]="{view: allSteps() ? null : 'all'}">
             {{ allSteps() ? appearance.text('خطوة واحدة', 'One step') : appearance.text('اعرض كل الخطوات', 'Show all steps') }}
           </a>
@@ -109,12 +115,16 @@
               }
             </nav>
           }
-        </section>
+        </details>
       }
       @if (current.course.track === 'database') {
-        <p class="migration-note">{{ appearance.text('بعد حل كل الخطوات اضغط على «أضف لمشروعي وأكمل الدرس» لتسجيل تقدمك.', 'After solving all scenes, use “Add to project and finish” to record completion.') }}</p>
-      } @else if (web()) {
-        <p class="migration-note">{{ appearance.text('التشغيل للمعاينة. استخدم زر التحقق لحفظ الخطوة الصحيحة. التنقل بين خطوات القراءة لا يغيّر تقدم التدريب.', 'Use Run for previews and Check to save correct steps. Reading links do not change exercise progress.') }}</p>
+        <details class="lesson-reference">
+          <summary>{{ appearance.text('كيف أحفظ تقدمي؟', 'How do I save progress?') }}</summary>
+          <p>{{ appearance.text('بعد حل كل الخطوات اضغط «أضف لمشروعي وأكمل الدرس».', 'After solving all scenes, select “Add to project and finish”.') }}</p>
+        </details>
+      }
+      @for(item of [current.lesson]; track item.id){
+        <learnstep-public-hint [track]="current.course.track" [title]="translate(current.course.track,item.title)" />
       }
     </article>
   } @else if (loading()) {
