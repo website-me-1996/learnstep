@@ -1,3 +1,4 @@
+import {tutorRuntimeChunk,tutorChunkPattern} from "./scripts/tutor-chunks.mjs";
 import { defineConfig } from "vite";
 import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
@@ -71,7 +72,7 @@ export default defineConfig({
   ],
   // The SQLite dependency first appears in a lazily created worker.
   optimizeDeps: { include: ["sql.js"] },
-  worker: { format: "es" },
+  worker: { format: "es", rollupOptions:{output:{onlyExplicitManualChunks:true,manualChunks:tutorRuntimeChunk,chunkFileNames:tutorChunkPattern}} },
   build: {
     rollupOptions: {
       output: {
@@ -83,6 +84,7 @@ export default defineConfig({
           const name=file.split("/").at(-1);
           if (/\/node_modules\/@codemirror\/(?:lang-[^/]+|legacy-modes)\//.test(file) || /\/node_modules\/@lezer\/(?:css|html|javascript)\//.test(file)) return "editor-languages";
           if (/\/node_modules\/(?:@codemirror\/|@lezer\/|codemirror\/)/.test(file)) return "editor-core";
+          if (name==="database-lesson-cases.js") return "database-lesson-cases";
           const practice=/^practice-(?:expanded-)?(web|sql|csharp|combined|angular)-(?:content|variants)\.js$/.exec(name) ||
             /^practice-expanded-(web|sql|csharp|combined|angular)\.js$/.exec(name);
           if(practice) return "practice-data-"+practice[1];
