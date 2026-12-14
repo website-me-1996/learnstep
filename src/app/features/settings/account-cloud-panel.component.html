@@ -1,9 +1,12 @@
-<h2>{{a.text('حسابك وحفظ التعلّم سحابيًا','Account and cloud learning backup')}}</h2>
-<p>{{a.text('سجّل الدخول بالحساب نفسه على أجهزتك لاستعادة بيانات التعلّم المحفوظة سحابيًا، دون رمز ربط. تشمل النسخة الأكواد والمشروعات والصور والإعدادات. لا تُرفع رموز الربط ومفاتيح النماذج. النسخة ليست مشفرة من طرف إلى طرف.','Sign in with the same account on your devices to restore your cloud learning data without a link code. The backup includes code, projects, photos and settings, not link codes or model keys. It is not end-to-end encrypted.')}}</p>
+<h3>{{a.text('الحفظ السحابي','Cloud backup')}}</h3>
+@if(staging){<p class="test-environment" role="note">{{a.text('بيئة تجريبية: استخدم بيانات اختبار فقط.','Test environment: use test data only.')}}</p>}
+<p>{{a.text('احفظ تعلّمك واستعده على أجهزتك بحساب Google.','Save and restore your learning on your devices with Google.')}}</p>
+<details class="cloud-privacy"><summary>{{a.text('ما الذي يُحفظ؟ والخصوصية','What is saved? Privacy')}}</summary>
+<p>{{a.text('تشمل النسخة الأكواد والمشروعات والصور والإعدادات. لا تُرفع رموز الربط ومفاتيح النماذج. النسخة ليست مشفرة من طرف إلى طرف.','Backup includes code, projects, photos and settings, not link codes or model keys. It is not end-to-end encrypted.')}}</p></details>
 @if(loginFailed() && !cloud.account()){<p role="alert">{{a.text("لم يكتمل تسجيل الدخول باستخدام Google. حاول مرة أخرى؛ لم يتم استبدال بياناتك.","Google sign-in did not complete. Try again; your data was not replaced.")}}</p>@if(loginReason()){<p>{{a.text("رمز التشخيص:","Diagnostic code:")}} <code dir="ltr">{{loginReason()}}</code></p>@if(reasonMessage()){<p>{{reasonMessage()}}</p>}}}
 @switch(cloud.phase()){
  @case('unconfigured'){<p role="status">{{a.text('تسجيل الدخول السحابي غير مهيأ على الخادم بعد.','Cloud sign-in is not configured on the server yet.')}}</p>}
- @case('guest'){<a href="/api/account/v1/login">{{a.text('تسجيل الدخول باستخدام Google','Sign in with Google')}}</a>}
+ @case('guest'){<a class="google-signin" href="/api/account/v1/login">{{a.text('تسجيل الدخول باستخدام Google','Sign in with Google')}}</a>}
  @case('needs-consent'){<p>{{a.text('هل تريد رفع بيانات هذا المتصفح إلى حسابك؟','Upload this browser’s learning data to your account?')}}</p><button type="button" (click)="cloud.sync(true)">{{a.text('أوافق على حفظ بياناتي سحابيًا','Allow cloud backup')}}</button>}
  @case('conflict'){<p role="alert">{{a.text('هناك نسختان مختلفتان. لم نستبدل أي بيانات تلقائيًا. نزّل نسخة الجهاز قبل اختيار استعادة السحابة.','There are different copies. Nothing was automatically overwritten. Download this device’s backup before choosing cloud restore.')}}</p>
  <button type="button" (click)="backup()">{{a.text('تنزيل نسخة الجهاز','Download local backup')}}</button>
