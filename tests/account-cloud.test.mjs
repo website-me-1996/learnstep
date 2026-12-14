@@ -50,3 +50,41 @@ test("deployment readiness exposes only booleans and fails closed without schema
  assert.equal((await accountCloud(request(),{...ready,ACCOUNT_D1_ENABLED:"false"})).status,503);
  assert.equal((await accountCloud(new Request("https://other.test/api/account/v1/health"),ready)).status,403);
 });
+
+test("OAuth callback reports only fixed diagnostic codes without leaking provider data",async()=>{
+ const original=globalThis.fetch;
+ const invoke=async({mode="invalid_client",missingCookie=false,wrongState=false,denied=false}={})=>{
+  const login=await accountCloud(new Request(url+"/login"),env);
+  const state=new URL(login.headers.get("Location")).searchParams.get("state");
+  const cookie=login.headers.get("Set-Cookie").split(";")[0];
+  globalThis.fetch=async input=>{
+   if(input==="https://oauth2.googleapis.com/token"){
+    if(mode==="network")throw Error("sensitive network details");
+    if(mode==="invalid_client")return Response.json({error:"invalid_client",error_description:"private secret"}, {status:401});
+    if(mode==="unknown")return Response.json({error:"private secret"},{status:400});
+    if(mode==="invalid_grant")return Response.json({error:"invalid_grant"},{status:400});
+    return Response.json({access_token:"private token"});
+   }
+   if(input==="https://openidconnect.googleapis.com/v1/userinfo")return Response.json({sub:"fixture",email_verified:mode!=="unverified"});
+   throw Error("unexpected");
+  };
+  const res=await accountCloud(new Request(url+"/callback?code=private-code&state="+(wrongState?"wrong":state)+(denied?"&error=access_denied":""),{headers:missingCookie?{}:{Cookie:cookie}}),env);
+  const target=new URL(res.headers.get("Location"));
+  assert.equal(target.searchParams.get("cloud"),"error");
+  assert.equal(target.pathname,"/settings");
+  assert.doesNotMatch(target.href,/private|sensitive|fixture/);
+  assert.match(res.headers.get("Set-Cookie"),/Max-Age=0/);
+  return target.searchParams.get("reason");
+ };
+ try{
+  assert.equal(await invoke({missingCookie:true}),"login_cookie_missing");
+  assert.equal(await invoke({wrongState:true}),"state_mismatch");
+  assert.equal(await invoke({denied:true}),"access_denied");
+  assert.equal(await invoke(),"token_invalid_client");
+  assert.equal(await invoke({mode:"invalid_grant"}),"token_invalid_grant");
+  assert.equal(await invoke({mode:"unknown"}),"token_rejected");
+  assert.equal(await invoke({mode:"network"}),"token_network");
+  assert.equal(await invoke({mode:"unverified"}),"userinfo_identity");
+  assert.equal(await invoke({mode:"session"}),"session_failed");
+ }finally{globalThis.fetch=original;}
+});
