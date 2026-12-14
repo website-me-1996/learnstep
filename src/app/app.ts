@@ -3,11 +3,12 @@ import {LearningFeedbackService} from "./core/services/learning-feedback.service
 import {LinkedProgressService} from "./features/settings/linked-progress.service";
 import { ConfirmationComponent } from "./shared/confirmation.component";
 import { ConfirmationService } from "./core/services/confirmation.service";
-import { afterEveryRender, Component, DestroyRef, inject } from "@angular/core";
+import { afterEveryRender, Component, DestroyRef, inject, signal } from "@angular/core";
 import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { AppearancePreferencesService } from "./core/services/appearance-preferences.service";
 import { returnToList } from "./core/services/navigation";
+import { AppearanceTheme } from "./shared/models/appearance-preferences";
 import { PracticeHostComponent } from "./features/practice/practice-host.component";
 
 @Component({
@@ -21,6 +22,17 @@ export class App {
   readonly confirmation = inject(ConfirmationService);
   readonly appearance = inject(AppearancePreferencesService);
   readonly cloud = inject(AccountCloudService);
+  readonly menuOpen = signal(false);
+  private lastDarkTheme: AppearanceTheme = "classic";
+  toggleLight(): void {
+    const theme = this.appearance.preferences().theme;
+    if (theme !== "paper") {
+      this.lastDarkTheme = theme;
+      this.appearance.setTheme("paper");
+    } else if (this.appearance.setTheme(this.lastDarkTheme).ok === false && this.appearance.preferences().theme === "paper") {
+      this.appearance.setTheme("classic");
+    }
+  }
   private path = "";
   private cancel = () => {};
 
@@ -62,6 +74,7 @@ export class App {
     });
     inject(Router).events.pipe(takeUntilDestroyed()).subscribe(event => {
       if (event instanceof NavigationStart) {
+        this.menuOpen.set(false);
         this.cancel();
         if (this.confirmation.pending()) this.confirmation.answer(false);
       }
