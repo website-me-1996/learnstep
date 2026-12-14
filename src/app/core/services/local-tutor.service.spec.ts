@@ -73,11 +73,13 @@ it("uses only a valid local choice for the active profile",async()=>{
 
 it("cancels pending staging runtime registration before creating a worker",async()=>{
   vi.stubGlobal("Worker",TestWorker);
-  vi.stubGlobal("location",{origin:"https://learnstep-staging.ahmed-esssam-ashour.workers.dev"});
+  // Preserve full Location semantics used by the Angular/Vitest worker URL.
+  vi.stubGlobal("location",new URL("https://learnstep-staging.ahmed-esssam-ashour.workers.dev/settings"));
   let registered!:()=>void;
   const registration=new Promise<void>(resolve=>{registered=resolve;});
   const register=vi.fn(()=>registration);
-  vi.stubGlobal("navigator",{onLine:true,serviceWorker:{register,ready:Promise.resolve({}),controller:{}}});
+  const serviceWorker={register,ready:Promise.resolve({}),controller:{}};
+  vi.stubGlobal("navigator",{onLine:true,serviceWorker});
   const tutor=TestBed.inject(LocalTutorService);
   tutor.select("balanced");
   tutor.toggle(true);
@@ -85,14 +87,21 @@ it("cancels pending staging runtime registration before creating a worker",async
   expect(register).toHaveBeenCalledOnce();
   expect(TestWorker.latest).toBeUndefined();
   tutor.select("light");
+  expect(tutor.status()).toMatchObject({profile:"light",enabled:false,state:"off"});
+  // Re-enable while the original registration is still pending. It must be
+  // shared, and only the new generation may create a model worker.
+  tutor.toggle(true);
+  expect(register).toHaveBeenCalledOnce();
+  expect(TestWorker.latest).toBeUndefined();
   registered();
   await registration;
-  await new Promise(resolve=>setTimeout(resolve,0));
-  expect(TestWorker.latest).toBeUndefined();
-  expect(tutor.status()).toMatchObject({profile:"light",enabled:false,state:"off"});
-  tutor.toggle(true);
-  await vi.waitFor(()=>expect(TestWorker.latest?.postMessage).toHaveBeenCalledWith(expect.objectContaining({profile:"light"})));
+  await vi.waitFor(()=>{
+    expect(tutor.status().state).not.toBe("failed");
+    expect(TestWorker.latest).toBeDefined();
+    expect(TestWorker.latest!.postMessage).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({profile:"light"}));
+  },{timeout:3000});
   const worker=TestWorker.latest!;
   worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
   await vi.waitFor(()=>expect(tutor.status().state).toBe("ready"));
+  expect(worker.terminate).not.toHaveBeenCalled();
 });

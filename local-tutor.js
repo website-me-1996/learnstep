@@ -17,6 +17,7 @@ let state = "off";
 let progress;
 let worker;
 let startup;
+let cancelStartup;
 let requestId = 0;
 let draining = false;
 let generation = 0;
@@ -53,6 +54,9 @@ function closeWorker() {
   worker?.terminate();
   worker = undefined;
   startup = undefined;
+  const cancel = cancelStartup;
+  cancelStartup = undefined;
+  cancel?.(false);
   for (const finish of requests.values()) finish({ failed: true });
   requests.clear();
 }
@@ -141,20 +145,36 @@ async function drain() {
   } finally { draining = false; }
 }
 
-async function prepareOfflineRuntime(){
-  if(globalThis.location?.origin!==stagingModelOrigin||!globalThis.navigator?.serviceWorker)return;
-  try{
-    if(navigator.onLine!==false){
-      await navigator.serviceWorker.register("/tutor-offline-sw.js",{scope:"/"});
-      await Promise.race([navigator.serviceWorker.ready,new Promise(resolve=>setTimeout(resolve,8000))]);
-      if(!navigator.serviceWorker.controller)await new Promise(resolve=>{
-        const done=()=>{clearTimeout(timer);navigator.serviceWorker.removeEventListener("controllerchange",done);resolve();};
-        const timer=setTimeout(done,3000);
-        navigator.serviceWorker.addEventListener("controllerchange",done,{once:true});
-        if(navigator.serviceWorker.controller)done();
-      });
-    }
-  }catch{console.warn("learnstep_model_download","offline_runtime_unavailable");}
+// Capture the real service worker container for this preparation. Registration
+// is shared across retries; switching profiles cancels the model startup, not
+// the browser's origin-wide installation. Never wait for an unbounded ready.
+let runtimePreparation;
+function prepareOfflineRuntime(){
+  const serviceWorker=globalThis.navigator?.serviceWorker;
+  if(globalThis.location?.origin!==stagingModelOrigin||!serviceWorker||globalThis.navigator.onLine===false)return;
+  if(runtimePreparation)return runtimePreparation;
+  const pending=(async()=>{
+    let timeout;
+    try{
+      await Promise.race([
+        (async()=>{
+          await serviceWorker.register("/tutor-offline-sw.js",{scope:"/"});
+          await serviceWorker.ready;
+          if(!serviceWorker.controller)await new Promise(resolve=>{
+            const done=()=>{clearTimeout(timer);serviceWorker.removeEventListener("controllerchange",done);resolve();};
+            const timer=setTimeout(done,3000);
+            serviceWorker.addEventListener("controllerchange",done,{once:true});
+            if(serviceWorker.controller)done();
+          });
+        })(),
+        new Promise(resolve=>{timeout=setTimeout(resolve,11000);})
+      ]);
+    }catch{console.warn("learnstep_model_download","offline_runtime_unavailable");}
+    finally{clearTimeout(timeout);}
+  })();
+  runtimePreparation=pending;
+  void pending.then(()=>{if(runtimePreparation===pending)runtimePreparation=undefined;});
+  return pending;
 }
 async function load() {
   if (startup) return startup;
@@ -163,9 +183,11 @@ async function load() {
   let settle;
   const pending=new Promise(resolve=>{settle=resolve;});
   startup=pending;
+  cancelStartup=settle;
   const start=async()=>{
     try{
-      if(globalThis.location?.origin===stagingModelOrigin && globalThis.navigator?.serviceWorker)await prepareOfflineRuntime();
+      const preparation=prepareOfflineRuntime();
+      if(preparation)await preparation;
       if(currentGeneration!==generation||!enabled)return false;
       worker = new Worker(new URL("./local-tutor-worker.js", import.meta.url), { type: "module" });
       const activeWorker=worker;
@@ -182,9 +204,13 @@ async function load() {
       const result=await send({profile},profile==="balanced"?600_000:180_000);
       if(worker!==activeWorker)return false;
       if(result.failed){closeWorker();publish(enabled?"failed":"off");return false;}
+      if(startup===pending)cancelStartup=undefined;
       publish("ready");return true;
-    }catch{
-      if(currentGeneration===generation){closeWorker();publish(enabled?"failed":"off");}
+    }catch(error){
+      if(currentGeneration===generation){
+        console.warn("learnstep_model_startup",error?.name||"Error");
+        closeWorker();publish(enabled?"failed":"off");
+      }
       return false;
     }
   };
