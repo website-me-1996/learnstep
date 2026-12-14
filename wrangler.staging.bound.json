@@ -42,6 +42,13 @@
   ],
   "vars": {
     "ACCOUNT_ORIGIN": "https://learnstep-staging.ahmed-esssam-ashour.workers.dev",
-    "ACCOUNT_D1_ENABLED": "false"
+    "ACCOUNT_D1_ENABLED": "true"
+  },
+  "secrets": {
+    "required": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "ACCOUNT_SESSION_SECRET"
+    ]
   }
 }

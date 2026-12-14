@@ -20,6 +20,16 @@ test("staging rejects production DB, production origin, malformed IDs and routin
 
 test("bound staging config is generated from the isolated template, not production",()=>{
  const bound=load("wrangler.staging.bound.json");
- assert.deepEqual(bound,stagingConfig(stage,prod,bound.d1_databases[0].database_id,bound.vars.ACCOUNT_ORIGIN));
+ assert.deepEqual(bound,stagingConfig(stage,prod,bound.d1_databases[0].database_id,bound.vars.ACCOUNT_ORIGIN,true));
  assert.notEqual(bound.d1_databases[0].database_id,prod.d1_databases[0].database_id);
+});
+
+test("explicit activation requires all three runtime secrets, not values, and retains isolation",()=>{
+ const bound=load("wrangler.staging.bound.json");
+ assert.equal(bound.vars.ACCOUNT_D1_ENABLED,"true");
+ assert.deepEqual(bound.secrets.required,["GOOGLE_CLIENT_ID","GOOGLE_CLIENT_SECRET","ACCOUNT_SESSION_SECRET"]);
+ assert.equal(bound.preview_urls,false);
+ assert.equal(prod.vars?.ACCOUNT_D1_ENABLED,undefined);
+ assert.throws(()=>stagingConfig(stage,prod,id,origin,"true"));
+ assert.throws(()=>stagingConfig(stage,prod,prod.d1_databases[0].database_id,origin,true));
 });
