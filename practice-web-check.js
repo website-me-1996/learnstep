@@ -593,6 +593,23 @@ export function isValidJsSyntax(source) {
   }
 }
 
+// Report a differing checked token without disclosing the reference answer.
+function scriptDifference(actual, expected) {
+  if (same(actual,expected) || !Array.isArray(actual) || !Array.isArray(expected)) return null;
+  if (actual[0] === expected[0] && ["VariableName","PropertyName","VariableDefinition","ArithOp","CompareOp","LogicOp","Number","String","BooleanLiteral"].includes(actual[0]) &&
+      typeof actual[1] !== "object" && actual[1] !== undefined && !String(actual[1]).startsWith("$")) {
+    const value=String(actual[1]).slice(0,60);
+    return /Op$/.test(actual[0]) ? ["راجع المعامل "+value+" في محاولتك.","Check the operator "+value+" in your attempt."] :
+      ["راجع القيمة أو الاسم «"+value+"» في محاولتك.","Check the value or name “"+value+"” in your attempt."];
+  }
+  for(let i=0;i<Math.min(actual.length,expected.length);i++){
+    if(!same(actual[i],expected[i])){
+      const detail=scriptDifference(actual[i],expected[i]);
+      if(detail)return detail;
+    }
+  }
+  return null;
+}
 function checkScript(step, input) {
   const typed = step.kind === "angular";
   const template = typed && /^(?:<|@(?:if|else|for|empty|switch|defer|placeholder)\b)/.test(step.canonical);
@@ -604,7 +621,7 @@ function checkScript(step, input) {
     code => "const exercise = {\n" + code + "\n};", code => "const exercise = (" + code + ");",
     code => code + "\nclass Exercise {}"
   ] : [code => code];
-  let expected, shape;
+  let expected, shape, actual;
   if (template) shape = source => angularMarkupShape(source, canonicalHasButtonType);
   else {
     for (const wrap of wrappers) {
@@ -616,7 +633,8 @@ function checkScript(step, input) {
     : { error: ["راجع الجزء المطلوب في الكود المحيط.", "Check the requested edit in the surrounding code."] };
   try {
     expected ??= shape(step.canonical);
-    if (same(expected, shape(input))) return { code: input.trim() };
+    actual=shape(input);
+    if (same(expected, actual)) return { code: input.trim() };
   } catch {
     return {
       syntaxError: true,
@@ -625,6 +643,8 @@ function checkScript(step, input) {
         : ["راجع الأقواس والاقتباسات وتركيب السطر قبل تشغيله.", "Check the statement, brackets, and quotes before running."]
     };
   }
+  const difference=scriptDifference(actual,expected);
+  if(difference)return {error:difference};
   return { error: [
     "المقطع اتقرأ. راجع القيمة أو العملية المحددة في السؤال. " + step.task[0],
     "The snippet was read. Check the value or operation specified by the task. " + step.task[1]

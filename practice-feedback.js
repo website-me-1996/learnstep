@@ -7,8 +7,8 @@ export function sqlMismatch(actual, expected) {
     "The statement returned " + actual.columns.length + " columns. This task needs " + columnCount + ". Check the SELECT list."
   ];
   if (expected.columns && actual.columns.some((name, index) => name.trim().toLowerCase() !== expected.columns[index].trim().toLowerCase())) return [
-    "عدد الأعمدة مناسب. راجع أسماء أعمدة الناتج بالترتيب المكتوب في السؤال.",
-    "The column count matches. Check the output column names and order against the task."
+    "عدد الأعمدة مناسب. راجع أسماء أعمدة الناتج، ومنها "+actual.columns.find((name,i)=>name.trim().toLowerCase()!==expected.columns[i].trim().toLowerCase())+".",
+    "The column count matches. Check the output column names, including "+actual.columns.find((name,i)=>name.trim().toLowerCase()!==expected.columns[i].trim().toLowerCase())+"."
   ];
   if (actual.rows.length !== expected.rows.length) return [
     "ظهر " + actual.rows.length + " صف. المطلوب " + expected.rows.length + ". راجع الصفوف المعروضة والشرط أو الربط المستخدم.",

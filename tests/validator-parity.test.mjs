@@ -95,3 +95,13 @@ test("C#: an intentionally skipped branch can prove the update with another test
   const challenge={output:"5\n",updated:["count"],cases:[{inputs:{enabled:true},output:"7\n"}]};
   assert.equal(checkChallenge("bool enabled=false; int count=5; if (enabled) { count=7; } Console.WriteLine(count);",challenge).passed,true);
 });
+
+test("script and SQL hints identify the checked wrong token",async()=>{
+ const step={kind:"js",canonical:"output.textContent = first + second;",task};
+ const result=checkWebSnippet(step,"output.textContent = first - second;");
+ assert.ok(result.error);
+ assert.match(result.error[1],/operator -/);
+ const lab=practiceLabs.find(l=>l.id==="sql-sold-out");
+ const wrong=await checkPracticeStep(lab,lab.steps[1],"SELECT Title AS WrongCol FROM Books WHERE Copies = 0;",{}, {sql});
+ assert.match(wrong.error[1],/WrongCol/);
+});

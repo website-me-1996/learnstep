@@ -92,6 +92,8 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     if(e.kind==="syntax")return [ar+"راجع الصياغة قرب "+(e.found||"نهاية السطر"),en+"Check syntax near "+(e.found||"the end of the line")];
     if(e.kind==="unchanged")return [ar+"التعديل المطلوب لم يحدث.",en+"The requested edit is missing."];
     if(e.found){const field=e.found.split("=")[0];return [ar+"راجع "+e.found+(field!==e.found?" داخل الخاصية "+field:""),en+"Check "+e.found+(field!==e.found?" in attribute "+field:"")];}
+    const missing=/^([\w:-]+)=/.exec(e.expected)?.[1];
+    if(missing)return [ar+"الخاصية "+missing+" ناقصة من الوسم.",en+"The "+missing+" attribute is missing from the tag."];
     return [ar+"جزء من التعديل ناقص.",en+"Part of the edit is missing."];
   }
   get diagnostic() {
