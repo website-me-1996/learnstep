@@ -1,10 +1,13 @@
 import { Component, ElementRef, ViewChild, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { buildSteps, BuildStep, buildPhases } from "../../../../guided-web-steps.js";
+import { buildSteps, BuildStep } from "../../../../guided-web-steps.js";
 import { buildFiles, checkBuildAnswer, classifyGuidedError, makeBuildPage, maxInputLength, restoreBuildAnswers } from "../../../../guided-web-engine.js";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
+
+// UI labels only; the authored step list remains the source of phase and completion state.
+const buildPhases={plan:['خطّط','Plan'],html:['HTML','HTML'],css:['CSS','CSS'],js:['JavaScript','JavaScript']} as const;
 
 export function restoreProject(raw:string|null){
   const saved=raw===null ? {answers:[]} : JSON.parse(raw);
