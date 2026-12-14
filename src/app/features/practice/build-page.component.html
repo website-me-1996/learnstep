@@ -1,14 +1,14 @@
-<main>
-  <a queryParamsHandling="preserve" routerLink="/practice/web">{{a.text('العودة للتمارين','Back to exercises')}}</a>
+<main class="practice-exercise">
+  <a class="practice-back" queryParamsHandling="preserve" routerLink="/practice/web">{{a.text('العودة للتمارين','Back to exercises')}}</a>
   <h1>{{a.text('ابنِ صفحة من الصفر','Build a page from scratch')}}</h1>
   <progress [max]="steps.length" [value]="state().answers.length" [attr.aria-label]="a.text('الخطوات المكتملة','Completed steps')"></progress>
   @if(warning()){<p role="alert">{{warning()}}</p>}
   <div class="workspace">
     <article>
       @if(step;as s){
-        <small>{{state().cursor+1}} / {{steps.length}} · {{s.phase}}</small>
+        <small class="practice-step-count">{{a.text('الخطوة','Step')}} {{state().cursor+1}} / {{steps.length}} · <bdi>{{s.phase}}</bdi></small>
         <h2 aria-live="polite">{{label(s.title)}}</h2>
-        <p>{{label(s.task)}}</p>
+        <p class="practice-task">{{label(s.task)}}</p>
         @if(passed){
           <p role="status">{{label(s.done)}}</p>
           @if(s.kind==='css'){
