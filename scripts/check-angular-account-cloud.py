@@ -29,6 +29,40 @@ with preview() as base, sync_playwright() as pw:
         page.set_default_timeout(12000)
         page.route("**/api/account/v1/**",backend)
         return page
+    # Header exposes the actual server login link only for configured guests.
+    for lang in ("ar","en"):
+        for width in (320,390,1440):
+            guest=browser.new_page(viewport={"width":width,"height":900})
+            guest.goto(base+"/favicon.svg")
+            guest.evaluate("lang=>localStorage.setItem('learnstep-preferences-v1',JSON.stringify({language:lang}))",lang)
+            guest_calls=[]
+            def guest_backend(route):
+                guest_calls.append((route.request.method,route.request.url.rsplit("/",1)[-1]))
+                if route.request.url.endswith("/status"):
+                    route.fulfill(json={"configured":True,"account":None})
+                elif route.request.url.endswith("/login"):
+                    route.fulfill(body="Mock login destination",content_type="text/plain")
+                else:
+                    route.fulfill(status=404)
+            guest.route("**/api/account/v1/**",guest_backend)
+            guest.goto(base+"/home")
+            entry=guest.locator('[data-header-account="login"]')
+            expect(entry).to_be_visible()
+            expect(entry).to_have_attribute("href","/api/account/v1/login")
+            expect(guest.locator(".home-intro a,.home-intro button")).to_have_count(1)
+            assert guest.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(lang,width)
+            assert entry.evaluate("(el)=>el.getBoundingClientRect().height>=44")
+            entry.click()
+            expect(guest).to_have_url(base+"/api/account/v1/login")
+            assert guest_calls==[("GET","status"),("GET","login")],guest_calls
+            guest.close()
+    unavailable=browser.new_page()
+    unavailable.route("**/api/account/v1/status",lambda route:route.fulfill(json={"configured":False,"account":None}))
+    unavailable.goto(base+"/home")
+    expect(unavailable.locator("main h1")).to_be_visible()
+    expect(unavailable.locator("[data-header-account]")).to_have_count(0)
+    unavailable.close()
+    print("Header login verified at desktop and mobile widths, Arabic/English; unavailable service does not advertise sign-in")
     first=device()
     first.goto(base+"/favicon.svg")
     first.evaluate("""()=> {
@@ -41,6 +75,8 @@ with preview() as base, sync_playwright() as pw:
     }""")
     first.goto(base+"/settings")
     panel=first.locator("learnstep-account-cloud")
+    expect(first.locator('[data-header-account="manage"]')).to_have_attribute("href","/settings")
+    expect(first.locator('[data-header-account="login"]')).to_have_count(0)
     panel.get_by_role("button",name="Allow cloud backup").click()
     expect(panel.get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()
     assert saved["revision"]==1 and len(calls)==1
