@@ -23,7 +23,19 @@ export class LearningFeedbackService {
   private timeout?:ReturnType<typeof setTimeout>;
   readonly celebrating=signal(false);
   constructor(){
+    // Prime audio during a real user gesture; asynchronous validators can finish later.
+    const prime=(event:Event)=>{
+      if(event instanceof KeyboardEvent && !["Enter"," "].includes(event.key))return;
+      const target=event.target;
+      if(!(target instanceof Element) || !target.closest("button.check, button.submit, button.advance, button.choice"))return;
+      if(!this.appearance.preferences().sound || !window.AudioContext)return;
+      try{const audio=this.audio??=new AudioContext();if(audio.state==="suspended")void audio.resume().catch(()=>{});}catch{/* Audio is optional. */}
+    };
+    document.addEventListener("pointerdown",prime,true);
+    document.addEventListener("keydown",prime,true);
     inject(DestroyRef).onDestroy(()=>{
+      document.removeEventListener("pointerdown",prime,true);
+      document.removeEventListener("keydown",prime,true);
       clearTimeout(this.timeout);
       if(this.audio && this.audio.state!=="closed") void this.audio.close();
     });
@@ -76,8 +88,11 @@ export class LearningFeedbackService {
         getItem:() => previous,
         setItem:(_,value) => { next = value; }
       }});
-      const kind = stage ? "hint" : task.activity === "predict" ? "prediction" : "attempt";
-      journal.record(profile,{...task,track},kind,{passed,errorType,stage});
+      const kind = stage ? "hint" : ["predict","prediction"].includes(task.activity) ? "prediction" : "attempt";
+      // Preserve the existing journal schema while translating validator-specific outcomes.
+      const family = errorType === "partial" ? "incomplete" :
+        ["extra","order","retry","snippet"].includes(errorType ?? "") ? "output" : errorType;
+      journal.record(profile,{...task,track},kind,{passed,errorType:family,stage});
       if (next !== undefined) store.setItem(weekly,next);
       // Hint requests are not attempts. The agent never grants progress or stars.
       if(!stage) this.agents.record(profile,{
@@ -91,13 +106,13 @@ export class LearningFeedbackService {
         if (!Array.isArray(ledger)) return "failed";
         const target = typeof reward === "object" ? reward : {track,stepId:task.stepId};
         const key = JSON.stringify(["attempt",target.track,task.lessonId,target.stepId]);
-        if (!ledger.includes(key) && ledger.length < 16000) {
-          store.setItem(stars,JSON.stringify([...ledger,key]));
+        if (!ledger.includes(key) && new Set(ledger).size < 16000) {
+          store.setItem(stars,JSON.stringify([...new Set(ledger),key]));
           earned = true;
           this.appearance.refreshStars();
           this.celebrate();
+          void this.chime();
         }
-        void this.chime();
       }
       window.dispatchEvent(new Event("steplearn:progress-saved"));
       return earned ? "star" : "recorded";
