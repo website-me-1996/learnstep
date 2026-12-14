@@ -1,6 +1,7 @@
 """Check production practice routes with local Python Playwright and Chromium."""
 import os
 import sys
+from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright
 from angular_preview import preview
 
@@ -11,6 +12,8 @@ def check(browser, base, track, language):
     page = browser.new_page(viewport={"width": 375, "height": 812})
     page.set_default_timeout(9000)
     errors = []
+    mutations = []
+    page.on("request", lambda r: mutations.append((r.method,urlsplit(r.url).path)) if urlsplit(r.url).path.startswith("/api/") and r.method not in ("GET","HEAD","OPTIONS") else None)
     page.on("pageerror", lambda err: errors.append(str(err)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(base + "/favicon.svg")
@@ -39,6 +42,7 @@ def check(browser, base, track, language):
         except Exception:
             print("Failed", url, language, errors, flush=True)
             raise
+    assert not mutations, mutations
     page.close()
     print(track, language, len(rows), "practice entries opened and returned", flush=True)
 
