@@ -6,7 +6,7 @@ import { RouterLink } from "@angular/router";
 import { EMPTY, catchError } from "rxjs";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
-import { CourseCatalogEntry } from "../../shared/models/curriculum";
+import { CourseCatalogEntry, CourseTrack } from "../../shared/models/curriculum";
 
 @Component({
   imports: [RouterLink],
@@ -55,7 +55,15 @@ export class LearningPathsPageComponent implements OnInit {
     return this.appearance.locale() === "en" ? course.titleEn : course.title;
   }
 
-  courseDescription(course: CourseCatalogEntry): string {
-    return this.appearance.locale() === "en" ? course.descriptionEn : course.description;
+  shortDescription(track: CourseTrack): string {
+    const descriptions: Record<CourseTrack, [string, string]> = {
+      html: ["ابنِ هيكل صفحة ويب.", "Build the structure of a web page."],
+      css: ["نسّق صفحاتك بالألوان والتخطيط.", "Style pages with colors and layouts."],
+      js: ["أضف التفاعل إلى صفحاتك.", "Make web pages interactive."],
+      database: ["نظّم البيانات واستعلم عنها.", "Organize and query data."],
+      angular: ["ابنِ تطبيقات ويب متكاملة.", "Build complete web applications."],
+      csharp: ["تعلّم أساسيات البرمجة بلغة C#.", "Learn programming with C#."]
+    };
+    return this.appearance.text(...descriptions[track]);
   }
 }
