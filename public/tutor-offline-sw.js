@@ -3,7 +3,7 @@ const cacheName="learnstep-tutor-runtime-v1";
 self.addEventListener("install",event=>event.waitUntil(self.skipWaiting()));
 self.addEventListener("activate",event=>event.waitUntil(self.clients.claim()));
 function runtime(path){
- return path==="/local-tutor-worker.js"||/^\/assets\/ort-wasm-[a-zA-Z0-9._-]+\.(?:wasm|mjs|js)$/.test(path);
+ return path==="/local-tutor-worker.js"||/^\/assets\/tutor-runtime-[a-zA-Z0-9_-]+\.js$/.test(path)||/^\/assets\/ort-wasm-[a-zA-Z0-9._-]+\.(?:wasm|mjs|js)$/.test(path);
 }
 async function loadRuntime(request,path){
  // A transport failure can occur after headers arrive. Validate complete WASM
