@@ -11,3 +11,6 @@ input[type=checkbox] {display:inline;width:1.2rem;min-height:1.2rem;vertical-ali
 pre {white-space:pre-wrap;overflow-wrap:anywhere}
 button:disabled {opacity:.65;cursor:default}
 textarea[dir=ltr] {font: .95rem/1.6 monospace;tab-size:2;text-align:left}
+
+.project-export > summary {min-height:44px;box-sizing:border-box}
+.project-export .export {background:var(--app-accent);color:var(--app-surface);font-weight:700}
