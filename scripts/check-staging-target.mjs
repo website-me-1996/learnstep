@@ -42,3 +42,10 @@ for(const part of manifest.parts){
 }
 assert.equal(whole.digest("hex"),manifest.sha256);
 console.log("Staging Qwen package verified:",manifest.parts.length,"parts",manifest.bytes,"bytes");
+
+for(const file of ["config.json","tokenizer_config.json","tokenizer.json"]){
+ const bytes=readFileSync(new URL("metadata/"+file,qwenRoot));
+ assert.ok(bytes.length>0&&bytes.length<=16*1024*1024);
+ const value=JSON.parse(bytes.toString("utf8"));
+ assert.ok(value&&typeof value==="object"&&!Array.isArray(value),"Invalid Qwen metadata "+file);
+}
