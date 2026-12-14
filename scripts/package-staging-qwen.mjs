@@ -6,7 +6,8 @@ import {mkdir,rm,readFile,writeFile,cp,rename} from "node:fs/promises";
 import {join} from "node:path";
 import {assetInfo,modelChunkBytes,publishedQwenBytes,publishedPartName,publishedWeightRoot,validPublishedManifest,publishedMetadataFiles} from "../model-asset-paths.js";
 import {tutorModels} from "../tutor-models.js";
-const info=assetInfo("balanced","onnx/model_quantized.onnx");
+for(const profile of ["balanced","light"]){
+const info=assetInfo(profile,"onnx/model_quantized.onnx");
 const dest=join("build/cloudflare-angular",publishedWeightRoot(info).slice(1));
 const cache=join("build/model-weight-cache",info.revision);
 const tmp=cache+".partial";
@@ -17,17 +18,18 @@ async function retry(fn){
  for(let i=0;i<3;i++){try{return await fn();}catch(e){error=e;console.warn("Qwen staging package retry",i+1,String(e).slice(0,180));if(i<2)await delay(2000*(i+1));}}
  throw error;
 }
-const treeUrl="https://huggingface.co/api/models/"+tutorModels.balanced.repository+"/tree/"+info.revision+"/onnx";
-const metadata=await retry(async()=>{
+const treeUrl="https://huggingface.co/api/models/"+tutorModels[profile].repository+"/tree/"+info.revision+"/onnx";
+const pinned=await retry(async()=>{
  const response=await fetch(treeUrl,{signal:AbortSignal.timeout(30000)});
  assert.equal(response.status,200,"Hub pinned revision tree");
  const tree=await response.json();
  const entry=tree.find(x=>x.path===info.file&&x.type==="file");
- assert.ok(entry&&entry.size===publishedQwenBytes,"Pinned Qwen size differs");
+ assert.ok(entry&&Number.isSafeInteger(entry.size)&&(profile==="balanced"?entry.size===publishedQwenBytes:entry.size>0&&entry.size<=200*1024*1024),"Pinned model size differs");
  const digest=entry.lfs?.oid??entry.lfs?.sha256;
  assert.match(digest||"",/^[a-f0-9]{64}$/,"Missing Hub LFS SHA-256");
- return digest;
+ return {digest,bytes:entry.size};
 });
+const metadata=pinned.digest,expectedBytes=pinned.bytes;
 async function verify(dir){
  const manifest=JSON.parse(await readFile(join(dir,"manifest.json"),"utf8"));
  assert.ok(validPublishedManifest(manifest,info)&&manifest.sha256===metadata);
@@ -59,7 +61,7 @@ try{manifest=await verify(cache);console.log("Reusing verified build cache",mani
   };
   for await(const incoming of response.body){
    total+=incoming.byteLength;
-   assert.ok(total<=publishedQwenBytes,"Oversized Qwen artifact");
+   assert.ok(total<=expectedBytes,"Oversized Qwen artifact");
    whole.update(incoming);
    for(let i=0;i<incoming.byteLength;){
     const n=Math.min(modelChunkBytes-used,incoming.byteLength-i);
@@ -68,7 +70,7 @@ try{manifest=await verify(cache);console.log("Reusing verified build cache",mani
    }
   }
   if(used)await flush();
-  assert.equal(total,publishedQwenBytes);
+  assert.equal(total,expectedBytes);
   const sha256=whole.digest("hex");
   assert.equal(sha256,metadata,"Upstream Qwen SHA-256 differs");
   await writeFile(join(tmp,"manifest.json"),JSON.stringify({version:1,revision:info.revision,bytes:total,chunkBytes:modelChunkBytes,sha256,parts}));
@@ -85,7 +87,7 @@ console.log("Verified Qwen static package",JSON.stringify({revision:info.revisio
 // A missing generation_config is optional for Transformers; the other files are required.
 await mkdir(join(dest,"metadata"),{recursive:true});
 for(const file of publishedMetadataFiles){
- const entry=assetInfo("balanced",file);
+ const entry=assetInfo(profile,file);
  await retry(async()=>{
   const response=await fetch(entry.url,{signal:AbortSignal.timeout(30000)});
   if(file==="generation_config.json"&&response.status===404)return;
@@ -98,4 +100,5 @@ for(const file of publishedMetadataFiles){
   await writeFile(join(dest,"metadata",file),bytes);
  });
 }
-console.log("Verified pinned Qwen metadata package");
+console.log("Verified pinned model metadata package",profile);
+}
