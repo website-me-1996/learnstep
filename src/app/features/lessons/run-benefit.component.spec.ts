@@ -13,5 +13,11 @@ describe("Run teaching benefit",()=>{
    const result=runBenefit(context);
    expect(result.english).not.toContain("Authored curriculum fact:");
    expect(result.english).not.toContain("Do not infer");
+   expect(result.code).toBe("");
+ });
+ it("keeps the extra explanation distinct for a model-selected angle",()=>{
+   const context={track:"database",concept:"JOIN",conceptEn:"JOIN",task:"JOIN",lessonFact:"",submission:"SELECT * FROM Students JOIN Departments ON Students.DepartmentID=Departments.ID"};
+   expect(runBenefit(context,false,1).arabic).not.toEqual(runBenefit(context,true,1).arabic);
+   expect(runBenefit(context,false,9)).toEqual(runBenefit(context));
  });
 });
