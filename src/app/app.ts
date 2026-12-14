@@ -20,6 +20,7 @@ export class App {
   readonly rewards=inject(LearningFeedbackService);
   readonly confirmation = inject(ConfirmationService);
   readonly appearance = inject(AppearancePreferencesService);
+  readonly cloud = inject(AccountCloudService);
   private path = "";
   private cancel = () => {};
 
@@ -32,8 +33,8 @@ export class App {
     });
     const ref=inject(DestroyRef);
     const sync=inject(LinkedProgressService);
-    const cloud=inject(AccountCloudService);
-    cloud.start(()=>!ref.destroyed && !document.hidden && ["/home","/learning-paths","/progress","/settings"].includes(this.path),()=>this.path==="/settings");
+    const cloud=this.cloud;
+    cloud.start(()=>!ref.destroyed && !document.hidden && ["/home","/learning-paths","/progress","/settings"].includes(this.path),()=>["/home","/settings"].includes(this.path));
     ref.onDestroy(()=>cloud.stop());
     // Do not replace stored progress while an editor or exercise is open.
     const available=()=>!cloud.isBound() && !cloud.account() && !ref.destroyed && !document.hidden && navigator.onLine &&
