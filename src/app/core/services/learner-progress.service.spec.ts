@@ -205,4 +205,11 @@ describe("learner progress read model", () => {
     expect(snapshot.value.weeklyActivity.every(day => day.attempts === 0)).toBe(true);
     expect(snapshot.value.weeklyCoaching?.attempts).toBe(1);
   });
+  it("keeps runtime limits and empty submissions out of scored weekly coaching",()=>{
+    const now=1_800_000_000_000;
+    const events=["empty","limit","unsupported"].map((error,i)=>({kind:"attempt",at:now-i,track:"js",lessonId:"js-01",stepId:"s"+i,passed:false,error}));
+    const result=new WeeklyAnalyticsService().read(events,now)!;
+    expect(result.events).toHaveLength(3);
+    expect(result.summary).toMatchObject({attempts:0,tasks:0,unresolved:0,enough:false,focus:null,plan:[]});
+  });
 });
