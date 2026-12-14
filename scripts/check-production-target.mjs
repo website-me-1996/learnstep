@@ -5,7 +5,8 @@ const load=name=>JSON.parse(readFileSync(new URL("../"+name,import.meta.url),"ut
 const prod=load("wrangler.production-angular.json"),legacy=load("wrangler.json"),staging=load("wrangler.staging.bound.json");
 assert.equal(prod.name,"1");
 assert.equal(prod.vars.ACCOUNT_ORIGIN,"https://learn-step.dev");
-assert.equal(prod.vars.ACCOUNT_D1_ENABLED,"false","Initial production rollout must leave account login disabled");
+assert.equal(prod.vars.ACCOUNT_D1_ENABLED,"true","Production Angular accounts must remain enabled across deployments");
+assert.equal(legacy.vars.ACCOUNT_D1_ENABLED,"false","Legacy rollback config must not activate accounts");
 assert.equal(prod.d1_databases[0].database_name,"learnstep-learners-v1");
 assert.equal(prod.d1_databases[0].database_id,"e5ccdba0-044f-4a4b-92a3-3f702d890c42");
 assert.notEqual(prod.d1_databases[0].database_id,staging.d1_databases[0].database_id);
