@@ -1,3 +1,4 @@
+import {canonicalStar, distinctStars} from "../../../../reward-identity.js";
 import { Injectable, inject, signal, DestroyRef } from "@angular/core";
 import { LessonAgentsService } from "./lesson-agents.service";
 import { createWeeklyJournal } from "../../../../weekly-coach.js";
@@ -105,8 +106,10 @@ export class LearningFeedbackService {
         const ledger: unknown = raw === null ? [] : JSON.parse(raw);
         if (!Array.isArray(ledger)) return "failed";
         const target = typeof reward === "object" ? reward : {track,stepId:task.stepId};
-        const key = JSON.stringify(["attempt",target.track,task.lessonId,target.stepId]);
-        if (!ledger.includes(key) && new Set(ledger).size < 16000) {
+        const key = canonicalStar(JSON.stringify(["attempt",target.track,task.lessonId,target.stepId]));
+        if(!key) return "failed";
+        const identities=distinctStars(ledger);
+        if (!identities.includes(key) && identities.length < 16000) {
           store.setItem(stars,JSON.stringify([...new Set(ledger),key]));
           earned = true;
           this.appearance.refreshStars();
