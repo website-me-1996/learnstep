@@ -78,7 +78,7 @@
       <div class="settings-fields">
         <label>
           <span>{{ preferences.text('نوع الخط', 'Font') }}</span>
-          <select [value]="preferences.preferences().font" (change)="setFont($event)">
+          <select [attr.aria-label]="preferences.text('نوع الخط', 'Font')" [value]="preferences.preferences().font" (change)="setFont($event)">
             @for (font of fonts; track font.id) {
               <option [value]="font.id" [disabled]="font.stars > preferences.stars()">
                 {{ preferences.fontLabel(font) }}{{ font.stars > preferences.stars() ? ' · ' + lockedLabel(font.stars) : '' }}
@@ -88,7 +88,7 @@
         </label>
         <label>
           <span>{{ preferences.text('حجم النص', 'Text size') }}</span>
-          <select [value]="preferences.preferences().size" (change)="setSize($event)">
+          <select [attr.aria-label]="preferences.text('حجم النص', 'Text size')" [value]="preferences.preferences().size" (change)="setSize($event)">
             <option value="small">{{ preferences.text('صغير', 'Small') }}</option>
             <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
             <option value="large">{{ preferences.text('كبير', 'Large') }}</option>
@@ -97,7 +97,7 @@
         </label>
         <label>
           <span>{{ preferences.text('تباعد السطور', 'Line spacing') }}</span>
-          <select [value]="preferences.preferences().spacing" (change)="setSpacing($event)">
+          <select [attr.aria-label]="preferences.text('تباعد السطور', 'Line spacing')" [value]="preferences.preferences().spacing" (change)="setSpacing($event)">
             <option value="normal">{{ preferences.text('عادي', 'Normal') }}</option>
             <option value="roomy">{{ preferences.text('مريح', 'Comfortable') }}</option>
           </select>
@@ -106,20 +106,18 @@
       <p class="type-preview">{{ preferences.text('فكرة واحدة. جرّبها وشاهد أثرها.', 'One idea. Try it and see the effect.') }}</p>
     </fieldset>
 
-    <fieldset class="settings-panel">
-      <legend>{{ preferences.text('اللغة', 'Language') }}</legend>
+    <fieldset class="settings-panel language-sound">
+      <legend>{{ preferences.text('اللغة والصوت', 'Language and sound') }}</legend>
       <label class="field-label">
         <span>{{ preferences.text('لغة الواجهة', 'Interface language') }}</span>
-        <select [value]="preferences.preferences().language" (change)="setLanguage($event)">
+        <select [attr.aria-label]="preferences.text('لغة الواجهة', 'Interface language')" [value]="preferences.preferences().language" (change)="setLanguage($event)">
           <option value="ar">العربية</option>
           <option value="en">English</option>
         </select>
       </label>
       <p class="settings-note">{{ preferences.text('تُعرض الدروس باللغة الإنجليزية عند توفر ترجمتها؛ وتبقى الشيفرة باتجاهها الأصلي.', 'Lessons use their published English translation when available; code keeps its original direction.') }}</p>
-    </fieldset>
-
-    <fieldset class="settings-panel">
-      <legend>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</legend>
+      <div class="settings-separator"></div>
+      <h3>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</h3>
       <label class="sound-switch">
         <span>{{ preferences.text('تشغيل النغمة عند الإجابة الصحيحة', 'Play a chime after a correct answer') }}</span>
         <input type="checkbox" [checked]="preferences.preferences().sound" (change)="setSound($event)">
