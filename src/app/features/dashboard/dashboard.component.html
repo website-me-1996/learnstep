@@ -5,7 +5,7 @@
   </header>
   @if(error()){<p class="panel" role="alert">{{a.text('تعذر قراءة ملف المتعلم الحالي.','Could not read the active learner profile.')}} <button (click)="refresh()">{{a.text('أعد المحاولة','Retry')}}</button></p>}
   @else if(data();as d){
-    <section class="stats" aria-label="Learning indicators">
+    <section class="stats" [attr.aria-label]="a.text('مؤشرات التعلم','Learning indicators')">
       <article class="panel"><span>{{a.text('دروس موثقة الإكمال','Recorded completed lessons')}}</span><strong>{{n(totals()?.completed??null)}}</strong><small>{{a.text('من أصل','Out of')}} {{n(totals()?.total??null)}}</small></article>
       <article class="panel"><span>{{a.text('النجوم','Stars')}}</span><strong>{{n(d.earnedStars)}}</strong></article>
       <article class="panel"><span>{{a.text('أيام التدريب المسجلة','Recorded practice days')}}</span><strong>{{n(insights()?.days??null)}}</strong><small>{{a.text('آخر 14 يومًا','Last 14 days')}}</small></article>
@@ -38,7 +38,7 @@
         @else{<p>{{a.text('المقارنة تحتاج 5 خطوات مختلفة و3 أيام نشاط في كل أسبوع، دون بلوغ حد السجل.','Comparison requires 5 distinct steps and 3 active days per week, without a capped log.')}}</p>}
       </section>
       <section class="panel next"><span class="eyebrow">{{a.text('تجربة تعلم · 5 دقائق','Learning experiment · 5 minutes')}}</span><h2>{{a.text('خطتك التالية','Your next plan')}}</h2>
-        @if(method();as m){<h3>{{a.text(...m.title)}}</h3><p>{{a.text(...m.action)}}</p><p>{{a.text('جرّب الطريقة على تمرين جديد ثم راجع نتائج محاولاتك لاحقًا. هذه فرضية تعليمية وليست حكمًا على قدراتك.','Try this on a new exercise, then review later attempts. This is a learning hypothesis, not a judgment of your ability.')}}</p>}
+        @if(method();as m){<h3>{{a.text(m.title[0],m.title[1])}}</h3><p>{{a.text(m.action[0],m.action[1])}}</p><p>{{a.text('جرّب الطريقة على تمرين جديد ثم راجع نتائج محاولاتك لاحقًا. هذه فرضية تعليمية وليست حكمًا على قدراتك.','Try this on a new exercise, then review later attempts. This is a learning hypothesis, not a judgment of your ability.')}}</p>}
         @else{<p>{{a.text('اختر تمرينًا صغيرًا، توقّع النتيجة ثم جرّب. سيظهر اقتراح أكثر تخصيصًا حين تتوفر أدلة كافية.','Choose a tiny exercise, predict the result, then try it. A more tailored suggestion will appear with enough evidence.')}}</p>}
         <a class="primary" routerLink="/progress">{{a.text('افتح التدريب المقترح وسجل الأخطاء','Open suggested training and error journal')}}</a>
         @if(i.pending.length){<p>{{n(i.pending.length)}} {{a.text('خطوة تحتاج مراجعة؛ راجع السجل لفتح النشاط الأصلي.','steps need review; open the journal to revisit the original activity.')}}</p>}
