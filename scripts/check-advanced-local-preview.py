@@ -3,6 +3,8 @@ import json
 import os
 import re
 import statistics
+import shutil
+import tempfile
 import subprocess
 import sys
 import threading
@@ -75,11 +77,14 @@ def marker(context):
     assert r.ok and "text/html" not in r.headers.get("content-type",""),"Local worker artifact unavailable"
 
 try:
-    with preview() as BASE, sync_playwright() as pw:
-        browser=pw.chromium.launch()
-        context=browser.new_context(viewport={"width":1280,"height":800})
+    with preview() as BASE, sync_playwright() as pw, tempfile.TemporaryDirectory(prefix="learnstep-advanced-qa-",dir=os.environ.get("RUNNER_TEMP")) as profile_dir:
+        # Use real persistent Chromium storage rather than the small off-the-record quota.
+        report["physical_disk_free_bytes"]=shutil.disk_usage(profile_dir).free
+        save()
+        assert report["physical_disk_free_bytes"]>=6_000_000_000,"QA runner has insufficient physical disk; no guard override"
+        context=pw.chromium.launch_persistent_context(profile_dir,headless=True,viewport={"width":1280,"height":800})
         marker(context)
-        page=context.new_page()
+        page=context.pages[0] if context.pages else context.new_page()
         writes=[]
         hub=[]
         def audit(req):
@@ -100,6 +105,11 @@ try:
         page.wait_for_function("!!navigator.serviceWorker.controller",timeout=15000)
         report["preview_runtime_cache"]="explicit_test_registration"
         report["device"]=page.evaluate("""async()=>({memoryHint:navigator.deviceMemory??null,cores:navigator.hardwareConcurrency,storage:await navigator.storage.estimate()})""")
+        report["storage_mode"]="persistent_chromium_profile"
+        save()
+        print("ADVANCED_PREFLIGHT",json.dumps({"device":report["device"],"physical_disk_free_bytes":report["physical_disk_free_bytes"],"storage_mode":report["storage_mode"]}),flush=True)
+        storage=report["device"]["storage"]
+        assert storage["quota"]-storage["usage"]>=3_000_000_000,"Persistent browser quota still below real app requirement; no guard override"
         panel=page.locator("fieldset.tutor-panel")
         picker=panel.locator("select")
         expect(picker.locator("option[value=advanced]")).to_have_count(1)
@@ -112,7 +122,7 @@ try:
         ready=panel.get_by_text("Ready on this device",exact=True)
         failed=panel.get_by_text("Model unavailable.",exact=False)
         expect(ready.or_(failed).first).to_be_visible(timeout=920000)
-        assert ready.is_visible(),"Advanced model could not load; inspect resource guard / download diagnostics"
+        assert ready.is_visible(),"Advanced model could not load: "+panel.inner_text()
         report["measurements"]["first_download_and_load_ms"]=round((time.monotonic()-start)*1000)
         assert any("f6b862994338db1eed27bf59497abead7ea39caa/onnx/model_q4.onnx" in p for p in hub),"Pinned Q4 asset request not observed"
         assert page.evaluate("!!navigator.serviceWorker.controller"),"Runtime cache not active"
@@ -169,7 +179,7 @@ const rows=JSON.parse(fs.readFileSync(0,'utf8')).map(r=>{const filtered=cleanGen
         assert not writes,"Unexpected account or cloud AI API writes: "+repr(writes)
         report["technical_pass"]=True
         report["semantic_review_required"]=True
-        browser.close()
+        context.close()
 finally:
     stop.set()
     thread.join(timeout=5)
