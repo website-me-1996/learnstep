@@ -26,6 +26,12 @@ def exercise(browser, base, language):
       }));
     }""", language)
     page.goto(base + "/home")
+    def open_menu():
+        toggle=page.locator(".menu-toggle")
+        if toggle.is_visible() and toggle.get_attribute("aria-expanded")=="false":
+            toggle.press("Enter")
+        expect(page.locator(".header-actions")).to_be_visible()
+    open_menu()
     page.locator('.header-actions a[href="/project"]').press("Enter")
     page.wait_for_url(base + "/project")
     find = page.locator
@@ -42,6 +48,7 @@ def exercise(browser, base, language):
     key("Escape")
     page.wait_for_url(base + "/project")
     expect(person).to_have_value("Changed")
+    open_menu()
     home.press("Enter")
     expect(dialog).to_have_accessible_name("Leave without saving?" if language == "en" else "تغادر المشروع من غير حفظ؟")
     expect(cancel).to_be_focused()
@@ -57,6 +64,7 @@ def exercise(browser, base, language):
     expect(home).to_be_focused()
     expect(person).to_have_value("Changed")
     find(".save").click()
+    open_menu()
     home.press("Enter")
     page.wait_for_url(base + "/home")
     idea = find("learnstep-home-activity").get_by_text("One idea", exact=True)
@@ -101,6 +109,7 @@ def exercise(browser, base, language):
     note.locator("textarea").fill("Unsaved")
     note.locator("summary").click()
     settings = find('.header-actions a[href="/settings"]')
+    open_menu()
     settings.press("Enter")
     expect(cancel).to_be_focused()
     confirm.press("Enter")
@@ -121,6 +130,7 @@ def exercise(browser, base, language):
         editor = find(".cm-content").first
         editor.click()
         page.keyboard.insert_text("draft")
+        open_menu()
         home.press("Enter")
         expect(cancel).to_be_focused()
         key("Escape")
@@ -129,6 +139,7 @@ def exercise(browser, base, language):
         save.click()
         expect(find("learnstep-web-editor p[role=status]").last).to_have_text(
             "Draft saved locally" if language == "en" else "تم حفظ المسودة على الجهاز")
+        open_menu()
         home.press("Enter")
         page.wait_for_url(base + "/home")
         page.go_back()
