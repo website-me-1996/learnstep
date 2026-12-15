@@ -17,15 +17,16 @@
           <div class="weekly-recommendation">
             <h3>{{ appearance.text('خطوتك التالية · ٥ دقائق', 'Your next step · 5 minutes') }}</h3>
             <p><strong>{{appearance.text("ركّز على","Focus on")}}:</strong> <bdi>{{coach.focus.concept}}</bdi></p>
-            @let selectedPlan = recommendation() ?? coach.plan[0];
-            <p data-weekly-plan>{{ appearance.text(selectedPlan.instruction, selectedPlan.label) }}</p>
-            @if (recommendation()) { <small>{{appearance.text('اختيار المدرّب المحلي','Local tutor choice')}}</small> }
+            @let selectedPlan = trustedPlan(coach) ?? coach.plan[0];
+            <p data-weekly-plan [attr.data-workout-id]="selectedPlan.id ?? null">{{ appearance.text(selectedPlan.instruction, selectedPlan.label) }}</p>
+            @if(trustedPlan(coach)){<small>{{appearance.text("توصية من سجل المحاولات وقواعد التدريب","Recommendation from practice evidence and teaching rules")}}</small>}
+            @if (recommendation()) { <small>{{appearance.text('مراجعة المدرّب المحلي وافقت التوصية','Local tutor review agreed')}}</small> }
             @if(data.journal){<learnstep-growth [data]="data" [mode]="'focus'" />}
             @if (coach.enough && coach.plan.length === 3) {
               <details class="weekly-ai-options"><summary>{{appearance.text('مساعدة المدرّب المحلي (اختياري)','Local tutor help (optional)')}}</summary>
               @if (tutor.status().enabled) {
                 <button class="ask-local" [disabled]="thinking()" (click)="askTutor()">
-                  {{ appearance.text('اختيار تدريب بالمدرّب المحلي', 'Ask the local tutor to choose a workout') }}
+                  {{ appearance.text('مراجعة التدريب بالمدرّب المحلي', 'Ask the local tutor to review the workout') }}
                 </button>
                 @if(thinking()){
                   <button class="ask-local" (click)="tutor.toggle(false)">{{appearance.text('إيقاف وتعطيل النموذج','Stop and disable model')}}</button>
@@ -35,7 +36,7 @@
               }
               <div role="status">
                 @if(thinking()){ {{appearance.text('جارٍ الاختيار على الجهاز…','Choosing on your device…')}} }
-                @else if(fallback()){ {{appearance.text('تعذّر الاختيار المحلي. استخدم التدريب المقترح أعلاه.','Local choice unavailable. Use the suggestion above.')}} }
+                @else if(fallback()){ {{appearance.text('لم يؤكد المدرّب المحلي التوصية. التدريب المبني على محاولاتك ما زال متاحًا.','Local tutor did not confirm the recommendation. Your evidence-based workout remains available.')}} }
               </div>
               </details>
             }
@@ -85,7 +86,7 @@
             </ul>
           </details>
         }
-        <p class="weekly-source">{{ appearance.text('التقييم محسوب من محاولات ملفك الحالي. المدرّب المحلي يختار تدريبًا من اقتراحات موثوقة اعتمادًا على الأعداد المجمعة، ولا يغيّر سجلاتك.', 'The assessment is calculated from your active profile. The local tutor selects a curated workout using aggregate counts and does not change your records.') }}</p>
+        <p class="weekly-source">{{ appearance.text('التقييم والتدريب المقترح محسوبان من محاولات ملفك الحالي. المدرّب المحلي يراجع التوصية اختياريًا باستخدام الأعداد المجمعة، ولا يغيّر سجلاتك أو يستبدل التدريب عند اختلافه معه.', 'The assessment and workout come from your active profile practice evidence. The optional local tutor reviews the recommendation using aggregate counts; it neither changes records nor overrides a disagreement.') }}</p>
         </details>
       </section>
     } @else {
@@ -151,4 +152,5 @@
     }
     <p class="progress-note">{{ appearance.text('الملف الحالي: ', 'Active profile: ') }}<bdi>{{data.profile.name}}</bdi> · {{appearance.text('بيانات هذا الجهاز','Device records')}}</p>
   }
+  <learnstep-cloud-tutor [summary]="snapshot()?.weeklyCoaching ?? null" [profileId]="snapshot()?.profile?.id ?? null" />
 </main>

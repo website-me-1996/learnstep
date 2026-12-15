@@ -31,7 +31,11 @@ export const localTutorProfiles=Object.freeze({
   roleEn:"Complex error explanations, deeper clarification and weekly plan review (experimental)"
  })
 });
+// Release hold: retain the model metadata and future implementation, but
+// never permit advanced downloads/inference until independent QA is approved.
+export const ADVANCED_TUTOR_RELEASED=false;
 export function advancedTutorAvailable(origin){
+ if(!ADVANCED_TUTOR_RELEASED)return false;
  try{
   const url=new URL(origin);
   return url.origin==="https://learnstep-staging.ahmed-esssam-ashour.workers.dev"||
@@ -47,6 +51,7 @@ export function advancedTutorResourceIssue(device,freeBytes){
 }
 export function tutorRoleAllows(profile,assessment){
  if(profile!=="advanced")return true;
+ if(!ADVANCED_TUTOR_RELEASED)return false;
  return ["error","detail","explain","weekly"].includes(assessment?.purpose)||
   (assessment?.purpose==="hint"&&assessment.stage===2);
 }

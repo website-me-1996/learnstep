@@ -137,12 +137,19 @@
         {{ preferences.text('اختر النموذج', 'Choose a model') }}
         <select #picker (change)="tutor.select(picker.value)">
           @for (key of tutor.availableProfiles; track key) {
-            <option [value]="key" [selected]="model.profile === key">{{ tutor.models[key].name }} · ~{{ tutor.models[key].megabytes }} MB</option>
+            <option [value]="key" [disabled]="key === 'advanced' && !tutor.advancedAvailable" [selected]="model.profile === key">{{ tutor.models[key].name }} · ~{{ tutor.models[key].megabytes }} MB @if(key === 'advanced' && !tutor.advancedAvailable){ · {{ preferences.text('قريبًا', 'Coming soon') }}}</option>
           }
         </select>
       </label>
       <p class="settings-note">{{ preferences.text(tutor.models[model.profile].roleAr,tutor.models[model.profile].roleEn) }}</p>
-      @if(model.profile === 'advanced'){
+      @if(!tutor.advancedAvailable){
+        <section class="settings-note" data-advanced-coming-soon aria-label="Qwen2.5 1.5B">
+          <p><strong>{{tutor.models.advanced.name}} · {{preferences.text('قريبًا','Coming soon')}}</strong></p>
+          <p>{{preferences.text('مدرّب متقدم للأخطاء المعقدة ومراجعة التقدم. غير متاح للتفعيل أو التنزيل حاليًا؛ سنعتمده بعد اختبارات التوافق والجودة. يمكنك استخدام النموذجين الآخرين والتلميحات الأساسية.','Advanced coaching for complex errors and progress review. Activation and downloads are disabled until compatibility and quality checks pass. The other two models and built-in hints remain available.')}}</p>
+          <button type="button" class="secondary-button" disabled>{{preferences.text('قريبًا','Coming soon')}}</button>
+        </section>
+      }
+      @if(model.profile === 'advanced' && tutor.advancedAvailable){
         <p role="note" class="settings-note">{{ preferences.text('تجريبي للأجهزة القوية: نحو 1.8 GB تنزيل أولي من Hugging Face، وقد يحتاج ذاكرة أكبر بكثير أثناء التشغيل. يوصى بذاكرة 8 GB أو أكثر ومساحة متاحة 3 GB. لا يعمل إلا بعد تفعيلك الصريح؛ جودة الشرح والعمل دون اتصال لم يُعتمدا بعد. التلميحات الأساسية تظل متاحة بدون النموذج.', 'Experimental for powerful devices: about 1.8 GB initial download from Hugging Face, with substantially higher runtime memory possible. At least 8 GB RAM and 3 GB available storage recommended. Explicit activation required; quality and offline operation are not yet verified. Built-in basic hints remain available.') }}</p>
         @if(model.lastFailure?.startsWith('advanced_')){<p role="alert">{{preferences.text('الموارد المتاحة أو إعداد توفير البيانات لا يناسب النموذج المتقدم. اختر نموذجًا أخف.','Available resources or data saver prevent advanced loading. Choose a lighter model.')}}</p>}
       }

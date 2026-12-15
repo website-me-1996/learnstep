@@ -3,6 +3,7 @@ import { localTutor } from "../../../../local-tutor.js";
 import { recommendTutor, localTutorProfiles, advancedTutorAvailable } from "../../../../tutor-models.js";
 import { cleanGeneratedHint, diagnosticSymbols } from "./generated-hint";
 import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
+import {chooseTrustedWorkout} from "../../../../hybrid-tutor-policy.js";
 
 function snapshot() {
   return {
@@ -25,11 +26,19 @@ export function weeklyInput(summary: WeeklyCoachingSummary) {
   };
 }
 
+// Only stable curated IDs can influence the default recommendation.
+export function trustedWeeklyPlan(summary: WeeklyCoachingSummary) {
+  if (!summary.focus) return null;
+  const selected=chooseTrustedWorkout({...summary,family:summary.focus.family},summary.plan);
+  return selected ? summary.plan[selected.index] : null;
+}
+
 @Injectable({providedIn:"root"})
 export class LocalTutorService {
   readonly status = signal(snapshot());
   readonly models = localTutorProfiles;
-  readonly availableProfiles: Array<"light"|"balanced"|"advanced"> = advancedTutorAvailable(globalThis.location?.origin) ? ["light","balanced","advanced"] : ["light","balanced"];
+  readonly advancedAvailable=advancedTutorAvailable(globalThis.location?.origin);
+  readonly availableProfiles: Array<"light"|"balanced"|"advanced"> = ["light","balanced","advanced"];
   readonly suggested = signal<"light"|"balanced">("light");
   readonly unsaved = signal(false);
 
@@ -48,6 +57,7 @@ export class LocalTutorService {
   }
 
   select(value: string) {
+    if(value==="advanced"&&!this.advancedAvailable)return;
     this.unsaved.set(!localTutor.selectModel(value));
   }
 
@@ -62,9 +72,12 @@ export class LocalTutorService {
 
   async choose(summary: WeeklyCoachingSummary, current: () => boolean) {
     const input = weeklyInput(summary);
-    if (!input) return null;
+    const trusted=trustedWeeklyPlan(summary);
+    if (!input || !trusted) return null;
     const index = await this.pick(input,current);
-    return index === null ? null : summary.plan[index];
+    // A model may corroborate the evidence-based workout; disagreement cannot
+    // override it. Low-quality ranking is never treated as personalization.
+    return index !== null && summary.plan[index]?.id===trusted.id ? trusted : null;
   }
 
   async composeHint(input:{options:string[];language:"ar"|"en";verifiedDiagnostic?:string},current:()=>boolean,onChoice:(index:number)=>void){

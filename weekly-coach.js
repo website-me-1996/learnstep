@@ -1,5 +1,6 @@
 import {canonicalLessonId} from "./reward-identity.js";
 import { teachingTracks, teachingFact } from "./tutor-content.js";
+import {weeklyWorkoutIds} from "./hybrid-tutor-policy.js";
 
 const DAY = 86_400_000;
 const LIMIT = 600;
@@ -191,5 +192,6 @@ export function weeklyPlanOptions(summary) {
     ["Explain one line before running a small example", `اختر سطرًا من درس «${concept}». اشرح أثره في جملة واحدة، ثم شغّله وتحقق.`],
     ["Make a tiny independent experiment instead of repeating the answer", "في المعمل الحر، غيّر قيمة واحدة من مثال الدرس من اختيارك، وتوقّع النتيجة قبل تشغيله."]
   ];
-  return (workouts[family] || transfer).map(([label, instruction]) => ({ label, instruction, minutes: 5 }));
+  const ids=weeklyWorkoutIds(family);
+  return (Object.hasOwn(workouts,family)?workouts[family]:transfer).map(([label, instruction],index) => ({ id:ids[index], label, instruction, minutes: 5 }));
 }

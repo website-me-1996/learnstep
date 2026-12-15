@@ -153,6 +153,7 @@ test("repeated observed errors on separate steps select the right skill and a fi
   const plans = weeklyPlanOptions(summary);
   assert.equal(plans.length, 3);
   assert.ok(plans.every(plan => plan.minutes === 5));
+  assert.deepEqual(plans.map(plan=>plan.id),["scope-trace","scope-boxes","scope-check"]);
   assert.match(plans[0].instruction, /تعريفه/);
 });
 

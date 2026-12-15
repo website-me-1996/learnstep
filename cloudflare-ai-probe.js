@@ -7,14 +7,14 @@ export const MODELS=Object.freeze({
 });
 export const FIXTURES=Object.freeze(Object.fromEntries(Object.entries(CASES).map(([key,value])=>[key,value.prompt])));
 const ORIGIN="https://learnstep-staging.ahmed-esssam-ashour.workers.dev";
-const DAILY_LIMIT=9;
+export const AI_DAILY_REQUEST_LIMIT=9;
 const response=(body,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 export async function reserveProbe(storage,now=Date.now()){
  const day=new Date(now).toISOString().slice(0,10);
  return storage.transaction(async tx=>{
   const prior=await tx.get("ai-probe-budget");
   const count=prior?.day===day?prior.count:0;
-  if(!Number.isInteger(count)||count<0||count>=DAILY_LIMIT)return false;
+  if(!Number.isInteger(count)||count<0||count>=AI_DAILY_REQUEST_LIMIT)return false;
   await tx.put("ai-probe-budget",{day,count:count+1});
   return true;
  });

@@ -37,6 +37,8 @@ let activeRequest;
 let startupStage="worker";
 
 async function loadModel(profile) {
+  // Reject even direct worker startup messages before touching model assets.
+  if(profile==="advanced"&&!advancedTutorAvailable(self.location.origin))throw Error("advanced_coming_soon");
   if (model) return;
   const { repository, revision, dtype } = tutorModels[profile];
   if(profile==="advanced"){
@@ -172,7 +174,7 @@ self.addEventListener("message", async ({ data }) => {
     } else self.postMessage({ id, choice });
   } catch (error) {
     // Never log learner input, raw URLs, or upstream exception text.
-    const reason=/^(?:metadata_(?:http_\d{3}|length|html|json|failed)|static_manifest_invalid|range_(?:http_\d{3}|missing|invalid|integrity|failed|total_changed)|asset_html)$/.test(error?.message||"")?error.message:
+    const reason=/^(?:metadata_(?:http_\d{3}|length|html|json|failed)|static_manifest_invalid|range_(?:http_\d{3}|missing|invalid|integrity|failed|total_changed)|asset_html|advanced_coming_soon)$/.test(error?.message||"")?error.message:
       ["TypeError","AbortError","NetworkError","RangeError"].includes(error?.name)?error.name:"runtime_error";
     self.postMessage({ id, failed: true, stage:startupStage, reason });
   } finally { if (activeRequest === active) activeRequest = undefined; }

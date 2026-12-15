@@ -22,16 +22,23 @@ def verify_learner_model(page,base,profile):
         before=page.evaluate("key=>localStorage.getItem(key)",key)
         panel=page.locator(".weekly-ai-options")
         panel.locator("summary").click()
-        button=panel.get_by_role("button",name="اختيار تدريب بالمدرّب المحلي")
+        button=panel.get_by_role("button",name="مراجعة التدريب بالمدرّب المحلي")
+        plan_node=page.locator("[data-weekly-plan]")
+        expect(plan_node).to_have_attribute("data-workout-id",case["expected"]["recommendedId"])
+        initial=plan_node.inner_text().strip()
         expect(button).to_be_visible()
         start=time.monotonic()
         button.click()
-        expect(page.locator(".weekly-recommendation").get_by_text("اختيار المدرّب المحلي",exact=True)).to_be_visible(timeout=650000 if profile=="balanced" else 230000)
-        choice=page.locator("[data-weekly-plan]").inner_text().strip()
+        agreed=page.locator(".weekly-recommendation").get_by_text("مراجعة المدرّب المحلي وافقت التوصية",exact=True)
+        not_confirmed=panel.get_by_text("لم يؤكد المدرّب المحلي التوصية.",exact=False)
+        expect(agreed.or_(not_confirmed).first).to_be_visible(timeout=650000 if profile=="balanced" else 230000)
+        expect(plan_node).to_have_attribute("data-workout-id",case["expected"]["recommendedId"])
+        choice=plan_node.inner_text().strip()
+        assert choice==initial,"Model review changed trusted plan"
         options=[p["instruction"] for p in case["plan"]]
         assert choice in options,(case["id"],choice)
         assert page.evaluate("key=>localStorage.getItem(key)",key)==before,"Tutor modified learner journal"
-        result={"case":case["id"],"family":case["expected"]["family"],"choice":options.index(choice),"instruction":choice,"ms":round((time.monotonic()-start)*1000),"expected":case["expected"]}
+        result={"case":case["id"],"family":case["expected"]["family"],"choice":options.index(choice),"instruction":choice,"modelAgreed":agreed.is_visible(),"ms":round((time.monotonic()-start)*1000),"expected":case["expected"]}
         results.append(result)
         print("REAL_WEEKLY_MODEL",profile,json.dumps(result,ensure_ascii=False),flush=True)
         # Close optional details before the next evidence update.

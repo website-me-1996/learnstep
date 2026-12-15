@@ -27,7 +27,8 @@
       "/api/account/*",
       "/assets/ort-wasm-simd-threaded*",
       "/api/model-assets/*",
-      "/api/ai-probe/*"
+      "/api/ai-probe/*",
+      "/api/cloud-tutor/*"
     ],
     "html_handling": "none",
     "not_found_handling": "single-page-application"

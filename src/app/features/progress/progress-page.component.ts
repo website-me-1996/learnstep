@@ -1,5 +1,6 @@
 import { GrowthComponent } from "./growth.component";
-import { LocalTutorService } from "../../core/services/local-tutor.service";
+import {CloudTutorPanelComponent} from "./cloud-tutor-panel.component";
+import { LocalTutorService, trustedWeeklyPlan } from "../../core/services/local-tutor.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { DestroyRef, HostListener } from "@angular/core";
 import { WeeklyPlanOption } from "../../shared/models/learner-progress";
@@ -15,7 +16,7 @@ import {
 import { learnerProgressErrorText } from "../../shared/utils/learner-progress-error";
 
 @Component({
-  imports: [RouterLink,GrowthComponent],
+  imports: [RouterLink,GrowthComponent,CloudTutorPanelComponent],
   selector: "learnstep-progress-page",
   styleUrl: "./progress-page.component.css",
   templateUrl: "./progress-page.component.html"
@@ -27,6 +28,7 @@ export class ProgressPageComponent implements OnInit {
   readonly thinking = signal(false);
   readonly recommendation = signal<WeeklyPlanOption | null>(null);
   readonly fallback = signal(false);
+  readonly trustedPlan = (summary:NonNullable<LearnerProgressSnapshot["weeklyCoaching"]>) => trustedWeeklyPlan(summary);
 
   async askTutor() {
     const data = this.snapshot();

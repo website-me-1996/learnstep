@@ -33,3 +33,14 @@ it("passes selected language and localized evidence",()=>{
  const ar=attemptInput(failed,"ar");expect(ar.language).toBe("ar");expect(ar.options[2]).toContain("السطر 7");
  expect(attemptInput(failed,"en").options[2]).toContain("line 7");
 });
+
+it("uses a targeted second hint on each track rather than an Angular-only field instruction",()=>{
+ const sql=adviceFor({...failed,track:"database",kind:"incomplete"});
+ expect(sql[0][1]).toContain("query");
+ expect(sql[0][1]).not.toContain("method body");
+ const css=adviceFor({...failed,track:"css",kind:"incomplete"});
+ expect(css[0][1]).toContain("selector");
+ const js=adviceFor({...failed,track:"js",kind:"output",observed:["المتغير sum يستبدل قيمته بدل تجميعها","The accumulator sum is overwritten"]});
+ expect(js[0][1]).toContain("accumulator sum");
+ expect(js[1][1]).toContain("before and after one iteration");
+});
