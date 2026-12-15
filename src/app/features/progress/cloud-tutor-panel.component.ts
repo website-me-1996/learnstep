@@ -18,18 +18,25 @@ export class CloudTutorPanelComponent {
  private readonly ref=inject(DestroyRef);
  readonly staging=globalThis.location?.origin===CLOUD_TUTOR_ORIGIN;
  readonly online=signal(navigator.onLine);
- readonly checked=signal<CloudTutorStatus|null>(null);
+ private readonly checkedState=signal<{account:string;profile:string|null;status:CloudTutorStatus}|null>(null);
+ readonly checked=computed(()=>{
+   const state=this.checkedState();
+   return state&&state.account===this.accountCloud.account()&&state.profile===this.profileId()?state.status:null;
+ });
  readonly busy=signal(false);
  readonly notice=signal<"error"|"quota"|"session"|"disabled"|"consent"|"unknown"|"revoked"|null>(null);
- private readonly reviewed=signal<{summary:WeeklyCoachingSummary;value:CloudReview}|null>(null);
- readonly review=computed(()=>{const r=this.reviewed();return r?.summary===this.summary()?r?.value??null:null;});
+ private readonly reviewed=signal<{account:string;profile:string|null;summary:WeeklyCoachingSummary;value:CloudReview}|null>(null);
+ readonly review=computed(()=>{
+   const r=this.reviewed();
+   return r&&r.account===this.accountCloud.account()&&r.profile===this.profileId()&&r.summary===this.summary()?r.value:null;
+ });
  readonly eligible=computed(()=>this.accountCloud.phase()==="ready"&&this.profileId()==="default"&&!!this.accountCloud.account()&&!!buildCloudWeeklyRequest(this.summary())&&!!this.summary()&&!!trustedWeeklyPlan(this.summary()!));
  private controller:AbortController|null=null;
  private revision=0;
  constructor(){
    effect(()=>{
      this.accountCloud.account();this.profileId();
-     untracked(()=>{this.cancel();this.checked.set(null);this.notice.set(null);this.reviewed.set(null);});
+     untracked(()=>{this.cancel();this.checkedState.set(null);this.notice.set(null);this.reviewed.set(null);});
    });
    this.ref.onDestroy(()=>this.cancel());
  }
@@ -57,26 +64,26 @@ export class CloudTutorPanelComponent {
      if(action==="status"){
        const parsed=parseCloudTutorStatus(value);
        if(!parsed)throw new CloudTutorError(0);
-       this.checked.set(parsed);
+       this.checkedState.set({account,profile,status:parsed});
      }else if(action==="accept"||action==="revoke"){
        const v=value as {consent?:unknown;consentVersion?:unknown}|null;
        const consent=action==="accept";
        if(!v||v.consent!==consent||v.consentVersion!==CLOUD_TUTOR_VERSION||!status)throw new CloudTutorError(0);
-       this.checked.set({...status,consent});
+       this.checkedState.set({account,profile,status:{...status,consent}});
        if(!consent)this.notice.set("revoked");
      }else if(summary===this.summary()&&this.eligible()&&summary&&expected){
        const parsed=parseCloudReview(value,expected);
        if(!parsed)throw new CloudTutorError(0);
-       this.reviewed.set({summary,value:parsed});
+       this.reviewed.set({account,profile,summary,value:parsed});
      }
    }catch(error){
      if(!current())return;
      const code=error instanceof CloudTutorError?error.status:0;
-     if(code===401||code===409){this.checked.set(null);this.notice.set("session");}
+     if(code===401||code===409){this.checkedState.set(null);this.notice.set("session");}
      else if(code===429)this.notice.set("quota");
-     else if(code===403){this.checked.set(null);this.notice.set("consent");}
-     else if(code===503){this.checked.set(null);this.notice.set("disabled");}
-     else {if(action!=="weekly")this.checked.set(null);this.notice.set(action==="accept"||action==="revoke"?"unknown":"error");}
+     else if(code===403){this.checkedState.set(null);this.notice.set("consent");}
+     else if(code===503){this.checkedState.set(null);this.notice.set("disabled");}
+     else {if(action!=="weekly")this.checkedState.set(null);this.notice.set(action==="accept"||action==="revoke"?"unknown":"error");}
    }finally{
      clearTimeout(timer);
      if(current()){this.controller=null;this.busy.set(false);}

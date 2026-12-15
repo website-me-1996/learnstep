@@ -60,3 +60,13 @@ it("never exposes the pilot on production",async()=>{
  const {fixture,panel,fetcher}=setup("https://learn-step.dev");
  await panel.check();expect(fetcher).not.toHaveBeenCalled();expect(fixture.nativeElement.querySelector("details")).toBeNull();
 });
+
+it("invalidates prior account consent synchronously before Angular effect runs",async()=>{
+ const {panel,account,fetcher}=setup();
+ fetcher.mockImplementation(async()=>Response.json({...status,consent:true}));
+ await panel.check();expect(panel.checked()?.consent).toBe(true);
+ account.set("B".repeat(43));
+ expect(panel.checked()).toBeNull();
+ await panel.ask();await panel.revoke();await panel.accept();
+ expect(fetcher).toHaveBeenCalledTimes(1);
+});

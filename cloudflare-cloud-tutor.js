@@ -116,13 +116,17 @@ export async function cloudTutor(request,env){
   const ids=weeklyWorkoutIds(evidence.family);
   const chosen=chooseTrustedWorkout({...evidence,enough:true},ids.map(id=>({id})));
   if(!chosen)return json({error:"invalid_evidence"},400);
+  if(request.signal.aborted)return json({error:"request_cancelled"},409);
   const budget=env.LEARNER_PROGRESS.get(env.LEARNER_PROGRESS.idFromName("isolated-ai-probe-budget-v1"));
   const reserved=await internal(budget,RESERVE,"POST",{account});
   if(reserved.status===429)return json({error:"quota_exhausted",workoutId:chosen.id,source:"trusted_evidence"},429);
   if(reserved.status!==200)throw Error("budget");
-  // Recheck before sending; later revocation cannot unsend an in-flight call.
-  if(!await hasConsent(consent))return json({error:"consent_required"},403);
+  // Recheck consent after D1 session lookup, immediately before dispatch.
+  if(request.signal.aborted)return json({error:"request_cancelled"},409);
   if(await authenticatedTutorAccount(request,env)!==account)return json({error:"login_required"},401);
+  if(!await hasConsent(consent))return json({error:"consent_required"},403);
+  if(request.signal.aborted)return json({error:"request_cancelled"},409);
+  if(!enabled(env))return json({error:"cloud_tutor_disabled"},503);
   let review="unavailable";
   try{
    const result=await env.AI.run(MODELS.reasoning,{messages:[

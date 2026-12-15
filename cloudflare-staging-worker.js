@@ -9,14 +9,17 @@ export class LearnerProgress extends BaseLearnerProgress {
  async fetch(request){
   const tutor=await cloudTutorInternal(request,this.storage);
   if(tutor)return tutor;
-  if(new URL(request.url).pathname==="/internal/ai-probe-reserve"&&request.method==="POST"){
-   return new Response(null,{status:await reserveProbe(this.storage)?200:429});
+  const url=new URL(request.url);
+  if(url.pathname==="/internal/ai-probe-reserve"){
+   if(url.origin!=="https://internal.invalid"||url.search||request.method!=="POST")return new Response(null,{status:404});
+   return new Response(null,{status:await reserveProbe(this.storage)?200:429,headers:{"Cache-Control":"no-store"}});
   }
   return super.fetch(request);
  }
 }
 export default {
   async fetch(request,env,ctx){
+    if(new URL(request.url).pathname.startsWith('/internal/'))return new Response(null,{status:404,headers:{"Cache-Control":"no-store"}});
     if(new URL(request.url).pathname.startsWith('/api/ai-probe/'))return aiProbe(request,env);
     if(new URL(request.url).pathname.startsWith('/api/cloud-tutor/'))return cloudTutor(request,env);
     const model=await serveModelAsset(request);

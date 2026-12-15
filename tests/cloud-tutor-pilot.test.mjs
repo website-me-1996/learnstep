@@ -25,7 +25,7 @@ async function fixture(){
  LEARNSTEP_CLOUD_TUTOR_ENABLED:"true",LEARNSTEP_CLOUD_TUTOR_WEEKLY_APPROVED:"true",LEARNSTEP_CLOUD_TUTOR_FREE_CONFIRMED:"true",
  AI:{run:async(model,input)=>{calls.push({model,input});return {response:"scope-boxes"};}},
  LEARNER_PROGRESS:{idFromName:n=>n,get(n){if(!objects.has(n))objects.set(n,storage());return {fetch:r=>cloudTutorInternal(r,objects.get(n))};}}};
- const req=(path="weekly",body=evidence,opts={})=>new Request((opts.host??origin)+"/api/cloud-tutor/v1/"+path,{method:opts.method??"POST",headers:{"Content-Type":opts.contentType??"application/json",Origin:opts.origin??origin,Cookie:opts.cookie??cookie,"X-Learnstep-Account":opts.account??account,...opts.headers},...((opts.method==="GET"||opts.method==="DELETE")?{}:{body:typeof body==="string"?body:JSON.stringify(body)})});
+ const req=(path="weekly",body=evidence,opts={})=>new Request((opts.host??origin)+"/api/cloud-tutor/v1/"+path,{method:opts.method??"POST",headers:{"Content-Type":opts.contentType??"application/json",Origin:opts.origin??origin,Cookie:opts.cookie??cookie,"X-Learnstep-Account":opts.account??account,...opts.headers},...(opts.signal?{signal:opts.signal}:{}),...((opts.method==="GET"||opts.method==="DELETE")?{}:{body:typeof body==="string"?body:JSON.stringify(body)})});
  const consent=()=>cloudTutor(req("consent",{version:CLOUD_TUTOR_CONSENT_VERSION,accept:true}),env);
  return {env,req,consent,calls,objects,revokeSession:()=>{active=false;}};
 }
@@ -118,4 +118,48 @@ test("only staging configs route pilot; no activation flags checked in",()=>{
   const c=JSON.parse(readFileSync(new URL("../"+path,import.meta.url),"utf8"));
   assert.ok(!JSON.stringify(c).includes("/api/cloud-tutor/"));
  }
+});
+
+test("does not dispatch when consent is withdrawn during final session check",async()=>{
+ const {env,req,consent,calls,objects}=await fixture();await consent();
+ const prepare=env.LEARNERS_DB.prepare.bind(env.LEARNERS_DB);
+ let checks=0;
+ env.LEARNERS_DB.prepare=sql=>{
+  const statement=prepare(sql);
+  return {bind(...args){
+   const bound=statement.bind(...args);
+   return {first:async()=>{
+    if(++checks===2)await objects.get("cloud-tutor-consent-v1:"+account).delete("cloud-tutor-consent-v1");
+    return bound.first();
+   }};
+  }};
+ };
+ const r=await cloudTutor(req(),env);
+ assert.equal(r.status,403);assert.equal(calls.length,0);
+ assert.equal((await objects.get("isolated-ai-probe-budget-v1").get("ai-probe-budget")).count,1);
+});
+test("does not dispatch after abort during reservation, and does not refund",async()=>{
+ const {env,req,consent,calls,objects}=await fixture();await consent();
+ const controller=new AbortController(),get=env.LEARNER_PROGRESS.get.bind(env.LEARNER_PROGRESS);
+ env.LEARNER_PROGRESS.get=name=>{
+  const stub=get(name);
+  return {fetch:async request=>{
+   const result=await stub.fetch(request);
+   if(name==="isolated-ai-probe-budget-v1")controller.abort();
+   return result;
+  }};
+ };
+ const r=await cloudTutor(req("weekly",evidence,{signal:controller.signal}),env);
+ assert.equal(r.status,409);assert.equal((await r.json()).error,"request_cancelled");assert.equal(calls.length,0);
+ assert.equal((await objects.get("isolated-ai-probe-budget-v1").get("ai-probe-budget")).count,1);
+});
+test("internal consent and quota paths refuse public origin and query variants",async()=>{
+ const s=storage();
+ for(const path of ["/internal/cloud-tutor-consent","/internal/cloud-tutor-reserve"]){
+  for(const url of [origin+path,"https://internal.invalid"+path+"?unexpected=1"]){
+   assert.equal((await cloudTutorInternal(new Request(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({account})}),s)).status,404);
+  }
+ }
+ assert.equal(await s.get("cloud-tutor-consent-v1"),undefined);
+ assert.equal(await s.get("ai-probe-budget"),undefined);
 });
