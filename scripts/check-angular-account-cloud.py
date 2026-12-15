@@ -1,5 +1,6 @@
 """Two isolated browsers, mock account API. No production identity or database."""
 import json
+import re
 from playwright.sync_api import sync_playwright, expect
 from angular_preview import preview
 
@@ -52,6 +53,24 @@ with preview() as base, sync_playwright() as pw:
             expect(guest.locator(".home-intro a,.home-intro button")).to_have_count(1)
             assert guest.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(lang,width)
             assert entry.evaluate("(el)=>el.getBoundingClientRect().height>=44")
+            if width < 1100:
+                menu=guest.locator(".menu-toggle")
+                nav=guest.locator("#main-navigation")
+                expect(menu).to_have_attribute("aria-expanded","false")
+                expect(nav).to_be_hidden()
+                menu.press("Enter")
+                expect(menu).to_have_attribute("aria-expanded","true")
+                expect(nav).to_be_visible()
+                expect(nav.locator("a")).to_have_count(6)
+                assert guest.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(lang,width)
+                nav.locator('a[href="/home"]').focus()
+                guest.keyboard.press("Escape")
+                expect(menu).to_be_focused()
+                expect(menu).to_have_attribute("aria-expanded","false")
+                expect(nav).to_be_hidden()
+            else:
+                expect(guest.locator(".menu-toggle")).to_be_hidden()
+                expect(guest.locator("#main-navigation")).to_be_visible()
             entry.click()
             expect(guest).to_have_url(base+"/api/account/v1/login")
             assert guest_calls==[("GET","status"),("GET","login")],guest_calls
@@ -63,6 +82,53 @@ with preview() as base, sync_playwright() as pw:
     expect(unavailable.locator("[data-header-account]")).to_have_count(0)
     unavailable.close()
     print("Header login verified at desktop and mobile widths, Arabic/English; unavailable service does not advertise sign-in")
+    # Signed-in dashboard: collapse rail, navigate, keep editor width, resize to mobile.
+    for lang in ("ar","en"):
+        rail=browser.new_page(viewport={"width":1440,"height":900})
+        rail.goto(base+"/favicon.svg")
+        rail.evaluate("""lang=>{
+          localStorage.setItem('learnstep-preferences-v1',JSON.stringify({language:lang}));
+          localStorage.setItem('khotwa-v1',JSON.stringify({statsVersion:2,lessons:1}));
+        }""",lang)
+        def rail_backend(route):
+            if route.request.url.endswith("/status"):
+                route.fulfill(json={"configured":True,"account":"rail-test"})
+            elif route.request.url.endswith("/snapshot") and route.request.method=="GET":
+                route.fulfill(json={"revision":0,"savedAt":None,"snapshot":None})
+            else:
+                route.fulfill(status=403)
+        rail.route("**/api/account/v1/**",rail_backend)
+        rail.goto(base+"/home")
+        shell=rail.locator(".preview-shell")
+        toggle=rail.locator(".menu-toggle")
+        nav=rail.locator("#main-navigation")
+        expect(shell).to_have_class(re.compile(r"sidebar-layout"))
+        expect(toggle).to_have_attribute("aria-expanded","true")
+        expect(nav.locator('a[href="/home"]')).to_have_attribute("aria-current","page")
+        expanded=nav.evaluate("el=>el.getBoundingClientRect().width")
+        toggle.click()
+        expect(toggle).to_have_attribute("aria-expanded","false")
+        expect(shell).to_have_class(re.compile(r"sidebar-collapsed"))
+        assert nav.evaluate("el=>el.getBoundingClientRect().width") < expanded
+        expect(nav.locator('a[href="/learning-paths"]')).to_be_visible()
+        expect(nav.locator('a[href="/learning-paths"]')).to_have_accessible_name("المسارات" if lang=="ar" else "Learning paths")
+        nav.locator('a[href="/learning-paths"]').click()
+        expect(rail).to_have_url(base+"/learning-paths")
+        rail.locator('a.course-link[href="/learning-paths/html"]').click()
+        rail.locator(".lesson-list a").first.click()
+        expect(rail.locator("main h1")).to_be_visible()
+        expect(shell).not_to_have_class(re.compile(r"sidebar-layout"))
+        expect(toggle).to_be_hidden()
+        rail.set_viewport_size({"width":390,"height":844})
+        expect(toggle).to_be_visible()
+        expect(nav).to_be_hidden()
+        toggle.click()
+        nav.locator('a[href="/home"]').click()
+        expect(rail).to_have_url(base+"/home")
+        expect(nav).to_be_hidden()
+        assert rail.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),lang
+        rail.close()
+    print("Responsive sidebar, collapsed icons, guest menu, Escape and full-width editor routing verified")
     first=device()
     first.goto(base+"/favicon.svg")
     first.evaluate("""()=> {
