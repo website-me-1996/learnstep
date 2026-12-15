@@ -26,10 +26,14 @@
       "/api/progress/*",
       "/api/account/*",
       "/assets/ort-wasm-simd-threaded*",
-      "/api/model-assets/*"
+      "/api/model-assets/*",
+      "/api/ai-probe/*"
     ],
     "html_handling": "none",
     "not_found_handling": "single-page-application"
   },
-  "workers_dev": true
+  "workers_dev": true,
+  "ai": {
+    "binding": "AI"
+  }
 }

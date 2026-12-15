@@ -1,0 +1,9 @@
+# Cloudflare AI experiment (staging only)
+
+Three verified catalog IDs: @cf/openai/gpt-oss-20b, @cf/qwen/qwen3.8-27b, @cf/openai/gpt-oss-120b. Heroku provisioning was refused due to payment history; do not activate paid services to circumvent it.
+
+The staging Wrangler template and bound config both persist AI binding. The protected endpoint accepts only three hard-coded synthetic scenarios and three model roles; no learner code, identifiers, or arbitrary prompts. It requires a staging-only secret AI_PROBE_SECRET (at least 32 characters). Set it under Settings > Variables and Secrets as Secret, never in Git or client code. If absent, no inference is possible. An isolated existing Durable Object class instance reserves at most nine calls per UTC day before inference, including failures; this is an app request cap, not a guarantee about account-wide Neurons or billing. No new D1 schema, no production binding, no automatic requests or automatic retries.
+
+After local checks pass, point only the staging Worker's Builds branch to feature/hybrid-tutor-heroku. Preserve existing staging build/deploy commands and database/secrets. Verify exact release SHA. Owner-run benchmark: set AI_PROBE_SECRET securely in local environment, run node scripts/check-cloudflare-ai-probe.mjs <full SHA>. It makes nine synthetic calls and prints actual outputs for manual semantic review. No calls on CI. Remove the secret to disable. Cloudflare Free quota is shared and other resources can consume it. Confirm actual account plan first. Do not enable paid plan.
+
+This is not yet a production hybrid router or student-facing cloud feature. Future implementation requires consent, bounded per-user and account-wide budget, validated grounded responses, local fallback, and successful independent evaluation. No Heroku keys are required.
