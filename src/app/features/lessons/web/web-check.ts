@@ -1,7 +1,7 @@
 import { parser as html } from "@lezer/html";
 import { parser as css } from "@lezer/css";
 import { parser as js } from "@lezer/javascript";
-import { isSafeExtraHtmlAttribute, matchesHtmlAttribute } from "./html-answer-check";
+import { isSafeExtraHtmlAttribute, matchesHtmlAttribute } from "./html-answer-check.ts";
 import type { CourseLesson } from "../../../shared/models/curriculum";
 
 export interface Comparison {

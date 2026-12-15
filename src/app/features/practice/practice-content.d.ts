@@ -40,7 +40,13 @@ declare module "*practice-output.js" {
   export const practicePreviewMessage:string;
   export function practiceFrameSource(lab:unknown,step:unknown,code:Record<string,string>,id:number):string;
 }
+declare module "*practice-web-check.js" {
+  export function checkWebSnippet(step:unknown,input:string):import("./lab-model").Result;
+}
 declare module "*practice-feedback.js" {
+  export function runnerFeedback(kind:string,diagnostic?:string):[string,string];
+  export function sqlMismatch(actual:unknown,expected:unknown,ordered?:boolean):[string,string];
+  export function consoleMismatch(actual:string,expected:string):[string,string];
   export function practiceGuidance(lab:unknown,step:unknown,result:unknown):[string,string][];
   export function classifyPracticeError(step:unknown,result:unknown,code:string):string;
   export function practiceJournalContext(lab:unknown,step:unknown,locale:string,track:string):{

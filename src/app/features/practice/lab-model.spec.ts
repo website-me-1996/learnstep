@@ -1,6 +1,6 @@
 import { expect, it } from "vitest";
 import { practiceLabs } from "../../../../practice-catalog.js";
-import { checkPracticeStep } from "../../../../practice-check.js";
+import { checkPracticeStep } from "./practice-check";
 import { practiceGuidance } from "../../../../practice-feedback.js";
 import { readLab, snippets, checkPreview } from "./lab-model";
 

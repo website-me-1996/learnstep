@@ -1,5 +1,5 @@
 import type { Lab } from "../../../../practice-catalog.js";
-import { expandPracticeTemplate } from "../../../../practice-check.js";
+import { expandPracticeTemplate } from "./practice-check";
 import { restoreCheckpoint } from "../../../../practice-checkpoint.js";
 
 export type Pair=[string,string];
@@ -13,12 +13,16 @@ export interface Output {
 export interface Step {
   id:string; kind:string; title:Pair; task:Pair; options?:Pair[]; correct?:number;
   example?:Pair|string; canonical?:string; template?:string; selector?:string;
-  depends?:string[]; cases?:{input?:string;setup?:string;params?:Record<string,string>}[];
-  table?:string; bridge?:{direction:string}; previewExpected?:string; measure?:{label:Pair};
+  depends?:string[]; cases?:PracticeCase[]; rows?:SqlCell[][]; ordered?:boolean; verify?:unknown; starter?:string; starterFrom?:string;
+  table?:string; bridge?:{direction:string;query:string;parameter:string}; previewExpected?:string; measure?:{label:Pair};
 }
+export type SqlCell=string|number|null;
+export interface PracticeCase {input?:string;setup?:string;params?:Record<string,string>;rows?:SqlCell[][];columns?:string[];output?:string}
+export interface CompilerDiagnostic {id?:string;message?:string;severity?:string;line?:number|null;column?:number|null;templateLine?:number|null;learnerLine?:number;learnerColumn?:number;fromTemplateContext?:boolean}
 export interface Result {
   code?:string|null; result?:Output; expected?:Output; error?:Pair; diagnostic?:string;
   evidence?:{input?:string;caseNumber:number;params?:Record<string,string>};
+  diagnostics?:CompilerDiagnostic[];editStartLine?:number;editEndLine?:number;editStartColumnOffset?:number;exceptionType?:string|null;syntaxError?:boolean;
 }
 export interface Checkpoint {
   answers:{id:string;code:string|null;result?:Output}[];

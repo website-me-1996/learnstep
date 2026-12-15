@@ -10,7 +10,8 @@ This is a staged compatibility migration, not a rewrite of every runner. All six
 | SQL visual lesson answers | database/database-lesson-answer.ts | Typed port; legacy reference retained; all 124 lessons covered by parity script |
 | SQL plan and execution | database-lesson-plan.js, practice-runners.js | Existing SQLite execution retained; pending migration |
 | C# execution and checking | csharp-runtime.js, csharp-dotnet-client.js | Shared runtime; Roslyn/.NET integration must remain intact |
-| Practice checking, runners and coaching | practice-check.js, practice-runners.js, practice-feedback.js, practice-csharp-coach.js | Shared modules, pending |
+| Practice checking orchestration | practice/practice-check.ts | Typed SQL/C# checks, snippets and dispatch; parity benchmark added |
+| Practice web AST, runners and coaching | practice-web-check.js, practice-runners.js, practice-feedback.js, practice-csharp-coach.js | Shared modules retained; pending |
 | Local AI model runtime | local-tutor.js, local-tutor-worker.js | Shared bundled worker; independent of scoring |
 | Classic Practice | practice-ui.js | Compatibility route, not removed |
 

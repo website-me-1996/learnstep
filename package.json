@@ -10,7 +10,7 @@
     "angular:assets": "npm run angular:catalog && node scripts/build-angular-tutor.mjs",
     "dev:angular": "npm run angular:assets && ng serve learnstep-angular",
     "build:angular": "npm run angular:assets && ng build learnstep-angular",
-    "verify:angular": "npm run test:angular && npm run typecheck:angular && npm run build:angular && node scripts/check-angular-artifacts.mjs && node scripts/check-angular-web-lessons.mjs && node scripts/check-angular-csharp-lessons.mjs && node scripts/check-angular-workspace-lessons.mjs && node scripts/check-angular-database-lessons.mjs",
+    "verify:angular": "npm run test:angular && npm run typecheck:angular && npm run build:angular && node scripts/check-angular-artifacts.mjs && node scripts/check-angular-web-lessons.mjs && node scripts/check-angular-csharp-lessons.mjs && node scripts/check-angular-workspace-lessons.mjs && node scripts/check-angular-database-lessons.mjs && node scripts/check-practice-migration.mjs",
     "test:angular": "ng test learnstep-angular --watch=false",
     "typecheck:angular": "ng build learnstep-angular --configuration development",
     "courses:export": "node scripts/course-database.mjs --d1",

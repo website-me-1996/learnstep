@@ -2,7 +2,7 @@ import { Component, ElementRef, ViewChild, inject, input, signal } from "@angula
 import { NgTemplateOutlet } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { Lab, practiceTracks } from "../../../../practice-catalog.js";
-import { checkPracticeStep, practiceInputLimit, practiceStarter } from "../../../../practice-check.js";
+import { checkPracticeStep, practiceInputLimit, practiceStarter } from "./practice-check";
 import { practiceFrameSource, practicePreviewMessage } from "../../../../practice-output.js";
 import { practiceJournalContext, classifyPracticeError, practiceGuidance } from "../../../../practice-feedback.js";
 import { buildCsharpHintOptions, diagnoseCsharpAttempt } from "../../../../practice-csharp-coach.js";
