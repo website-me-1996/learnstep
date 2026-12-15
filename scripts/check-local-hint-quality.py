@@ -4,12 +4,14 @@ still requires review of the printed outputs. Run with the existing preview.
 """
 import json
 import subprocess
+import statistics
 from pathlib import Path
 from angular_preview import REPO
 
 CASES=json.loads((REPO/"scripts/local-hint-quality-cases.json").read_text(encoding="utf8"))
 HOLDOUT=json.loads((REPO/"scripts/local-hint-quality-holdout.json").read_text(encoding="utf8"))
-assert not {c["id"] for c in CASES}&{c["id"] for c in HOLDOUT}
+FINAL_AR=json.loads((REPO/"scripts/local-hint-quality-final-ar.json").read_text(encoding="utf8"))
+assert len({c["id"] for c in CASES+HOLDOUT+FINAL_AR})==len(CASES+HOLDOUT+FINAL_AR)
 
 def benchmark(context,base,profile):
     page=context.new_page()
@@ -36,7 +38,7 @@ def benchmark(context,base,profile):
         const load=await request({profile},profile==='balanced'?600000:180000);
         if(load.failed)throw Error('benchmark model load failed: '+load.reason);
         const output=[];
-        for(const c of cases)for(const language of ['ar','en']){
+        for(const c of cases)for(const language of (c.en?['ar','en']:['ar'])){
           const anchor=c[language],options=language==='ar'
             ?[anchor,anchor+' راجع موضع الخطأ.',anchor+' تتبع أثر الخطأ.']
             :[anchor,anchor+' Inspect the location.',anchor+' Trace its effect.'];
@@ -45,7 +47,7 @@ def benchmark(context,base,profile):
         }
         return output;
       }finally{worker.terminate();}
-    }""",{"profile":profile,"cases":CASES+HOLDOUT})
+    }""",{"profile":profile,"cases":CASES+HOLDOUT+FINAL_AR})
     page.close()
     # Execute the exact application filter, rather than a Python approximation.
     evaluator="""import fs from 'node:fs';import {cleanGeneratedHint,containsSymbol} from './src/app/core/services/generated-hint.ts';
@@ -65,4 +67,9 @@ def benchmark(context,base,profile):
     holdout_ids={c["id"] for c in HOLDOUT}
     holdout=[r for r in checked if r["id"] in holdout_ids]
     print("HINT_HOLDOUT_SUMMARY",profile,json.dumps({lang:{"cases":sum(r["language"]==lang for r in holdout),"generated_accepted":sum(r["language"]==lang and r["accepted"] for r in holdout)} for lang in ("ar","en")}),flush=True)
-    assert len(checked)==24 and len(holdout)==12
+    final_ids={c["id"] for c in FINAL_AR}
+    final=[r for r in checked if r["id"] in final_ids]
+    print("FINAL_ARABIC_HINT_SUMMARY",profile,json.dumps({"cases":len(final),"generated_accepted":sum(r["accepted"] for r in final),"selected_only":sum(not r["accepted"] for r in final),"median_ms":statistics.median(r["ms"] for r in final)},ensure_ascii=False),flush=True)
+    out=Path("build/final-model-evidence");out.mkdir(parents=True,exist_ok=True)
+    (out/(profile+"-hints.json")).write_text(json.dumps(checked,ensure_ascii=False,indent=2),encoding="utf8")
+    assert len(checked)==30 and len(holdout)==12 and len(final)==6

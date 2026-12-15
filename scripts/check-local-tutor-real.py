@@ -128,6 +128,10 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     expect(panel.locator("h2")).to_contain_text("4 /")
     assert not writes,"Unexpected cloud API mutations in anonymous test: "+repr(writes)
     if not target:
+        weekly_spec=importlib.util.spec_from_file_location("final_learner",Path(__file__).with_name("check-final-learner-model.py"))
+        weekly=importlib.util.module_from_spec(weekly_spec)
+        weekly_spec.loader.exec_module(weekly)
+        weekly.verify_learner_model(page,base,profile)
         page.close()
         spec=importlib.util.spec_from_file_location("hint_quality",Path(__file__).with_name("check-local-hint-quality.py"))
         quality=importlib.util.module_from_spec(spec)

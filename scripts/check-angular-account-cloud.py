@@ -186,4 +186,53 @@ with preview() as base, sync_playwright() as pw:
     assert first.evaluate("JSON.parse(localStorage.getItem('khotwa-v1')).lessons")==14
     assert saved["revision"]==3
     print("A stale restore confirmation cannot overwrite divergent local data")
+    # Certificate lifecycle with an independent synthetic account state.
+    first.context.close()
+    second.context.close()
+    saved.update(revision=0,savedAt=None,snapshot=None)
+    calls.clear()
+    cert_device=device()
+    cert_device.goto(base+"/favicon.svg")
+    cert_device.evaluate("""async()=>{
+      localStorage.setItem('learnstep-preferences-v1',JSON.stringify({language:'en'}));
+      const index=await (await fetch('/assets/completion-index.json')).json();
+      const html=index.tracks.find(t=>t.track==='html');
+      localStorage.setItem('khotwa-growth-v1',JSON.stringify({completed:html.lessons.map(l=>l.legacyId)}));
+    }""")
+    cert_device.goto(base+"/settings")
+    cert_device.locator("learnstep-account-cloud").get_by_role("button",name="Allow cloud backup").click()
+    expect(cert_device.locator("learnstep-account-cloud").get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()
+    cert_device.goto(base+"/profile")
+    cards=cert_device.locator(".profile-page .tracks .track")
+    expect(cards).to_have_count(6)
+    html=cards.filter(has=cert_device.get_by_role("heading",name="HTML",exact=True))
+    issue=html.get_by_role("button",name="Issue certificate")
+    expect(issue).to_be_disabled()
+    cert_device.get_by_label("Name printed on the certificate").fill("Final QA Learner")
+    expect(issue).to_be_enabled()
+    expect(cards.get_by_role("button",name="Issue certificate")).to_have_count(1)
+    issue.click()
+    print_button=html.get_by_role("button",name="View and print / PDF")
+    expect(print_button).to_be_visible()
+    key="learnstep-certificates-v1:default"
+    certificate=cert_device.evaluate("key=>JSON.parse(localStorage.getItem(key)).items[0]",key)
+    assert certificate["track"]=="html" and certificate["lessons"]==54 and certificate["name"]=="Final QA Learner"
+    with cert_device.expect_popup() as opened:
+        print_button.click()
+    popup=opened.value
+    expect(popup.get_by_role("heading",name="Final QA Learner")).to_be_visible()
+    expect(popup.get_by_text(certificate["id"],exact=True)).to_be_visible()
+    popup.close()
+    cert_device.goto(base+"/settings")
+    cert_device.locator("learnstep-account-cloud").get_by_role("button",name="Sync now").click()
+    expect(cert_device.locator("learnstep-account-cloud").get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()
+    assert json.loads(saved["snapshot"]["local"][key])["items"]==[certificate]
+    cert_restore=device()
+    cert_restore.goto(base+"/settings")
+    cert_restore.wait_for_function("key=>!!localStorage.getItem(key)",arg=key)
+    cert_restore.goto(base+"/profile")
+    expect(cert_restore.get_by_text(certificate["id"],exact=True)).to_be_visible()
+    expect(cert_restore.get_by_role("button",name="Issue certificate")).to_have_count(0)
+    assert cert_restore.evaluate("key=>JSON.parse(localStorage.getItem(key)).items[0]",key)==certificate
+    print("FINAL_CERTIFICATE verified eligibility, issuance, print view, cloud restore and no duplicate",flush=True)
     browser.close()

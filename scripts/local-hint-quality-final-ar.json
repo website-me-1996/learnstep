@@ -1,0 +1,71 @@
+[
+  {
+    "id": "html-alt",
+    "track": "html",
+    "kind": "name",
+    "symbol": "alt",
+    "excerpt": "<img src=\"cat.png\">",
+    "ar": "خاصية 'alt' للنص البديل مفقودة من الصورة.",
+    "bad": [
+      "alt=\"",
+      "alt="
+    ]
+  },
+  {
+    "id": "css-width",
+    "track": "css",
+    "kind": "output",
+    "symbol": "width",
+    "excerpt": ".card { height: 200px; }",
+    "ar": "تم تغيير الارتفاع بدل الخاصية 'width' المطلوبة للتحكم في عرض العنصر.",
+    "bad": [
+      "width:200px",
+      "width: 200px"
+    ]
+  },
+  {
+    "id": "js-return",
+    "track": "js",
+    "kind": "incomplete",
+    "symbol": "return",
+    "excerpt": "function double(n){n*2;}",
+    "ar": "الدالة تحسب القيمة لكن لا تستخدم 'return' لإرجاع الناتج إلى المستدعي.",
+    "bad": [
+      "return n*2",
+      "return n * 2"
+    ]
+  },
+  {
+    "id": "sql-order",
+    "track": "database",
+    "kind": "output",
+    "symbol": "DESC",
+    "excerpt": "SELECT Name, Score FROM Students ORDER BY Score ASC",
+    "ar": "ترتيب الدرجات تصاعدي في المحاولة بينما المطلوب ترتيب 'DESC' من الأكبر إلى الأصغر.",
+    "bad": [
+      "ORDER BY Score DESC"
+    ]
+  },
+  {
+    "id": "csharp-variable",
+    "track": "csharp",
+    "kind": "name",
+    "symbol": "total",
+    "excerpt": "int total=2; Console.WriteLine(totl);",
+    "ar": "اسم المتغير المستخدم في الطباعة لا يطابق المتغير المعرّف 'total'.",
+    "bad": [
+      "Console.WriteLine(total)"
+    ]
+  },
+  {
+    "id": "angular-event",
+    "track": "angular",
+    "kind": "name",
+    "symbol": "save",
+    "excerpt": "<button (click)=\"submit()\">Save</button>",
+    "ar": "ربط حدث الضغط يستدعي اسم دالة مختلفًا عن الدالة المعرّفة 'save'.",
+    "bad": [
+      "(click)=\"save()\""
+    ]
+  }
+]

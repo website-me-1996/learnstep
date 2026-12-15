@@ -15,12 +15,12 @@ function snapshot() {
 // Use only aggregate counts and the three curated descriptions. The model
 // selects an index locally and cannot introduce a new exercise or URL.
 export function weeklyInput(summary: WeeklyCoachingSummary) {
-  if (!summary.focus || summary.plan.length !== 3) return null;
-  const {attempts, tasks, recovered, unresolved, hints} = summary;
+  if (!summary.enough || !summary.focus || summary.plan.length !== 3) return null;
+  const {attempts, tasks, firstPass, passedTasks, recovered, unresolved, hints, predictions, correctPredictions, repeatedWeakness} = summary;
   return {
     purpose: "weekly", track: summary.focus.track, diagnostic: summary.focus.family,
     concept: "Weekly practice", stage: 1,
-    evidence: {attempts, tasks, recovered, unresolved, hints},
+    evidence: {attempts, tasks, firstPass, passedTasks, recovered, unresolved, hints, predictions, correctPredictions, repeatedWeakness},
     options: summary.plan.map(option => option.label)
   };
 }

@@ -21,7 +21,7 @@
             <p data-weekly-plan>{{ appearance.text(selectedPlan.instruction, selectedPlan.label) }}</p>
             @if (recommendation()) { <small>{{appearance.text('اختيار المدرّب المحلي','Local tutor choice')}}</small> }
             @if(data.journal){<learnstep-growth [data]="data" [mode]="'focus'" />}
-            @if (coach.plan.length === 3) {
+            @if (coach.enough && coach.plan.length === 3) {
               <details class="weekly-ai-options"><summary>{{appearance.text('مساعدة المدرّب المحلي (اختياري)','Local tutor help (optional)')}}</summary>
               @if (tutor.status().enabled) {
                 <button class="ask-local" [disabled]="thinking()" (click)="askTutor()">
@@ -85,7 +85,7 @@
             </ul>
           </details>
         }
-        <p class="weekly-source">{{ appearance.text('التقييم والاقتراح مبنيان على محاولات ملفك الحالي فقط، ولا يغيّران سجلاتك.', 'This assessment and practice suggestion use only attempts from your active profile and do not change your records.') }}</p>
+        <p class="weekly-source">{{ appearance.text('التقييم محسوب من محاولات ملفك الحالي. المدرّب المحلي يختار تدريبًا من اقتراحات موثوقة اعتمادًا على الأعداد المجمعة، ولا يغيّر سجلاتك.', 'The assessment is calculated from your active profile. The local tutor selects a curated workout using aggregate counts and does not change your records.') }}</p>
         </details>
       </section>
     } @else {

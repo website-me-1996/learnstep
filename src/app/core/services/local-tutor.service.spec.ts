@@ -32,6 +32,8 @@ it("uses a bounded plan without learner identifiers or excerpts",()=>{
   expect(input?.options).toHaveLength(3);
   expect(JSON.stringify(input)).not.toContain("private-");
   expect(weeklyInput({...coach,plan:[]})).toBeNull();
+  expect(weeklyInput({...coach,enough:false})).toBeNull();
+  expect(input?.evidence).toMatchObject({firstPass:coach.firstPass,passedTasks:coach.passedTasks,predictions:coach.predictions,correctPredictions:coach.correctPredictions});
 });
 
 it("does not start downloads on selection and terminates an active download",()=>{

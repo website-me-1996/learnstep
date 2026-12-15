@@ -119,6 +119,12 @@ jobs:
       - run: bash scripts/install-playwright-chromium.sh
       - name: Real on-device model inference (not a mocked response)
         run: python scripts/check-local-tutor-real.py ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: final-model-evidence-${{ matrix.profile }}
+          path: build/final-model-evidence/
+          if-no-files-found: ignore
   practice-browser:
     strategy:
       fail-fast: false
