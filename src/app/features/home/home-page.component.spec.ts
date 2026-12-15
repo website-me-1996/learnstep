@@ -84,9 +84,10 @@ describe("Angular home page", () => {
     expect(fixture.nativeElement.querySelectorAll("[data-home-primary]")).toHaveLength(1);
     expect(fixture.nativeElement.querySelector("[data-home-primary]").getAttribute("href")).toBe("/learning-paths/html/html-01-introduction");
     expect(fixture.nativeElement.querySelectorAll(".home-disclosure[open]")).toHaveLength(0);
-    expect(text).toContain("HTML path");
+    expect(fixture.nativeElement.querySelector(".home-course-card h3").getAttribute("title")).toBe("HTML path");
+    expect(text).toContain("Build web page structure");
     expect(text).toContain("Amina");
-    expect(text).toContain("current HTML curriculum");
+    expect(fixture.nativeElement.querySelector(".home-course-description").getAttribute("title")).toBe("The current HTML curriculum.");
     expect(text).toContain("54");
     expect(text).toContain("4");
     expect(fixture.nativeElement.querySelector('a[href="/learning-paths/html"]')).not.toBeNull();

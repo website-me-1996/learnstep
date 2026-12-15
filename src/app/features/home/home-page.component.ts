@@ -291,6 +291,23 @@ export class HomePageComponent implements OnInit {
     return this.appearance.locale() === "en" ? course.titleEn : course.title;
   }
 
+  cardTitle(track: CourseTrack): string {
+    const titles: Record<CourseTrack,string> = {html:"HTML",css:"CSS",js:"JavaScript",database:"SQL",angular:"Angular",csharp:"C#"};
+    return titles[track];
+  }
+
+  cardDescription(track: CourseTrack): string {
+    const copy: Record<CourseTrack,[string,string]> = {
+      html:["أساسيات بناء صفحات الويب","Build web page structure"],
+      css:["تصميم وتنسيق واجهات الويب","Style web interfaces"],
+      js:["برمجة الويب التفاعلية","Make web pages interactive"],
+      database:["قواعد البيانات والاستعلامات","Databases and queries"],
+      angular:["تطوير تطبيقات الويب الحديثة","Build modern web apps"],
+      csharp:["أساسيات البرمجة وتطوير التطبيقات","Programming and app development"]
+    };
+    return this.appearance.text(...copy[track]);
+  }
+
   courseDescription(course: CourseCatalogEntry): string {
     return this.appearance.locale() === "en" ? course.descriptionEn : course.description;
   }

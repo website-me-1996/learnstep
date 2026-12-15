@@ -24,13 +24,13 @@
       }
     </div>
     <div class="home-visual" aria-hidden="true"><div class="home-hero-art"><img src="/illustrations/learner-hero.webp" alt="" width="180" height="124" fetchpriority="high"></div>
-      <div class="home-visual-window">
+      @if(!signedIn()){<div class="home-visual-window">
         <div class="home-visual-toolbar"><i></i><i></i><i></i><span>HTML</span></div>
         <pre dir="ltr"><span>&lt;h1&gt;</span>Hello!<span>&lt;/h1&gt;</span>
 <span>&lt;p&gt;</span>Learn by doing<span>&lt;/p&gt;</span></pre>
         <div class="home-visual-result"><strong>Hello!</strong><small>Learn by doing</small></div>
       </div>
-      <div class="home-visual-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{{appearance.text('جرّب وشاهد النتيجة','Try and see the result')}}</div>
+      <div class="home-visual-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{{appearance.text('جرّب وشاهد النتيجة','Try and see the result')}}</div>}
     </div>
   </section>
   @if (!signedIn()) {
@@ -57,6 +57,7 @@
       <div>
         <h2 id="homeCoursesTitle">{{ signedIn()?appearance.text('واصل التعلم','Continue learning'):appearance.text('اختر مسارًا للتعلم', 'Choose a learning path') }}</h2>
       </div>
+      <a class="home-all-paths" routerLink="/learning-paths">{{appearance.text('عرض المسارات','View paths')}} <span aria-hidden="true">←</span></a>
       @if (!loading() && !loadError()) {
         <p>{{ formatCount(courses().length) }} {{ appearance.text('مسارات · ', 'paths · ') }}{{ formatCount(totalLessons()) }} {{ appearance.text('درسًا', 'lessons') }}</p>
       }
@@ -74,13 +75,13 @@
         @for (course of courses(); track course.track) {
           <article class="home-course-card" [attr.data-track]="course.track">
             <span class="home-course-mark" aria-hidden="true">@switch(course.track){@case('html'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#E44D26" d="M5 3h38l-3.5 37L24 45 8.5 40z"/><path fill="#F16529" d="M24 6h16l-3 31-13 4z"/><path fill="#fff" d="M13 12h23l-.6 5H18.5l.4 5H35l-1.4 13L24 38l-9.6-3-.7-7h5.2l.3 3.4 4.8 1.4 4.7-1.4.5-4.4H14z"/></svg>}@case('css'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#1572B6" d="M5 3h38l-3.5 37L24 45 8.5 40z"/><path fill="#33A9DC" d="M24 6h16l-3 31-13 4z"/><path fill="#fff" d="M13 12h23l-.7 5-13 5h12l-1.3 13L24 38l-9.5-3-.6-7h5l.3 3.5 4.8 1.5 4.8-1.5.5-4.5H14l-.5-5 13-5H13z"/></svg>}@case('js'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="4" fill="#F7DF1E"/><path d="M23 17v16c0 6-5 8-10 5l-2-3 4-2c1 3 4 3 4 0V17zm16 5-4 2c-2-4-7-2-5 0 1 2 10 3 10 9 0 8-12 9-15 3l4-2c2 4 7 3 7 0 0-2-10-3-10-9 0-7 10-8 13-3z" fill="#252525"/></svg>}@case('database'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="24" cy="10" rx="17" ry="7" fill="#38A7DD"/><path d="M7 11v9c0 9 34 9 34 0v-9c-5 7-29 7-34 0zm0 12v9c0 9 34 9 34 0v-9c-5 7-29 7-34 0zm0 12v4c0 8 34 8 34 0v-4c-5 7-29 7-34 0z" fill="#0878B5"/></svg>}@case('csharp'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#783CBA" d="m24 2 20 11v22L24 46 4 35V13z"/><path fill="#A36DE1" d="M24 2v44L4 35V13z"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M25 15a10 10 0 1 0 0 18"/><path stroke="#fff" stroke-width="2" d="m33 17-4 15m10-15-4 15m-8-10h14m-15 5h14"/></svg>}@case('angular'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#DD0031" d="M24 2 3 10l3 27 18 9 18-9 3-27z"/><path fill="#B80027" d="M24 2v44l18-9 3-27z"/><path fill="#fff" d="m24 9 13 29h-6l-3-7h-8l-3 7h-6zm0 11-3 7h6z"/></svg>}}</span>
-            <h3>{{ courseTitle(course) }}</h3>
-            <p class="home-course-description">{{ courseDescription(course) }}</p>
+            <h3 [attr.title]="courseTitle(course)"><bdi>{{cardTitle(course.track)}}</bdi></h3>
+            <p class="home-course-description" [attr.title]="courseDescription(course)">{{cardDescription(course.track)}}</p>
             @if(signedIn() && trackRow(course.track); as row){
               @if(row.percent!==null){<div class="home-track-progress"><small>{{formatCount(row.percent)}}%</small><progress max="100" [value]="row.percent" [attr.aria-label]="courseTitle(course)"></progress></div>}
             }
-            <a [routerLink]="['/learning-paths', course.track]">
-              {{ formatCount(course.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}
+            <a [routerLink]="['/learning-paths', course.track]" [attr.aria-label]="courseTitle(course)">
+              @if(signedIn()) { {{appearance.text('متابعة','Continue')}} } @else { {{ formatCount(course.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }} }
               <span aria-hidden="true">←</span>
             </a>
           </article>
