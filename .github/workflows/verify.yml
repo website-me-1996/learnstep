@@ -67,6 +67,7 @@ jobs:
             build/progress-ux/
             build/settings-ux/
             build/performance/
+            build/legacy-audit/
           if-no-files-found: ignore
       - name: Angular four-agent network and explicit peer consent
         if: ${{ !cancelled() && steps.browser_setup.conclusion == 'success' }}

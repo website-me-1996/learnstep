@@ -5,7 +5,7 @@ import { Lab, practiceTracks } from "../../../../practice-catalog.js";
 import { checkPracticeStep, practiceInputLimit, practiceStarter } from "./practice-check";
 import { practiceFrameSource, practicePreviewMessage } from "../../../../practice-output.js";
 import { practiceJournalContext, classifyPracticeError, practiceGuidance } from "./practice-feedback";
-import { buildCsharpHintOptions, diagnoseCsharpAttempt } from "../../../../practice-csharp-coach.js";
+import { buildCsharpHintOptions, diagnoseCsharpAttempt } from "./csharp-hints";
 import { createPracticeRunners } from "../../../../practice-runners.js";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
@@ -176,7 +176,7 @@ export class LabComponent {
     this.before.set(false);
     this.status.set([this.label(diag?.pinpointLabel),this.label(this.attempt()?.error)].filter(Boolean).join(" · "));
     this.coach.set({profile:this.profile,track:practiceJournalContext(this.lab(),s,this.a.locale(),
-      practiceTracks[this.lab().track].reward).track,task:this.label(s.task),kind,excerpt:this.code,observed:this.attempt()?.error});
+      practiceTracks[this.lab().track].reward).track,task:this.label(s.task),kind,excerpt:this.code,observed:this.attempt()?.error,...(diag?{line:diag.learnerLine}:{})});
     this.record(s,false,kind);
   }
   async check(){

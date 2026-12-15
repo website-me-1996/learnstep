@@ -14,8 +14,12 @@ This is a staged compatibility migration, not a rewrite of every runner. All six
 | Practice checking orchestration | practice/practice-check.ts | Typed SQL/C# checks, snippets and dispatch; parity benchmark added |
 | Practice HTML/CSS checks and general feedback | practice/practice-web-check.ts, practice/practice-feedback.ts | Typed ports; parity benchmark expanded |
 | Practice JS/Angular AST | practice/practice-script-check.ts | Port with private heterogeneous AST tuple slots; existing parity tests cover authored steps |
-| Practice runners and C# coaching | practice-runners.js, practice-csharp-coach.js | Shared modules retained; pending |
+| C# Practice hint construction and narration validation | practice/csharp-hints.ts | Typed port, parity script added |
+| C# Practice detailed diagnosis and runners | practice-csharp-coach.js, practice-runners.js | Retained for active callers; separate migration pending |
 | Local AI model runtime | local-tutor.js, local-tutor-worker.js | Shared bundled worker; independent of scoring |
 | Classic Practice | practice-ui.js | Compatibility route, not removed |
 
 The new ports keep existing behavior, including imperfect legacy acceptance rules; parity is not proof that every possible program is correct. The Angular workspace verification compares both implementations on all file lessons, including valid formatting, empty, truncated, comment and altered candidates. HTML attribute tests compare both implementations and explicitly cover accepted extra classes and rejected event handlers. No existing content, saved progress, runtime or legacy release is deleted. Remove old modules only after their remaining callers migrate and the corresponding legacy/Angular browser and build checks pass.
+
+## Legacy retirement gate
+Run `npm run audit:legacy` against the checked-out candidate. Its JSON report lists literal filename references by caller role. It is a starting inventory, not proof of dead code. Keep legacy modules used by the classic fallback, shared execution or parity tests; no files are deleted by the audit. Require successful candidate and production-like tests before retiring any fallback.
