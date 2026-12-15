@@ -131,3 +131,5 @@ pre {
 .reference-block p,.lesson-reference > p { margin-block:0 12px; line-height:1.8; white-space:pre-line; }
 .reference-skill,.reference-caption { color:var(--app-muted); font-size:.9rem; }
 @media(max-width:520px){.lesson-content > h1 { font-size:clamp(1.45rem,5.8vw,1.85rem); margin-block-end:10px; }}
+
+.lesson-reference{border-radius:16px;background:var(--app-card)}.lesson-reference .reference-block{border-inline-start:3px solid var(--app-line);padding-inline-start:1rem}.lesson-content pre{background:var(--app-code-bg);color:var(--app-code-ink);direction:ltr;text-align:left;border-color:#354052;border-radius:12px}
