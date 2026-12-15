@@ -1,0 +1,40 @@
+name: QA advanced local preview (isolated)
+on:
+  push:
+    branches: ['qa/advanced-local-preview-20261215']
+permissions:
+  contents: read
+concurrency:
+  group: qa-advanced-local-preview-20261215
+  cancel-in-progress: true
+jobs:
+  advanced-preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+          cache: npm
+      - name: Verify isolated QA diff
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git diff --name-only e66d093962c40af12ea3263cb8148000776baf23 HEAD
+          test "$(git diff --name-only e66d093962c40af12ea3263cb8148000776baf23 HEAD | sort)" = "$(printf '%s\n' .github/workflows/qa-advanced-local-preview.yml scripts/check-advanced-local-preview.py)"
+      - run: npm ci --no-audit
+        env:
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - run: npm run build:angular
+      - run: bash scripts/install-playwright-chromium.sh
+      - name: Real local-only Q4 benchmark
+        run: python scripts/check-advanced-local-preview.py "$GITHUB_SHA" e66d093962c40af12ea3263cb8148000776baf23
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-preview-evidence
+          path: build/advanced-local-evidence/
+          if-no-files-found: warn
