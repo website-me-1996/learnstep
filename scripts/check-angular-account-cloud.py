@@ -234,7 +234,7 @@ with preview() as base, sync_playwright() as pw:
     # Wait for the actual synchronized UI, then navigate via the app link.
     expect(cert_restore.locator("learnstep-account-cloud").get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()
     expect(cert_restore).to_have_url(base+"/settings")
-    cert_restore.get_by_role("link",name="Profile",exact=True).first.click()
+    cert_restore.locator("a[data-header-account=manage][href='/profile']").click()
     expect(cert_restore).to_have_url(base+"/profile")
     expect(cert_restore.get_by_text(certificate["id"],exact=True)).to_be_visible()
     expect(cert_restore.get_by_role("button",name="Issue certificate")).to_have_count(0)

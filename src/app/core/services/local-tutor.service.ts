@@ -3,6 +3,7 @@ import { localTutor } from "../../../../local-tutor.js";
 import { recommendTutor, localTutorProfiles, advancedTutorAvailable } from "../../../../tutor-models.js";
 import { cleanGeneratedHint, diagnosticSymbols } from "./generated-hint";
 import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
+import {chooseTrustedWorkout} from "../../../../hybrid-tutor-policy.js";
 
 function snapshot() {
   return {
@@ -23,6 +24,13 @@ export function weeklyInput(summary: WeeklyCoachingSummary) {
     evidence: {attempts, tasks, firstPass, passedTasks, recovered, unresolved, hints, predictions, correctPredictions, repeatedWeakness},
     options: summary.plan.map(option => option.label)
   };
+}
+
+// Only stable curated IDs can influence the default recommendation.
+export function trustedWeeklyPlan(summary: WeeklyCoachingSummary) {
+  if (!summary.focus) return null;
+  const selected=chooseTrustedWorkout({...summary,family:summary.focus.family},summary.plan);
+  return selected ? summary.plan[selected.index] : null;
 }
 
 @Injectable({providedIn:"root"})
@@ -62,9 +70,12 @@ export class LocalTutorService {
 
   async choose(summary: WeeklyCoachingSummary, current: () => boolean) {
     const input = weeklyInput(summary);
-    if (!input) return null;
+    const trusted=trustedWeeklyPlan(summary);
+    if (!input || !trusted) return null;
     const index = await this.pick(input,current);
-    return index === null ? null : summary.plan[index];
+    // A model may corroborate the evidence-based workout; disagreement cannot
+    // override it. Low-quality ranking is never treated as personalization.
+    return index !== null && summary.plan[index]?.id===trusted.id ? trusted : null;
   }
 
   async composeHint(input:{options:string[];language:"ar"|"en";verifiedDiagnostic?:string},current:()=>boolean,onChoice:(index:number)=>void){

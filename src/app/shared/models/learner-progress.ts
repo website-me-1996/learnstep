@@ -20,6 +20,7 @@ export interface LearnerWeeklyEvent {
 }
 
 export interface WeeklyPlanOption {
+  id?: string;
   label: string;
   instruction: string;
   minutes: number;

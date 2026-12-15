@@ -52,6 +52,7 @@ export class WeeklyAnalyticsService {
         })),
         focus: summary.focus ? { ...summary.focus } : null,
         plan: plans.map((option): WeeklyPlanOption => ({
+          id: option.id,
           label: option.label,
           instruction: option.instruction,
           minutes: option.minutes

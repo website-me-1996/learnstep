@@ -1,6 +1,6 @@
 import { TestBed } from "@angular/core/testing";
 import { afterEach, expect, it, vi } from "vitest";
-import { LocalTutorService, weeklyInput } from "./local-tutor.service";
+import { LocalTutorService, weeklyInput, trustedWeeklyPlan } from "./local-tutor.service";
 import { WeeklyAnalyticsService } from "./weekly-analytics.service";
 
 class TestWorker {
@@ -62,14 +62,18 @@ it("uses only a valid local choice for the active profile",async()=>{
   const worker=TestWorker.latest!;
   worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
   await vi.waitFor(()=>expect(tutor.status().state).toBe("ready"));
-  for (const [choice,stale] of [[1,false],[8,false],[2,true]] as const) {
+  const trusted=trustedWeeklyPlan(coach)!;
+  expect(trusted).not.toBeNull();
+  const index=coach.plan.findIndex(p=>p.id===trusted.id);
+  const other=(index+1)%3;
+  for (const [choice,stale] of [[index,false],[other,false],[8,false],[index,true]] as const) {
     let active=true;
     const count=worker.postMessage.mock.calls.length;
     const selected=tutor.choose(coach,()=>active);
     await vi.waitFor(()=>expect(worker.postMessage.mock.calls.length).toBe(count+1));
     active=!stale;
     worker.reply({id:worker.postMessage.mock.calls[count][0].id,choice});
-    expect(await selected).toEqual(stale || choice===8 ? null : coach.plan[choice]);
+    expect(await selected).toEqual(stale || choice!==index ? null : trusted);
   }
 });
 
@@ -149,4 +153,12 @@ it("advanced selection stays off until explicit activation and returns built-in 
  expect(TestWorker.latest).toBeUndefined();
  expect(await tutor.pick({options:["a","b","c"]},()=>true)).toBeNull();
  tutor.select("light");
+});
+
+it("keeps evidence-based recommendation independent of order and model availability",()=>{
+ const coach=summary(),selected=trustedWeeklyPlan(coach);
+ expect(selected).not.toBeNull();
+ expect(trustedWeeklyPlan({...coach,plan:[...coach.plan].reverse()})?.id).toBe(selected?.id);
+ expect(trustedWeeklyPlan({...coach,enough:false})).toBeNull();
+ expect(trustedWeeklyPlan({...coach,plan:coach.plan.map(p=>({...p,id:undefined}))})).toBeNull();
 });
