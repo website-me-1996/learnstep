@@ -46,3 +46,8 @@
 @media(max-width:360px){.theme-options{grid-template-columns:minmax(0,1fr)}}
 
 .language-sound h3{font-size:1rem;margin:.5rem 0}.settings-separator{border-top:1px solid var(--app-line);margin-block:1rem}
+
+[data-theme-option=studio]{--swatch-bg:linear-gradient(145deg,#F1F7FC,#DDEFF9);--swatch-accent:#086A96}
+[data-theme-option=paper]{--swatch-bg:#F7F5F0;--swatch-accent:#0F766E}
+[data-theme-option=amber]{--swatch-bg:linear-gradient(145deg,#FFF7E9,#FCE7BC);--swatch-accent:#985000}
+[data-theme-option=emerald]{--swatch-bg:linear-gradient(145deg,#39736D,#071D23);--swatch-accent:#91F6CF}
