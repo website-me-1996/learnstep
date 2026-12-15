@@ -27,11 +27,12 @@ export class App {
   readonly mobileMenuOpen = signal(false);
   readonly sidebarCollapsed = signal(false);
   readonly sidebar = computed(() => this.wide() && !!this.cloud.account() &&
-    ["/home", "/learning-paths", "/practice", "/progress", "/settings"].includes(this.routePath()));
+    ["/home", "/dashboard", "/learning-paths", "/practice", "/progress", "/settings"].includes(this.routePath()));
   readonly menuExpanded = computed(() => this.wide() ? !this.sidebarCollapsed() : this.mobileMenuOpen());
   readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>("menuToggle");
   readonly navItems = [
     {route:"/home",ar:"الرئيسية",en:"Home",icon:"home"},
+    {route:"/dashboard",ar:"لوحة المتعلم",en:"Dashboard",icon:"dashboard"},
     {route:"/learning-paths",ar:"المسارات",en:"Learning paths",icon:"paths"},
     {route:"/practice",ar:"التطبيق",en:"Practice",icon:"code"},
     {route:"/project",ar:"مشروعاتي",en:"Projects",icon:"folder"},
@@ -44,7 +45,7 @@ export class App {
     else if (!this.wide()) this.mobileMenuOpen.update(value => !value);
   }
 
-  dismissMenu(event: KeyboardEvent): void {
+  dismissMenu(event: Event): void {
     if (event.defaultPrevented || this.wide() || !this.mobileMenuOpen() || this.confirmation.pending()) return;
     event.preventDefault();
     event.stopPropagation();
@@ -68,11 +69,11 @@ export class App {
     ref.onDestroy(()=>media.removeEventListener("change",resize));
     const sync=inject(LinkedProgressService);
     const cloud=this.cloud;
-    cloud.start(()=>!ref.destroyed && !document.hidden && ["/home","/learning-paths","/progress","/settings"].includes(this.path),()=>["/home","/settings"].includes(this.path));
+    cloud.start(()=>!ref.destroyed && !document.hidden && ["/home","/dashboard","/learning-paths","/progress","/settings"].includes(this.path),()=>["/home","/dashboard","/settings"].includes(this.path));
     ref.onDestroy(()=>cloud.stop());
     // Do not replace stored progress while an editor or exercise is open.
     const available=()=>!cloud.isBound() && !cloud.account() && !ref.destroyed && !document.hidden && navigator.onLine &&
-      ["/home","/learning-paths","/progress"].includes(this.path);
+      ["/home","/dashboard","/learning-paths","/progress"].includes(this.path);
     const refresh=()=>{void sync.background(available).then(changed=>{
       if(changed && !ref.destroyed) this.appearance.refreshStars();
     });};
