@@ -1,6 +1,7 @@
-<main class="home-main" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
+<main class="home-main" [attr.data-home-mode]="signedIn() ? 'learner' : 'visitor'" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   <section class="home-hero" aria-labelledby="homeGoal" [attr.data-home-ready]="!resumeLoading()">
     <div class="home-intro">
+      <span class="home-eyebrow">{{ signedIn() ? appearance.text('مساحة تعلّمك', 'Your learning space') : appearance.text('منصة تفاعلية لتعلّم البرمجة', 'Interactive coding education') }}</span>
       @if (resumeLoading()) {
         <h1 id="homeGoal">{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</h1>
         <p role="status">{{ appearance.text('جارٍ العثور على خطوتك التالية…', 'Finding your next step…') }}</p>
@@ -18,19 +19,58 @@
         <a class="home-primary home-resume-link" data-home-primary [routerLink]="saved.route">{{ resumeAction() }} <span aria-hidden="true">←</span></a>
       } @else {
         <h1 id="homeGoal">{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</h1>
-        <p class="home-goal-description">{{ appearance.text('ابدأ بأول درس HTML، خطوة بخطوة.', 'Start with your first HTML lesson, step by step.') }}</p>
+        <p class="home-goal-description">{{ appearance.text('تعلّم فكرة واحدة، واكتب الكود بنفسك. ابدأ مجانًا دون حساب.', 'Learn one concept, write real code. Start free without an account.') }}</p>
         <a class="home-primary" data-home-primary routerLink="/learning-paths/html/html-01-introduction">{{ appearance.text('ابدأ أول درس', 'Start first lesson') }} <span aria-hidden="true">←</span></a>
       }
     </div>
+    <div class="home-visual" aria-hidden="true">
+      <div class="home-visual-window">
+        <div class="home-visual-toolbar"><i></i><i></i><i></i><span>HTML</span></div>
+        <pre dir="ltr"><span>&lt;h1&gt;</span>Hello!<span>&lt;/h1&gt;</span>
+<span>&lt;p&gt;</span>Learn by doing<span>&lt;/p&gt;</span></pre>
+        <div class="home-visual-result"><strong>Hello!</strong><small>Learn by doing</small></div>
+      </div>
+      <div class="home-visual-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{{appearance.text('جرّب وشاهد النتيجة','Try and see the result')}}</div>
+    </div>
   </section>
+  @if (!signedIn()) {
+    <section class="home-visitor-benefits" aria-label="Learn Step">
+      <article><span class="benefit-icon" aria-hidden="true">01</span><h2>{{appearance.text('خطوات صغيرة','Small steps')}}</h2><p>{{appearance.text('فكرة واحدة في كل خطوة، بدون شرح زائد.','One concept at a time, without overload.')}}</p></article>
+      <article><span class="benefit-icon" aria-hidden="true">02</span><h2>{{appearance.text('طبّق داخل المتصفح','Practice in your browser')}}</h2><p>{{appearance.text('اكتب الكود وشاهد النتيجة مباشرة.','Write code and see the result immediately.')}}</p></article>
+      <article><span class="benefit-icon" aria-hidden="true">03</span><h2>{{appearance.text('تلميحات عند الحاجة','Hints when needed')}}</h2><p>{{appearance.text('افهم الخطأ وجرّب مرة أخرى.','Understand the error and try again.')}}</p></article>
+    </section>
+  } @else {
+    @if (progress(); as data) {
+      <section class="home-dashboard-stats" [attr.aria-label]="appearance.text('مؤشرات التعلم','Learning indicators')">
+        <article><span>{{appearance.text('الدروس المكتملة','Completed lessons')}}</span><strong>{{formatCount(data.completedLessons)}}</strong><small>{{appearance.text('من أصل','Out of')}} {{formatCount(totalLessons())}}</small></article>
+        <article><span>{{appearance.text('نجوم مكتسبة','Earned stars')}}</span><strong>{{formatCount(data.earnedStars)}}</strong><small>{{appearance.text('مكافآت التقدم','Progress rewards')}}</small></article>
+        <article><span>{{appearance.text('نجاح خطوات الأسبوع','Weekly step success')}}</span><strong>{{formatCount(practiceRate())}}@if(practiceRate() !== null){%}</strong><small>{{appearance.text('الخطوات المجتازة من المجربة','Passed of attempted steps')}}</small></article>
+        <article><span>{{appearance.text('محاولات الأسبوع','Weekly attempts')}}</span><strong>{{formatCount(data.weeklyAttempts)}}</strong><small>{{appearance.text('آخر 7 أيام','Last 7 days')}}</small></article>
+      </section>
+      <section class="home-dashboard-widgets">
+        <article class="home-widget">
+          <h2>{{appearance.text('نشاط التعلم','Learning activity')}}</h2>
+          @if (data.weeklyActivity.length) {
+            <div class="home-activity-chart">
+              @for(day of data.weeklyActivity; track day.at){
+                <div><strong>{{formatCount(day.attempts)}}</strong><meter min="0" [max]="weeklyMax()" [value]="day.attempts" [attr.aria-label]="dayLabel(day.at)"></meter><small>{{dayLabel(day.at)}}</small></div>
+              }
+            </div>
+          } @else {<p>{{appearance.text('لا توجد بيانات نشاط متاحة بعد.','Activity data is not available yet.')}}</p>}
+          <a routerLink="/progress">{{appearance.text('تفاصيل التقدم والتقييم','Progress and assessment details')}}</a>
+        </article>
+        <article class="home-widget">
+          <h2>{{appearance.text('الثيمات والمكافآت','Themes and rewards')}}</h2>
+          <strong>{{formatCount(unlockedThemes())}} / {{formatCount(themeCount)}}</strong>
+          <progress [max]="themeCount" [value]="unlockedThemes()" [attr.aria-label]="appearance.text('الثيمات المفتوحة','Unlocked themes')"></progress>
+          <a routerLink="/settings">{{appearance.text('استكشف الثيمات','Explore themes')}}</a>
+        </article>
+      </section>
+    }
+  }
 
   <div class="home-secondary-sections" [attr.aria-label]="appearance.text('خيارات أخرى للتعلم', 'More learning options')">
-    <details class="home-disclosure" data-home-section="courses">
-      <summary>
-        <span>{{ appearance.text('المسارات التعليمية', 'Learning paths') }}</span>
-        @if (!loading() && !loadError()) { <small>{{ formatCount(courses().length) }} {{ appearance.text('مسارات', 'paths') }} · {{ formatCount(totalLessons()) }} {{ appearance.text('درسًا', 'lessons') }}</small> }
-      </summary>
-  <section class="home-courses" aria-labelledby="homeCoursesTitle">
+  <section class="home-courses home-course-section" data-home-section="courses" aria-labelledby="homeCoursesTitle">
     <header class="home-section-heading">
       <div>
         <h2 id="homeCoursesTitle">{{ appearance.text('اختر مسارًا للتعلم', 'Choose a learning path') }}</h2>
@@ -63,7 +103,6 @@
       </div>
     }
   </section>
-    </details>
 
     <details class="home-disclosure" data-home-section="progress">
       <summary>{{ appearance.text('تقدمي', 'My progress') }}</summary>
@@ -104,4 +143,14 @@
     <a routerLink="/practice/web">{{ appearance.text('التمارين', 'Practice exercises') }}</a>
     <a routerLink="/build-page">{{ appearance.text('مشروع الويب الموجّه', 'Guided web project') }}</a>
   </nav>
+  @if (!signedIn()) {
+    <section class="home-join">
+      <div><h2>{{appearance.text('تعلّم على أجهزتك','Learn across devices')}}</h2><p>{{appearance.text('تسجيل الدخول اختياري. يمكنك حفظ تقدمك ومزامنته بحساب Google.','Sign-in is optional. Save and sync your progress with Google.')}}</p></div>
+      @if(cloud.phase()==='guest'){
+        <a class="home-secondary" href="/api/account/v1/login">{{appearance.text('الدخول بحساب Google','Sign in with Google')}}</a>
+      } @else {
+        <a class="home-secondary" routerLink="/settings">{{appearance.text('إعدادات الحفظ','Backup settings')}}</a>
+      }
+    </section>
+  }
 </main>
