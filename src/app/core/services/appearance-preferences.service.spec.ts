@@ -40,7 +40,7 @@ describe("appearance preferences compatibility", () => {
     });
     expect(normalizeAppearancePreferences({ theme: "invalid", size: "invalid" })).toEqual({
       language: "ar",
-      theme: "classic",
+      theme: "studio",
       font: "cairo",
       size: "normal",
       spacing: "normal",
@@ -71,6 +71,8 @@ describe("appearance preferences compatibility", () => {
   it("enforces earned-star unlocks and reports blocked persistence", () => {
     const storage = memoryStorage();
     const service = new AppearancePreferencesService(storage);
+    expect(service.preferences().theme).toBe("studio");
+    expect(service.setTheme("amber")).toEqual({ ok: false, error: "locked-option" });
     expect(service.setTheme("violet")).toEqual({ ok: false, error: "locked-option" });
     expect(service.setFont("plex")).toEqual({ ok: false, error: "locked-option" });
 
@@ -83,6 +85,19 @@ describe("appearance preferences compatibility", () => {
     const blocked = new AppearancePreferencesService(blockedStorage);
     expect(blocked.setTheme("ocean")).toEqual({ ok: false, error: "storage-unavailable" });
     expect(blocked.preferences().theme).toBe("ocean");
+  });
+
+  it("preserves the old free themes and unlocks Amber at exactly thirty unique stars", () => {
+    const storage = memoryStorage({"learnstep-preferences-v1":JSON.stringify({theme:"classic"})});
+    const service = new AppearancePreferencesService(storage);
+    expect(service.preferences().theme).toBe("classic");
+    expect(service.setTheme("emerald")).toEqual({ok:true,persisted:true});
+    storage.setItem("learnstep-stars-v1:default",JSON.stringify(Array.from({length:29},(_,i)=>reward(String(i)))));
+    service.refreshStars();
+    expect(service.setTheme("amber")).toEqual({ok:false,error:"locked-option"});
+    storage.setItem("learnstep-stars-v1:default",JSON.stringify(Array.from({length:30},(_,i)=>reward(String(i)))));
+    service.refreshStars();
+    expect(service.setTheme("amber")).toEqual({ok:true,persisted:true});
   });
 
   it("uses the active learner's exact star thresholds for themes and fonts", () => {
@@ -101,7 +116,7 @@ describe("appearance preferences compatibility", () => {
     expect(service.setFont("plex")).toEqual({ ok: true, persisted: true });
   });
 
-  it("applies legacy defaults for locked saved choices without discarding them", () => {
+  it("applies current defaults for locked saved choices without discarding them", () => {
     const storage = memoryStorage({
       "learnstep-preferences-v1": JSON.stringify({ theme: "violet", font: "plex" }),
       "khotwa-active-learner-v1": "learner-a",
@@ -109,7 +124,7 @@ describe("appearance preferences compatibility", () => {
     });
     const service = new AppearancePreferencesService(storage);
 
-    expect(service.preferences().theme).toBe("classic");
+    expect(service.preferences().theme).toBe("studio");
     expect(service.preferences().font).toBe("cairo");
     expect(service.setLanguage("en")).toEqual({ ok: true, persisted: true });
     expect(JSON.parse(storage.values.get("learnstep-preferences-v1") ?? "null")).toMatchObject({
