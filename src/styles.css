@@ -211,3 +211,20 @@ learnstep-home-page .home-hero-art{width:min(100%,230px);color:var(--app-accent)
 @media(min-width:1000px){learnstep-home-page [data-home-mode=learner] .home-course-grid{grid-template-columns:repeat(6,minmax(0,1fr))}learnstep-home-page [data-home-mode=learner] .home-course-card{align-items:center;text-align:center;padding:10px;gap:7px}learnstep-home-page [data-home-mode=learner] .home-course-card a{align-self:stretch;font-size:.8rem;padding:6px}}
 @media(max-width:600px){learnstep-home-page .home-utility{grid-template-columns:1fr}learnstep-home-page .home-visual{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}learnstep-home-page .home-visual-window pre{font-size:10px;padding:8px}learnstep-home-page .home-visual-result{padding:9px}learnstep-home-page .home-hero-art{max-width:150px}}
 
+
+/* Signed-in overview follows the approved reference: full hero, indicators, courses and compact support rail. */
+learnstep-home-page .home-track-progress{display:flex;gap:5px;align-items:center;width:100%;color:var(--app-accent)}
+learnstep-home-page .home-track-progress progress{min-width:0;width:100%;height:8px;accent-color:var(--app-green)}
+learnstep-home-page .home-certificate-preview{display:grid;gap:6px;justify-items:center;text-align:center;border:1px solid var(--app-line);border-radius:12px;padding:12px;background:var(--ui-heading-bg)}
+learnstep-home-page .home-certificate-preview svg{width:30px;height:30px;color:var(--app-accent)}
+learnstep-home-page [data-home-mode=learner] .home-dashboard-widgets{grid-template-columns:repeat(3,minmax(0,1fr))}
+learnstep-home-page [data-home-mode=learner] .home-dashboard-stats{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:1200px){
+ learnstep-home-page [data-home-mode=learner]{max-width:1440px;grid-template-columns:minmax(0,1fr) minmax(205px,.31fr);gap:14px}
+ learnstep-home-page [data-home-mode=learner] > :not(.home-secondary-sections,.home-utility){grid-column:1/-1}
+ learnstep-home-page [data-home-mode=learner] .home-utility{grid-column:2;grid-row:3;grid-template-columns:1fr;align-content:start}
+ learnstep-home-page [data-home-mode=learner] .home-secondary-sections{grid-column:1;grid-row:3;align-content:start}
+ learnstep-home-page [data-home-mode=learner] .home-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1600px){learnstep-home-page [data-home-mode=learner] .home-course-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:740px){learnstep-home-page [data-home-mode=learner] .home-dashboard-widgets{grid-template-columns:1fr}learnstep-home-page [data-home-mode=learner] .home-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -12,6 +12,8 @@ import { LearnerResumeResult } from "../../shared/models/learner-resume";
 import { LearnerProgressResult, LearnerProgressSnapshot } from "../../shared/models/learner-progress";
 import { AccountCloudService } from "../../core/services/account-cloud.service";
 import { signal } from "@angular/core";
+import { TrackCompletionService } from "../../core/services/track-completion.service";
+import { LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { HomePageComponent } from "./home-page.component";
 
 const course: CourseCatalogEntry = {
@@ -57,6 +59,8 @@ async function createPage(
     imports: [HomePageComponent],
     providers: [
       provideRouter([]),
+      {provide: TrackCompletionService, useValue: {read: async () => []}},
+      {provide: LEARNER_STORAGE, useValue: null},
       { provide: AccountCloudService, useValue: { account: signal(account), phase: signal(account ? "ready" : "guest") } },
       { provide: AppearancePreferencesService, useValue: { locale: () => "en", stars: () => 0, text: (_ar: string, en: string) => en } },
       { provide: CurriculumDataService, useValue: { loadCatalog, loadCourse: () => of(htmlCourse) } },

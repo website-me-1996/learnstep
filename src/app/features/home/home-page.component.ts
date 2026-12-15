@@ -1,8 +1,11 @@
+import { TrackCompletionService, type TrackCompletion } from "../../core/services/track-completion.service";
+import { LEARNER_STORAGE } from "../../core/services/learner-storage.service";
+import { certificateKey, parseCertificates, type CompletionCertificate } from "../../shared/models/certificates";
 import { AccountCloudService } from "../../core/services/account-cloud.service";
 import { APPEARANCE_THEMES } from "../../shared/models/appearance-preferences";
 import { HomeActivityComponent } from "./components/home-activity.component";
 import { Topic } from "../../core/services/learner-activity.service";
-import { Component, DestroyRef, HostListener, OnInit, computed, inject, signal } from "@angular/core";
+import { Component, DestroyRef, HostListener, OnInit, computed, effect, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { EMPTY, Subject, takeUntil, catchError } from "rxjs";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -51,6 +54,33 @@ export class HomePageComponent implements OnInit {
   readonly resumeError = signal<LearnerResumeError | null>(null);
 
   private readonly resumeRefresh = new Subject<void>();
+  private readonly completion = inject(TrackCompletionService);
+  private readonly storage = inject(LEARNER_STORAGE);
+  readonly trackRows = signal<TrackCompletion[]>([]);
+  readonly certificates = signal<CompletionCertificate[]|null>(null);
+  readonly latestCertificate = computed(() => [...(this.certificates()??[])].sort((a,b)=>b.issuedAt-a.issuedAt)[0]??null);
+  readonly trackCompleted = computed(() => {
+    const rows=this.trackRows();
+    return rows.length===6&&rows.every(r=>r.completed!==null)?rows.reduce((n,r)=>n+r.completed!,0):null;
+  });
+  constructor(){
+    effect(onCleanup=>{
+      const profile=this.progress()?.profile.id, account=this.cloud.account(), phase=this.cloud.phase();
+      let active=true;onCleanup(()=>{active=false;});
+      this.trackRows.set([]);this.certificates.set(null);
+      if(!profile||!account||phase!=="ready")return;
+      try {
+        if(this.storage){const raw=this.storage.getItem(certificateKey(profile));this.certificates.set(parseCertificates(raw===null?null:JSON.parse(raw)));}
+      }catch{}
+      void this.completion.read(profile).then(rows=>{
+        if(active&&!this.destroyRef.destroyed)this.trackRows.set(rows);
+      }).catch(()=>{});
+    });
+  }
+  trackRow(track:CourseTrack){return this.trackRows().find(row=>row.track===track);}
+  certDate(at:number){return new Intl.DateTimeFormat(this.appearance.locale()==="en"?"en-US":"ar-EG",{dateStyle:"medium"}).format(at);}
+  certificateTitle(track:CourseTrack){const course=this.courses().find(x=>x.track===track);return course?this.courseTitle(course):track;}
+
 
   ngOnInit(): void {
     this.loadCatalog();
