@@ -96,3 +96,5 @@ h1 {
   .section-heading { margin-block:8px 16px; }
   .lesson-list a { gap:8px; padding:8px 10px; }
 }
+
+.lesson-list a{border-radius:14px;padding-block:12px;background:var(--app-card);gap:12px}.lesson-order{display:grid;place-items:center;min-width:40px;min-height:40px;padding:.25rem;border-radius:10px;background:var(--app-soft);font-weight:750}.lesson-list a:hover{border-color:var(--app-focus)}
