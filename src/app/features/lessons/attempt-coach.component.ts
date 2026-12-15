@@ -2,6 +2,7 @@ import { Component, DestroyRef, computed, inject, input, output, signal } from "
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
+import {retrievedHint} from "./hint-knowledge";
 
 export interface Attempt {
   profile: string;
@@ -40,6 +41,8 @@ export function adviceFor(attempt:Attempt) {
   const grounded=[specific,trace,kind==="concept" ?
     ["توقّع أثر كل اختيار قبل ما تقرر.","Predict the effect of each choice before deciding."] : focus];
   // Every candidate stays anchored to checked evidence, even when AI selects a different option.
+  const knowledge=retrievedHint(track,attempt.observed);
+  if(knowledge)grounded[0]=[...knowledge.action];
   const observed=attempt.observed?.map(text=>text.trim().slice(0,400));
   return observed?.every(Boolean) ? [observed, ...grounded.slice(0,2).map(pair=>pair.map((text,i)=>observed[i]+" "+text))] : grounded;
 }
@@ -58,7 +61,8 @@ export function attemptInput(attempt:Attempt,language:"ar"|"en"="en"){
   selector:"learnstep-attempt-coach",
   template:`
     @if(builtIn()){
-      @if(stage()>0){<p role="status" dir="auto" class="attempt-hint">{{a.text(...pairForStage())}}</p>}
+      @if(stage()>0){<p role="status" dir="auto" class="attempt-hint">{{a.text(...pairForStage())}}</p>
+        @if(knowledge();as k){<p class="hint-visual" dir="auto">{{a.text(k.visual[0],k.visual[1])}}</p>}}
       @if(stage()<2){<button type="button" (click)="showHint()">{{stage() ? a.text("تلميح أوضح","More detail") : a.text("تلميح لمحاولتي","Hint for my attempt")}}</button>}
     }
     @if(tutor.status().enabled){
@@ -80,6 +84,7 @@ export function attemptInput(attempt:Attempt,language:"ar"|"en"="en"){
     button { font:inherit; color:var(--app-accent); background:var(--app-surface);
       cursor:pointer; border:1px solid currentColor; border-radius:.7rem; min-height:44px; padding:.45rem .85rem }
     div { margin-block:.5rem; line-height:1.7; overflow-wrap:anywhere }
+    .hint-visual { border:1px solid var(--app-accent); padding:.65rem; border-radius:.7rem; line-height:1.7; }
   `]
 })
 export class AttemptCoachComponent {
@@ -88,6 +93,7 @@ export class AttemptCoachComponent {
   readonly hintShown=output<number>();
   readonly stage=signal(0);
   readonly candidates=computed(()=>adviceFor(this.attempt()));
+  readonly knowledge=computed(()=>retrievedHint(this.attempt().track,this.attempt().observed));
   readonly pairForStage=computed<[string,string]>(()=>{const pair=this.candidates()[Math.max(0,this.stage()-1)];return [pair[0],pair[1]];});
   showHint(){if(this.stage()>=2)return;this.stage.update(v=>v+1);this.hintShown.emit(this.stage());}
   readonly tutor=inject(LocalTutorService);

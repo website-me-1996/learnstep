@@ -14,3 +14,8 @@ it("rejects the real SmolLM2 regression and substring-only identifier matches",(
  expect(cleanGeneratedHint("The price field must match its declared type.","en",anchor)).not.toBeNull();
  expect(cleanGeneratedHint("حقل price يحتاج إلى مراجعة نوعه.","ar","راجع price:number")).not.toBeNull();
 });
+
+it("rejects the observed Qwen false positive and mixed-language irrelevant output",()=>{
+ expect(cleanGeneratedHint('The question is: What does the word "مُطلَّق" mean in Arabic?', "ar", "المعرف 'question' المطلوب غير موجود.")).toBeNull();
+ expect(cleanGeneratedHint("The price of the land is not available for inspection. راجع هذه الجملة", "ar", "الحقل 'price' غير موجود.")).toBeNull();
+});

@@ -2,6 +2,7 @@ import { AutoModelForCausalLM, AutoTokenizer, InterruptableStoppingCriteria, env
 import wasmUrl from "./node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url";
 import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.mjs?url";
 import { databaseTutorMessages } from "./database-lesson-coach.js";
+import {groundedMessages} from "./tutor-grounded-prompt.js";
 
 import { tutorModels } from "./tutor-models.js";
 import { hubAsset, isPublishedModelOrigin } from "./model-asset-paths.js";
@@ -127,7 +128,8 @@ async function narrate(assessment, choice, stopper) {
     `Teaching angle: ${assessment.options[choice]}`,
     closing
   ].join("\n");
-  const inputs = tokenizer.apply_chat_template([{ role: "user", content: prompt }], {
+  const messages=assessment.purpose==="error"&&assessment.verifiedDiagnostic?groundedMessages(assessment,choice):[{role:"user",content:prompt}];
+  const inputs = tokenizer.apply_chat_template(messages, {
     add_generation_prompt: true, return_dict: true
   });
   let generated;
