@@ -44,7 +44,7 @@ with sync_playwright() as pw:
      page.evaluate("""lang=>localStorage.setItem('learnstep-preferences-v1',JSON.stringify({language:lang}))""",lang)
      page.goto(base+"/settings")
      expect(page.locator("main h1")).to_be_visible()
-     expect(page.locator(".theme-option")).to_have_count(6)
+     expect(page.locator(".theme-option")).to_have_count(8 if name=="candidate" else 6)
      expect(page.locator("learnstep-account-cloud")).to_be_visible()
      page.evaluate("document.fonts.ready")
      page.screenshot(path=str(out/f"{name}-{label}.png"),full_page=True)
@@ -56,8 +56,8 @@ with sync_playwright() as pw:
      if name=="candidate":
       assert not data["overflow"],label
       expect(page.locator(".settings-group")).to_have_count(3)
-      expect(page.locator(".theme-option input:enabled")).to_have_count(3)
-      expect(page.locator(".theme-option input:disabled")).to_have_count(3)
+      expect(page.locator(".theme-option input:enabled")).to_have_count(4)
+      expect(page.locator(".theme-option input:disabled")).to_have_count(4)
       page.locator('[data-theme-option="ocean"] input').check()
       expect(page.locator("html")).to_have_attribute("data-theme","ocean")
       page.get_by_label("نوع الخط" if lang=="ar" else "Font",exact=True).select_option("system")
@@ -81,7 +81,7 @@ with sync_playwright() as pw:
        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),label
        panel.locator(":scope > summary").click()
       page.get_by_role("button",name="استرجاع الإعدادات الأصلية" if lang=="ar" else "Restore defaults").click()
-      expect(page.locator('[data-theme-option="classic"] input')).to_be_checked()
+      expect(page.locator('[data-theme-option="studio"] input')).to_be_checked()
       expect(page.get_by_label("نوع الخط",exact=True)).to_have_value("cairo")
       expect(page.get_by_label("حجم النص",exact=True)).to_have_value("normal")
       expect(page.get_by_label("تباعد السطور",exact=True)).to_have_value("normal")
