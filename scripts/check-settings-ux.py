@@ -56,8 +56,8 @@ with sync_playwright() as pw:
      if name=="candidate":
       assert not data["overflow"],label
       expect(page.locator(".settings-group")).to_have_count(3)
-      expect(page.locator(".theme-option input:enabled")).to_have_count(3)
-      expect(page.locator(".theme-option input:disabled")).to_have_count(3)
+      expect(page.locator(".theme-option input:enabled")).to_have_count(4)
+      expect(page.locator(".theme-option input:disabled")).to_have_count(2)
       page.locator('[data-theme-option="ocean"] input').check()
       expect(page.locator("html")).to_have_attribute("data-theme","ocean")
       page.get_by_label("نوع الخط" if lang=="ar" else "Font",exact=True).select_option("system")
@@ -87,10 +87,27 @@ with sync_playwright() as pw:
       expect(page.get_by_label("تباعد السطور",exact=True)).to_have_value("normal")
       assert page.locator(".header-actions a").evaluate_all("a=>a.map(el=>el.pathname)")==["/home","/learning-paths","/practice","/project","/progress","/settings"]
       for path in ["/home","/learning-paths","/practice","/project","/progress","/settings"]:
+       menu=page.locator("[data-header-menu]")
+       if menu.is_visible() and menu.get_attribute("aria-expanded")=="false": menu.click()
        page.locator(f'.header-actions a[href="{path}"]').click()
        expect(page).to_have_url(base+path)
        expect(page.locator("main h1")).to_be_visible()
        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),path
+      prior_theme=page.locator("html").get_attribute("data-theme")
+      page.locator("[data-header-theme]").click()
+      expect(page.locator("html")).to_have_attribute("data-theme","paper")
+      page.locator("[data-header-theme]").click()
+      expect(page.locator("html")).to_have_attribute("data-theme",prior_theme)
+      prior_dir=page.locator("html").get_attribute("dir")
+      page.locator("[data-header-language]").click()
+      expect(page.locator("html")).to_have_attribute("dir","rtl" if prior_dir=="ltr" else "ltr")
+      page.locator("[data-header-language]").click()
+      menu=page.locator("[data-header-menu]")
+      if menu.is_visible():
+       menu.click()
+       expect(menu).to_have_attribute("aria-expanded","true")
+       menu.press("Escape")
+       expect(menu).to_have_attribute("aria-expanded","false")
       page.goto(base+"/project")
       panel=page.locator('[data-project-section="other"]')
       panel.locator(":scope > summary").click()
