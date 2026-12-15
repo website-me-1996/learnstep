@@ -85,7 +85,7 @@ with sync_playwright() as pw:
       expect(page.get_by_label("نوع الخط",exact=True)).to_have_value("cairo")
       expect(page.get_by_label("حجم النص",exact=True)).to_have_value("normal")
       expect(page.get_by_label("تباعد السطور",exact=True)).to_have_value("normal")
-      assert page.locator(".header-actions a").evaluate_all("a=>a.map(el=>el.pathname)")==["/home","/learning-paths","/practice","/project","/progress","/settings"]
+      assert page.locator(".header-actions a").evaluate_all("a=>a.map(el=>el.pathname)")==["/home","/dashboard","/learning-paths","/practice","/project","/progress","/settings"]
       for path in ["/home","/learning-paths","/practice","/project","/progress","/settings"]:
        toggle=page.locator(".menu-toggle")
        expect(toggle).to_have_attribute("aria-expanded","false")
