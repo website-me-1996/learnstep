@@ -94,6 +94,8 @@ with sync_playwright() as pw:
        expect(page).to_have_url(base+href,timeout=15000)
        expect(page.locator("main h1")).to_be_visible(timeout=15000)
        expect(page.locator(".home-hero")).to_have_count(0)
+       page.evaluate('document.fonts.ready')
+       page.screenshot(path=str(out/f'lesson-{label}.png'),full_page=True)
        print("HOME_UX_ROUTE",label,page.url,flush=True)
       page.close()
  browser.close()
