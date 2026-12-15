@@ -7,3 +7,6 @@ Next: finish existing advanced-live exact candidate benchmark; review actual out
 
 ## Angular evidence-first integration
 Stable IDs now originate in the curated weeklyPlanOptions, survive Angular analytics mapping, and drive the default weekly recommendation. The optional local review can corroborate it but cannot override it. UI attribution is explicitly rule-based; real model tests record agreement/disagreement without interpreting a biased choice as a quality pass. A language-independent account header locator fixes the failed certificate test selector (actual link is My account, not Profile). This is not an actual cloud inference endpoint. The advanced benchmark previously stopped at the exact deployment gate, so no runtime evidence yet. No production or Staging config changed.
+
+## Server pilot
+Default-off staging-only weekly review, authenticated consent, strict aggregate schema, shared transactional quota. See docs/cloud-tutor-pilot.md. No student UI activation or production changes.

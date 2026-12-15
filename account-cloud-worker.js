@@ -38,6 +38,12 @@ async function session(request,env){
   if(!value||typeof value.sub!=="string"||value.sub.length>255||typeof value.account!=="string")return null;
   return await hasAccountSession(env.LEARNERS_DB,value.account,value.sid)?value:null;
 }
+// Reuse the signed, unexpired and revocable D1 session. Return only the account hash.
+export async function authenticatedTutorAccount(request,env){
+  if(!configured(env)||new URL(request.url).origin!==env.ACCOUNT_ORIGIN)return null;
+  const active=await session(request,env);
+  return active&&/^[A-Za-z0-9_-]{43}$/.test(active.account)?active.account:null;
+}
 // Provider failures are reduced to fixed codes. Never expose descriptions,
 // response bodies, credentials, authorization codes or account identifiers.
 class OAuthFailure extends Error {
