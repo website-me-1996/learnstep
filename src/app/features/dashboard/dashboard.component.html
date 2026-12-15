@@ -26,6 +26,7 @@
       <small>{{a.text('الإكمال يحسب الدروس المسجلة فعليًا، لا الدروس التي فتحتها فقط.','Completion counts recorded completed lessons, not merely opened lessons.')}}</small>
     </section>
     <learnstep-skill-review [data]="d" />
+    <learnstep-history-panel [data]="d" />
     @if(insights();as i){
       <section class="panel evidence"><h2>{{a.text('تحليل طريقة التعلم','Learning patterns')}}</h2>
         <p>{{n(i.tasks)}} {{a.text('خطوة مختلفة ·','distinct steps ·')}} {{n(i.days)}} {{a.text('أيام نشاط ·','active days ·')}} {{n(i.attempts)}} {{a.text('محاولة قابلة للتقييم','scored attempts')}}</p>
@@ -45,6 +46,6 @@
         @if(i.pending.length){<p>{{n(i.pending.length)}} {{a.text('خطوة تحتاج مراجعة؛ راجع السجل لفتح النشاط الأصلي.','steps need review; open the journal to revisit the original activity.')}}</p>}
       </section>
     } @else {<section class="panel"><h2>{{a.text('تحليل النشاط','Activity analysis')}}</h2><p>{{a.text('سجل المحاولات غير متاح. لن نعرض تقييمًا مبنيًا على بيانات ناقصة.','The attempt journal is unavailable. No assessment is shown from missing data.')}}</p></section>}
-    <p class="privacy">{{a.text('التحليل يعتمد على سجل ملفك الحالي خلال 14 يومًا. لا يتتبع شخصيتك أو نشاطك خارج المنصة، ولا يرسل بيانات إضافية إلى نموذج خارجي.','Analysis uses your active profile’s 14-day journal. It does not infer personality or track activity outside the platform, and sends no extra data to external models.')}}</p>
+    <p class="privacy">{{a.text('التشخيص الحالي يعتمد على آخر 14 يومًا، والتاريخ الإضافي على الأحداث المتاحة حتى 90 يومًا. لا يتتبع شخصيتك أو نشاطك خارج المنصة، ولا يرسل بيانات إضافية إلى نموذج خارجي.','Current diagnosis uses the 14-day journal; extended history uses available events up to 90 days. It does not infer personality or track activity outside the platform, and sends no extra data to external models.')}}</p>
   }
 </main>
