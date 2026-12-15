@@ -50,7 +50,8 @@
     } @else {
       <div class="home-course-grid">
         @for (course of courses(); track course.track) {
-          <article class="home-course-card">
+          <article class="home-course-card" [attr.data-track]="course.track">
+            <span class="home-course-mark" aria-hidden="true">{{ course.track === 'javascript' || course.track === 'js' ? 'JS' : course.track === 'csharp' ? 'C#' : course.track === 'db' || course.track === 'database' ? 'SQL' : course.track.toUpperCase() }}</span>
             <h3>{{ courseTitle(course) }}</h3>
             <p class="home-course-description">{{ courseDescription(course) }}</p>
             <a [routerLink]="['/learning-paths', course.track]">
