@@ -55,9 +55,13 @@ export class RunBenefitComponent implements OnInit{
  private readonly reader=inject(LearnerStorageService);
  private readonly ref=inject(DestroyRef);
  readonly busy=signal(false);
- readonly modelSelected=signal(false);
- readonly selection=signal(0);
- readonly benefit=computed(()=>runBenefit(this.context(),this.more(),this.tutor.status().enabled?this.selection():0));
+ private readonly modelChoice=signal<{context:RunBenefitContext;profile:string;learner:string;index:number}|null>(null);
+ readonly modelSelected=computed(()=>{
+   const choice=this.modelChoice(),active=this.reader.activeProfile();
+   return !!choice&&choice.context===this.context()&&choice.profile===this.tutor.status().profile&&active.ok&&choice.learner===active.value.profile.id&&this.tutor.status().enabled;
+ });
+ readonly selection=computed(()=>this.modelSelected()?this.modelChoice()!.index:0);
+ readonly benefit=computed(()=>runBenefit(this.context(),this.more(),this.selection()));
  ngOnInit(){if(this.tutor.status().enabled) void this.choose();}
  async choose(){
    const context=this.context(), active=this.reader.activeProfile(), model=this.tutor.status().profile;
@@ -66,7 +70,7 @@ export class RunBenefitComponent implements OnInit{
    const current=()=>{const latest=this.reader.activeProfile();return !this.ref.destroyed && this.context()===context && latest.ok && latest.value.profile.id===profile && this.tutor.status().enabled && this.tutor.status().profile===model;};
    const assessment={purpose:"benefit",track:context.track,concept:context.concept.slice(0,180),stage:1,options:benefitOptions(context).map(o=>o.modelLabel)};
    this.busy.set(true);
-   try{const selected=await this.tutor.pick(assessment,current);if(current()&&selected!==null){this.selection.set(selected);this.modelSelected.set(true);}}
+   try{const selected=await this.tutor.pick(assessment,current);if(current()&&selected!==null){this.modelChoice.set({context,profile:model,learner:profile,index:selected});}}
    catch{/* Curated default stays available if local inference fails. */}
    finally{if(!this.ref.destroyed)this.busy.set(false);}
  }

@@ -37,7 +37,16 @@ export function adviceFor(attempt:Attempt) {
     incomplete:["راجع اسم الحقل المطلوب ونوعه داخل التعريف وأكمل جسم الدالة قبل التحقق.","Check required field names and types in the declaration and finish the method body."],
     snippet:["قارن الجزء المطلوب بمحتوى الملف المحدد خارج التعليقات.","Compare the required snippet with active code in the target file."]
   };
-  const specific=Object.hasOwn(byError,kind) ? byError[kind] : byError["output"];
+  // A missing field is meaningful for Angular, but not a general SQL/HTML
+  // diagnostic. Keep the action appropriate to the actual track.
+  const incomplete:Record<string,string[]>={
+    html:["حدّد الجزء المطلوب من العنصر وقارنه بالمثال، من غير إعادة كتابة الصفحة.","Locate the required part of the element and compare it with the example."],
+    css:["راجع المحدد والخاصية المطلوبة؛ افحص تغييرًا واحدًا فقط.","Inspect the selector and required property, one change at a time."],
+    js:["حدّد التعليمة المطلوبة التي لم تكتمل، ثم تتبّع أثرها على الناتج.","Locate the unfinished instruction and trace its effect on the output."],
+    database:["حدّد خطوة الاستعلام الناقصة وقارن الأعمدة أو الصفوف المتوقعة.","Identify the missing query operation and compare the expected rows or columns."],
+    csharp:["راجع التعريف أو التعليمة التي لم تكتمل في موضع الخطأ فقط.","Inspect the unfinished declaration or instruction at the error location."]
+  };
+  const specific=kind==="incomplete"&&Object.hasOwn(incomplete,track)?incomplete[track]:Object.hasOwn(byError,kind) ? byError[kind] : byError["output"];
   const grounded=[specific,trace,kind==="concept" ?
     ["توقّع أثر كل اختيار قبل ما تقرر.","Predict the effect of each choice before deciding."] : focus];
   // Every candidate stays anchored to checked evidence, even when AI selects a different option.
@@ -91,21 +100,23 @@ export class AttemptCoachComponent {
   readonly attempt=input.required<Attempt>();
   readonly builtIn=input(true);
   readonly hintShown=output<number>();
-  readonly stage=signal(0);
+  private readonly hintState=signal<{attempt:Attempt;stage:number}|null>(null);
+  readonly stage=computed(()=>{const state=this.hintState();return state?.attempt===this.attempt()?state.stage:0;});
   readonly candidates=computed(()=>adviceFor(this.attempt()));
   readonly knowledge=computed(()=>retrievedHint(this.attempt().track,this.attempt().observed));
   readonly pairForStage=computed<[string,string]>(()=>{const pair=this.candidates()[Math.max(0,this.stage()-1)];return [pair[0],pair[1]];});
-  showHint(){if(this.stage()>=2)return;this.stage.update(v=>v+1);this.hintShown.emit(this.stage());}
+  showHint(){if(this.stage()>=2)return;const next=this.stage()+1;this.hintState.set({attempt:this.attempt(),stage:next});this.hintShown.emit(next);}
   readonly tutor=inject(LocalTutorService);
   readonly a=inject(AppearancePreferencesService);
   private readonly answerPair=signal<string[]|null>(null);
-  readonly answer=computed(()=>this.resultAttempt()===this.attempt()&&this.resultLanguage()===this.a.locale()?this.answerPair():null);
+  readonly answer=computed(()=>this.resultAttempt()===this.attempt()&&this.resultLanguage()===this.a.locale()&&this.resultProfile()===this.tutor.status().profile?this.answerPair():null);
   readonly busy=signal(false);
   readonly fallback=signal(false);
   private readonly resultAttempt=signal<Attempt|null>(null);
   private readonly resultLanguage=signal<"ar"|"en">("en");
+  private readonly resultProfile=signal<"light"|"balanced"|"advanced"|null>(null);
   private readonly generatedText=signal<string|null>(null);
-  readonly generated=computed(()=>this.resultAttempt()===this.attempt()&&this.resultLanguage()===this.a.locale()?this.generatedText():null);
+  readonly generated=computed(()=>this.answer()?this.generatedText():null);
   readonly modelName=signal("");
   private readonly reader=inject(LearnerStorageService);
   private readonly ref=inject(DestroyRef);
@@ -117,7 +128,7 @@ export class AttemptCoachComponent {
       return !this.ref.destroyed && this.attempt()===attempt && this.a.locale()===language && this.tutor.status().profile===profile && active.ok && active.value.profile.id===attempt.profile;
     };
     if(this.busy() || !current()) return;
-    this.resultAttempt.set(attempt);this.resultLanguage.set(language);
+    this.resultAttempt.set(attempt);this.resultLanguage.set(language);this.resultProfile.set(profile);
     this.answerPair.set(null);this.generatedText.set(null);this.fallback.set(false);
     this.modelName.set(this.tutor.models[profile].name);
     this.busy.set(true);
@@ -128,8 +139,8 @@ export class AttemptCoachComponent {
       });
       if(current() && this.tutor.status().enabled){
         if(result){this.answerPair.set(choices[result.choice]);this.generatedText.set(result.text);}
-        else if(!this.answerPair()){this.answerPair.set(choices[0]);this.fallback.set(true);}
+        else if(!this.answerPair()){this.answerPair.set(choices[1]??choices[0]);this.fallback.set(true);}
       }
-    } finally { this.busy.set(false); }
+    } finally { if(!this.ref.destroyed)this.busy.set(false); }
   }
 }

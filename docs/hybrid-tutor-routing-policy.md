@@ -10,3 +10,6 @@ Stable IDs now originate in the curated weeklyPlanOptions, survive Angular analy
 
 ## Server pilot
 Default-off staging-only weekly review, authenticated consent, strict aggregate schema, shared transactional quota. See docs/cloud-tutor-pilot.md. No student UI activation or production changes.
+
+## Hint quality hardening
+Expanded curated facts for bilingual, context-specific diagnostics (label, background, flex axis, accumulator, grouped COUNT, numeric type, return, Angular binding). Ambiguous symbol matches abstain; the validator diagnosis remains visible. Generic incomplete hints now respect the track. Hint stages reset for a new attempt; previous-model generated explanations and prior-run selections cannot be applied to a different context/profile. No claim that generated model quality has improved or that semantic accuracy is proven. Existing cloud pilot stays disabled. Staging exact-deployment check remains deferred, not waived as passed.
