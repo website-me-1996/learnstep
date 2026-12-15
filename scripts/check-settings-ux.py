@@ -87,8 +87,13 @@ with sync_playwright() as pw:
       expect(page.get_by_label("تباعد السطور",exact=True)).to_have_value("normal")
       assert page.locator(".header-actions a").evaluate_all("a=>a.map(el=>el.pathname)")==["/home","/learning-paths","/practice","/project","/progress","/settings"]
       for path in ["/home","/learning-paths","/practice","/project","/progress","/settings"]:
+       toggle=page.locator(".menu-toggle")
+       expect(toggle).to_have_attribute("aria-expanded","false")
+       toggle.click()
+       expect(toggle).to_have_attribute("aria-expanded","true")
        page.locator(f'.header-actions a[href="{path}"]').click()
        expect(page).to_have_url(base+path)
+       expect(page.locator(".header-actions")).to_be_hidden()
        expect(page.locator("main h1")).to_be_visible()
        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),path
       page.goto(base+"/project")
