@@ -17,3 +17,5 @@ h1 { margin:0 0 8px; font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.35; }
 .status-message,.error-message { padding:18px; border:1px solid var(--app-line); border-radius:12px; background:var(--app-surface); }
 .error-message { border-color:#9c564e; }
 @media(max-width:520px){.learning-main { padding-block:18px 28px; }.section-heading { margin-block-end:14px; }.course-grid { gap:10px; }.course-link { gap:6px; }}
+
+.course-link{border-radius:18px;background:var(--app-card);box-shadow:var(--app-shadow)}.course-count{border-block-start:1px solid var(--app-line);padding-block-start:10px}
