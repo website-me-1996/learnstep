@@ -6,14 +6,16 @@ import {mkdir,rm,readFile,writeFile,cp,rename} from "node:fs/promises";
 import {join} from "node:path";
 import {assetInfo,modelChunkBytes,publishedQwenBytes,publishedPartName,publishedWeightRoot,validPublishedManifest,publishedMetadataFiles} from "../model-asset-paths.js";
 import {lockedWeight,assertLockedManifest} from "./model-weight-lock.mjs";
-import {retryPackage,requireHttp} from "./model-package-retry.mjs";
+import {retryPackage,requireHttp,hubBuildHeaders} from "./model-package-retry.mjs";
+// At most two rate-limit waits across the entire build, including metadata.
+const rateBudget={remaining:2};
 for(const profile of ["balanced","light"]){
 const info=assetInfo(profile,"onnx/model_quantized.onnx");
 const dest=join("build/cloudflare-angular",publishedWeightRoot(info).slice(1));
 const cache=join("build/model-weight-cache",info.revision);
 const tmp=cache+".partial";
 const hash=b=>createHash("sha256").update(b).digest("hex");
-const retry=fn=>retryPackage(fn,{profile});
+const retry=fn=>retryPackage(fn,{profile,rateBudget});
 const locked=lockedWeight(profile,info.revision);
 const metadata=locked.sha256,expectedBytes=locked.bytes;
 async function verify(dir){
@@ -34,7 +36,7 @@ let manifest;
 try{manifest=await verify(cache);console.log("Reusing verified build cache",manifest.sha256);}catch{
  await retry(async()=>{
   await rm(tmp,{recursive:true,force:true});await mkdir(tmp,{recursive:true});
-  const response=await fetch(info.url,{redirect:"follow",headers:{"Accept-Encoding":"identity"},signal:AbortSignal.timeout(300000)});
+  const response=await fetch(info.url,{redirect:"follow",headers:hubBuildHeaders(info.url),signal:AbortSignal.timeout(300000)});
   requireHttp(response,"Pinned weight download");
   assert.ok(response.body);
   assert.ok(!/text\/html/i.test(response.headers.get("content-type")||""));
@@ -76,7 +78,7 @@ await mkdir(join(dest,"metadata"),{recursive:true});
 for(const file of publishedMetadataFiles){
  const entry=assetInfo(profile,file);
  await retry(async()=>{
-  const response=await fetch(entry.url,{signal:AbortSignal.timeout(30000)});
+  const response=await fetch(entry.url,{headers:hubBuildHeaders(entry.url),redirect:"follow",signal:AbortSignal.timeout(30000)});
   if(file==="generation_config.json"&&response.status===404)return;
   requireHttp(response,"Pinned model metadata "+file);
   assert.ok(!/text\/html/i.test(response.headers.get("content-type")||""));

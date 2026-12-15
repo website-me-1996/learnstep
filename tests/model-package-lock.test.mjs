@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {lockedWeight,assertLockedManifest} from "../scripts/model-weight-lock.mjs";
-import {retryDelay,requireHttp,retryPackage} from "../scripts/model-package-retry.mjs";
+import {retryDelay,requireHttp,retryPackage,rateLimitDelay,hubBuildHeaders} from "../scripts/model-package-retry.mjs";
 import {assetInfo} from "../model-asset-paths.js";
 test("the verified immutable weight locks fail closed on changed revisions, sizes and digests",()=>{
  for(const profile of ["light","balanced"]){
@@ -24,4 +24,20 @@ test("rate limits back off using Retry-After, while permanent HTTP failures stop
  calls=0;
  await assert.rejects(retryPackage(async()=>{calls++;requireHttp(new Response(null,{status:404}),"Hub");},{delay:async()=>{throw Error("permanent failure must not retry");}}),/HTTP 404/);
  assert.equal(calls,1);
+});
+
+test("429 without Retry-After waits a full window, with a shared bounded retry budget",async()=>{
+ assert.equal(rateLimitDelay(null),305000);
+ assert.equal(rateLimitDelay("300"),300000);
+ assert.equal(rateLimitDelay("600"),null);
+ assert.equal(rateLimitDelay("invalid"),305000);
+ const waits=[],budget={remaining:1};let calls=0;
+ await assert.rejects(retryPackage(async()=>{calls++;requireHttp(new Response(null,{status:429}),"Hub");},{rateBudget:budget,delay:async ms=>waits.push(ms)}),/HTTP 429/);
+ assert.equal(calls,2);assert.deepEqual(waits,[305000]);assert.equal(budget.remaining,0);
+ await assert.rejects(retryPackage(async()=>requireHttp(new Response(null,{status:429,headers:{"Retry-After":"600"}}),"Hub"),{delay:async()=>{throw Error("must not retry too early");}}),/HTTP 429/);
+});
+test("optional build-only Hub token is restricted to the exact HTTPS Hub origin",()=>{
+ assert.deepEqual(hubBuildHeaders("https://huggingface.co/example",""),{"Accept-Encoding":"identity"});
+ assert.deepEqual(hubBuildHeaders("https://huggingface.co/example","test-token"),{"Accept-Encoding":"identity",Authorization:"Bearer test-token"});
+ for(const url of ["http://huggingface.co/example","https://huggingface.co.example.com/","https://user@huggingface.co/example"])assert.throws(()=>hubBuildHeaders(url,"test-token"));
 });
