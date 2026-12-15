@@ -1,0 +1,49 @@
+<main class="dashboard">
+  <header class="dashboard-hero">
+    <div><span class="eyebrow">{{a.text('مساحة التعلم الشخصية','Personal learning space')}}</span><h1>{{a.text('لوحة المتعلم','Learning dashboard')}}</h1><p>{{a.text('اكتشف تقدمك وطريقة التدريب التي تستحق التجربة التالية.','Explore your progress and the next learning method to try.')}}</p></div>
+    <a routerLink="/progress">{{a.text('سجل التقدم والتدريب','Progress and practice journal')}}</a>
+  </header>
+  @if(error()){<p class="panel" role="alert">{{a.text('تعذر قراءة ملف المتعلم الحالي.','Could not read the active learner profile.')}} <button (click)="refresh()">{{a.text('أعد المحاولة','Retry')}}</button></p>}
+  @else if(data();as d){
+    <section class="stats" aria-label="Learning indicators">
+      <article class="panel"><span>{{a.text('دروس موثقة الإكمال','Recorded completed lessons')}}</span><strong>{{n(totals()?.completed??null)}}</strong><small>{{a.text('من أصل','Out of')}} {{n(totals()?.total??null)}}</small></article>
+      <article class="panel"><span>{{a.text('النجوم','Stars')}}</span><strong>{{n(d.earnedStars)}}</strong></article>
+      <article class="panel"><span>{{a.text('أيام التدريب المسجلة','Recorded practice days')}}</span><strong>{{n(insights()?.days??null)}}</strong><small>{{a.text('آخر 14 يومًا','Last 14 days')}}</small></article>
+      <article class="panel"><span>{{a.text('خطوات صححتها بعد الخطأ','Steps recovered after errors')}}</span><strong>{{n(insights()?.recovered??null)}}</strong></article>
+    </section>
+    <section class="panel"><h2>{{a.text('تقدم المسارات','Track completion')}}</h2>
+      @if(loading()){<p role="status">{{a.text('جارٍ مطابقة سجلات الإكمال بالمنهج…','Matching completion records to the curriculum…')}}</p>}
+      @else if(!tracks().length){<p>{{a.text('تعذر تحميل نسب المسارات.','Track completion unavailable.')}}</p>}
+      <div class="tracks">
+        @for(t of tracks();track t.track){
+          <article class="track"><h3>{{names[t.track]}}</h3><p>{{n(t.completed)}} / {{n(t.total)}}</p>
+            @if(t.percent!==null){<progress [value]="t.percent" max="100" [attr.aria-label]="names[t.track]">{{t.percent}}%</progress><strong>{{n(t.percent)}}%</strong>}
+            @else{<p>{{a.text('البيانات غير متاحة','Data unavailable')}}</p>}
+            <a [routerLink]="t.next?['/learning-paths',t.track,t.next]:['/learning-paths',t.track]">{{t.next?a.text('أكمل المسار','Continue track'):a.text('عرض المسار','View track')}}</a>
+          </article>
+        }
+      </div>
+      <small>{{a.text('الإكمال يحسب الدروس المسجلة فعليًا، لا الدروس التي فتحتها فقط.','Completion counts recorded completed lessons, not merely opened lessons.')}}</small>
+    </section>
+    @if(insights();as i){
+      <section class="panel evidence"><h2>{{a.text('تحليل طريقة التعلم','Learning patterns')}}</h2>
+        <p>{{n(i.tasks)}} {{a.text('خطوة مختلفة ·','distinct steps ·')}} {{n(i.days)}} {{a.text('أيام نشاط ·','active days ·')}} {{n(i.attempts)}} {{a.text('محاولة قابلة للتقييم','scored attempts')}}</p>
+        @if(i.capped){<p role="status">{{a.text('السجل بلغ حد 600 حدث؛ المقارنة والتشخيص المتكرر غير متاحين لهذه العينة.','The log reached its 600-event cap; pattern diagnosis and comparison are unavailable for this sample.')}}</p>}
+        @else if(!i.enough){<p role="status">{{a.text('لسه بنجمع أدلة. نحتاج 12 خطوة مختلفة على الأقل، في 5 أيام نشاط تمتد على 7 أيام أو أكثر، قبل اقتراح نمط متكرر.','Still gathering evidence. At least 12 distinct steps across 5 active days spanning 7 or more days are required for a recurring pattern.')}}</p>}
+        @else if(i.recurring;as pattern){<div class="insight"><h3>{{label(pattern.family)}}</h3><p>{{a.text('ظهر هذا النمط في','This pattern appeared in')}} {{n(pattern.steps)}} {{a.text('خطوات مختلفة عبر','different steps across')}} {{n(pattern.days)}} {{a.text('أيام.','days.')}}</p></div>}
+        @else{<p>{{a.text('لا يظهر نمط أخطاء متكرر يستحق تعميمه في العينة الحالية.','No recurring error pattern warrants a generalization in this sample.')}}</p>}
+        <div class="mini-stats"><span>{{a.text('خطوات ناجحة','Passed steps')}} <b>{{n(i.passed)}} / {{n(i.tasks)}}</b></span><span>{{a.text('تلميحات مستعملة','Hints used')}} <b>{{n(i.hints)}}</b></span><span>{{a.text('توقعات مسجلة','Recorded predictions')}} <b>{{n(i.predictions)}}</b></span><span>{{a.text('محاولات مستبعدة من تقييم المهارة','Attempts excluded from skill assessment')}} <b>{{n(i.excluded)}}</b></span></div>
+        <h3>{{a.text('مقارنة أسبوعين','Two-week comparison')}}</h3>
+        @if(i.comparable){<p>{{a.text('نسبة النجاح من أول محاولة مسجلة:','First recorded attempt success:')}} {{n(i.prior.rate)}}% → {{n(i.recent.rate)}}%</p>}
+        @else{<p>{{a.text('المقارنة تحتاج 5 خطوات مختلفة و3 أيام نشاط في كل أسبوع، دون بلوغ حد السجل.','Comparison requires 5 distinct steps and 3 active days per week, without a capped log.')}}</p>}
+      </section>
+      <section class="panel next"><span class="eyebrow">{{a.text('تجربة تعلم · 5 دقائق','Learning experiment · 5 minutes')}}</span><h2>{{a.text('خطتك التالية','Your next plan')}}</h2>
+        @if(method();as m){<h3>{{a.text(...m.title)}}</h3><p>{{a.text(...m.action)}}</p><p>{{a.text('جرّب الطريقة على تمرين جديد ثم راجع نتائج محاولاتك لاحقًا. هذه فرضية تعليمية وليست حكمًا على قدراتك.','Try this on a new exercise, then review later attempts. This is a learning hypothesis, not a judgment of your ability.')}}</p>}
+        @else{<p>{{a.text('اختر تمرينًا صغيرًا، توقّع النتيجة ثم جرّب. سيظهر اقتراح أكثر تخصيصًا حين تتوفر أدلة كافية.','Choose a tiny exercise, predict the result, then try it. A more tailored suggestion will appear with enough evidence.')}}</p>}
+        <a class="primary" routerLink="/progress">{{a.text('افتح التدريب المقترح وسجل الأخطاء','Open suggested training and error journal')}}</a>
+        @if(i.pending.length){<p>{{n(i.pending.length)}} {{a.text('خطوة تحتاج مراجعة؛ راجع السجل لفتح النشاط الأصلي.','steps need review; open the journal to revisit the original activity.')}}</p>}
+      </section>
+    } @else {<section class="panel"><h2>{{a.text('تحليل النشاط','Activity analysis')}}</h2><p>{{a.text('سجل المحاولات غير متاح. لن نعرض تقييمًا مبنيًا على بيانات ناقصة.','The attempt journal is unavailable. No assessment is shown from missing data.')}}</p></section>}
+    <p class="privacy">{{a.text('التحليل يعتمد على سجل ملفك الحالي خلال 14 يومًا. لا يتتبع شخصيتك أو نشاطك خارج المنصة، ولا يرسل بيانات إضافية إلى نموذج خارجي.','Analysis uses your active profile’s 14-day journal. It does not infer personality or track activity outside the platform, and sends no extra data to external models.')}}</p>
+  }
+</main>
