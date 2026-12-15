@@ -1,0 +1,9 @@
+:host{display:block;min-width:0}
+.cloud-review{border:1px solid var(--app-line);border-radius:var(--ui-radius,12px);padding-inline:clamp(12px,2vw,20px);margin-block:12px;background:var(--app-surface);color:var(--app-ink)}
+.cloud-review>summary{cursor:pointer;min-height:44px;padding-block:12px;font-weight:700}
+.cloud-review[open]{padding-block-end:12px}
+.cloud-review p{line-height:1.8;margin-block:.5rem;overflow-wrap:anywhere}
+.cloud-limits{color:var(--app-muted)}
+button{font:inherit;cursor:pointer;min-height:44px;padding:.55rem .9rem;margin-block:.4rem;margin-inline-end:.4rem;border-radius:.7rem;color:var(--app-accent);background:var(--app-surface);border:1px solid currentColor;max-width:100%;white-space:normal}
+button:disabled{opacity:.65;cursor:not-allowed}
+[role=status]:empty{display:none}

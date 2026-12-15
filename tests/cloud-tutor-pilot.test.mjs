@@ -12,7 +12,7 @@ function storage(){
  return s;
 }
 async function signed(id=account,exp=Date.now()+600000){
- const body=Buffer.from(JSON.stringify({kind:"session",sub:"synthetic-google-subject",account:id,sid:"test-session",exp})).toString("base64url");
+ const body=Buffer.from(JSON.stringify({kind:"session",sub:"synthetic-google-subject",account:id,sid:"S".repeat(43),exp})).toString("base64url");
  const key=await crypto.subtle.importKey("raw",new TextEncoder().encode(secret),{name:"HMAC",hash:"SHA-256"},false,["sign"]);
  const sig=Buffer.from(await crypto.subtle.sign("HMAC",key,new TextEncoder().encode(body))).toString("base64url");
  return "__Host-learnstep-account="+body+"."+sig;
@@ -80,7 +80,7 @@ test("model sees only aggregate evidence and cannot replace the workout",async()
  assert.equal(calls[0].model,MODELS.reasoning);
  assert.equal(calls[0].input.max_tokens,512);
  assert.deepEqual(JSON.parse(calls[0].input.messages[1].content).evidence,evidence);
- assert.doesNotMatch(JSON.stringify(calls),/synthetic-google-subject|test-session|AAAAAAAAAAA/);
+ assert.doesNotMatch(JSON.stringify(calls),/synthetic-google-subject|SSSSSSSSSSS|AAAAAAAAAAA/);
  assert.equal((await cloudTutor(req(),env)).status,429);
  assert.equal(calls.length,1);
 });

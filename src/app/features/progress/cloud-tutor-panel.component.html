@@ -1,0 +1,43 @@
+@if(staging && accountCloud.account()){
+ <details class="cloud-review">
+  <summary>{{a.text("مراجعة سحابية (اختياري)","Cloud review (optional)")}}</summary>
+  <p>{{a.text("التدريب المقترح يعمل بدون السحابة. هذه مراجعة تجريبية منفصلة؛ لن تُرسل بيانات لمجرد فتح الصفحة أو تفعيل الموافقة.","Your workout works without the cloud. This is a separate experimental review; opening the page or granting consent does not submit practice evidence.")}}</p>
+  @if(!online()){<p role="status">{{a.text("أنت غير متصل. أكمل التدريب على جهازك.","You are offline. Continue practicing on your device.")}}</p>}
+  @if(checked();as status){
+   @if(!status.enabled){<p role="status">{{a.text("المراجعة السحابية غير متاحة حاليًا. التدريب المحلي والاقتراح الأساسي متاحان.","Cloud review is currently unavailable. Local practice and the standard recommendation remain available.")}}</p>}
+   @if(status.enabled){
+    <p>{{a.text("إذا طلبت المراجعة، نرسل المسار البرمجي ونوع الخطأ والأعداد المجمعة للمحاولات فقط إلى Cloudflare Workers AI. لا يُرسل الكود أو الاسم أو البريد أو السجل الكامل. يمكنك الرفض أو إلغاء الموافقة؛ الإلغاء لا يسحب طلبًا أُرسل بالفعل.","If you request review, only programming track, error family and aggregate practice counts are sent to Cloudflare Workers AI. No code, name, email or full journal is sent. You may refuse or revoke consent; revocation cannot retract a request already submitted.")}}</p>
+    <p class="cloud-limits">{{a.text("حد المراجعة التجريبية للحساب يوميًا:","Pilot daily reviews per account:")}} {{status.dailyAccountLimit}} · {{a.text("الحصة المشتركة للطلاب:","Shared learner limit:")}} {{status.dailyPilotLimit}}</p>
+    @if(!eligible()){<p>{{a.text("المراجعة التجريبية متاحة للملف الأساسي المرتبط بالحساب بعد استقرار المزامنة وتوفر بيانات كافية. لا تحتاج للسحابة للاستفادة من التدريب.","The pilot requires the account's default learner profile, settled account sync and sufficient practice evidence. You do not need the cloud to benefit from the workout.")}}</p>}
+    @if(!status.consent && eligible()){
+     <button type="button" (click)="accept()" [disabled]="busy()||!online()">{{a.text("أوافق على المراجعة السحابية الاختيارية","Agree to optional cloud review")}}</button>
+    }
+    @if(status.consent && eligible()){
+     <button type="button" (click)="ask()" [disabled]="busy()||!online()">{{a.text("راجع هذا التدريب سحابيًا الآن","Review this workout in the cloud now")}}</button>
+    }
+   }
+   @if(status.consent){
+    <p>{{a.text("الموافقة محفوظة لهذا الحساب، وليست موافقة النسخ الاحتياطي.","Consent is stored for this account, independently of backup consent.")}}</p>
+    <button type="button" (click)="revoke()" [disabled]="busy()||!online()">{{a.text("إلغاء موافقة المراجعة السحابية","Revoke cloud review consent")}}</button>
+   }
+  }
+  <button type="button" (click)="check()" [disabled]="busy()||!online()">{{a.text("تحقق من إتاحة المراجعة والموافقة","Check review availability and consent")}}</button>
+  <div role="status" aria-live="polite">
+   @if(busy()){<p>{{a.text("جارٍ تنفيذ الطلب…","Request in progress…")}}</p>}
+   @switch(review()){
+    @case("agreed"){<p>{{a.text("وافقت المراجعة السحابية التوصية الأساسية؛ التدريب لم يتغير.","Cloud review agreed with the original recommendation; your workout is unchanged.")}}</p>}
+    @case("not_confirmed"){<p>{{a.text("لم يؤكد النموذج التوصية. احتفظ بالتدريب المبني على محاولاتك.","The model did not confirm the recommendation. Keep the workout based on your practice.")}}</p>}
+    @case("unavailable"){<p>{{a.text("تعذّرت المراجعة السحابية؛ أكمل التدريب المقترح.","Cloud review was unavailable; continue with the suggested workout.")}}</p>}
+   }
+   @switch(notice()){
+    @case("quota"){<p>{{a.text("نفدت الحصة اليومية أو المشتركة. أكمل التدريب بدون السحابة.","The daily or shared quota is exhausted. Continue without the cloud.")}}</p>}
+    @case("session"){<p>{{a.text("تغيّر الحساب أو انتهت الجلسة. تحقق من الحساب قبل أي طلب آخر.","The account changed or the session expired. Check your account before another request.")}}</p>}
+    @case("consent"){<p>{{a.text("لم تُؤكد الموافقة. تحقق من حالتها مرة أخرى.","Consent was not confirmed. Check its status again.")}}</p>}
+    @case("disabled"){<p>{{a.text("الخدمة غير متاحة الآن. التدريب الأساسي مستمر.","The service is unavailable. Standard practice continues.")}}</p>}
+    @case("unknown"){<p>{{a.text("لم تُؤكد نتيجة تغيير الموافقة. تحقق من حالتها قبل المتابعة.","The consent change was not confirmed. Check its status before continuing.")}}</p>}
+    @case("revoked"){<p>{{a.text("تم تأكيد إلغاء الموافقة. لن تُرسل مراجعات جديدة دون موافقتك.","Consent revocation confirmed. New reviews require your consent.")}}</p>}
+    @case("error"){<p>{{a.text("لم يكتمل الطلب. لا توجد إعادة تلقائية؛ التدريب الأساسي متاح.","The request did not complete. No automatic retry; standard practice remains available.")}}</p>}
+   }
+  </div>
+ </details>
+}

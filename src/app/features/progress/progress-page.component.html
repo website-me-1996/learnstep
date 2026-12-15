@@ -152,4 +152,5 @@
     }
     <p class="progress-note">{{ appearance.text('الملف الحالي: ', 'Active profile: ') }}<bdi>{{data.profile.name}}</bdi> · {{appearance.text('بيانات هذا الجهاز','Device records')}}</p>
   }
+  <learnstep-cloud-tutor [summary]="snapshot()?.weeklyCoaching ?? null" [profileId]="snapshot()?.profile?.id ?? null" />
 </main>
