@@ -23,14 +23,15 @@
         <a class="home-primary" data-home-primary routerLink="/learning-paths/html/html-01-introduction">{{ appearance.text('ابدأ أول درس', 'Start first lesson') }} <span aria-hidden="true">←</span></a>
       }
     </div>
-    <div class="home-visual" aria-hidden="true"><div class="home-hero-art"><img src="/illustrations/learner-hero.webp" alt="" width="180" height="124" fetchpriority="high"></div>
-      @if(!signedIn()){<div class="home-visual-window">
+    <div class="home-visual" aria-hidden="true">
+      <div class="home-hero-art"><svg class="hero-decoration" viewBox="0 0 320 215" fill="none"><path class="hero-orbit" d="M7 174C18 60 124 13 222 36S331 133 302 192"/><path class="hero-swoosh" d="M17 175C66 184 84 100 152 92S249 139 309 76"/><path class="hero-rays" d="M245 44l7-20m6 32 16-12m-8 25 18-2" stroke-linecap="round"/><path class="hero-spark" d="M43 61l3-10 3 10 10 3-10 3-3 10-3-10-10-3zM285 124l2-7 2 7 7 2-7 2-2 7-2-7-7-2z"/><path class="hero-leaves" d="M31 183Q22 139 13 108m18 57Q53 149 56 128Q32 130 31 165zm-9-18Q1 141 2 119Q22 122 22 147zm-7-27Q33 103 31 84Q13 88 15 120z"/></svg><img src="/illustrations/learner-hero-hq.webp" alt="" width="270" height="186" fetchpriority="high"></div>
+      @if(!signedIn()){<div class="home-demo"><div class="home-visual-window">
         <div class="home-visual-toolbar"><i></i><i></i><i></i><span>HTML</span></div>
         <pre dir="ltr"><span>&lt;h1&gt;</span>Hello!<span>&lt;/h1&gt;</span>
 <span>&lt;p&gt;</span>Learn by doing<span>&lt;/p&gt;</span></pre>
         <div class="home-visual-result"><strong>Hello!</strong><small>Learn by doing</small></div>
       </div>
-      <div class="home-visual-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{{appearance.text('جرّب وشاهد النتيجة','Try and see the result')}}</div>}
+      <div class="home-visual-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{{appearance.text('جرّب وشاهد النتيجة','Try and see the result')}}</div></div>}
     </div>
   </section>
   @if (!signedIn()) {

@@ -81,7 +81,13 @@ with sync_playwright() as pw:
        expect(page.locator('[data-home-mode="visitor"]')).to_be_visible()
        expect(page.locator(".home-visitor-benefits")).to_be_visible()
        expect(page.locator(".home-course-card").first).to_be_visible()
-       assert page.locator(".home-hero-art img").evaluate("el=>el.complete&&el.naturalWidth>0")
+       assert page.locator(".home-hero-art img").evaluate("el=>el.complete&&el.naturalWidth===270&&el.naturalHeight===186")
+       assert page.locator(".home-visual").evaluate("""el=>{
+         const a=el.querySelector('.home-hero-art img').getBoundingClientRect();
+         const b=el.querySelector('.home-demo').getBoundingClientRect();
+         return a.right<=b.left+1||b.right<=a.left+1||a.bottom<=b.top+1||b.bottom<=a.top+1;
+       }"""), (lang,width,"portrait and sample overlap")
+       page.locator(".home-hero").screenshot(path=str(out/f"hero-{label}.png"))
        assert page.locator(".home-course-card h3").all_text_contents() and all(len(x.strip())<=12 for x in page.locator(".home-course-card h3").all_text_contents())
        assert all(len(x.split())<=8 for x in page.locator(".home-course-description").all_text_contents())
        assert page.locator(".home-course-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")== (6 if width>=1000 else 2)
