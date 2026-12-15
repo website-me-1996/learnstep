@@ -10,6 +10,8 @@ import { LearnerProgressService } from "../../core/services/learner-progress.ser
 import { CourseCatalogEntry } from "../../shared/models/curriculum";
 import { LearnerResumeResult } from "../../shared/models/learner-resume";
 import { LearnerProgressResult, LearnerProgressSnapshot } from "../../shared/models/learner-progress";
+import { AccountCloudService } from "../../core/services/account-cloud.service";
+import { signal } from "@angular/core";
 import { HomePageComponent } from "./home-page.component";
 
 const course: CourseCatalogEntry = {
@@ -48,13 +50,15 @@ const htmlCourse = {
 async function createPage(
   loadCatalog: () => ReturnType<CurriculumDataService["loadCatalog"]>,
   snapshot: LearnerProgressResult,
-  resume: LearnerResumeResult = { ok: true, value: null }
+  resume: LearnerResumeResult = { ok: true, value: null },
+  account: string | null = null
 ) {
   await TestBed.configureTestingModule({
     imports: [HomePageComponent],
     providers: [
       provideRouter([]),
-      { provide: AppearancePreferencesService, useValue: { locale: () => "en", text: (_ar: string, en: string) => en } },
+      { provide: AccountCloudService, useValue: { account: signal(account), phase: signal(account ? "ready" : "guest") } },
+      { provide: AppearancePreferencesService, useValue: { locale: () => "en", stars: () => 0, text: (_ar: string, en: string) => en } },
       { provide: CurriculumDataService, useValue: { loadCatalog, loadCourse: () => of(htmlCourse) } },
       { provide: LearnerGrowthService, useValue: { read: () => ({ ok: true, value: null }) } },
       { provide: LearnerProgressService, useValue: { snapshot: () => snapshot } },
@@ -82,6 +86,22 @@ describe("Angular home page", () => {
     expect(text).toContain("54");
     expect(text).toContain("4");
     expect(fixture.nativeElement.querySelector('a[href="/learning-paths/html"]')).not.toBeNull();
+  });
+
+  it("shows a visitor landing without fake learner metrics and leaves the lessons accessible", async () => {
+    const fixture = await createPage(() => of([course]), {ok:true,value:progress});
+    expect(fixture.nativeElement.querySelector('[data-home-mode="visitor"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector(".home-visitor-benefits")).not.toBeNull();
+    expect(fixture.nativeElement.querySelector(".home-dashboard-stats")).toBeNull();
+    expect(fixture.nativeElement.querySelector('.home-join a[href="/api/account/v1/login"]')).not.toBeNull();
+  });
+
+  it("uses the real learner snapshot when signed in, with no invented success rate", async () => {
+    const fixture = await createPage(() => of([course]), {ok:true,value:progress}, {ok:true,value:null}, "test-account");
+    expect(fixture.nativeElement.querySelector('[data-home-mode="learner"]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector(".home-visitor-benefits")).toBeNull();
+    expect(fixture.nativeElement.querySelector(".home-dashboard-stats").textContent).toContain("Unavailable");
+    expect(fixture.nativeElement.querySelector(".home-dashboard-stats").textContent).toContain("4");
   });
 
   it("reports catalog and storage failures instead of showing invented fallback values", async () => {
