@@ -146,6 +146,11 @@ with preview() as base, sync_playwright() as pw:
     panel.get_by_role("button",name="Allow cloud backup").click()
     expect(panel.get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()
     assert saved["revision"]==1 and len(calls)==1
+    # A burst of progress events should coalesce into one status/snapshot check.
+    with first.expect_request(lambda r:r.url.endswith("/status")):
+        first.evaluate("()=>{for(let i=0;i<20;i++)window.dispatchEvent(new Event('steplearn:progress-saved'));}")
+    expect(panel.get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()
+    assert saved["revision"]==1 and len(calls)==1
     second=device()
     second.goto(base+"/settings")
     second.wait_for_function("JSON.parse(localStorage.getItem('khotwa-v1')||'{}').lessons===12")

@@ -38,22 +38,39 @@ export class AccountCloudService {
   private conflictRevision:number|null=null;
   private exportedRevision:number|null=null;
   private timer?:number;
+  private saveTimer?:number;
+  private savePending=false;
   private readonly refresh=()=>{void this.sync();};
+  private readonly onSaved=()=>{
+    // Local-only learners do not need an account lookup after every edit.
+    if(!this.account()&&!this.isBound())return;
+    this.savePending=true;this.scheduleSaved();
+  };
+  private scheduleSaved(){
+    if(this.timer===undefined||this.busy||this.saveTimer!==undefined||!this.savePending||document.hidden||!navigator.onLine)return;
+    this.saveTimer=window.setTimeout(()=>{
+      this.saveTimer=undefined;
+      if(this.busy||document.hidden||!navigator.onLine)return;
+      this.savePending=false;void this.sync();
+    },750);
+  }
   start(safeRestore:()=>boolean,mayDiscover:()=>boolean){
     if(this.timer!==undefined)return;
     this.safeRestore=safeRestore;
     this.mayDiscover=mayDiscover;
     this.timer=window.setInterval(this.refresh,30000);
     window.addEventListener("online",this.refresh);
-    window.addEventListener("steplearn:progress-saved",this.refresh);
+    window.addEventListener("steplearn:progress-saved",this.onSaved);
     document.addEventListener("visibilitychange",this.refresh);
     void this.sync();
   }
   stop(){
     if(this.timer!==undefined)window.clearInterval(this.timer);
     this.timer=undefined;
+    if(this.saveTimer!==undefined)window.clearTimeout(this.saveTimer);
+    this.saveTimer=undefined;this.savePending=false;
     window.removeEventListener("online",this.refresh);
-    window.removeEventListener("steplearn:progress-saved",this.refresh);
+    window.removeEventListener("steplearn:progress-saved",this.onSaved);
     document.removeEventListener("visibilitychange",this.refresh);
   }
   isBound(){try{return !!this.metadata();}catch{return true;}}
@@ -97,6 +114,8 @@ export class AccountCloudService {
     if(!this.account()&&!this.isBound()&&!this.mayDiscover()&&!adopt&&!replace)return;
     if(!navigator.onLine){this.phase.set("offline");return;}
     this.busy=true;
+    if(this.saveTimer!==undefined)window.clearTimeout(this.saveTimer);
+    this.saveTimer=undefined;this.savePending=false;
     try{
       const status=await this.request("/status");
       if(!status.configured){this.account.set(null);this.phase.set("unconfigured");return;}
@@ -144,7 +163,7 @@ export class AccountCloudService {
       this.detail.set(message);
       if(message==="http_412"){this.exportedHash=null;this.exportedRevision=null;this.conflictRevision=null;}
       this.phase.set(message==="http_412"?"conflict":"error");
-    }finally{this.busy=false;}
+    }finally{this.busy=false;this.scheduleSaved();}
   }
   private async restore(remote:AccountSnapshot,prior:AccountSnapshot){
     if(Object.keys(prior.workspaces).some(id=>!(id in remote.workspaces)))throw Error("workspace_conflict");

@@ -44,3 +44,15 @@ it("rejects an invalid response, retries and cancels abandoned requests", async 
   http.expectOne(url).flush(course);
   expect((await retry).track).toBe("html");
 });
+
+it("caches small completion metadata across subscribers and retries invalid data",async()=>{
+ const tracks=["html","css","js","database","angular","csharp"];
+ const valid={version:1,tracks:tracks.map(track=>({track,totalLessons:1,lessons:[{id:track,revision:2,steps:[]}]}))};
+ const url="/assets/completion-index.json";
+ const bad=firstValueFrom(api.loadCompletionIndex());http.expectOne(url).flush({version:1,tracks:[]});
+ await expect(bad).rejects.toThrow("Invalid completion index");
+ const a=firstValueFrom(api.loadCompletionIndex()),b=firstValueFrom(api.loadCompletionIndex());
+ http.expectOne(url).flush(valid);
+ expect((await a).length).toBe(6);expect(await b).toEqual(await a);
+ expect(await firstValueFrom(api.loadCompletionIndex())).toEqual(await a);http.expectNone(url);
+});

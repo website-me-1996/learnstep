@@ -52,6 +52,11 @@
                 "output": "i18n/en"
               },
               {
+                "glob": "completion-index.json",
+                "input": "build/angular-assets",
+                "output": "assets"
+              },
+              {
                 "glob": "course-catalog.json",
                 "input": "build/angular-assets",
                 "output": "assets"

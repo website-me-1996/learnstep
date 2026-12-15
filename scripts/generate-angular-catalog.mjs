@@ -5,6 +5,7 @@ await syncPublicCurriculum();
 
 const tracks = ["html", "css", "js", "database", "angular", "csharp"];
 const entries = [];
+const completionTracks = [];
 
 function lessonLocaleKey(source) {
   let first = 2166136261;
@@ -58,6 +59,7 @@ for (const track of tracks) {
   const descriptionEn = locale.strings[lessonLocaleKey(source.description)];
   assert.ok(typeof titleEn === "string" && titleEn.trim(), `${file} is missing the English course title`);
   assert.ok(typeof descriptionEn === "string" && descriptionEn.trim(), `${file} is missing the English course description`);
+  completionTracks.push({track,totalLessons:source.lessons.length,lessons:source.lessons.map(lesson=>({id:lesson.id,...(typeof lesson.legacyId==='string'?{legacyId:lesson.legacyId}:{}),...(track==='csharp'?{revision:lesson.revision,steps:lesson.steps.map(step=>({id:step.id,...(typeof step.stdin==='string'?{stdin:step.stdin}:{})}))}:{steps:[]})}))});
   entries.push({
     track,
     title: source.title,
@@ -71,4 +73,5 @@ for (const track of tracks) {
 const outputDirectory = "build/angular-assets";
 await mkdir(outputDirectory, { recursive: true });
 await writeFile(`${outputDirectory}/course-catalog.json`, JSON.stringify({ version: 1, tracks: entries }));
+await writeFile(`${outputDirectory}/completion-index.json`,JSON.stringify({version:1,tracks:completionTracks}));
 console.log(`Generated Angular catalog metadata for ${entries.length} tracks.`);

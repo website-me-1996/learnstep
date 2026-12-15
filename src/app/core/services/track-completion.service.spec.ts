@@ -21,3 +21,11 @@ describe("curriculum-matched track completion",()=>{
    expect(completedIds(course("angular"),{version:1,progress:{completed:"first"}})).toBeNull();
  });
 });
+it("preserves completion when full curriculum is projected to the small index",()=>{
+ for(const track of ["html","css","js","database","angular","csharp"] as const){
+  const full=course(track),index={track,totalLessons:full.totalLessons,lessons:full.lessons.map(l=>({id:l.id,legacyId:l.legacyId,revision:l.revision,steps:l.steps.map(s=>({id:s.id,stdin:s.stdin}))}))};
+  const raw=track==="angular"?{version:1,progress:{completed:["first"]}}:track==="csharp"?{version:1,lessons:{first:{revision:2,completed:true}}}:{completed:[track+":0"]};
+  expect([...completedIds(index,raw)!]).toEqual([...completedIds(full,raw)!]);
+  expect([...completedIds(index,raw)!]).toEqual(["first"]);
+ }
+});

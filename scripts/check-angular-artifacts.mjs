@@ -10,16 +10,26 @@ const read = path => readFileSync(join(root, path));
 const json = path => JSON.parse(read(path));
 const expected = {html:54, css:94, js:119, database:124, angular:106, csharp:117};
 const {tracks} = json("assets/course-catalog.json");
+const index=json("assets/completion-index.json");
+assert.equal(index.version,1);
+assert.deepEqual(index.tracks.map(t=>t.track),Object.keys(expected));
+let fullCurriculumBytes=0;
 assert.deepEqual(tracks.map(c => c.track), Object.keys(expected));
 for (const {track, totalLessons} of tracks) {
   assert.equal(totalLessons, expected[track], track);
   const course = track + "-lessons.json";
   const built = read("curriculum/" + course);
+  fullCurriculumBytes+=built.length;
+  const original=JSON.parse(built);
+  assert.deepEqual(index.tracks.find(t=>t.track===track),{track,totalLessons,lessons:original.lessons.map(l=>({id:l.id,...(typeof l.legacyId==="string"?{legacyId:l.legacyId}:{}),...(track==="csharp"?{revision:l.revision,steps:l.steps.map(s=>({id:s.id,...(typeof s.stdin==="string"?{stdin:s.stdin}:{})}))}:{steps:[]})}))});
   assert.ok(built.equals(readFileSync(course)), course + " differs from source");
   assert.ok(built.equals(readFileSync("public/" + course)), course + " differs from public");
   const pack = "i18n/en/" + track + ".json";
   assert.ok(read(pack).equals(readFileSync("public/" + pack)), pack);
 }
+const indexBytes=read("assets/completion-index.json").length;
+assert.ok(indexBytes<fullCurriculumBytes/5,"Completion metadata must remain substantially smaller");
+console.log("COMPLETION_PAYLOAD",JSON.stringify({previousFullCurriculumBytes:fullCurriculumBytes,completionIndexBytes:indexBytes,reductionPercent:100*(1-indexBytes/fullCurriculumBytes)}));
 const runtime = json("csharp-dotnet/manifest.json");
 assert.ok(runtime.files.length && runtime.references.length);
 for (const item of runtime.files) {

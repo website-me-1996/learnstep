@@ -143,15 +143,16 @@ export class App {
       }
     };
     // Lazy course views render their heading only after the curriculum arrives.
-    const observer = new MutationObserver(find);
-    const frame = requestAnimationFrame(() => {
-      observer.observe(shell, {childList:true, subtree:true, attributes:true, attributeFilter:["hidden","aria-busy"]});
-      find();
-    });
+    // Observe only during pending focus restoration; coalesce mutation bursts into one lookup per frame.
+    let frame:number|undefined;
+    const schedule=()=>{if(frame!==undefined||abort.signal.aborted)return;frame=requestAnimationFrame(()=>{frame=undefined;find();});};
+    const observer=new MutationObserver(schedule);
+    observer.observe(shell,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","aria-busy"]});
+    schedule();
     const timer = window.setTimeout(() => this.cancel(), 10000);
     this.cancel = () => {
       abort.abort();
-      cancelAnimationFrame(frame);
+      if(frame!==undefined)cancelAnimationFrame(frame);
       observer.disconnect();
       clearTimeout(timer);
       this.cancel = () => {};
