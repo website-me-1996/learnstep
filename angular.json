@@ -105,6 +105,11 @@
                 "glob": "ai-catalog.json",
                 "input": "public/.well-known",
                 "output": "/.well-known"
+              },
+              {
+                "glob": "*.webp",
+                "input": "public/illustrations",
+                "output": "illustrations"
               }
             ],
             "styles": [

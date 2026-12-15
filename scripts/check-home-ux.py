@@ -97,6 +97,12 @@ with sync_playwright() as pw:
        page.evaluate('document.fonts.ready')
        page.screenshot(path=str(out/f'lesson-{label}.png'),full_page=True)
        print("HOME_UX_ROUTE",label,page.url,flush=True)
+       if state=='new':
+        page.goto(base+'/settings')
+        expect(page.locator('main h1')).to_be_visible()
+        expect(page.locator('.theme-option')).to_have_count(8)
+        page.evaluate('document.fonts.ready')
+        page.screenshot(path=str(out/f'settings-{lang}-{width}.png'),full_page=True)
       page.close()
  browser.close()
 server.ROOT=candidate
