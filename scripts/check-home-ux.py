@@ -78,7 +78,11 @@ with sync_playwright() as pw:
        assert primary.evaluate("(el)=>el.getBoundingClientRect().bottom<=innerHeight"),label
        href=primary.get_attribute("href")
        assert href and href.startswith("/learning-paths/html/"),href
-       for section in ["courses","progress","activity","project"]:
+       expect(page.locator('[data-home-mode="visitor"]')).to_be_visible()
+       expect(page.locator(".home-visitor-benefits")).to_be_visible()
+       expect(page.locator(".home-course-card").first).to_be_visible()
+       expect(page.locator(".home-dashboard-stats")).to_have_count(0)
+       for section in ["progress","activity","project"]:
         panel=page.locator(f'[data-home-section="{section}"]')
         panel.locator(":scope > summary").click()
         expect(panel).to_have_attribute("open","")
