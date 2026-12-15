@@ -2,7 +2,7 @@ import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
-import { answerIssue } from "../../../../../angular-answer.js";
+import { answerIssue } from "./angular-answer";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";

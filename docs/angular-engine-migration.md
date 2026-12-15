@@ -1,0 +1,16 @@
+# Angular engine migration
+
+This is a staged compatibility migration, not a rewrite of every runner. All six course routes use Angular UI; the normal Practice route uses LabComponent, with classic=1 retaining the legacy host.
+
+| Engine | Current Angular path | Migration status |
+| --- | --- | --- |
+| HTML attribute and syntax rules | web/html-answer-check.ts | Typed port; legacy reference retained |
+| HTML/CSS/JS lesson comparison | web/web-check.ts | Native TS; Lezer parsers |
+| Angular structural answer check | special/angular-answer.ts | Typed port; legacy reference retained |
+| SQL visual lesson answers and plan | database-lesson-answer.js, database-lesson-plan.js | Shared legacy modules, pending |
+| C# execution and checking | csharp-runtime.js, csharp-dotnet-client.js | Shared runtime; Roslyn/.NET integration must remain intact |
+| Practice checking, runners and coaching | practice-check.js, practice-runners.js, practice-feedback.js, practice-csharp-coach.js | Shared modules, pending |
+| Local AI model runtime | local-tutor.js, local-tutor-worker.js | Shared bundled worker; independent of scoring |
+| Classic Practice | practice-ui.js | Compatibility route, not removed |
+
+The new ports keep existing behavior, including imperfect legacy acceptance rules; parity is not proof that every possible program is correct. The Angular workspace verification compares both implementations on all file lessons, including valid formatting, empty, truncated, comment and altered candidates. HTML attribute tests compare both implementations and explicitly cover accepted extra classes and rejected event handlers. No existing content, saved progress, runtime or legacy release is deleted. Remove old modules only after their remaining callers migrate and the corresponding legacy/Angular browser and build checks pass.
