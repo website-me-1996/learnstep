@@ -1,0 +1,22 @@
+<section class="skill-panel" aria-labelledby="skillTitle">
+  <header><div><h2 id="skillTitle">{{a.text('خريطة المهارات والمراجعة','Skill map and review')}}</h2><p>{{a.text('من آخر 14 يومًا من المحاولات المسجلة، وليس مجرد فتح الدروس.','Based on the last 14 days of recorded attempts, not lesson visits.')}}</p></div>
+  <label>{{a.text('المسار','Track')}} <select [value]="filter()" (change)="select($event)"><option value="">{{a.text('كل المسارات','All tracks')}}</option>@for(t of tracks;track t){<option [value]="t">{{names[t]}}</option>}</select></label></header>
+  @if(!data().journal){<p role="status">{{a.text('سجل التدريب غير متاح.','Practice journal unavailable.')}}</p>}
+  @else{
+    @if(data().journal!.events.length>=600){<p role="status">{{a.text('السجل محدود؛ قد لا تتضمن هذه الخريطة كل نشاطك.','The log is capped; this map may omit some activity.')}}</p>}
+    <div class="review-summary"><strong>{{n(due().length)}}</strong><div>{{a.text('أنشطة حان وقت مراجعتها','Activities due for review')}}<small>{{a.text('اختر نشاطًا واحدًا فقط، ولا يلزم إنهاء القائمة اليوم.','Choose just one activity; there is no need to finish the list today.')}}</small></div></div>
+    @if(!selected().length){<p>{{a.text('ستظهر المفاهيم بعد تسجيل محاولات قابلة للتقييم في هذا المسار.','Concepts appear after scored attempts are recorded in this track.')}}</p>}
+    @for(row of selected().slice(0,shown());track row.key){
+      <article class="skill-row">
+        <div><small>{{names[row.track]}}</small><h3><bdi>{{row.concept}}</bdi></h3><p>{{status(row)}} · {{n(row.passed)}} / {{n(row.steps)}} {{a.text('خطوات آخرها ناجح','steps latest passed')}}</p><p>{{a.text('أيام نجاح أول محاولة مسجلة دون تلميح سابق في اليوم:','Days with recorded first-attempt success without an earlier same-day hint:')}} {{n(row.independentDays)}}</p></div>
+        <div class="review-action">
+          @if(row.dueAt!==null&&row.dueAt<=data().journal!.now){<span>{{a.text('المراجعة الآن','Review now')}}</span>}@else if(row.dueAt!==null){<span>{{a.text('المراجعة المقترحة:','Suggested review:')}} {{date(row.dueAt)}}</span>}
+          <button type="button" [disabled]="busy()" (click)="open(row)">{{a.text('افتح النشاط','Open activity')}}</button>
+        </div>
+      </article>
+    }
+    @if(selected().length>shown()){<button type="button" (click)="showMore()">{{a.text('عرض المزيد','Show more')}}</button>}
+    @if(warning()){<p role="alert">{{warning()}}</p>}
+    <small>{{a.text('المواعيد اقتراحات مرنة: بعد يوم أو 3 أو 7 أيام حسب أدلة الممارسة. اختفاء نشاط من السجل لا يعني إتقانه أو نسيانه.','Dates are flexible suggestions: after 1, 3 or 7 days depending on practice evidence. An activity leaving the journal does not mean mastery or forgetting.')}}</small>
+  }
+</section>
