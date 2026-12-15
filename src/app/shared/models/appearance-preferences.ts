@@ -3,7 +3,7 @@ export const APPEARANCE_THEMES = [
   { id: "emerald", ar: "أخضر زجاجي", en: "Emerald glass", color: "#061b14", stars: 0 },
   { id: "ocean", ar: "أزرق ليلي", en: "Midnight blue", color: "#0b1422", stars: 0 },
   { id: "violet", ar: "بنفسجي هادئ", en: "Soft violet", color: "#161121", stars: 5 },
-  { id: "paper", ar: "ورق فاتح", en: "Light paper", color: "#f5f3ee", stars: 12 },
+  { id: "paper", ar: "ورق فاتح", en: "Light paper", color: "#f7f5f0", stars: 0 },
   { id: "graphite", ar: "جرافيت عالي التباين", en: "High-contrast graphite", color: "#101113", stars: 20 }
 ] as const;
 
