@@ -283,3 +283,16 @@
  .home-intro [data-home-primary] { width:100%; }
  .home-disclosure > summary small { display:block; margin-inline-start:0; font-size:.82em; }
 }
+
+/* Sky Studio: light dashboard surfaces and a focused, visual next-step banner. */
+.home-main{max-width:1120px;gap:20px}
+.home-intro{position:relative;isolation:isolate;overflow:hidden;min-height:220px;padding:clamp(20px,3vw,36px);border-radius:22px;background:linear-gradient(125deg,var(--app-soft),var(--app-surface));}
+.home-intro::after{content:"";position:absolute;z-index:-1;inset-inline-end:-4%;inset-block-end:-55%;width:clamp(150px,38%,380px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--app-accent),transparent 68%);opacity:.13;pointer-events:none}
+.home-intro h1{font-size:clamp(1.65rem,3vw,2.5rem)}
+.home-disclosure,.home-course-card{border-radius:16px;box-shadow:0 3px 14px rgba(15,40,65,.045)}
+.home-course-card{background:var(--app-surface);border-block-start:4px solid var(--track-accent,var(--app-accent))}
+.home-course-card[data-track=html]{--track-accent:#EA580C}.home-course-card[data-track=css]{--track-accent:#2563EB}.home-course-card[data-track=js]{--track-accent:#CA8A04}.home-course-card[data-track=db]{--track-accent:#0D9488}.home-course-card[data-track=angular]{--track-accent:#E11D48}.home-course-card[data-track=csharp]{--track-accent:#4F46E5}
+.home-course-mark{display:grid;place-items:center;width:3rem;height:3rem;border-radius:12px;background:var(--app-soft);color:var(--app-accent);font:700 .86rem system-ui;direction:ltr;margin-block-end:10px}
+:host-context([data-theme=emerald]) .home-intro,:host-context([data-theme=emerald]) .home-disclosure{background:linear-gradient(145deg,rgba(37,106,98,.48),rgba(12,39,48,.9));border-color:#39736D;box-shadow:inset 0 1px 0 #91f6cf33,0 8px 24px #0002}
+@supports(backdrop-filter:blur(8px)){:host-context([data-theme=emerald]) .home-intro{backdrop-filter:blur(8px)}}
+@media(max-width:520px){.home-intro{min-height:0}.home-main{gap:14px}}
