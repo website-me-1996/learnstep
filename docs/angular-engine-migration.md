@@ -7,7 +7,8 @@ This is a staged compatibility migration, not a rewrite of every runner. All six
 | HTML attribute and syntax rules | web/html-answer-check.ts | Typed port; legacy reference retained |
 | HTML/CSS/JS lesson comparison | web/web-check.ts | Native TS; Lezer parsers |
 | Angular structural answer check | special/angular-answer.ts | Typed port; legacy reference retained |
-| SQL visual lesson answers and plan | database-lesson-answer.js, database-lesson-plan.js | Shared legacy modules, pending |
+| SQL visual lesson answers | database/database-lesson-answer.ts | Typed port; legacy reference retained; all 124 lessons covered by parity script |
+| SQL plan and execution | database-lesson-plan.js, practice-runners.js | Existing SQLite execution retained; pending migration |
 | C# execution and checking | csharp-runtime.js, csharp-dotnet-client.js | Shared runtime; Roslyn/.NET integration must remain intact |
 | Practice checking, runners and coaching | practice-check.js, practice-runners.js, practice-feedback.js, practice-csharp-coach.js | Shared modules, pending |
 | Local AI model runtime | local-tutor.js, local-tutor-worker.js | Shared bundled worker; independent of scoring |

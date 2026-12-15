@@ -6,13 +6,12 @@ export interface Table {
   marks?: [number,Label][];
   empty?: [number,number][];
 }
-export interface Scene {
+interface SceneBase {
   id: string;
-  kind: "choice" | "cell" | "predict" | "sql";
   clause: Label;
   tables: Table[];
   prompt: Label;
-  options?: Label[];
+  options?: [string,string][];
   acceptText?: boolean;
   after?: Table;
   context?: Label;
@@ -28,6 +27,12 @@ export interface Scene {
   showLineAfter?: boolean;
   starter?: string;
 }
+export type Scene = SceneBase & (
+  | {kind:"choice"; options:[string,string][]; correct:number; aliases?:string[][]; expected?:undefined}
+  | {kind:"cell"; expected:Label; alternatives?:Label[]}
+  | {kind:"predict"; expected:Table; ordered?:boolean}
+  | {kind:"sql"; expected?:Table|null; ordered?:boolean}
+);
 export interface Plan {
   revision: number;
   scenes: Scene[];
@@ -39,6 +44,7 @@ export interface Answer {
   cells: string[];
   shaped: boolean;
   draft: string;
+  scaffold?: true;
 }
 export interface Session {
   cursor: number;

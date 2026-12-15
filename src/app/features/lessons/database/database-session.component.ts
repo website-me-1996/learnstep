@@ -12,7 +12,7 @@ import { CurriculumLocaleService } from "../../../core/services/curriculum-local
 import { CourseLesson } from "../../../shared/models/curriculum";
 import { createPracticeRunners } from "../../../../../practice-runners.js";
 import { prepareDatabaseLesson, evaluateDatabaseSql } from "../../../../../database-lesson-plan.js";
-import { databaseLessonVerification, databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer } from "../../../../../database-lesson-answer.js";
+import { databaseLessonVerification, databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer } from "./database-lesson-answer";
 import { Label, Outcome, Plan, Session, Table } from "./database-types";
 
 @Component({
