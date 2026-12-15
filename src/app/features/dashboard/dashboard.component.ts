@@ -43,5 +43,5 @@ export class DashboardComponent implements OnInit {
     this.tracks.set(rows);this.loading.set(false);
   }
   n(value:number|null){return value===null?this.a.text("غير متاح","Unavailable"):new Intl.NumberFormat(this.a.locale()==="en"?"en-US":"ar-EG").format(value);}
-  label(family:string){return this.a.text(...({syntax:["الصياغة والأقواس","Syntax and delimiters"],names:["الأسماء والأنواع والنطاق","Names, types and scope"],trace:["تتبّع التنفيذ والناتج","Execution and output"],concept:["فهم المفهوم","Concept understanding"]} as Record<string,[string,string]>)[family]??[family,family]);}
+  label(family:string){const labels=({syntax:["الصياغة والأقواس","Syntax and delimiters"],names:["الأسماء والأنواع والنطاق","Names, types and scope"],trace:["تتبّع التنفيذ والناتج","Execution and output"],concept:["فهم المفهوم","Concept understanding"]} as Record<string,[string,string]>)[family]??[family,family];return this.a.text(labels[0],labels[1]);}
 }
