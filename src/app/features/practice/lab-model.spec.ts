@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
 import { practiceLabs } from "../../../../practice-catalog.js";
 import { checkPracticeStep } from "./practice-check";
-import { practiceGuidance } from "../../../../practice-feedback.js";
+import { practiceGuidance } from "./practice-feedback";
 import { readLab, snippets, checkPreview } from "./lab-model";
 
 it("supports every individual lab and both hint stages in both languages",async()=>{

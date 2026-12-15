@@ -5,7 +5,9 @@ import {practiceLabs} from "../practice-catalog.js";
 import {runSqliteLab} from "../practice-sqlite.js";
 import * as old from "../practice-check.js";
 import * as current from "../src/app/features/practice/practice-check.ts";
-import {practiceGuidance} from "../practice-feedback.js";
+import * as oldFeedback from "../practice-feedback.js";
+import * as feedback from "../src/app/features/practice/practice-feedback.ts";
+const {practiceGuidance}=feedback;
 const db=await initSqlJs(),sql=request=>runSqliteLab(db,request);
 const dom=new JSDOM(""),prior=globalThis.document;
 let comparisons=0,web=0,sqlSteps=0,csharp=0;
@@ -13,13 +15,16 @@ const compare=async(lab,step,code,snippets,runners)=>{
  const a=await current.checkPracticeStep(lab,step,code,snippets,runners);
  const b=await old.checkPracticeStep(lab,step,code,snippets,runners);
  assert.deepEqual(a,b,lab.id+"/"+step.id+" "+String(code).slice(0,80));comparisons++;
- if(a.error)assert.deepEqual(practiceGuidance(lab,step,a)[0],a.error);
+ if(a.error){assert.deepEqual(practiceGuidance(lab,step,a)[0],a.error);assert.deepEqual(practiceGuidance(lab,step,a),oldFeedback.practiceGuidance(lab,step,b));}
+ assert.equal(feedback.classifyPracticeError(step,a,code),oldFeedback.classifyPracticeError(step,b,code));
  return a;
 };
 try{
  for(const lab of practiceLabs.filter(l=>!l.href)){
   const snippets={};
   for(const step of lab.steps){
+   assert.deepEqual(feedback.practiceGuidance(lab,step,null),oldFeedback.practiceGuidance(lab,step,null));
+   assert.deepEqual(feedback.practiceJournalContext(lab,step,"ar"),oldFeedback.practiceJournalContext(lab,step,"ar"));
    const source=step.canonical??step.example;
    const reference=Array.isArray(source)?source[1]:source;
    assert.equal(current.practiceStarter(step,snippets),old.practiceStarter(step,snippets));
@@ -37,8 +42,8 @@ try{
   }
  }
  // Exercise the typed .NET result/diagnostic orchestration without claiming a real compiler run.
- const lab={id:"synthetic-csharp",steps:[]};
- const step={id:"edit",kind:"csharp",template:"class Test {\n{{edit}}\n}",cases:[{input:"2",output:"4"}]};
+ const lab={id:"synthetic-csharp",title:["تمرين اختبار","Test exercise"],steps:[]};
+ const step={id:"edit",title:["اختبار","Test"],task:["راجع الناتج","Check output"],kind:"csharp",template:"class Test {\n{{edit}}\n}",cases:[{input:"2",output:"4"}]};
  for(const program of [{ok:true,output:"4\n"},{ok:true,output:"5"},{ok:false,diagnostics:[{id:"CS1002",severity:"Error",line:3,column:1,message:"; expected"}]},{ok:false,diagnostics:[{id:"CS0103",severity:"Error",line:2,column:1,message:"name missing"}]}]){
   await compare(lab,step,"int n=2;",{},{csharp:async()=>program});
  }

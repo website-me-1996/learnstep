@@ -12,6 +12,7 @@ export interface Output {
 }
 export interface Step {
   id:string; kind:string; title:Pair; task:Pair; options?:Pair[]; correct?:number;
+  hint?:Pair;detailHint?:Pair;tag?:string;attribute?:[string,string];property?:string;allowed?:string[];
   example?:Pair|string; canonical?:string; template?:string; selector?:string;
   depends?:string[]; cases?:PracticeCase[]; rows?:SqlCell[][]; ordered?:boolean; verify?:unknown; starter?:string; starterFrom?:string;
   table?:string; bridge?:{direction:string;query:string;parameter:string}; previewExpected?:string; measure?:{label:Pair};

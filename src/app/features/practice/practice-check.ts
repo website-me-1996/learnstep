@@ -1,5 +1,5 @@
-import { checkWebSnippet } from "../../../../practice-web-check.js";
-import { runnerFeedback, sqlMismatch, consoleMismatch } from "../../../../practice-feedback.js";
+import { checkWebSnippet } from "./practice-web-check.ts";
+import { runnerFeedback, sqlMismatch, consoleMismatch } from "./practice-feedback.ts";
 
 import type {Lab} from "../../../../practice-catalog.js";
 import type {Step,Result,Pair,Output,PracticeCase,SqlCell,CompilerDiagnostic} from "./lab-model";
@@ -222,7 +222,7 @@ async function evaluateCsharp(lab:Lab, step:Step, code:string, snippets:Snippets
       }
       if (index === 0) result = { ...table, params: testParams.params };
       if (!sameRows(table.rows, test.rows??[], queryStep!.ordered)) {
-        return { error: sqlMismatch(table, test, queryStep!.ordered), result: table, expected: { columns: table.columns, rows: test.rows??[] }, evidence: { ...evidence, params: testParams.params } };
+        return { error: sqlMismatch(table, {...test,rows:test.rows??[]}, queryStep!.ordered), result: table, expected: { columns: table.columns, rows: test.rows??[] }, evidence: { ...evidence, params: testParams.params } };
       }
     }
   }
