@@ -12,6 +12,10 @@ export const routes: Routes = [
       import("./features/home/home-page.component").then(module => module.HomePageComponent)
   },
   {
+    path: "dashboard",
+    loadComponent: () => import("./features/dashboard/dashboard.component").then(module => module.DashboardComponent)
+  },
+  {
     path: "learning-paths",
     loadChildren: () =>
       import("./features/learning-paths/learning-path.routes").then(module => module.LEARNING_PATH_ROUTES)
