@@ -141,7 +141,7 @@ with preview() as base, sync_playwright() as pw:
     }""")
     first.goto(base+"/settings")
     panel=first.locator("learnstep-account-cloud")
-    expect(first.locator('[data-header-account="manage"]')).to_have_attribute("href","/settings")
+    expect(first.locator('[data-header-account="manage"]')).to_have_attribute("href","/profile")
     expect(first.locator('[data-header-account="login"]')).to_have_count(0)
     panel.get_by_role("button",name="Allow cloud backup").click()
     expect(panel.get_by_text("Cloud copy synchronized.",exact=False)).to_be_visible()

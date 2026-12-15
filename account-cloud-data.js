@@ -1,6 +1,6 @@
 // Shared allowlist. Never include credentials, provider keys or old link codes.
 const profile = "(?:default|learner-[a-z0-9-]{1,60})";
-const scoped = new RegExp("^(?:khotwa-learner:"+profile+":(?:state|growth|profile)|(?:learnstep-stars-v1|learnstep-weekly-v1|learnstep-history-v1|steplearn-csharp-v1|learnstep-guided-build-v1|khotwa-angular-workspace-v1):"+profile+"|(?:learnstep-practice-v1|learnstep-db-visual-v1|khotwa-learning-agents-v1):"+profile+":[a-zA-Z0-9_.:-]{1,180})$");
+const scoped = new RegExp("^(?:khotwa-learner:"+profile+":(?:state|growth|profile)|(?:learnstep-stars-v1|learnstep-weekly-v1|learnstep-history-v1|learnstep-certificates-v1|steplearn-csharp-v1|learnstep-guided-build-v1|khotwa-angular-workspace-v1):"+profile+"|(?:learnstep-practice-v1|learnstep-db-visual-v1|khotwa-learning-agents-v1):"+profile+":[a-zA-Z0-9_.:-]{1,180})$");
 const exact = new Set(["khotwa-learners-v1","khotwa-active-learner-v1","khotwa-v1","khotwa-growth-v1","khotwa-profile-card-v1","learnstep-preferences-v1","learnstep-local-tutor","learnstep-tutor-profile"]);
 export const MAX_ACCOUNT_BYTES = 4 * 1024 * 1024;
 export const isLearnerId = id => typeof id === "string" && new RegExp("^"+profile+"$").test(id);

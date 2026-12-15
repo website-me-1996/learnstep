@@ -1,0 +1,24 @@
+<main class="profile-page">
+ <header class="hero panel"><div><span class="eyebrow">Learn Step</span><h1>{{a.text('ملفي التعليمي','My learning profile')}}</h1><p>{{a.text('إنجازاتك وشهادات إكمال المسارات في مكان واحد.','Your achievements and track completion certificates in one place.')}}</p></div><a routerLink="/settings">{{a.text('إدارة الحساب والإعدادات','Manage account and settings')}}</a></header>
+ @if(!canView()){
+  <section class="panel"><h2>{{a.text('حساب المتعلم','Learner account')}}</h2><p>{{a.text('سجل الدخول وتأكد من اكتمال مزامنة الحساب لعرض الشهادات بأمان.','Sign in and resolve account sync before viewing certificates.')}}</p><a routerLink="/settings">{{a.text('فتح إعدادات الحساب','Open account settings')}}</a></section>
+ } @else if(data();as d){
+  <section class="panel identity"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></div><div><h2>{{d.profile.name}}</h2><p>{{a.text('الملف التعليمي الحالي','Active learning profile')}}</p></div></section>
+  <section class="stats"><article class="panel"><span>{{a.text('النجوم المكتسبة','Stars earned')}}</span><strong>{{n(d.earnedStars)}}</strong></article><article class="panel"><span>{{a.text('الدروس المكتملة في المسارات','Completed track lessons')}}</span><strong>{{n(totalCompleted())}}</strong></article><article class="panel"><span>{{a.text('الشهادات المحفوظة','Saved certificates')}}</span><strong>{{n(records()?.length)}}</strong></article></section>
+  <section class="panel"><h2>{{a.text('شهاداتي','My certificates')}}</h2><p>{{a.text('تُفتح شهادة إكمال المسار بعد تسجيل إكمال جميع دروسه. لا تمثل اعتمادًا مهنيًا أو تحققًا عامًا.','A completion certificate unlocks when all track lessons are recorded as complete. It is not professional accreditation or public verification.')}}</p>
+  @if(records()===null){<p role="alert">{{a.text('تعذر قراءة الشهادات المحفوظة. لن نستبدل السجل التالف.','Saved certificates unavailable. A damaged record will not be overwritten.')}}</p>}
+  @if(loading()){<p role="status">{{a.text('جارٍ التحقق من الإكمال…','Checking completion…')}}</p>}
+  <label class="name-field">{{a.text('الاسم الذي سيظهر على الشهادة','Name printed on the certificate')}}<input maxlength="80" autocomplete="name" [value]="displayName()" (input)="nameInput($event)" /></label>
+  <div class="tracks">
+  @for(track of tracks;track track){
+   <article class="track"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><h3>{{names[track]}}</h3>
+    @if(certificate(track);as cert){<p>{{a.text('شهادة محفوظة','Saved certificate')}} · {{date(cert.issuedAt)}}</p><small>{{cert.id}}</small><button type="button" (click)="print(cert)">{{a.text('عرض وطباعة / PDF','View and print / PDF')}}</button>}
+    @else{<p>{{n(row(track)?.completed)}} / {{n(row(track)?.total)}} {{a.text('درس','lessons')}}</p>
+    @if(eligible(row(track))){<button type="button" [disabled]="!canIssue()" (click)="issue(track)">{{a.text('إصدار الشهادة','Issue certificate')}}</button>}
+    @else{<a [routerLink]="['/learning-paths',track]">{{a.text('تابع المسار','Continue track')}}</a>}}
+   </article>
+  }
+  </div><p role="status" aria-live="polite">{{notice()}}</p>
+  </section>
+ } @else {<section class="panel" role="status">{{a.text('بيانات الملف غير متاحة.','Profile data unavailable.')}} <button type="button" (click)="refresh()">{{a.text('أعد المحاولة','Retry')}}</button></section>}
+</main>

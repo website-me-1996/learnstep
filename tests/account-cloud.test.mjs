@@ -17,8 +17,8 @@ test("cloud status reports missing configuration; snapshot rejects anonymous and
   assert.match(callback.headers.get("Location"),/cloud=error/);
 });
 test("snapshot allowlist includes learning state and excludes credentials",()=>{
-  for(const key of ["khotwa-growth-v1","learnstep-history-v1:default","learnstep-history-v1:learner-a","learnstep-practice-v1:default:student-filter","learnstep-db-visual-v1:learner-a:db-1","learnstep-preferences-v1"])assert.ok(isLearningKey(key),key);
-  for(const key of ["learnstep-sync-code-v1:default","learnstep-history-v1:invalid","apiKey","oaw-profile","khotwa-learner:default:password","learnstep-cloud-owner"])assert.equal(isLearningKey(key),false,key);
+  for(const key of ["khotwa-growth-v1","learnstep-history-v1:default","learnstep-history-v1:learner-a","learnstep-certificates-v1:default","learnstep-certificates-v1:learner-a","learnstep-practice-v1:default:student-filter","learnstep-db-visual-v1:learner-a:db-1","learnstep-preferences-v1"])assert.ok(isLearningKey(key),key);
+  for(const key of ["learnstep-sync-code-v1:default","learnstep-history-v1:invalid","learnstep-certificates-v1:invalid","apiKey","oaw-profile","khotwa-learner:default:password","learnstep-cloud-owner"])assert.equal(isLearningKey(key),false,key);
   assert.ok(validSnapshot(emptySnapshot()));
   assert.equal(validSnapshot({version:1,local:{apiKey:"secret"},workspaces:{}}),false);
 });

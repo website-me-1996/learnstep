@@ -1,7 +1,7 @@
 <main class="dashboard">
   <header class="dashboard-hero">
     <div><span class="eyebrow">{{a.text('مساحة التعلم الشخصية','Personal learning space')}}</span><h1>{{a.text('لوحة المتعلم','Learning dashboard')}}</h1><p>{{a.text('اكتشف تقدمك وطريقة التدريب التي تستحق التجربة التالية.','Explore your progress and the next learning method to try.')}}</p></div>
-    <a routerLink="/progress">{{a.text('سجل التقدم والتدريب','Progress and practice journal')}}</a>
+    <div><a routerLink="/progress">{{a.text('سجل التقدم والتدريب','Progress and practice journal')}}</a><br><a routerLink="/profile">{{a.text('ملفي وشهاداتي','My profile and certificates')}}</a></div>
   </header>
   @if(error()){<p class="panel" role="alert">{{a.text('تعذر قراءة ملف المتعلم الحالي.','Could not read the active learner profile.')}} <button (click)="refresh()">{{a.text('أعد المحاولة','Retry')}}</button></p>}
   @else if(data();as d){

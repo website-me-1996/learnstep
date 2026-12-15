@@ -21,6 +21,10 @@ export const routes: Routes = [
       import("./features/learning-paths/learning-path.routes").then(module => module.LEARNING_PATH_ROUTES)
   },
   {
+    path: "profile",
+    loadComponent: () => import("./features/profile/profile.component").then(module => module.ProfileComponent)
+  },
+  {
     path: "settings",
     loadComponent: () =>
       import("./features/settings/settings-page.component").then(module => module.SettingsPageComponent)

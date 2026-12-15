@@ -120,7 +120,7 @@ with preview() as base,sync_playwright() as pw:
   expect(d.locator('main h1')).to_be_focused()
   assert not any(re.search(r'\.(?:wasm|onnx)(?:$|\?)|/models/|/csharp-dotnet/',url,re.I) for url in urls),urls
   print('Cold home',language,width,'requests',len(urls),'resource bytes',d.evaluate("performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0)"))
-  for path in ['/home','/learning-paths','/progress','/settings','/practice','/project']:
+  for path in ['/home','/learning-paths','/progress','/profile','/settings','/practice','/project']:
    d.goto(base+path)
    expect(d.locator('main h1')).to_be_visible()
    if not d.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
