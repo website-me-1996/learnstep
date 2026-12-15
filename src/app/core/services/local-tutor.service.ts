@@ -1,12 +1,13 @@
 import { DestroyRef, Injectable, inject, signal } from "@angular/core";
 import { localTutor } from "../../../../local-tutor.js";
 import { recommendTutor, tutorModels } from "../../../../tutor-models.js";
+import { cleanGeneratedHint } from "./generated-hint";
 import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
 
 function snapshot() {
   return {
     profile: localTutor.profile, enabled: localTutor.enabled, state: localTutor.state,
-    downloaded: localTutor.downloaded, percent: localTutor.progress === undefined ? undefined :
+    downloaded: localTutor.downloaded, lastFailure:localTutor.lastFailure, percent: localTutor.progress === undefined ? undefined :
       Math.max(0, Math.min(100, Math.round(localTutor.progress)))
   };
 }
@@ -32,6 +33,7 @@ export class LocalTutorService {
   readonly unsaved = signal(false);
 
   constructor() {
+    localTutor.configureWorker(()=>new Worker("/local-tutor-worker.js",{type:"module"}));
     inject(DestroyRef).onDestroy(localTutor.subscribe(() => this.status.set(snapshot())));
   }
 
@@ -62,6 +64,18 @@ export class LocalTutorService {
     if (!input) return null;
     const index = await this.pick(input,current);
     return index === null ? null : summary.plan[index];
+  }
+
+  async composeHint(input:{options:string[];language:"ar"|"en"},current:()=>boolean,onChoice:(index:number)=>void){
+    if(input.options.length!==3||!localTutor.enabled||!current())return null;
+    const profile=localTutor.profile;
+    const active=()=>current()&&localTutor.enabled&&localTutor.profile===profile;
+    const valid=(index:number)=>Number.isInteger(index)&&index>=0&&index<input.options.length;
+    try{
+      const result=await localTutor.compose(input,{current:active,retryOnFailed:true,onChoice:index=>{if(active()&&valid(index))onChoice(index);}});
+      if(!active()||!result||!valid(result.choice))return null;
+      return {choice:result.choice,text:cleanGeneratedHint(result.text,input.language,input.options[result.choice]),profile};
+    }catch{return null;}
   }
 
   async pick(input: {options:string[]}, current: () => boolean) {

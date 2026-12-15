@@ -1,0 +1,8 @@
+import {expect,it} from "vitest";
+import {cleanGeneratedHint} from "./generated-hint";
+it("keeps localized evidence-related wording and rejects obvious unsafe or unrelated output",()=>{
+ expect(cleanGeneratedHint("راجع تعريف الحقل price ثم تحقق من نوعه.","ar","راجع تعريف الحقل price")).not.toBeNull();
+ expect(cleanGeneratedHint("Check the price field before continuing.","en","Check the price field")).not.toBeNull();
+ for(const s of ["","Here is the full solution: <h1>Hello</h1>","https://example.org/price","Check the price field before continuing.","راجع عنصر مختلف تمامًا عن المطلوب."])expect(cleanGeneratedHint(s,"ar","راجع تعريف الحقل price")).toBeNull();
+ expect(cleanGeneratedHint("Check the title field before continuing.","en","Check the 'price' field")).toBeNull();
+});

@@ -23,6 +23,9 @@ let draining = false;
 let generation = 0;
 const queue = [];
 let activeNarration;
+let workerFactory;
+let lastFailure;
+function fail(reason){lastFailure=reason;publish(enabled?"failed":"off");}
 
 try {
   if (localStorage.getItem(modelKey) === "balanced") profile = "balanced";
@@ -78,7 +81,8 @@ function send(data, timeout, onChoice, current = () => true) {
       // A slow optional narration must not undo a choice the model already made.
       if (partialChoice !== null) finish({ choice: partialChoice, timedOut: true });
       closeWorker();
-      publish(enabled ? (partialChoice === null ? "failed" : "standby") : "off");
+      if(partialChoice===null)fail("timeout");
+      else publish(enabled ? "standby" : "off");
     }, timeout);
     function finish(result) {
       if (result.partial) {
@@ -104,7 +108,12 @@ function send(data, timeout, onChoice, current = () => true) {
 }
 
 function enqueue(assessment, compose, options = {}) {
-  if (!enabled || state === "failed") return Promise.resolve(null);
+  if (!enabled || (options.current && !options.current())) return Promise.resolve(null);
+  if (state === "failed") {
+    if (!options.retryOnFailed) return Promise.resolve(null);
+    closeWorker();
+    publish("standby");
+  }
   return new Promise(resolve => {
     // Drop stale work first; bound the amount of on-device inference waiting.
     for (let index = queue.length - 1; index >= 0; index--) {
@@ -189,7 +198,7 @@ async function load() {
       const preparation=prepareOfflineRuntime();
       if(preparation)await preparation;
       if(currentGeneration!==generation||!enabled)return false;
-      worker = new Worker(new URL("./local-tutor-worker.js", import.meta.url), { type: "module" });
+      worker = workerFactory ? workerFactory() : new Worker(new URL("./local-tutor-worker.js", import.meta.url), { type: "module" });
       const activeWorker=worker;
       worker.onmessage=({data})=>{
         if(worker!==activeWorker)return;
@@ -201,17 +210,17 @@ async function load() {
         event.preventDefault();
         if(worker!==activeWorker)return;
         console.warn("learnstep_model_failure",profile,"worker_start","worker_error");
-        closeWorker();publish(enabled?"failed":"off");
+        closeWorker();fail("worker_error");
       };
       const result=await send({profile},profile==="balanced"?600_000:180_000);
       if(worker!==activeWorker)return false;
-      if(result.failed){closeWorker();publish(enabled?"failed":"off");return false;}
+      if(result.failed){closeWorker();fail("model_load_failed");return false;}
       if(startup===pending)cancelStartup=undefined;
-      publish("ready");return true;
+      lastFailure=undefined;publish("ready");return true;
     }catch(error){
       if(currentGeneration===generation){
         console.warn("learnstep_model_startup",error?.name||"Error");
-        closeWorker();publish(enabled?"failed":"off");
+        closeWorker();fail("startup_failed");
       }
       return false;
     }
@@ -221,6 +230,9 @@ async function load() {
 }
 
 export const localTutor = {
+  // Angular supplies the prebuilt worker; Vite retains its bundled URL.
+  configureWorker(factory) { workerFactory = factory; },
+  get lastFailure() { return lastFailure; },
   get enabled() { return enabled; },
   get state() { return state; },
   get progress() { return progress; },
@@ -251,6 +263,7 @@ export const localTutor = {
   disable() {
     remember(false);
     generation++;
+    lastFailure=undefined;
     for (const job of queue.splice(0)) job.resolve(null);
     closeWorker();
     publish("off");

@@ -1,5 +1,6 @@
 """Actual model downloads and inference through Angular, no mocked worker/provider."""
 import json
+import re
 import sys
 from contextlib import nullcontext
 from urllib.parse import urlsplit
@@ -71,7 +72,8 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
         # Do not count a deterministic fallback as successful model inference.
         try:
             coach.locator(".model-hint-result[data-source]").wait_for(timeout=650000 if profile=="balanced" else 230000)
-            expect(result).to_have_attribute("data-source","local-model")
+            expect(result).to_have_attribute("data-source",re.compile(r"^local-model(?:-generated)?$"))
+            expect(coach.get_by_role("button",name="Local hint for this attempt")).to_be_enabled(timeout=75000)
             expect(result).to_contain_text(field)
             other="title" if field=="price" else "price"
             assert other not in result.inner_text(),result.inner_text()
@@ -92,7 +94,8 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
             coach=panel.locator("learnstep-attempt-coach")
             coach.get_by_role("button",name="Local hint for this attempt").click()
             result=coach.locator(".model-hint-result[data-source]")
-            expect(result).to_have_attribute("data-source","local-model",timeout=90000)
+            expect(result).to_have_attribute("data-source",re.compile(r"^local-model(?:-generated)?$"),timeout=90000)
+            expect(coach.get_by_role("button",name="Local hint for this attempt")).to_be_enabled(timeout=75000)
             expect(result).to_contain_text(field)
             print(profile,"OFFLINE fresh lesson inference",field,result.inner_text(),flush=True)
         # New real worker, no in-memory model from the earlier inference.

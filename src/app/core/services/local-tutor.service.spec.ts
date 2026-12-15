@@ -105,3 +105,35 @@ it("cancels pending staging runtime registration before creating a worker",async
   await vi.waitFor(()=>expect(tutor.status().state).toBe("ready"));
   expect(worker.terminate).not.toHaveBeenCalled();
 });
+
+it("requests generation, exposes partial selection and rejects stale wording",async()=>{
+ vi.stubGlobal("Worker",TestWorker);
+ const tutor=TestBed.inject(LocalTutorService);tutor.toggle(true);
+ const worker=TestWorker.latest!;worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
+ await vi.waitFor(()=>expect(tutor.status().state).toBe("ready"));
+ const chosen=vi.fn();let active=true;
+ const input={language:"en" as const,options:["Check the price field","Inspect price declaration","Review price type"]};
+ const pending=tutor.composeHint(input,()=>active,chosen);
+ await vi.waitFor(()=>expect(worker.postMessage.mock.calls.length).toBe(2));
+ const req=worker.postMessage.mock.calls[1][0];expect(req.compose).toBe(true);
+ worker.reply({id:req.id,choice:0,partial:true});expect(chosen).toHaveBeenCalledWith(0);
+ worker.reply({id:req.id,choice:0,text:"Check the price field before continuing."});
+ expect(await pending).toMatchObject({choice:0,text:"Check the price field before continuing."});
+ const next=tutor.composeHint(input,()=>active,chosen);
+ await vi.waitFor(()=>expect(worker.postMessage.mock.calls.length).toBe(3));
+ active=false;worker.reply({id:worker.postMessage.mock.calls[2][0].id,choice:0,text:"Check the price field again."});
+ expect(await next).toBeNull();
+});
+it("retries a failed worker only on an explicit hint request",async()=>{
+ vi.stubGlobal("Worker",TestWorker);
+ const tutor=TestBed.inject(LocalTutorService);tutor.toggle(true);
+ const broken=TestWorker.latest!;broken.reply({id:broken.postMessage.mock.calls[0][0].id,failed:true});
+ await vi.waitFor(()=>expect(tutor.status().state).toBe("failed"));
+ expect(await tutor.pick({options:["a","b","c"]},()=>true)).toBeNull();
+ const pending=tutor.composeHint({language:"en",options:["Check price","Check type","Check field"]},()=>true,()=>{});
+ await vi.waitFor(()=>expect(TestWorker.latest).not.toBe(broken));
+ const worker=TestWorker.latest!;worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
+ await vi.waitFor(()=>expect(worker.postMessage.mock.calls.length).toBe(2));
+ worker.reply({id:worker.postMessage.mock.calls[1][0].id,choice:0});
+ expect(await pending).toMatchObject({choice:0,text:null});
+});

@@ -28,3 +28,8 @@ it("keeps every selectable hint anchored to the actual failure, never a stale ta
  expect(adviceFor(next)[0][1]).toBe("Check the color");
  expect(JSON.stringify(attemptInput(next))).not.toContain("Check the id");
 });
+
+it("passes selected language and localized evidence",()=>{
+ const ar=attemptInput(failed,"ar");expect(ar.language).toBe("ar");expect(ar.options[2]).toContain("السطر 7");
+ expect(attemptInput(failed,"en").options[2]).toContain("line 7");
+});
