@@ -1,3 +1,4 @@
+import {ADVANCED_TUTOR_RELEASED} from "./tutor-models.js";
 // Pure preflight policy. No fetch, model loading, storage, secrets or account mutation.
 // The caller must display the checked lesson/validator result immediately.
 // Cloud candidates remain disabled until independent QA and server gates exist.
@@ -14,7 +15,7 @@ const has=(object,key)=>Object.hasOwn(object,key);
 export function planTutorRoute(input={}){
  const {purpose,stage,localProfile,localReady,localApproved=false,explicitCloud=false,cloudConsent=false,online=false,cloudEnabled=false,approvedCloudRoles=[]}=input;
  const candidates=[];
- if(localReady===true&&localApproved===true&&has(LOCAL_ROLES,localProfile)&&
+ if(localReady===true&&localApproved===true&&has(LOCAL_ROLES,localProfile)&&(localProfile!=="advanced"||ADVANCED_TUTOR_RELEASED)&&
    (LOCAL_ROLES[localProfile].includes(purpose)||(localProfile==="advanced"&&purpose==="hint"&&stage===2))){
   candidates.push({source:"local",profile:localProfile,requires:"semantic_review"});
  }

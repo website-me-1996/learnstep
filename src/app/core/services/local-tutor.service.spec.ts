@@ -144,15 +144,18 @@ it("retries a failed worker only on an explicit hint request",async()=>{
  expect(await pending).toMatchObject({choice:0,text:null});
 });
 
-it("advanced selection stays off until explicit activation and returns built-in help for basic hints",async()=>{
+it("retains the advanced listing but cannot select, download or route it",async()=>{
  vi.stubGlobal("location",new URL("http://localhost:4200/settings"));
  vi.stubGlobal("Worker",TestWorker);
  const tutor=TestBed.inject(LocalTutorService);
+ tutor.select("light");
+ expect(tutor.availableProfiles).toContain("advanced");
+ expect(tutor.advancedAvailable).toBe(false);
  tutor.select("advanced");
- expect(tutor.status()).toMatchObject({profile:"advanced",enabled:false,state:"off"});
+ expect(tutor.status()).toMatchObject({profile:"light",enabled:false,state:"off"});
+ expect(tutor.unsaved()).toBe(false);
  expect(TestWorker.latest).toBeUndefined();
  expect(await tutor.pick({options:["a","b","c"]},()=>true)).toBeNull();
- tutor.select("light");
 });
 
 it("keeps evidence-based recommendation independent of order and model availability",()=>{

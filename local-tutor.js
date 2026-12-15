@@ -43,10 +43,14 @@ function fail(reason){lastFailure=reason;publish(enabled?"failed":"off");}
 
 try {
   const savedProfile=localStorage.getItem(modelKey);
-  if(savedProfile==="balanced"||(savedProfile==="advanced"&&advancedTutorAvailable(globalThis.location?.origin))) profile=savedProfile;
-  // A heavy download must be explicitly enabled in every new page session.
-  enabled = profile!=="advanced" && localStorage.getItem(preferenceKey) === "on";
-  if(profile==="advanced")localStorage.setItem(preferenceKey,"off");
+  const pausedAdvanced=savedProfile==="advanced"&&!advancedTutorAvailable(globalThis.location?.origin);
+  if(savedProfile==="balanced"||(savedProfile==="advanced"&&!pausedAdvanced)) profile=savedProfile;
+  // Never transfer a saved advanced opt-in to another model automatically.
+  enabled = !pausedAdvanced && profile!=="advanced" && localStorage.getItem(preferenceKey) === "on";
+  if(pausedAdvanced||profile==="advanced"){
+    localStorage.setItem(preferenceKey,"off");
+    if(pausedAdvanced)localStorage.setItem(modelKey,"light");
+  }
   downloaded = localStorage.getItem(downloadKey()) === "yes";
 } catch {}
 if (enabled) state = "standby";
@@ -216,6 +220,7 @@ function prepareOfflineRuntime(){
   return pending;
 }
 async function load() {
+  if(profile==="advanced"&&!advancedTutorAvailable(globalThis.location?.origin)){localTutor.disable();return false;}
   if (startup) return startup;
   publish("loading");
   const currentGeneration=generation;
@@ -295,6 +300,7 @@ export const localTutor = {
     return saved;
   },
   enable() {
+    if(profile==="advanced"&&!advancedTutorAvailable(globalThis.location?.origin)){localTutor.disable();return Promise.resolve(false);}
     remember(true);
     if(state==="failed")closeWorker();
     // Explicit preparation also refreshes the idle deadline.
@@ -341,12 +347,15 @@ if (trigger && dialog) {
   if (select) {
     document.getElementById("modelLabel").textContent = uiText("نموذج التدريب", "Coaching model");
     for (const [key, model] of Object.entries(tutorModels)) {
-      if(key==="advanced"&&!advancedTutorAvailable(globalThis.location?.origin))continue;
-      select.add(new Option(model.name + " · ~" + model.megabytes + " MB", key));
+      const paused=key==="advanced"&&!advancedTutorAvailable(globalThis.location?.origin);
+      const option=new Option(model.name + " · ~" + model.megabytes + " MB"+(paused?" · "+uiText("قريبًا","Coming soon"):""),key);
+      option.disabled=paused;
+      select.add(option);
     }
     select.value = profile;
     select.onchange = () => {
       localTutor.selectModel(select.value);
+      select.value=profile;
       render();
     };
   }

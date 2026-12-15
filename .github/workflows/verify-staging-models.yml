@@ -37,6 +37,8 @@ jobs:
   wasm-live:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    outputs:
+      advanced_enabled: ${{ steps.advanced-policy.outputs.enabled }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -45,6 +47,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.15.0'
+      - name: Read advanced release policy
+        id: advanced-policy
+        run: |
+          node --input-type=module -e 'import {advancedTutorAvailable} from "./tutor-models.js"; console.log("enabled="+advancedTutorAvailable("https://learnstep-staging.ahmed-esssam-ashour.workers.dev"))' >> "$GITHUB_OUTPUT"
       - name: Allow staging deployment to catch up to the exact candidate
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -95,6 +101,7 @@ jobs:
         run: python scripts/check-local-tutor-real.py ${{ matrix.profile }} https://learnstep-staging.ahmed-esssam-ashour.workers.dev
   advanced-live:
     needs: wasm-live
+    if: ${{ needs.wasm-live.outputs.advanced_enabled == 'true' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
@@ -118,7 +125,8 @@ jobs:
           path: build/advanced-local-evidence/
           if-no-files-found: warn
   exact-candidate-after-inference:
-    needs: [model-live, advanced-live]
+    needs: [wasm-live, model-live, advanced-live]
+    if: ${{ !cancelled() && needs.wasm-live.result == 'success' && needs.model-live.result == 'success' && (needs.advanced-live.result == 'success' || (needs.advanced-live.result == 'skipped' && needs.wasm-live.outputs.advanced_enabled == 'false')) }}
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

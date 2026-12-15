@@ -7,7 +7,7 @@ test("default route is checked lesson only, no cloud or implicit loading",()=>{
  assert.deepEqual(planTutorRoute({purpose:"error",localProfile:"balanced",localReady:true}).candidates,[]);
 });
 test("local roles allow one already-ready approved profile, not another download",()=>{
- for(const [profile,purpose,stage,count] of [["light","hint",1,1],["light","weekly",1,0],["balanced","weekly",1,1],["advanced","hint",1,0],["advanced","hint",2,1],["advanced","weekly",1,1]]){
+ for(const [profile,purpose,stage,count] of [["light","hint",1,1],["light","weekly",1,0],["balanced","weekly",1,1],["advanced","hint",1,0],["advanced","hint",2,0],["advanced","weekly",1,0]]){
   const r=planTutorRoute({purpose,stage,localProfile:profile,localReady:true,localApproved:true});
   assert.equal(r.candidates.length,count);
   if(count)assert.equal(r.candidates[0].profile,profile);

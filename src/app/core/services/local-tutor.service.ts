@@ -37,7 +37,8 @@ export function trustedWeeklyPlan(summary: WeeklyCoachingSummary) {
 export class LocalTutorService {
   readonly status = signal(snapshot());
   readonly models = localTutorProfiles;
-  readonly availableProfiles: Array<"light"|"balanced"|"advanced"> = advancedTutorAvailable(globalThis.location?.origin) ? ["light","balanced","advanced"] : ["light","balanced"];
+  readonly advancedAvailable=advancedTutorAvailable(globalThis.location?.origin);
+  readonly availableProfiles: Array<"light"|"balanced"|"advanced"> = ["light","balanced","advanced"];
   readonly suggested = signal<"light"|"balanced">("light");
   readonly unsaved = signal(false);
 
@@ -56,6 +57,7 @@ export class LocalTutorService {
   }
 
   select(value: string) {
+    if(value==="advanced"&&!this.advancedAvailable)return;
     this.unsaved.set(!localTutor.selectModel(value));
   }
 

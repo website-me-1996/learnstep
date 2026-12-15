@@ -26,6 +26,8 @@ jobs:
       - name: Install isolated browser test runner
         id: browser_setup
         run: bash scripts/install-playwright-chromium.sh
+      - name: Verify advanced coming-soon lock in real Chromium
+        run: python scripts/check-advanced-paused.py
       - name: Account restore in two isolated browsers
         run: python scripts/check-angular-account-cloud.py
       - name: Angular answer and hint regression
