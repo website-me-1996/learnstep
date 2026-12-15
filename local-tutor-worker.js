@@ -2,8 +2,9 @@ import { AutoModelForCausalLM, AutoTokenizer, InterruptableStoppingCriteria, env
 import wasmUrl from "./node_modules/onnxruntime-web/dist/ort-wasm-simd-threaded.jsep.wasm?url";
 import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-simd-threaded.jsep.mjs?url";
 import { databaseTutorMessages } from "./database-lesson-coach.js";
+import {groundedMessages} from "./tutor-grounded-prompt.js";
 
-import { tutorModels } from "./tutor-models.js";
+import { localTutorProfiles as tutorModels, advancedTutorAvailable } from "./tutor-models.js";
 import { hubAsset, isPublishedModelOrigin } from "./model-asset-paths.js";
 import {createModelDownloader} from "./model-resumable-download.js";
 
@@ -37,7 +38,14 @@ let startupStage="worker";
 
 async function loadModel(profile) {
   if (model) return;
-  const { repository, revision } = tutorModels[profile];
+  const { repository, revision, dtype } = tutorModels[profile];
+  if(profile==="advanced"){
+    if(!advancedTutorAvailable(self.location.origin))throw Error("advanced_unavailable");
+    // Only the optional experimental model uses the pinned public Hub and
+    // Transformers browser cache. Do not change existing verified packages.
+    env.fetch=self.fetch.bind(self);
+    env.useBrowserCache=true;
+  }
   startupStage="tokenizer";
   tokenizer = await AutoTokenizer.from_pretrained(repository, { revision, env: { fetch: env.fetch } });
   startupStage="model";
@@ -45,7 +53,7 @@ async function loadModel(profile) {
     revision,
     env: { fetch: env.fetch },
     device: "wasm",
-    dtype: "q8",
+    dtype,
     progress_callback(event) {
       if (event.status === "progress" && event.file?.endsWith(".onnx")) {
         self.postMessage({ progress: Math.round(event.progress) });
@@ -127,7 +135,8 @@ async function narrate(assessment, choice, stopper) {
     `Teaching angle: ${assessment.options[choice]}`,
     closing
   ].join("\n");
-  const inputs = tokenizer.apply_chat_template([{ role: "user", content: prompt }], {
+  const messages=assessment.purpose==="error"&&assessment.verifiedDiagnostic?groundedMessages(assessment,choice):[{role:"user",content:prompt}];
+  const inputs = tokenizer.apply_chat_template(messages, {
     add_generation_prompt: true, return_dict: true
   });
   let generated;

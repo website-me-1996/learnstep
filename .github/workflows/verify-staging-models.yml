@@ -11,6 +11,9 @@ on:
       - 'wrangler.production-angular.json'
       - 'wrangler.json'
       - 'scripts/check-local-tutor-real.py'
+      - 'scripts/check-advanced-local-tutor.py'
+      - 'scripts/local-hint-quality-holdout.json'
+      - 'scripts/local-hint-quality-final-ar.json'
       - 'local-tutor*.js'
       - 'tutor-models.js'
       - 'cloudflare-wasm-assets.js'
@@ -90,8 +93,32 @@ jobs:
         run: bash scripts/install-playwright-chromium.sh
       - name: Real local inference on published staging
         run: python scripts/check-local-tutor-real.py ${{ matrix.profile }} https://learnstep-staging.ahmed-esssam-ashour.workers.dev
+  advanced-live:
+    needs: wasm-live
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.15.0'
+      - name: Install Chromium
+        run: bash scripts/install-playwright-chromium.sh
+      - name: Real opt-in Q4 download, Arabic and English benchmark, cold offline worker
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/check-advanced-local-tutor.py "$EXPECTED_SHA"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: advanced-local-evidence
+          path: build/advanced-local-evidence/
+          if-no-files-found: warn
   exact-candidate-after-inference:
-    needs: model-live
+    needs: [model-live, advanced-live]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

@@ -1,6 +1,6 @@
 declare module "*local-tutor.js" {
   export const localTutor: {
-    readonly profile: "light" | "balanced";
+    readonly profile: "light" | "balanced" | "advanced";
     readonly enabled: boolean;
     readonly downloaded: boolean;
     readonly state: "off" | "standby" | "loading" | "ready" | "failed";
@@ -17,5 +17,7 @@ declare module "*local-tutor.js" {
 }
 declare module "*tutor-models.js" {
   export const tutorModels: Record<"light"|"balanced", {name:string;megabytes:number}>;
+  export const localTutorProfiles: Record<"light"|"balanced"|"advanced", {name:string;megabytes:number;roleAr:string;roleEn:string}>;
+  export function advancedTutorAvailable(origin: string): boolean;
   export function recommendTutor(device: Navigator, freeBytes: number): "light"|"balanced";
 }

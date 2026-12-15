@@ -1,6 +1,6 @@
 import { DestroyRef, Injectable, inject, signal } from "@angular/core";
 import { localTutor } from "../../../../local-tutor.js";
-import { recommendTutor, tutorModels } from "../../../../tutor-models.js";
+import { recommendTutor, localTutorProfiles, advancedTutorAvailable } from "../../../../tutor-models.js";
 import { cleanGeneratedHint, diagnosticSymbols } from "./generated-hint";
 import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
 
@@ -28,7 +28,8 @@ export function weeklyInput(summary: WeeklyCoachingSummary) {
 @Injectable({providedIn:"root"})
 export class LocalTutorService {
   readonly status = signal(snapshot());
-  readonly models = tutorModels;
+  readonly models = localTutorProfiles;
+  readonly availableProfiles: Array<"light"|"balanced"|"advanced"> = advancedTutorAvailable(globalThis.location?.origin) ? ["light","balanced","advanced"] : ["light","balanced"];
   readonly suggested = signal<"light"|"balanced">("light");
   readonly unsaved = signal(false);
 

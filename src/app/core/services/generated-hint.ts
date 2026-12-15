@@ -16,7 +16,12 @@ export function cleanGeneratedHint(raw:unknown,language:"ar"|"en",anchor:string,
  if(text.length<16||text.length>350||/[<>\x60{}]|https?:|www\.|\b(?:javascript|data):|(?:^|\s)(?:SELECT|INSERT|UPDATE|DELETE|CREATE)\s+.+\b(?:FROM|INTO|SET|TABLE)\b/i.test(text))return null;
  if(/(?:^|\s)(?:const|let|var|return|function|class)\s+[\w$]+\s*(?:=|\(|\{)|[;]\s*$/.test(text))return null;
  if(/\b(?:int|double|string|bool|var|let|const)\s+[\w$]+\s*=|\b[\w$]+\s*:\s*(?:string|number|boolean|int|double|float|decimal|char|bool|unknown|any)\b|\b(?:background|color|font-size|margin|padding)\s*:\s*[\w#-]+|\bON\s+\w+\.\w+\s*=\s*\w+\.\w+/i.test(text))return null;
- if(language==="ar"&&((text.match(/[\u0621-\u064a]+/g)||[]).length<3))return null;
+ if(language==="ar"){
+  const arabic=(text.match(/\p{Script=Arabic}/gu)||[]).length;
+  const latin=(text.replace(/[A-Za-z_$][\w$]*/g,word=>verifiedSymbols.includes(word)?"":word).match(/[A-Za-z]/g)||[]).length;
+  if((text.match(/[\u0621-\u064a]+/g)||[]).length<3||arabic<latin*2)return null;
+ }
+ if(/^(?:the (?:given )?(?:sentence|text|question|answer)|here(?:'s| is) (?:a|the)|translation|as an ai|الترجمة|النص المقدم)/i.test(text))return null;
  if(language==="en"&&(!/[a-z]{3,}/i.test(text)||/[\u0621-\u064a]{2,}/.test(text)))return null;
  if(verifiedSymbols.some(x=>!containsSymbol(text,x)))return null;
  const tokens=(s:string):string[]=>Array.from(s.toLowerCase().match(/[\p{L}\p{N}_$]{3,}/gu)??[]);
@@ -25,5 +30,8 @@ export function cleanGeneratedHint(raw:unknown,language:"ar"|"en",anchor:string,
  const unique=[...new Set(evidence)];
  const overlap=unique.filter(x=>tokens(text).includes(x)).length;
  if(unique.length&&overlap<Math.min(unique.length,2)&&!verifiedSymbols.length)return null;
+ // A symbol alone is insufficient: require a second grounded word, or a
+ // relevant instructional action for short anchors. Still not semantic proof.
+ if(verifiedSymbols.length&&overlap<2&&!/(?:راجع|تتبّع|تتبع|تحقق|قارن|افحص|تأكد|يحتاج|طابق|check|inspect|review|match|trace|compare|must|verify)/i.test(text))return null;
  return text;
 }

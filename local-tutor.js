@@ -1,6 +1,6 @@
 import { uiNumber, uiText } from "./site-preferences.js";
 
-import { recommendTutor, tutorModels } from "./tutor-models.js";
+import { recommendTutor, localTutorProfiles as tutorModels, advancedTutorAvailable, advancedTutorResourceIssue, tutorRoleAllows } from "./tutor-models.js";
 import {isPublishedModelOrigin} from "./model-asset-paths.js";
 
 const modelKey = "learnstep-tutor-profile";
@@ -28,8 +28,11 @@ let lastFailure;
 function fail(reason){lastFailure=reason;publish(enabled?"failed":"off");}
 
 try {
-  if (localStorage.getItem(modelKey) === "balanced") profile = "balanced";
-  enabled = localStorage.getItem(preferenceKey) === "on";
+  const savedProfile=localStorage.getItem(modelKey);
+  if(savedProfile==="balanced"||(savedProfile==="advanced"&&advancedTutorAvailable(globalThis.location?.origin))) profile=savedProfile;
+  // A heavy download must be explicitly enabled in every new page session.
+  enabled = profile!=="advanced" && localStorage.getItem(preferenceKey) === "on";
+  if(profile==="advanced")localStorage.setItem(preferenceKey,"off");
   downloaded = localStorage.getItem(downloadKey()) === "yes";
 } catch {}
 if (enabled) state = "standby";
@@ -108,7 +111,7 @@ function send(data, timeout, onChoice, current = () => true) {
 }
 
 function enqueue(assessment, compose, options = {}) {
-  if (!enabled || (options.current && !options.current())) return Promise.resolve(null);
+  if (!enabled || !tutorRoleAllows(profile,assessment) || (options.current && !options.current())) return Promise.resolve(null);
   if (state === "failed") {
     if (!options.retryOnFailed) return Promise.resolve(null);
     closeWorker();
@@ -195,6 +198,14 @@ async function load() {
   cancelStartup=settle;
   const start=async()=>{
     try{
+      if(profile==="advanced"){
+        if(!advancedTutorAvailable(globalThis.location?.origin)){fail("advanced_unavailable");return false;}
+        let free;
+        try{const e=await navigator.storage?.estimate();if(Number.isFinite(e?.quota)&&Number.isFinite(e?.usage))free=e.quota-e.usage;}catch{}
+        if(currentGeneration!==generation||!enabled)return false;
+        const issue=advancedTutorResourceIssue(navigator,free);
+        if(issue){fail("advanced_"+issue);return false;}
+      }
       const preparation=prepareOfflineRuntime();
       if(preparation)await preparation;
       if(currentGeneration!==generation||!enabled)return false;
@@ -212,7 +223,7 @@ async function load() {
         console.warn("learnstep_model_failure",profile,"worker_start","worker_error");
         closeWorker();fail("worker_error");
       };
-      const result=await send({profile},profile==="balanced"?600_000:180_000);
+      const result=await send({profile},profile==="advanced"?900_000:profile==="balanced"?600_000:180_000);
       if(worker!==activeWorker)return false;
       if(result.failed){closeWorker();fail("model_load_failed");return false;}
       if(startup===pending)cancelStartup=undefined;
@@ -243,7 +254,7 @@ export const localTutor = {
     return () => availability.removeEventListener("change", listener);
   },
   selectModel(value) {
-    if (!Object.hasOwn(tutorModels, value)) return false;
+    if (!Object.hasOwn(tutorModels, value) || (value==="advanced"&&!advancedTutorAvailable(globalThis.location?.origin))) return false;
     localTutor.disable();
     profile = value;
     downloaded = false;
@@ -300,6 +311,7 @@ if (trigger && dialog) {
   if (select) {
     document.getElementById("modelLabel").textContent = uiText("نموذج التدريب", "Coaching model");
     for (const [key, model] of Object.entries(tutorModels)) {
+      if(key==="advanced"&&!advancedTutorAvailable(globalThis.location?.origin))continue;
       select.add(new Option(model.name + " · ~" + model.megabytes + " MB", key));
     }
     select.value = profile;

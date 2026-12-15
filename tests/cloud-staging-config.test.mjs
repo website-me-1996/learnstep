@@ -36,3 +36,7 @@ test("explicit activation requires all three runtime secrets, not values, and re
  assert.throws(()=>stagingConfig(stage,prod,id,origin,"true"));
  assert.throws(()=>stagingConfig(stage,prod,prod.d1_databases[0].database_id,origin,true));
 });
+
+test("Workers AI is bound only to isolated staging and probe requests reach the worker",()=>{
+ const bound=load("wrangler.staging.bound.json");assert.deepEqual(bound.ai,{binding:"AI"});assert.equal(prod.ai,undefined);assert.ok(bound.assets.run_worker_first.includes("/api/ai-probe/*"));
+});
