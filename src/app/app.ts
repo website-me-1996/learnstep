@@ -3,8 +3,8 @@ import {LearningFeedbackService} from "./core/services/learning-feedback.service
 import {LinkedProgressService} from "./features/settings/linked-progress.service";
 import { ConfirmationComponent } from "./shared/confirmation.component";
 import { ConfirmationService } from "./core/services/confirmation.service";
-import { afterEveryRender, Component, DestroyRef, inject } from "@angular/core";
-import { NavigationEnd, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
+import { afterEveryRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from "@angular/core";
+import { NavigationEnd, NavigationSkipped, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { AppearancePreferencesService } from "./core/services/appearance-preferences.service";
 import { returnToList } from "./core/services/navigation";
@@ -22,6 +22,35 @@ export class App {
   readonly appearance = inject(AppearancePreferencesService);
   readonly cloud = inject(AccountCloudService);
   private path = "";
+  private readonly routePath = signal("");
+  readonly wide = signal(false);
+  readonly mobileMenuOpen = signal(false);
+  readonly sidebarCollapsed = signal(false);
+  readonly sidebar = computed(() => this.wide() && !!this.cloud.account() &&
+    ["/home", "/learning-paths", "/practice", "/progress", "/settings"].includes(this.routePath()));
+  readonly menuExpanded = computed(() => this.wide() ? !this.sidebarCollapsed() : this.mobileMenuOpen());
+  readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>("menuToggle");
+  readonly navItems = [
+    {route:"/home",ar:"الرئيسية",en:"Home",icon:"home"},
+    {route:"/learning-paths",ar:"المسارات",en:"Learning paths",icon:"paths"},
+    {route:"/practice",ar:"التطبيق",en:"Practice",icon:"code"},
+    {route:"/project",ar:"مشروعاتي",en:"Projects",icon:"folder"},
+    {route:"/progress",ar:"التقدم",en:"Progress",icon:"chart"},
+    {route:"/settings",ar:"الإعدادات",en:"Settings",icon:"settings"}
+  ] as const;
+  
+  toggleMenu(): void {
+    if (this.sidebar()) this.sidebarCollapsed.update(value => !value);
+    else if (!this.wide()) this.mobileMenuOpen.update(value => !value);
+  }
+
+  dismissMenu(event: KeyboardEvent): void {
+    if (event.defaultPrevented || this.wide() || !this.mobileMenuOpen() || this.confirmation.pending()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.mobileMenuOpen.set(false);
+    this.menuToggle()?.nativeElement.focus();
+  }
   private cancel = () => {};
 
   constructor() {
@@ -32,6 +61,11 @@ export class App {
       if (document.title !== title) document.title = title;
     });
     const ref=inject(DestroyRef);
+    const media=window.matchMedia("(min-width: 1100px)");
+    this.wide.set(media.matches);
+    const resize=()=>{this.wide.set(media.matches);this.mobileMenuOpen.set(false);};
+    media.addEventListener("change",resize);
+    ref.onDestroy(()=>media.removeEventListener("change",resize));
     const sync=inject(LinkedProgressService);
     const cloud=this.cloud;
     cloud.start(()=>!ref.destroyed && !document.hidden && ["/home","/learning-paths","/progress","/settings"].includes(this.path),()=>["/home","/settings"].includes(this.path));
@@ -65,9 +99,15 @@ export class App {
         this.cancel();
         if (this.confirmation.pending()) this.confirmation.answer(false);
       }
+      if (event instanceof NavigationSkipped) {
+        if (this.mobileMenuOpen()) {this.mobileMenuOpen.set(false);this.menuToggle()?.nativeElement.focus();}
+        return;
+      }
       if (!(event instanceof NavigationEnd)) return;
+      this.mobileMenuOpen.set(false);
       const previous = this.path;
       this.path = event.urlAfterRedirects.split(/[?#]/)[0];
+      this.routePath.set(this.path);
       if(previous!==this.path){refresh();void cloud.sync();}
       // Query-only step and filter changes must not steal keyboard focus.
       if (previous && previous !== this.path) this.focusPage(previous);
