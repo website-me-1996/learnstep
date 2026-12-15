@@ -46,3 +46,5 @@
 @media(max-width:360px){.theme-options{grid-template-columns:minmax(0,1fr)}}
 
 .language-sound h3{font-size:1rem;margin:.5rem 0}.settings-separator{border-top:1px solid var(--app-line);margin-block:1rem}
+
+.settings-panel,.settings-disclosure{border-radius:16px;background:var(--app-card)}[data-theme-option=paper]{--swatch-bg:#f7f5f0;--swatch-accent:#0f766e}[data-theme-option=emerald]{--swatch-bg:linear-gradient(145deg,#31694c,#133d30 70%);--swatch-accent:#a9e7b6}
