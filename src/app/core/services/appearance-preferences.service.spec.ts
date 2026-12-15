@@ -71,6 +71,8 @@ describe("appearance preferences compatibility", () => {
   it("enforces earned-star unlocks and reports blocked persistence", () => {
     const storage = memoryStorage();
     const service = new AppearancePreferencesService(storage);
+    expect(service.setTheme("paper")).toEqual({ ok: true, persisted: true });
+    expect(service.setTheme("classic")).toEqual({ ok: true, persisted: true });
     expect(service.setTheme("violet")).toEqual({ ok: false, error: "locked-option" });
     expect(service.setFont("plex")).toEqual({ ok: false, error: "locked-option" });
 
