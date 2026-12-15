@@ -248,3 +248,8 @@ h1 {
 .progress-primary {display:inline-flex;min-height:44px;align-items:center;background:var(--app-accent);color:var(--app-surface);border-radius:.75rem;padding:.5rem 1rem;font-weight:750;text-decoration:none}
 .progress-note {font-size:.85rem}
 .weekly-ai-options [role=status]:empty {display:none}
+
+
+.progress-heading{max-width:none;padding:var(--ui-panel-padding);border:1px solid var(--app-line);border-radius:var(--ui-radius);background:var(--ui-heading-bg)}
+.progress-card,.weekly-activity,.weekly-coaching,.progress-disclosure,.weekly-ai-options{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.progress-card{border-block-start:3px solid var(--app-accent)}

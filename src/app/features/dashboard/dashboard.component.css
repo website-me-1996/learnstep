@@ -7,3 +7,7 @@ h1,h2,h3,p{margin:0}h1{font-size:clamp(1.6rem,3vw,2.4rem)}h2{font-size:1.18rem;m
 .mini-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-block:16px}.mini-stats span,.insight{display:grid;gap:4px;padding:12px;background:var(--app-soft);border-radius:12px}.next{display:grid;justify-items:start;gap:12px}.primary{padding:12px 18px;background:var(--app-accent);color:var(--app-surface);border-radius:10px;text-decoration:none;font-weight:700}.privacy{font-size:.85rem}
 @media(max-width:720px){.stats,.tracks{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){.stats,.tracks,.mini-stats{grid-template-columns:1fr}}
 :host-context([data-theme=emerald]) .panel,:host-context([data-theme=emerald]) .dashboard-hero{background:linear-gradient(145deg,#256a6277,#0c2730e6);box-shadow:inset 0 1px 0 #91f6cf33}
+
+
+.dashboard-hero,.panel{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.dashboard-hero{background:var(--ui-heading-bg)}

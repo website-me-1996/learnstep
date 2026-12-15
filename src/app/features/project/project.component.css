@@ -26,3 +26,8 @@ img{width:6rem;height:6rem;border-radius:50%;object-fit:cover}
 .card-fields > p[role=status]:empty {display:none}
 .project-profile {color:var(--app-muted);font-size:.85rem}
 @media(max-width:520px){.card-workspace {grid-template-columns:minmax(0,1fr)}.card-actions .finish {flex:1}}
+
+
+.project-heading{padding:var(--ui-panel-padding);border:1px solid var(--app-line);border-radius:var(--ui-radius);background:var(--ui-heading-bg);margin-block-end:16px}
+.project-heading p{margin-block-end:0}
+.card-fields,.card-preview,.card-customization,.project-disclosure{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}

@@ -120,7 +120,7 @@ with preview() as base,sync_playwright() as pw:
   expect(d.locator('main h1')).to_be_focused()
   assert not any(re.search(r'\.(?:wasm|onnx)(?:$|\?)|/models/|/csharp-dotnet/',url,re.I) for url in urls),urls
   print('Cold home',language,width,'requests',len(urls),'resource bytes',d.evaluate("performance.getEntriesByType('resource').reduce((n,e)=>n+e.transferSize,0)"))
-  for path in ['/home','/learning-paths','/progress','/profile','/settings','/practice','/project']:
+  for path in ['/home','/learning-paths','/learning-paths/html','/dashboard','/progress','/profile','/settings','/practice','/project','/build-page']:
    d.goto(base+path)
    expect(d.locator('main h1')).to_be_visible()
    if not d.evaluate("document.documentElement.scrollWidth<=innerWidth+1"):
@@ -130,6 +130,10 @@ with preview() as base,sync_playwright() as pw:
       return [{tag:el.tagName,cls:typeof el.className==='string'?el.className:'',left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}];
     }).slice(0,30)""")
     raise AssertionError((language,width,path,offenders))
+   if path=='/learning-paths':
+    expect(d.locator('.search input')).to_be_visible()
+    assert d.locator('.search input').evaluate("el=>getComputedStyle(el).minHeight")=='44px'
+    assert d.locator('.course-link').first.evaluate("el=>getComputedStyle(el).borderTopWidth")=='3px'
    if path=='/settings':
     # The native controls must fit their own fieldset, not merely the viewport.
     assert d.evaluate("""() => Array.from(document.querySelectorAll('.settings-panel select')).filter(el=>el.getClientRects().length && el.checkVisibility({checkVisibilityCSS:true})).every(el=>{

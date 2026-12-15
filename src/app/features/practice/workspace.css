@@ -71,3 +71,10 @@ button[aria-pressed=true] {border-color:var(--app-accent)}
 .build-phases [data-phase-state="done"] {color:var(--app-accent)}
 .build-source > summary {min-height:44px;padding-block:.4rem}
 @media(max-width:360px){.build-phases {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.practice-heading{padding:var(--ui-panel-padding);border:1px solid var(--app-line);border-radius:var(--ui-radius);background:var(--ui-heading-bg);margin-block-end:14px}
+.practice-heading p{margin-block-end:0}
+.practice-list .lab,.practice-exercise .workspace article,.practice-exercise .workspace aside{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.practice-card-status{border-block-start:1px solid var(--app-line);padding-block-start:.5rem;margin-block-start:auto}
+textarea,pre{direction:ltr;background:var(--ui-code-bg);color:var(--ui-code-ink)}

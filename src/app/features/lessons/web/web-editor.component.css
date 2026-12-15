@@ -40,3 +40,11 @@ iframe[hidden],.preview-pane[hidden],.editor[hidden] {display:none}
 
 .action-caption { margin:.75rem 0 .25rem; color:var(--app-muted); font-size:.86rem; line-height:1.55; }
 .editor-actions .check { font-weight:750; }
+
+
+section{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.task{padding:.65rem .8rem;border-inline-start:3px solid var(--app-accent);border-radius:var(--ui-control-radius);background:var(--app-soft)}
+.editor,.preview-pane iframe{border-radius:var(--ui-control-radius)}
+.editor-actions button,.pane-controls button{border-radius:var(--ui-control-radius)}
+.editor{direction:ltr;text-align:left}
+pre{direction:ltr}

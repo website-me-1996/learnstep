@@ -11,3 +11,9 @@ pre { overflow:auto; white-space:pre-wrap; overflow-wrap:anywhere; background:va
 .trace { border-inline-start:4px solid var(--app-accent); padding-inline-start:1rem }
 [role=alert] { border-inline-start:4px solid #c57d27; padding-inline-start:.8rem }
 a { display:inline-block; padding:.65rem; color:var(--app-accent) }
+
+
+section{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+textarea,pre{direction:ltr;text-align:left;background:var(--ui-code-bg);color:var(--ui-code-ink)}
+button,select,textarea{border-radius:var(--ui-control-radius)}
+.trace{background:var(--app-soft);border-radius:var(--ui-control-radius);padding-block:.5rem}

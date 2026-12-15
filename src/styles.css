@@ -167,3 +167,41 @@ button,select {max-width:100%}
  background:radial-gradient(ellipse at 85% 0%,#1A6256 0%,transparent 42%),radial-gradient(ellipse at 5% 45%,#184E56 0%,transparent 38%),var(--app-bg);
 }
 /* Keep editors opaque; glass is restricted to navigation and dashboard surfaces. */
+
+
+/* Shared visual language, independent of the user's selected palette. */
+:root {
+ --ui-radius: 16px; --ui-control-radius: 10px;
+ --ui-panel-padding: clamp(14px,2.4vw,24px);
+ --ui-shadow: 0 4px 18px color-mix(in srgb,var(--app-ink) 5%,transparent);
+ --ui-heading-bg: linear-gradient(135deg,var(--app-soft),var(--app-surface));
+ --ui-code-bg: var(--app-surface);
+ --ui-code-ink: var(--app-ink);
+ --ui-success: var(--app-green);
+ --ui-warning: #9a4c14;
+}
+:root:is([data-theme=classic],[data-theme=emerald],[data-theme=ocean],[data-theme=violet],[data-theme=graphite]) {--ui-warning:#ffc48e}
+.preview-shell :is(input,select,textarea){accent-color:var(--app-accent)}
+.preview-shell :is(button,a,input,select,textarea,summary):focus-visible{outline-color:var(--app-focus)}
+/* Legacy practice is mounted by Angular; translate its palette locally, never inside learner iframes. */
+learnstep-practice-host .practice-host{
+ --bg:var(--app-bg);--surface:var(--app-surface);--surface-raised:var(--app-raised);
+ --ink:var(--app-ink);--muted:var(--app-muted);--line:var(--app-line);
+ --green:var(--app-green);--lime:var(--app-accent);--soft:var(--app-soft);
+ --site-focus:var(--app-focus);--site-reading-line:var(--app-reading-line);
+ --font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+ --glass-panel:var(--app-surface);--glass-edge:var(--app-line);--glass-shine:var(--ui-shadow);
+}
+learnstep-practice-host #practice-lab .sectionhead{display:flex;align-items:center;justify-content:space-between;margin-block-end:12px}
+learnstep-practice-host #practice-lab .sectionhead h2{margin:0;font-size:clamp(1.35rem,3vw,2rem)}
+learnstep-practice-host #practice-lab .sectionhead p{margin:.3rem 0;color:var(--app-muted)}
+learnstep-practice-host #practice-lab :is(.guided-task,.guided-panel){border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+learnstep-practice-host #practice-lab .guided-task{background:var(--ui-heading-bg)}
+learnstep-practice-host #practice-lab :is(.cta,.quiet,.textlink):not([hidden]){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.5rem .9rem;border-radius:var(--ui-control-radius);border:1px solid var(--app-line);font:inherit;text-decoration:none;cursor:pointer;max-width:100%;overflow-wrap:anywhere}
+learnstep-practice-host #practice-lab .cta{background:var(--app-accent);color:var(--app-surface);font-weight:750}
+learnstep-practice-host #practice-lab :is(.quiet,.textlink){background:var(--app-surface);color:var(--app-accent)}
+learnstep-practice-host #practice-lab button:disabled{opacity:.55;cursor:not-allowed}
+learnstep-practice-host #practice-lab :is(.guided-editor,.practice-code){background:var(--ui-code-bg);color:var(--ui-code-ink)}
+learnstep-practice-host #practice-lab :is(#practiceCode,.practice-code){direction:ltr;text-align:left}
+learnstep-practice-host #practice-lab [hidden]{display:none!important}
+learnstep-practice-host #practice-lab .practice-disclosure summary{min-height:44px;align-content:center}
