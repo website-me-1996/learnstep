@@ -4,7 +4,7 @@ import loaderUrl from "./node_modules/@huggingface/transformers/dist/ort-wasm-si
 import { databaseTutorMessages } from "./database-lesson-coach.js";
 import {groundedMessages} from "./tutor-grounded-prompt.js";
 
-import { tutorModels } from "./tutor-models.js";
+import { localTutorProfiles as tutorModels, advancedTutorAvailable } from "./tutor-models.js";
 import { hubAsset, isPublishedModelOrigin } from "./model-asset-paths.js";
 import {createModelDownloader} from "./model-resumable-download.js";
 
@@ -38,7 +38,14 @@ let startupStage="worker";
 
 async function loadModel(profile) {
   if (model) return;
-  const { repository, revision } = tutorModels[profile];
+  const { repository, revision, dtype } = tutorModels[profile];
+  if(profile==="advanced"){
+    if(!advancedTutorAvailable(self.location.origin))throw Error("advanced_unavailable");
+    // Only the optional experimental model uses the pinned public Hub and
+    // Transformers browser cache. Do not change existing verified packages.
+    env.fetch=self.fetch.bind(self);
+    env.useBrowserCache=true;
+  }
   startupStage="tokenizer";
   tokenizer = await AutoTokenizer.from_pretrained(repository, { revision, env: { fetch: env.fetch } });
   startupStage="model";
@@ -46,7 +53,7 @@ async function loadModel(profile) {
     revision,
     env: { fetch: env.fetch },
     device: "wasm",
-    dtype: "q8",
+    dtype,
     progress_callback(event) {
       if (event.status === "progress" && event.file?.endsWith(".onnx")) {
         self.postMessage({ progress: Math.round(event.progress) });

@@ -119,7 +119,7 @@ export class AttemptCoachComponent {
     if(this.busy() || !current()) return;
     this.resultAttempt.set(attempt);this.resultLanguage.set(language);
     this.answerPair.set(null);this.generatedText.set(null);this.fallback.set(false);
-    this.modelName.set(profile==="balanced"?"Qwen2.5 · 0.5B":"SmolLM2 · 135M");
+    this.modelName.set(this.tutor.models[profile].name);
     this.busy.set(true);
     try {
       const choices=adviceFor(attempt);

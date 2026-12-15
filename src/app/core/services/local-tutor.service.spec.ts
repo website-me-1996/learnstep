@@ -139,3 +139,14 @@ it("retries a failed worker only on an explicit hint request",async()=>{
  worker.reply({id:worker.postMessage.mock.calls[1][0].id,choice:0});
  expect(await pending).toMatchObject({choice:0,text:null});
 });
+
+it("advanced selection stays off until explicit activation and returns built-in help for basic hints",async()=>{
+ vi.stubGlobal("location",new URL("http://localhost:4200/settings"));
+ vi.stubGlobal("Worker",TestWorker);
+ const tutor=TestBed.inject(LocalTutorService);
+ tutor.select("advanced");
+ expect(tutor.status()).toMatchObject({profile:"advanced",enabled:false,state:"off"});
+ expect(TestWorker.latest).toBeUndefined();
+ expect(await tutor.pick({options:["a","b","c"]},()=>true)).toBeNull();
+ tutor.select("light");
+});

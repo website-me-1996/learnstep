@@ -136,12 +136,16 @@
       <label>
         {{ preferences.text('اختر النموذج', 'Choose a model') }}
         <select #picker (change)="tutor.select(picker.value)">
-          @for (key of ['light','balanced']; track key) {
-            <option [value]="key" [selected]="model.profile === key">{{ key === 'light' ? tutor.models.light.name : tutor.models.balanced.name }} ·
-              {{ key === 'light' ? tutor.models.light.megabytes : tutor.models.balanced.megabytes }} MB</option>
+          @for (key of tutor.availableProfiles; track key) {
+            <option [value]="key" [selected]="model.profile === key">{{ tutor.models[key].name }} · ~{{ tutor.models[key].megabytes }} MB</option>
           }
         </select>
       </label>
+      <p class="settings-note">{{ preferences.text(tutor.models[model.profile].roleAr,tutor.models[model.profile].roleEn) }}</p>
+      @if(model.profile === 'advanced'){
+        <p role="note" class="settings-note">{{ preferences.text('تجريبي للأجهزة القوية: نحو 1.8 GB تنزيل أولي من Hugging Face، وقد يحتاج ذاكرة أكبر بكثير أثناء التشغيل. يوصى بذاكرة 8 GB أو أكثر ومساحة متاحة 3 GB. لا يعمل إلا بعد تفعيلك الصريح؛ جودة الشرح والعمل دون اتصال لم يُعتمدا بعد. التلميحات الأساسية تظل متاحة بدون النموذج.', 'Experimental for powerful devices: about 1.8 GB initial download from Hugging Face, with substantially higher runtime memory possible. At least 8 GB RAM and 3 GB available storage recommended. Explicit activation required; quality and offline operation are not yet verified. Built-in basic hints remain available.') }}</p>
+        @if(model.lastFailure?.startsWith('advanced_')){<p role="alert">{{preferences.text('الموارد المتاحة أو إعداد توفير البيانات لا يناسب النموذج المتقدم. اختر نموذجًا أخف.','Available resources or data saver prevent advanced loading. Choose a lighter model.')}}</p>}
+      }
       <p>{{ preferences.text('المقترح لجهازك', 'Recommended for this device') }} · <bdi>{{ tutor.models[tutor.suggested()].name }}</bdi></p>
       <details class="settings-disclosure tutor-info"><summary>{{preferences.text('الخصوصية والتنزيل','Privacy and downloads')}}</summary>
       <p class="settings-note">{{ preferences.text('يُنزَّل النموذج عند الحاجة. التحليل على جهازك، ولا يُرسَل الكود أو سجلّك إلى النموذج الخارجي. الإعداد مشترك بين ملفات المتعلمين في هذا المتصفح.', 'Model files download when needed. Inference stays on this device; code and history are not sent to an external model. All learners in this browser share this preference.') }}</p></details>
