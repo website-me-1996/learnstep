@@ -24,7 +24,7 @@ jobs:
         run: |
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           git diff --name-only e66d093962c40af12ea3263cb8148000776baf23 HEAD
-          test "$(git diff --name-only e66d093962c40af12ea3263cb8148000776baf23 HEAD | sort)" = "$(printf '%s\n' .github/workflows/qa-advanced-local-preview.yml scripts/check-advanced-local-preview.py)"
+          test "$(git diff --name-only e66d093962c40af12ea3263cb8148000776baf23 HEAD | sort)" = "$(printf '%s\n' .github/workflows/qa-advanced-local-preview.yml local-tutor-worker.js scripts/check-advanced-local-preview.py)"
       - run: npm ci --no-audit
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip

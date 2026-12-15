@@ -18,10 +18,10 @@ SHA=sys.argv[1]
 CANDIDATE=sys.argv[2]
 assert re.fullmatch(r"[a-f0-9]{40}",SHA) and re.fullmatch(r"[a-f0-9]{40}",CANDIDATE)
 assert subprocess.check_output(["git","rev-parse","HEAD"],cwd=REPO,text=True).strip()==SHA
-assert set(subprocess.check_output(["git","diff","--name-only",CANDIDATE,SHA],cwd=REPO,text=True).splitlines())=={"scripts/check-advanced-local-preview.py",".github/workflows/qa-advanced-local-preview.yml"}
+assert set(subprocess.check_output(["git","diff","--name-only",CANDIDATE,SHA],cwd=REPO,text=True).splitlines())=={"scripts/check-advanced-local-preview.py",".github/workflows/qa-advanced-local-preview.yml","local-tutor-worker.js"}
 OUT=REPO/"build/advanced-local-evidence"
 OUT.mkdir(parents=True,exist_ok=True)
-report={"commit":SHA,"candidate_runtime":CANDIDATE,"environment":"isolated_local_preview","staging_verified":False,"profile":"advanced","measurements":{},"quality":[],"ranking":[],"technical_pass":False}
+report={"commit":SHA,"candidate_runtime":CANDIDATE,"environment":"isolated_local_preview_diagnostic","runtime_diagnostic_patch":True,"staging_verified":False,"profile":"advanced","measurements":{},"quality":[],"ranking":[],"technical_pass":False}
 def save():
     (OUT/"advanced-report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf8")
 
@@ -94,7 +94,7 @@ try:
             if u.hostname=="huggingface.co" and "/Qwen2.5-1.5B-Instruct/" in u.path:
                 hub.append(u.path)
         context.on("request",audit)
-        context.on("console",lambda msg: print("model diagnostic",msg.text[:180],flush=True) if msg.text.startswith("learnstep_model_failure ") else None)
+        context.on("console",lambda msg: print("model diagnostic",msg.text[:180],flush=True) if msg.text.startswith(("learnstep_model_failure ","learnstep_advanced_qa ")) else None)
         page.goto(BASE+"/favicon.svg")
         page.evaluate("""()=>{localStorage.setItem('learnstep-preferences-v1',JSON.stringify({language:'en'}));localStorage.setItem('learnstep-local-tutor','off');}""")
         page.goto(BASE+"/settings")

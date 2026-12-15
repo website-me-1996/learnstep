@@ -174,6 +174,17 @@ self.addEventListener("message", async ({ data }) => {
     // Never log learner input, raw URLs, or upstream exception text.
     const reason=/^(?:metadata_(?:http_\d{3}|length|html|json|failed)|static_manifest_invalid|range_(?:http_\d{3}|missing|invalid|integrity|failed|total_changed)|asset_html)$/.test(error?.message||"")?error.message:
       ["TypeError","AbortError","NetworkError","RangeError"].includes(error?.name)?error.name:"runtime_error";
+    // QA-only synthetic startup diagnosis; never log raw error text or URLs.
+    if(data.profile==="advanced"&&!assessment){
+      const message=String(error?.message||"");
+      const category=/out of memory|cannot enlarge memory|allocation failed|failed to allocate|memory access out of bounds|array buffer allocation/i.test(message)?"memory_allocation":
+        /unsupported|not implemented|no op registered|could not find an implementation|invalid operator/i.test(message)?"unsupported_operator":
+        /external data|external initializer/i.test(message)?"external_data":
+        /fetch|network|http|failed to load|404|403|429/i.test(message)?"asset_or_network":
+        /protobuf|parse|invalid model|invalid graph|invalid tensor/i.test(message)?"model_parse":
+        /wasm|webassembly/i.test(message)?"wasm_runtime":"unclassified";
+      console.warn("learnstep_advanced_qa",startupStage,category);
+    }
     self.postMessage({ id, failed: true, stage:startupStage, reason });
   } finally { if (activeRequest === active) activeRequest = undefined; }
 });
