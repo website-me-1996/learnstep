@@ -1,6 +1,7 @@
 // Read-only release gate: do not confuse an old healthy staging deployment with this candidate.
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
+import {assertLockedManifest} from "./model-weight-lock.mjs";
 import {assetInfo,publishedWeightRoot,validPublishedManifest,stagingModelOrigin} from "../model-asset-paths.js";
 const expected=process.argv[2];
 assert.match(expected||"",/^[a-f0-9]{40}$/,"Pass the full approved candidate commit SHA");
@@ -16,6 +17,7 @@ for(const profile of ["light","balanced"]){
  const info=assetInfo(profile,"onnx/model_quantized.onnx"),root=publishedWeightRoot(info);
  const manifest=await (await get(root+"/manifest.json")).json();
  assert.ok(validPublishedManifest(manifest,info),profile+" manifest");
+ assertLockedManifest(manifest,info);
  const part=manifest.parts[0],data=Buffer.from(await (await get(root+"/"+part.name)).arrayBuffer());
  assert.equal(data.length,part.bytes);assert.equal(createHash("sha256").update(data).digest("hex"),part.sha256);
  for(const name of ["config.json","tokenizer_config.json","tokenizer.json"]){

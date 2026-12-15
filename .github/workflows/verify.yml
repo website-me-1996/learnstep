@@ -218,6 +218,11 @@ jobs:
       - run: npm ci --no-audit
         env:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
+      - uses: actions/cache@v4
+        with:
+          path: build/model-weight-cache
+          key: learnstep-model-weights-v1-${{ hashFiles('scripts/model-weight-lock.mjs', 'model-asset-paths.js', 'tutor-models.js') }}
+      - run: node --test tests/model-package-lock.test.mjs
       - name: Build and validate both pinned staging model packages (no deployment)
         run: |
           npm run build:cloudflare:angular

@@ -18,6 +18,8 @@ on:
       - 'model-asset-paths.js'
       - 'model-resumable-download.js'
       - 'scripts/package-staging-qwen.mjs'
+      - 'scripts/model-weight-lock.mjs'
+      - 'scripts/model-package-retry.mjs'
       - 'scripts/check-staging-target.mjs'
       - 'package.json'
       - 'public/tutor-offline-sw.js'

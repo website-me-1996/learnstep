@@ -2,6 +2,7 @@ import {readFileSync,readdirSync,statSync} from "node:fs";
 import assert from "node:assert/strict";
 import {assetInfo,publishedWeightRoot,validPublishedManifest} from "../model-asset-paths.js";
 import {createHash} from "node:crypto";
+import {assertLockedManifest} from "./model-weight-lock.mjs";
 import {stagingConfig} from "./configure-cloud-staging.mjs";
 const load=name=>JSON.parse(readFileSync(new URL("../"+name,import.meta.url),"utf8"));
 const config=load("wrangler.staging.bound.json"),prod=load("wrangler.json");
@@ -36,6 +37,7 @@ const qwen=assetInfo("balanced","onnx/model_quantized.onnx");
 const qwenRoot=new URL("."+publishedWeightRoot(qwen)+"/",assets);
 const manifest=JSON.parse(readFileSync(new URL("manifest.json",qwenRoot),"utf8"));
 assert.ok(validPublishedManifest(manifest,qwen),"Missing or invalid Qwen static package");
+assertLockedManifest(manifest,qwen);
 const whole=createHash("sha256");
 for(const part of manifest.parts){
  const bytes=readFileSync(new URL(part.name,qwenRoot));
@@ -57,6 +59,7 @@ const light=assetInfo("light","onnx/model_quantized.onnx");
 const lightRoot=new URL("."+publishedWeightRoot(light)+"/",assets);
 const lightManifest=JSON.parse(readFileSync(new URL("manifest.json",lightRoot),"utf8"));
 assert.ok(validPublishedManifest(lightManifest,light),"Missing or invalid light model package");
+assertLockedManifest(lightManifest,light);
 const lightHash=createHash("sha256");
 for(const part of lightManifest.parts){
  const bytes=readFileSync(new URL(part.name,lightRoot));assert.equal(bytes.length,part.bytes);
