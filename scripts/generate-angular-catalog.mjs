@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import {syncPublicCurriculum} from "./sync-public-curriculum.mjs";
+await syncPublicCurriculum();
 
 const tracks = ["html", "css", "js", "database", "angular", "csharp"];
 const entries = [];

@@ -1,0 +1,3 @@
+# Canonical lesson curriculum
+
+The six root `*-lessons.json` files are the published source of truth. Existing authoring scripts may produce these files from their respective unit sources. The six `public/*-lessons.json` files are generated, ignored assets: run `npm run curriculum:prepare` after a direct source edit or before direct Node test invocation. npm test, Angular catalog generation, Vite and SQLite/D1 export prepare the assets automatically. The original public and Angular curriculum URLs remain unchanged. English translation packs and Practice data are separate and unchanged. Never edit a generated public copy as a source. No live D1 migration is performed here. The six original root blobs were identical to their public counterparts at the migration commit.

@@ -4,6 +4,7 @@ import { readFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { transform } from "esbuild";
+import {syncPublicCurriculum} from "./scripts/sync-public-curriculum.mjs";
 
 const classicScripts = ["lessons-data.js", "angular-course-data.js", "learner-profiles.js", "smart-code-coach.js", "app.js", "content-protection.js"];
 
@@ -54,6 +55,7 @@ function versionClassicScripts() {
 
 export default defineConfig({
   plugins: [
+    {name:"learnstep-canonical-curriculum",configResolved:async()=>{await syncPublicCurriculum();}},
     {
       name: "learnstep-agent-discovery-headers",
       configureServer: addDiscoveryHeaders,

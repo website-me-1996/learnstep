@@ -3,6 +3,8 @@ import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import initSqlJs from "sql.js";
 import { lessonTracks } from "../curriculum-language.js";
+import {syncPublicCurriculum} from "./sync-public-curriculum.mjs";
+await syncPublicCurriculum();
 
 const SQL = await initSqlJs();
 const db = new SQL.Database();

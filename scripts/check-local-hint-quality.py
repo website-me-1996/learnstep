@@ -8,6 +8,8 @@ from pathlib import Path
 from angular_preview import REPO
 
 CASES=json.loads((REPO/"scripts/local-hint-quality-cases.json").read_text(encoding="utf8"))
+HOLDOUT=json.loads((REPO/"scripts/local-hint-quality-holdout.json").read_text(encoding="utf8"))
+assert not {c["id"] for c in CASES}&{c["id"] for c in HOLDOUT}
 
 def benchmark(context,base,profile):
     page=context.new_page()
@@ -43,7 +45,7 @@ def benchmark(context,base,profile):
         }
         return output;
       }finally{worker.terminate();}
-    }""",{"profile":profile,"cases":CASES})
+    }""",{"profile":profile,"cases":CASES+HOLDOUT})
     page.close()
     # Execute the exact application filter, rather than a Python approximation.
     evaluator="""import fs from 'node:fs';import {cleanGeneratedHint,containsSymbol} from './src/app/core/services/generated-hint.ts';
@@ -60,4 +62,7 @@ def benchmark(context,base,profile):
         assert not row["accepted"] or (row["exact"] and not row["leaks"]),row
     report={lang:{"cases":sum(r["language"]==lang for r in checked),"generated_accepted":sum(r["language"]==lang and r["accepted"] for r in checked),"selected_only":sum(r["language"]==lang and not r["accepted"] for r in checked)} for lang in ("ar","en")}
     print("HINT_QUALITY_SUMMARY",profile,json.dumps(report),flush=True)
-    assert len(checked)==12
+    holdout_ids={c["id"] for c in HOLDOUT}
+    holdout=[r for r in checked if r["id"] in holdout_ids]
+    print("HINT_HOLDOUT_SUMMARY",profile,json.dumps({lang:{"cases":sum(r["language"]==lang for r in holdout),"generated_accepted":sum(r["language"]==lang and r["accepted"] for r in holdout)} for lang in ("ar","en")}),flush=True)
+    assert len(checked)==24 and len(holdout)==12

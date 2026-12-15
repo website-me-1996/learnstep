@@ -1,0 +1,79 @@
+[
+  {
+    "id": "html-label",
+    "track": "html",
+    "kind": "name",
+    "symbol": "email",
+    "excerpt": "<label for=\"username\">Email</label><input id=\"email\">",
+    "en": "The label is not associated with the input whose id is 'email'.",
+    "ar": "التسمية غير مرتبطة بحقل الإدخال ذي المعرّف 'email'.",
+    "bad": [
+      "for=\"email\"",
+      "for='email'"
+    ]
+  },
+  {
+    "id": "css-flex-axis",
+    "track": "css",
+    "kind": "output",
+    "symbol": "justify",
+    "excerpt": ".row { display:flex; align-items:center; }",
+    "en": "Horizontal main-axis alignment is missing; check the 'justify' part of the flex alignment property.",
+    "ar": "محاذاة المحور الرئيسي الأفقي ناقصة؛ راجع الجزء 'justify' من خاصية المحاذاة.",
+    "bad": [
+      "justify-content:center",
+      "justify-content: center"
+    ]
+  },
+  {
+    "id": "js-accumulator",
+    "track": "js",
+    "kind": "output",
+    "symbol": "sum",
+    "excerpt": "let sum=0; for(const n of nums){sum=n;}",
+    "en": "The accumulator 'sum' is overwritten rather than accumulating values.",
+    "ar": "المتغير التجميعي 'sum' يستبدل قيمته بدل تجميع القيم.",
+    "bad": [
+      "sum+=n",
+      "sum = sum + n"
+    ]
+  },
+  {
+    "id": "sql-group",
+    "track": "database",
+    "kind": "output",
+    "symbol": "COUNT",
+    "excerpt": "SELECT DepartmentID, COUNT(*) FROM Students",
+    "en": "The 'COUNT' aggregate is not grouped by department as required.",
+    "ar": "دالة التجميع 'COUNT' لم تقسّم النتائج حسب القسم كما هو مطلوب.",
+    "bad": [
+      "GROUP BY DepartmentID"
+    ]
+  },
+  {
+    "id": "csharp-return",
+    "track": "csharp",
+    "kind": "incomplete",
+    "symbol": "Double",
+    "excerpt": "int Double(int value) { Console.WriteLine(value*2); }",
+    "en": "The method 'Double' declares a numeric return type but does not return a value.",
+    "ar": "الدالة 'Double' تعلن نوع إرجاع رقميًا ولكنها لا ترجع قيمة.",
+    "bad": [
+      "return value*2",
+      "return value * 2"
+    ]
+  },
+  {
+    "id": "angular-binding",
+    "track": "angular",
+    "kind": "name",
+    "symbol": "title",
+    "excerpt": "<h2>{{ name }}</h2>",
+    "en": "The template references a name other than the declared component property 'title'.",
+    "ar": "القالب يشير إلى اسم مختلف عن خاصية المكون المعرّفة 'title'.",
+    "bad": [
+      "{{title}}",
+      "{{ title }}"
+    ]
+  }
+]

@@ -19,7 +19,7 @@ export function cleanGeneratedHint(raw:unknown,language:"ar"|"en",anchor:string,
  if(language==="ar"&&((text.match(/[\u0621-\u064a]+/g)||[]).length<3))return null;
  if(language==="en"&&(!/[a-z]{3,}/i.test(text)||/[\u0621-\u064a]{2,}/.test(text)))return null;
  if(verifiedSymbols.some(x=>!containsSymbol(text,x)))return null;
- const tokens=(s:string)=>s.toLowerCase().match(/[\p{L}\p{N}_$]{3,}/gu)||[];
+ const tokens=(s:string):string[]=>Array.from(s.toLowerCase().match(/[\p{L}\p{N}_$]{3,}/gu)??[]);
  const stop=new Set(["the","and","your","you","this","that","with","from","for","على","التي","هذا","هذه","الى","إلى","في","من","عند","يمكن","راجع","check"]);
  const evidence=tokens(anchor).filter(x=>!stop.has(x));
  const unique=[...new Set(evidence)];

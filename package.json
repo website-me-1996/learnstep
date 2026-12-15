@@ -24,7 +24,12 @@
     "test:csharp:dotnet": "node scripts/verify-csharp-compiler.mjs",
     "test:sync": "node --test tests/progress-sync.test.mjs",
     "build:cloudflare:angular": "npm run build:angular && node scripts/prepare-cloudflare-assets.mjs angular && node scripts/package-staging-qwen.mjs",
-    "build:cloudflare:legacy": "npm run build"
+    "build:cloudflare:legacy": "npm run build",
+    "curriculum:prepare": "node scripts/prepare-curriculum.mjs",
+    "pretest": "npm run curriculum:prepare",
+    "pretest:csharp": "npm run curriculum:prepare",
+    "pretest:angular": "npm run curriculum:prepare",
+    "pretypecheck:angular": "npm run curriculum:prepare"
   },
   "dependencies": {
     "@angular/common": "22.3.3",

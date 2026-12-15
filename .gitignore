@@ -85,3 +85,11 @@ Desktop.ini
 wrangler.staging.local.json
 .dev.vars*
 .wrangler/
+
+# Generated public curriculum (canonical sources are at repository root)
+/public/html-lessons.json
+/public/css-lessons.json
+/public/js-lessons.json
+/public/database-lessons.json
+/public/angular-lessons.json
+/public/csharp-lessons.json
