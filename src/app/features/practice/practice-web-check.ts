@@ -1,7 +1,7 @@
 import { checkBuildAnswer } from "../../../../guided-web-engine.js";
 import { htmlSyntaxError, isSafeExtraHtmlAttribute, matchesHtmlAttribute } from "../lessons/web/html-answer-check.ts";
 
-import {checkWebSnippet as legacyScriptCheck} from "../../../../practice-web-check.js";
+import {checkScript} from "./practice-script-check.ts";
 import type {Step,Pair,Result} from "./lab-model";
 type Attr=[string,string|boolean];
 type Markup=["text",string]|[string,Attr[],Markup[]];
@@ -224,9 +224,10 @@ function cssCheck(step:Step, input:string):Result {
 }
 
 
-// JavaScript and Angular AST normalization still use the compatibility engine.
+// All four web snippet kinds now use TypeScript checks.
 export function checkWebSnippet(step:Step,input:string):Result {
  if(step.kind==="html"&&step.canonical)return markupCheck(step,input);
  if(step.kind==="css")return cssCheck(step,input);
- return legacyScriptCheck(step,input);
+ if(step.kind==="js"||step.kind==="angular")return checkScript(step,input);
+ return checkBuildAnswer(step,input,[]);
 }

@@ -12,7 +12,8 @@ import { LearningFeedbackService } from "../../../core/services/learning-feedbac
 import { CourseDocument, CourseLesson } from "../../../shared/models/curriculum";
 import { SpecialStorage } from "./special-storage";
 import { initialSource, openCsharp } from "./csharp-session";
-import { runProgram, checkChallenge, Run } from "../../../../../csharp-runtime.js";
+import { runProgram, Run } from "../../../../../csharp-runtime.js";
+import {checkChallenge} from "./csharp-challenge";
 import { DotnetRunner } from "../../../../../csharp-dotnet-client.js";
 
 @Component({
