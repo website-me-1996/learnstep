@@ -31,3 +31,18 @@ test("response extraction handles common response formats without returning reas
  assert.equal(extractProbeText({response:"ok"}),"ok");
  assert.equal(extractProbeText({output:[{type:"reasoning",content:[]},{type:"message",content:[{type:"output_text",text:"answer"}]}]}),"answer");
 });
+
+test("accepts zero-byte POST streams, rejects every nonempty body before budget or inference",async()=>{
+ const {env,calls}=setup();
+ const url=origin+"/api/ai-probe/v1?role=review&fixture=loop";
+ const make=(body,extra={})=>new Request(url,{method:"POST",headers:{"X-AI-Probe-Secret":secret,...extra},body,duplex:"half"});
+ for(const body of [" ","{}",new Uint8Array([0]),new ReadableStream({start(c){c.enqueue(new Uint8Array([1]));c.close();}})]){
+  const response=await aiProbe(make(body),env);
+  assert.equal(response.status,400);assert.equal((await response.json()).error,"body_not_allowed");
+ }
+ assert.equal(calls(),0);
+ assert.equal((await aiProbe(make("",{"Content-Length":"3"}),env)).status,400);
+ assert.equal((await aiProbe(make("",{"Content-Length":"0"}),env)).status,200);
+ assert.equal((await aiProbe(make(new ReadableStream({start(c){c.close();}})),env)).status,200);
+ assert.equal(calls(),2);
+});

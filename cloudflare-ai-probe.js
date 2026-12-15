@@ -34,6 +34,22 @@ export function extractProbeText(result){
  const value=result?.choices?.[0]?.message?.content??result?.response??result?.output_text??result?.output?.flatMap?.(item=>item.type==="message"?(item.content??[]).filter(c=>c.type==="output_text").map(c=>c.text):[]).join("\n");
  return typeof value==="string"?value.trim().slice(0,2500):"";
 }
+// Some HTTP runtimes represent an empty POST as a zero-byte stream rather
+// than null. Read only until the first nonempty chunk; never buffer a body.
+async function emptyRequestBody(request){
+ const length=request.headers.get("Content-Length");
+ if(length!==null&&!/^0+$/.test(length))return false;
+ if(request.body===null)return true;
+ const reader=request.body.getReader();
+ try{
+  for(;;){
+   const {done,value}=await reader.read();
+   if(done)return true;
+   if(value?.byteLength){void reader.cancel().catch(()=>{});return false;}
+  }
+ }catch{return false;}
+ finally{reader.releaseLock();}
+}
 export async function aiProbe(request,env){
  const url=new URL(request.url);
  if(url.origin!==ORIGIN||env.ACCOUNT_ORIGIN!==ORIGIN||url.pathname!=="/api/ai-probe/v1")return response({error:"not_found"},404);
@@ -41,7 +57,7 @@ export async function aiProbe(request,env){
  if(!env.AI_PROBE_SECRET||!await equalSecret(request.headers.get("X-AI-Probe-Secret"),env.AI_PROBE_SECRET))return response({error:"not_found"},404);
  if(!env.AI?.run||!env.LEARNER_PROGRESS)return response({error:"binding_unavailable"},503);
  // No request body and no arbitrary prompts; only two bounded query selectors.
- if(request.body!==null)return response({error:"body_not_allowed"},400);
+ if(!await emptyRequestBody(request))return response({error:"body_not_allowed"},400);
  const role=url.searchParams.get("role"),fixture=url.searchParams.get("fixture");
  if([...url.searchParams.keys()].length!==2||!Object.hasOwn(MODELS,role)||!Object.hasOwn(FIXTURES,fixture))return response({error:"invalid_case"},400);
  try{
