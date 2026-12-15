@@ -23,7 +23,9 @@ with preview() as base,sync_playwright() as pw:
  panel.get_by_role('button',name='تفعيل لهذه الجلسة',exact=True).click()
  assert not requests
  assert 'test-only' not in p.evaluate('JSON.stringify(localStorage)')
- p.locator('a[href="/learning-paths"]').first.click()
+ p.locator(".menu-toggle").click()
+ p.locator('.header-actions a[href="/learning-paths"]').click()
+ expect(p.locator(".header-actions")).to_be_hidden()
  p.locator('a.course-link[href="/learning-paths/html"]').click()
  p.locator('.lesson-list a').first.click()
  p.locator('.tokens button').first.wait_for()
