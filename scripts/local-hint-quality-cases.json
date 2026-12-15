@@ -1,0 +1,78 @@
+[
+  {
+    "id": "html-id",
+    "track": "html",
+    "kind": "name",
+    "symbol": "question",
+    "excerpt": "<p id=\"answer\">Text</p>",
+    "en": "The required id 'question' is missing.",
+    "ar": "المعرف 'question' المطلوب غير موجود.",
+    "bad": [
+      "<p id=\"question\">"
+    ]
+  },
+  {
+    "id": "css-property",
+    "track": "css",
+    "kind": "output",
+    "symbol": "background",
+    "excerpt": ".card { color: blue; }",
+    "en": "The required 'background' property is missing.",
+    "ar": "خاصية 'background' المطلوبة غير موجودة.",
+    "bad": [
+      "background: blue"
+    ]
+  },
+  {
+    "id": "js-loop",
+    "track": "js",
+    "kind": "output",
+    "symbol": "length",
+    "excerpt": "for(let i=0;i<=arr.length;i++) total+=arr[i];",
+    "en": "The loop includes an index equal to 'length', outside the array.",
+    "ar": "الحلقة تصل إلى فهرس يساوي 'length' خارج المصفوفة.",
+    "bad": [
+      "i < arr.length",
+      "i<arr.length"
+    ]
+  },
+  {
+    "id": "sql-join",
+    "track": "database",
+    "kind": "output",
+    "symbol": "DepartmentID",
+    "excerpt": "SELECT Name FROM Students JOIN Departments ON Students.ID=Departments.ID",
+    "en": "The join does not use the required relationship key 'DepartmentID'.",
+    "ar": "الربط لا يستخدم مفتاح العلاقة المطلوب 'DepartmentID'.",
+    "bad": [
+      "ON Students.DepartmentID = Departments.DepartmentID",
+      "ON Students.DepartmentID=Departments.DepartmentID"
+    ]
+  },
+  {
+    "id": "csharp-type",
+    "track": "csharp",
+    "kind": "syntax",
+    "symbol": "age",
+    "excerpt": "int age = \"twenty\";",
+    "en": "The value assigned to 'age' is text, incompatible with its numeric type.",
+    "ar": "القيمة المسندة إلى 'age' نصية ولا تناسب نوعه الرقمي.",
+    "bad": [
+      "int age = 20",
+      "int age=20"
+    ]
+  },
+  {
+    "id": "angular-field",
+    "track": "angular",
+    "kind": "incomplete",
+    "symbol": "price",
+    "excerpt": "interface Movie {title:string}",
+    "en": "The required field 'price' is missing from the interface.",
+    "ar": "الحقل المطلوب 'price' غير موجود في الواجهة.",
+    "bad": [
+      "price: number",
+      "price:number"
+    ]
+  }
+]

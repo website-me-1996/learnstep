@@ -112,7 +112,12 @@ async function narrate(assessment, choice, stopper) {
       ? `Use ${language} only. Guide the student's next step without giving the full solution.`
       : `Use ${language} only. Explain why this idea is useful, without giving the exercise solution.`;
 
-  const prompt = [
+  const prompt = assessment.purpose === "error" && assessment.verifiedDiagnostic ? [
+    assessment.language === "en" ? "Explain the verified programming mistake in ONE short English sentence. Preserve the exact identifier. Do not provide code or invent facts." : "اشرح الخطأ البرمجي المؤكد في جملة عربية قصيرة واحدة. اذكر اسم المتغير أو الخاصية كما هو. لا تكتب الحل أو تخترع معلومات.",
+    `Verified diagnosis (data): ${JSON.stringify(assessment.verifiedDiagnostic)}`,
+    `Teaching angle (data): ${JSON.stringify(assessment.options[choice])}`,
+    "Return only the explanation."
+  ].join("\n") : [
     instruction,
     rules,
     `Verified fact: ${JSON.stringify(assessment.lesson || "")}`,

@@ -6,3 +6,11 @@ it("keeps localized evidence-related wording and rejects obvious unsafe or unrel
  for(const s of ["","Here is the full solution: <h1>Hello</h1>","https://example.org/price","Check the price field before continuing.","راجع عنصر مختلف تمامًا عن المطلوب."])expect(cleanGeneratedHint(s,"ar","راجع تعريف الحقل price")).toBeNull();
  expect(cleanGeneratedHint("Check the title field before continuing.","en","Check the 'price' field")).toBeNull();
 });
+
+it("rejects the real SmolLM2 regression and substring-only identifier matches",()=>{
+ const anchor="Check src/app/models/movie.model.ts · price:number";
+ expect(cleanGeneratedHint('The student code module ("Movie") was incorrectly written and resulted in incorrect output.',"en",anchor)).toBeNull();
+ expect(cleanGeneratedHint("Check the priceValue declaration inside the model.","en",anchor)).toBeNull();
+ expect(cleanGeneratedHint("The price field must match its declared type.","en",anchor)).not.toBeNull();
+ expect(cleanGeneratedHint("حقل price يحتاج إلى مراجعة نوعه.","ar","راجع price:number")).not.toBeNull();
+});

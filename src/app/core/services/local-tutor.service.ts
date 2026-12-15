@@ -1,7 +1,7 @@
 import { DestroyRef, Injectable, inject, signal } from "@angular/core";
 import { localTutor } from "../../../../local-tutor.js";
 import { recommendTutor, tutorModels } from "../../../../tutor-models.js";
-import { cleanGeneratedHint } from "./generated-hint";
+import { cleanGeneratedHint, diagnosticSymbols } from "./generated-hint";
 import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
 
 function snapshot() {
@@ -66,7 +66,7 @@ export class LocalTutorService {
     return index === null ? null : summary.plan[index];
   }
 
-  async composeHint(input:{options:string[];language:"ar"|"en"},current:()=>boolean,onChoice:(index:number)=>void){
+  async composeHint(input:{options:string[];language:"ar"|"en";verifiedDiagnostic?:string},current:()=>boolean,onChoice:(index:number)=>void){
     if(input.options.length!==3||!localTutor.enabled||!current())return null;
     const profile=localTutor.profile;
     const active=()=>current()&&localTutor.enabled&&localTutor.profile===profile;
@@ -74,7 +74,7 @@ export class LocalTutorService {
     try{
       const result=await localTutor.compose(input,{current:active,retryOnFailed:true,onChoice:index=>{if(active()&&valid(index))onChoice(index);}});
       if(!active()||!result||!valid(result.choice))return null;
-      return {choice:result.choice,text:cleanGeneratedHint(result.text,input.language,input.options[result.choice]),profile};
+      return {choice:result.choice,text:cleanGeneratedHint(result.text,input.language,input.verifiedDiagnostic||input.options[result.choice],diagnosticSymbols(input.verifiedDiagnostic||input.options[result.choice])),profile};
     }catch{return null;}
   }
 

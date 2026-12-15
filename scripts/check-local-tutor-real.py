@@ -6,6 +6,8 @@ from contextlib import nullcontext
 from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 from angular_preview import preview, REPO
+import importlib.util
+from pathlib import Path
 profile=sys.argv[1]
 assert profile in ("light","balanced")
 movie=next(l for l in json.loads((REPO/"angular-lessons.json").read_bytes())["lessons"] if l["id"]=="ng-ts-03")
@@ -75,6 +77,8 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
             expect(result).to_have_attribute("data-source",re.compile(r"^local-model(?:-generated)?$"))
             expect(coach.get_by_role("button",name="Local hint for this attempt")).to_be_enabled(timeout=75000)
             expect(result).to_contain_text(field)
+            if result.get_attribute("data-source")=="local-model-generated":
+                expect(result.locator("p").last).to_contain_text(field)
             other="title" if field=="price" else "price"
             assert other not in result.inner_text(),result.inner_text()
             print(profile,"real inference",field,result.inner_text(),flush=True)
@@ -123,5 +127,11 @@ with (nullcontext(target) if target else preview()) as base,sync_playwright() as
     panel.locator(".advance").click()
     expect(panel.locator("h2")).to_contain_text("4 /")
     assert not writes,"Unexpected cloud API mutations in anonymous test: "+repr(writes)
+    if not target:
+        page.close()
+        spec=importlib.util.spec_from_file_location("hint_quality",Path(__file__).with_name("check-local-hint-quality.py"))
+        quality=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(quality)
+        quality.benchmark(context,base,profile)
     browser.close()
 print(profile,"real inference grounded in two different validator errors; solution still judged by validator", "target:",target or "local preview",flush=True)

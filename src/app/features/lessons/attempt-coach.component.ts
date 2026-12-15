@@ -48,7 +48,9 @@ export function attemptInput(attempt:Attempt,language:"ar"|"en"="en"){
   return {
     purpose:"error",track:attempt.track,diagnostic:attempt.kind,stage:1,language,
     concept:attempt.task.slice(0,180),excerpt:attempt.excerpt?.slice(0,300)??"",
-    evidence:{line:attempt.line},options:adviceFor(attempt).map(pair=>pair[language==="ar"?0:1])
+    evidence:{line:attempt.line,diagnosis:attempt.observed?.[language==="ar"?0:1]?.slice(0,400)},
+    verifiedDiagnostic:attempt.observed?.[language==="ar"?0:1]?.slice(0,400),
+    options:adviceFor(attempt).map(pair=>pair[language==="ar"?0:1])
   };
 }
 
