@@ -1,4 +1,4 @@
-import {Component,computed,inject,input,signal,OnInit,DestroyRef} from "@angular/core";
+import {Component,computed,inject,input,signal,DestroyRef} from "@angular/core";
 import {buildBenefitOptions} from "../../../../tutor-content.js";
 import {AppearancePreferencesService} from "../../core/services/appearance-preferences.service";
 
@@ -43,11 +43,14 @@ export function runBenefit(context:RunBenefitContext,more=false,selected=0){
    }
    @if(more() && a.locale()!=="en"){<p dir="auto">{{benefit().next}}</p>}
    @if(busy()){<small role="status">{{a.text("النموذج المحلي بيختار أسلوب الشرح…","Local model is choosing an explanation…")}}</small>}
+   @if(tutor.status().enabled && tutor.status().profile !== "advanced" && !modelSelected()){
+     <button type="button" [disabled]="busy()" (click)="choose()">{{a.text("راجع الشرح بالنموذج المحلي","Review explanation with local model")}}</button>
+   }
    <button type="button" [attr.aria-pressed]="more()" (click)="more.set(!more())">{{more()?a.text("شرح مختصر","Short explanation"):a.text("توضيح أكثر","Explain more")}}</button>
  </section>`,
  styles:[`.run-benefit{margin-block:.75rem;padding:.75rem;border:1px solid var(--app-line);border-radius:.75rem;overflow-wrap:anywhere} pre{white-space:pre-wrap;overflow-wrap:anywhere}button{min-height:44px;font:inherit;color:var(--app-accent);background:var(--app-surface);border:1px solid currentColor;border-radius:.7rem;padding:.45rem .85rem;cursor:pointer}`]
 })
-export class RunBenefitComponent implements OnInit{
+export class RunBenefitComponent{
  readonly context=input.required<RunBenefitContext>();
  readonly a=inject(AppearancePreferencesService);
  readonly more=signal(false);
@@ -62,10 +65,9 @@ export class RunBenefitComponent implements OnInit{
  });
  readonly selection=computed(()=>this.modelSelected()?this.modelChoice()!.index:0);
  readonly benefit=computed(()=>runBenefit(this.context(),this.more(),this.selection()));
- ngOnInit(){if(this.tutor.status().enabled) void this.choose();}
- async choose(){
+  async choose(){
    const context=this.context(), active=this.reader.activeProfile(), model=this.tutor.status().profile;
-   if(!active.ok || this.busy())return;
+   if(!active.ok || this.busy() || !this.tutor.status().enabled || model==="advanced" || this.modelSelected())return;
    const profile=active.value.profile.id;
    const current=()=>{const latest=this.reader.activeProfile();return !this.ref.destroyed && this.context()===context && latest.ok && latest.value.profile.id===profile && this.tutor.status().enabled && this.tutor.status().profile===model;};
    const assessment={purpose:"benefit",track:context.track,concept:context.concept.slice(0,180),stage:1,options:benefitOptions(context).map(o=>o.modelLabel)};

@@ -25,6 +25,20 @@ const queue = [];
 let activeNarration;
 let workerFactory;
 let lastFailure;
+let idleTimer;
+// Keep cached weights on disk, but release the model runtime after inactivity.
+const IDLE_MS=Object.freeze({light:300_000,balanced:180_000,advanced:120_000});
+function clearIdle(){clearTimeout(idleTimer);idleTimer=undefined;}
+function scheduleIdle(){
+  clearIdle();
+  if(!enabled||state!=="ready"||!worker||draining||queue.length||requests.size)return;
+  const sender=worker,version=generation;
+  idleTimer=setTimeout(()=>{
+    idleTimer=undefined;
+    if(sender!==worker||version!==generation||draining||queue.length||requests.size||state!=="ready")return;
+    closeWorker();publish(enabled?"standby":"off");
+  },IDLE_MS[profile]);
+}
 function fail(reason){lastFailure=reason;publish(enabled?"failed":"off");}
 
 try {
@@ -57,6 +71,7 @@ function remember(value) {
 }
 
 function closeWorker() {
+  clearIdle();
   worker?.terminate();
   worker = undefined;
   startup = undefined;
@@ -78,16 +93,26 @@ function send(data, timeout, onChoice, current = () => true) {
       interrupted = true;
       try { sender.postMessage({ cancel: id }); } catch {}
     };
-    const watcher = data.compose ? setInterval(() => { if (!current()) interrupt(); }, 350) : null;
+    // Cancellation covers ranking as well as generation. A forward pass may
+    // not yield to the worker's message loop; terminate stale work instead.
+    const watcher = data.assessment ? setInterval(() => {
+      let valid=false;try{valid=current();}catch{}
+      if(!valid&&sender===worker){
+        finish({failed:true,cancelled:true});
+        closeWorker();publish(enabled?"standby":"off");
+      }
+    },350) : null;
     if (data.compose) activeNarration = { id, interrupt };
     const timer = setTimeout(() => {
       // A slow optional narration must not undo a choice the model already made.
       if (partialChoice !== null) finish({ choice: partialChoice, timedOut: true });
+      if(sender!==worker)return;
       closeWorker();
       if(partialChoice===null)fail("timeout");
       else publish(enabled ? "standby" : "off");
     }, timeout);
     function finish(result) {
+      if (!requests.has(id)) return;
       if (result.partial) {
         if (Number.isInteger(result.choice) && result.choice >= 0 && result.choice < 3) {
           partialChoice = result.choice;
@@ -112,6 +137,7 @@ function send(data, timeout, onChoice, current = () => true) {
 
 function enqueue(assessment, compose, options = {}) {
   if (!enabled || !tutorRoleAllows(profile,assessment) || (options.current && !options.current())) return Promise.resolve(null);
+  clearIdle();
   if (state === "failed") {
     if (!options.retryOnFailed) return Promise.resolve(null);
     closeWorker();
@@ -146,6 +172,7 @@ async function drain() {
           const activeWorker = worker;
           const result = await send({ assessment: job.assessment, ...(job.compose ? { compose: true } : {}) },
             job.compose ? 65_000 : 22_000, choice => { if (current()) job.onChoice?.(choice); }, current);
+          if(result.failed&&!result.cancelled&&worker===activeWorker){closeWorker();fail("inference_failed");}
           if (current() && (worker === activeWorker || result.timedOut) && !result.failed &&
               Number.isInteger(result.choice) && result.choice >= 0 && result.choice < 3) {
             answer = result;
@@ -154,7 +181,7 @@ async function drain() {
       } catch {}
       job.resolve(answer);
     }
-  } finally { draining = false; }
+  } finally { draining = false;scheduleIdle(); }
 }
 
 // Capture the real service worker container for this preparation. Registration
@@ -227,7 +254,7 @@ async function load() {
       if(worker!==activeWorker)return false;
       if(result.failed){closeWorker();fail("model_load_failed");return false;}
       if(startup===pending)cancelStartup=undefined;
-      lastFailure=undefined;publish("ready");return true;
+      lastFailure=undefined;publish("ready");scheduleIdle();return true;
     }catch(error){
       if(currentGeneration===generation){
         console.warn("learnstep_model_startup",error?.name||"Error");
@@ -269,6 +296,9 @@ export const localTutor = {
   },
   enable() {
     remember(true);
+    if(state==="failed")closeWorker();
+    // Explicit preparation also refreshes the idle deadline.
+    if(state==="ready")scheduleIdle();
     return load();
   },
   disable() {
