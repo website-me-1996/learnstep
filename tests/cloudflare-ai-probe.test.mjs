@@ -46,3 +46,42 @@ test("accepts zero-byte POST streams, rejects every nonempty body before budget 
  assert.equal((await aiProbe(make(new ReadableStream({start(c){c.close();}})),env)).status,200);
  assert.equal(calls(),2);
 });
+
+test("blank primary response does not hide final text; reasoning stays private",()=>{
+ assert.equal(extractProbeText({choices:[{message:{content:"",reasoning_content:"private"}}],output_text:"final"}),"final");
+ assert.equal(extractProbeText({choices:[{message:{content:[{type:"reasoning",text:"private"},{type:"text",text:"final"}]}}]}),"final");
+ assert.equal(extractProbeText({choices:[{message:{reasoning_content:"private"}}]}),"");
+ assert.equal(extractProbeText({response:{output_text:"nested final"}}),"nested final");
+});
+test("trusted fixture is returned even for invented identifiers or solution leakage",async()=>{
+ const {env}=setup();
+ env.AI.run=async()=>({response:"راجع العلاقة بين DeptCode و DepartmentID."});
+ let body=await (await aiProbe(req("role=review&fixture=sql"),env)).json();
+ assert.equal(body.assessment.status,"rejected");
+ assert.ok(body.assessment.issues.includes("unknown_identifier"));
+ assert.doesNotMatch(body.text,/DeptCode/);
+ assert.match(body.candidate,/DeptCode/);
+ env.AI.run=async()=>({response:"الفهرس والطول length؛ استخدم i < arr.length"});
+ body=await (await aiProbe(req(),env)).json();
+ assert.ok(body.assessment.issues.includes("possible_solution_or_unsafe"));
+ assert.doesNotMatch(body.text,/i < arr.length/);
+});
+test("empty, truncated and failed inference use trusted text without extra requests",async()=>{
+ const {env}=setup();let calls=0;
+ env.AI.run=async()=>{calls++;return {choices:[{message:{reasoning_content:"private"},finish_reason:"length"}],usage:{completion_tokens:512}}};
+ let r=await aiProbe(req("role=review&fixture=names"),env),body=await r.json();
+ assert.equal(r.status,200);assert.equal(body.assessment.status,"empty");
+ assert.equal(body.finish,"length");assert.equal(body.usage.output,512);
+ assert.equal(body.candidate,null);assert.match(body.text,/خمس دقائق/);assert.equal(calls,1);
+ env.AI.run=async()=>{calls++;throw Error("private provider error")};
+ body=await (await aiProbe(req("role=review&fixture=names"),env)).json();
+ assert.equal(body.assessment.status,"inference_failed");assert.equal(body.source,"trusted_fallback");assert.equal(body.candidate,null);assert.equal(calls,2);
+ assert.doesNotMatch(JSON.stringify(body),/private provider error/);
+});
+test("a grounded draft is not declared semantically verified",async()=>{
+ const {env}=setup();
+ const body=await (await aiProbe(req(),env)).json();
+ assert.equal(body.assessment.status,"needs_manual_review");
+ assert.equal(body.source,"trusted_fixture");
+ assert.notEqual(body.text,body.candidate);
+});
