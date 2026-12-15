@@ -1,5 +1,6 @@
 import { Component, DestroyRef, HostListener, OnInit, computed, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
+import { SkillReviewComponent } from "./skill-review.component";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerProgressService } from "../../core/services/learner-progress.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
@@ -8,7 +9,7 @@ import { LearnerProgressSnapshot } from "../../shared/models/learner-progress";
 import { names } from "../progress/growth";
 import { learningInsights, learningMethods } from "./learner-insights";
 
-@Component({selector:"learnstep-dashboard",imports:[RouterLink],templateUrl:"./dashboard.component.html",styleUrl:"./dashboard.component.css"})
+@Component({selector:"learnstep-dashboard",imports:[RouterLink,SkillReviewComponent],templateUrl:"./dashboard.component.html",styleUrl:"./dashboard.component.css"})
 export class DashboardComponent implements OnInit {
   readonly a=inject(AppearancePreferencesService);
   private readonly progress=inject(LearnerProgressService);
