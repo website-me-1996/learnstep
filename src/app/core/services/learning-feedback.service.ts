@@ -2,6 +2,7 @@ import {canonicalStar, distinctStars} from "../../../../reward-identity.js";
 import { Injectable, inject, signal, DestroyRef } from "@angular/core";
 import { LessonAgentsService } from "./lesson-agents.service";
 import { createWeeklyJournal } from "../../../../weekly-coach.js";
+import { LearningHistoryService } from "./learning-history.service";
 import { AppearancePreferencesService } from "./appearance-preferences.service";
 import { LEARNER_STORAGE, LearnerStorageService } from "./learner-storage.service";
 
@@ -20,6 +21,7 @@ export class LearningFeedbackService {
   private readonly storage = inject(LEARNER_STORAGE) as Storage | null;
   private readonly appearance = inject(AppearancePreferencesService);
   private readonly agents=inject(LessonAgentsService);
+  private readonly history=inject(LearningHistoryService);
   private audio?: AudioContext;
   private timeout?:ReturnType<typeof setTimeout>;
   readonly celebrating=signal(false);
@@ -94,7 +96,10 @@ export class LearningFeedbackService {
       const family = errorType === "partial" ? "incomplete" :
         ["extra","order","retry","snippet"].includes(errorType ?? "") ? "output" : errorType;
       journal.record(profile,{...task,track},kind,{passed,errorType:family,stage});
-      if (next !== undefined) store.setItem(weekly,next);
+      if (next !== undefined) {
+        store.setItem(weekly,next);
+        this.history.capture(profile,next);
+      }
       // Hint requests are not attempts. The agent never grants progress or stars.
       if(!stage) this.agents.record(profile,{
         track,lessonId:task.lessonId,stepId:task.stepId,concept:task.publicConcept,
