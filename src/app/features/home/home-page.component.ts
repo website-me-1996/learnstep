@@ -1,6 +1,8 @@
+import { AccountCloudService } from "../../core/services/account-cloud.service";
+import { APPEARANCE_THEMES } from "../../shared/models/appearance-preferences";
 import { HomeActivityComponent } from "./components/home-activity.component";
 import { Topic } from "../../core/services/learner-activity.service";
-import { Component, DestroyRef, HostListener, OnInit, inject, signal } from "@angular/core";
+import { Component, DestroyRef, HostListener, OnInit, computed, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { EMPTY, Subject, takeUntil, catchError } from "rxjs";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
@@ -33,6 +35,10 @@ export class HomePageComponent implements OnInit {
   private readonly progressReader = inject(LearnerProgressService);
   private readonly resumeReader = inject(LearnerResumeService);
   readonly appearance = inject(AppearancePreferencesService);
+  readonly cloud = inject(AccountCloudService);
+  readonly signedIn = computed(() => !!this.cloud.account());
+  readonly unlockedThemes = computed(() => APPEARANCE_THEMES.filter(theme => theme.stars <= this.appearance.stars()).length);
+  readonly themeCount = APPEARANCE_THEMES.length;
 
   readonly courses = signal<readonly CourseCatalogEntry[]>([]);
   readonly progress = signal<LearnerProgressSnapshot | null>(null);
@@ -230,6 +236,16 @@ export class HomePageComponent implements OnInit {
     return error
       ? this.appearance.text(copy[error][0], copy[error][1])
       : this.appearance.text("تعذر قراءة موضع التعلم المحفوظ.", "The saved learning position could not be read.");
+  }
+
+  readonly weeklyMax = computed(() => Math.max(1, ...(this.progress()?.weeklyActivity ?? []).map(day => day.attempts)));
+  readonly practiceRate = computed(() => {
+    const coach = this.progress()?.weeklyCoaching;
+    return coach && coach.tasks > 0 ? Math.round(100 * coach.passedTasks / coach.tasks) : null;
+  });
+
+  dayLabel(at: number): string {
+    return new Intl.DateTimeFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG", { weekday: "short" }).format(at);
   }
 
   formatCount(value: number | null): string {
