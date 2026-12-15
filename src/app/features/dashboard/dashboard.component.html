@@ -25,6 +25,7 @@
       </div>
       <small>{{a.text('الإكمال يحسب الدروس المسجلة فعليًا، لا الدروس التي فتحتها فقط.','Completion counts recorded completed lessons, not merely opened lessons.')}}</small>
     </section>
+    <learnstep-skill-review [data]="d" />
     @if(insights();as i){
       <section class="panel evidence"><h2>{{a.text('تحليل طريقة التعلم','Learning patterns')}}</h2>
         <p>{{n(i.tasks)}} {{a.text('خطوة مختلفة ·','distinct steps ·')}} {{n(i.days)}} {{a.text('أيام نشاط ·','active days ·')}} {{n(i.attempts)}} {{a.text('محاولة قابلة للتقييم','scored attempts')}}</p>
