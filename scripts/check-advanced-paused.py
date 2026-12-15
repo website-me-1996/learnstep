@@ -24,7 +24,15 @@ with preview() as base, sync_playwright() as pw:
         panel=page.locator("fieldset.tutor-panel")
         opt=panel.locator("option[value=advanced]")
         expect(opt).to_have_count(1)
-        expect(opt).to_be_disabled()
+        # Playwright's generic enabled-state matcher does not reliably classify
+        # native <option> elements. Check the actual DOM property and the native
+        # CSS disabled pseudo-class; both must hold, not just an ARIA label.
+        expect(opt).to_have_js_property("disabled", True)
+        assert opt.evaluate("option => option.matches(':disabled')"), "Advanced option is selectable"
+        for active in ("light", "balanced"):
+            enabled_option=panel.locator(f"option[value={active}]")
+            expect(enabled_option).to_have_js_property("disabled", False)
+            assert enabled_option.evaluate("option => option.matches(':enabled')"), active
         expect(opt).to_contain_text("قريبًا" if lang=="ar" else "Coming soon")
         expect(panel.locator("[data-advanced-coming-soon] button")).to_be_disabled()
         expect(panel.locator("select")).to_have_value("light")
