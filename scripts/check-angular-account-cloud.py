@@ -61,7 +61,7 @@ with preview() as base, sync_playwright() as pw:
                 menu.press("Enter")
                 expect(menu).to_have_attribute("aria-expanded","true")
                 expect(nav).to_be_visible()
-                expect(nav.locator("a")).to_have_count(6)
+                expect(nav.locator("a")).to_have_count(7)
                 assert guest.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(lang,width)
                 nav.locator('a[href="/home"]').focus()
                 guest.keyboard.press("Escape")
