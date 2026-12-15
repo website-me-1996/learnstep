@@ -139,3 +139,31 @@ button,select {max-width:100%}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {scroll-behavior:auto !important;animation-duration:.01ms !important;transition-duration:.01ms !important}
 }
+
+/* Studio identity. All learning screens inherit the same semantic palette. */
+:root[data-theme="studio"], :root:not([data-theme]) {
+ color-scheme:light;
+ --app-bg:#F1F7FC; --app-surface:#FFFFFF; --app-raised:#E9F4FA;
+ --app-ink:#142438; --app-muted:#526479; --app-line:#D5E3EE;
+ --app-green:#087B70; --app-accent:#086A96; --app-focus:#0879AB; --app-soft:#DDEFF9;
+}
+:root[data-theme="paper"] {
+ --app-bg:#F7F5F0; --app-surface:#FFFFFF; --app-raised:#F0ECE3;
+ --app-ink:#132032; --app-muted:#526071; --app-line:#E4DFD3;
+ --app-green:#0F766E; --app-accent:#0F766E; --app-focus:#0B5D57; --app-soft:#E2F0E6;
+}
+:root[data-theme="amber"] {
+ color-scheme:light;
+ --app-bg:#FFF7E9; --app-surface:#FFFCF6; --app-raised:#FDEBD0;
+ --app-ink:#352411; --app-muted:#71563B; --app-line:#E9D4AE;
+ --app-green:#8D4B06; --app-accent:#985000; --app-focus:#A55B08; --app-soft:#FCE7BC;
+}
+:root[data-theme="emerald"] {
+ --app-bg:#071D23; --app-surface:#102D34; --app-raised:#17424A;
+ --app-ink:#ECFFF5; --app-muted:#B4D8D2; --app-line:#39736D;
+ --app-green:#77E3B4; --app-accent:#91F6CF; --app-focus:#89F1DA; --app-soft:#194941;
+}
+:root[data-theme="emerald"] body {
+ background:radial-gradient(ellipse at 85% 0%,#1A6256 0%,transparent 42%),radial-gradient(ellipse at 5% 45%,#184E56 0%,transparent 38%),var(--app-bg);
+}
+/* Keep editors opaque; glass is restricted to navigation and dashboard surfaces. */
