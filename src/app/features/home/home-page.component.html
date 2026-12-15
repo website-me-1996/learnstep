@@ -22,15 +22,15 @@
         <a class="home-primary" data-home-primary routerLink="/learning-paths/html/html-01-introduction">{{ appearance.text('ابدأ أول درس', 'Start first lesson') }} <span aria-hidden="true">←</span></a>
       }
     </div>
+    <div class="hero-steps" aria-hidden="true">
+      <div class="hero-step step-one"><span>01</span><b>{{appearance.text('افهم','Understand')}}</b></div>
+      <div class="hero-step step-two"><span>02</span><b>{{appearance.text('جرّب','Try')}}</b></div>
+      <div class="hero-step step-three"><span>03</span><b>{{appearance.text('تقدّم','Progress')}}</b></div>
+    </div>
   </section>
 
   <div class="home-secondary-sections" [attr.aria-label]="appearance.text('خيارات أخرى للتعلم', 'More learning options')">
-    <details class="home-disclosure" data-home-section="courses">
-      <summary>
-        <span>{{ appearance.text('المسارات التعليمية', 'Learning paths') }}</span>
-        @if (!loading() && !loadError()) { <small>{{ formatCount(courses().length) }} {{ appearance.text('مسارات', 'paths') }} · {{ formatCount(totalLessons()) }} {{ appearance.text('درسًا', 'lessons') }}</small> }
-      </summary>
-  <section class="home-courses" aria-labelledby="homeCoursesTitle">
+  <section class="home-courses" data-home-section="courses" aria-labelledby="homeCoursesTitle">
     <header class="home-section-heading">
       <div>
         <h2 id="homeCoursesTitle">{{ appearance.text('اختر مسارًا للتعلم', 'Choose a learning path') }}</h2>
@@ -50,7 +50,8 @@
     } @else {
       <div class="home-course-grid">
         @for (course of courses(); track course.track) {
-          <article class="home-course-card">
+          <article class="home-course-card" [attr.data-track]="course.track">
+            <span class="course-mark" aria-hidden="true">{{course.track === "database" ? "SQL" : course.track === "csharp" ? "C#" : course.track.toUpperCase()}}</span>
             <h3>{{ courseTitle(course) }}</h3>
             <p class="home-course-description">{{ courseDescription(course) }}</p>
             <a [routerLink]="['/learning-paths', course.track]">
@@ -62,7 +63,6 @@
       </div>
     }
   </section>
-    </details>
 
     <details class="home-disclosure" data-home-section="progress">
       <summary>{{ appearance.text('تقدمي', 'My progress') }}</summary>
