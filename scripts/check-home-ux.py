@@ -73,12 +73,14 @@ with sync_playwright() as pw:
       if name=="candidate":
        assert data["hero_ctas"]==1 and data["title_words"]<=8 and data["description_words"]<=18 and not data["overflow"],data
        assert page.locator(".home-disclosure[open]").count()==0
+       expect(page.locator(".home-courses")).to_be_visible()
+       expect(page.locator(".home-course-card").first).to_be_visible()
        primary=page.locator("[data-home-primary]")
        expect(primary).to_be_visible()
        assert primary.evaluate("(el)=>el.getBoundingClientRect().bottom<=innerHeight"),label
        href=primary.get_attribute("href")
        assert href and href.startswith("/learning-paths/html/"),href
-       for section in ["courses","progress","activity","project"]:
+       for section in ["progress","activity","project"]:
         panel=page.locator(f'[data-home-section="{section}"]')
         panel.locator(":scope > summary").click()
         expect(panel).to_have_attribute("open","")
