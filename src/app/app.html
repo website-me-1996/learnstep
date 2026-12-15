@@ -1,21 +1,16 @@
-<div class="preview-shell">
+<div class="preview-shell" [class.sidebar-layout]="sidebar()" [class.sidebar-collapsed]="sidebar() && sidebarCollapsed()">
   @if(rewards.celebrating()){
     <div class="star-toast" role="status" aria-live="polite">★ {{appearance.text('نجمة جديدة','Star earned')}}</div>
   }
   <button type="button" class="skip" (click)="focusPage()">{{appearance.text('تخطَّ التنقّل إلى المحتوى','Skip to content')}}</button>
-  <header class="preview-header">
+  <header class="preview-header" (keydown.escape)="dismissMenu($event)">
+    <button #menuToggle class="menu-toggle" type="button" [hidden]="wide() && !sidebar()" aria-controls="main-navigation" [attr.aria-expanded]="menuExpanded()" [attr.aria-label]="menuExpanded() ? appearance.text('طي القائمة','Collapse menu') : appearance.text('فتح القائمة','Open menu')" (click)="toggleMenu()">
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
     <a class="brand" routerLink="/home" [attr.aria-label]="appearance.text('Learn Step — الرئيسية', 'Learn Step — Home')">
       <img src="/favicon.svg" alt="" width="34" height="34">
       <span><strong>Learn Step</strong></span>
     </a>
-    <nav class="header-actions" [attr.aria-label]="appearance.text('التنقّل الرئيسي','Main navigation')">
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/home">{{ appearance.text('الرئيسية', 'Home') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/learning-paths">{{ appearance.text('المسارات', 'Learning paths') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/practice" data-nav-view="practice">{{ appearance.text('التطبيق', 'Practice') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/project">{{ appearance.text("مشروعاتي", "Projects") }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/progress">{{ appearance.text('التقدم', 'Progress') }}</a>
-      <a routerLinkActive="current" ariaCurrentWhenActive="page" routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
-    </nav>
     <div class="header-account">
       @if(cloud.account()){
         <a class="account-control" routerLink="/settings" data-header-account="manage">
@@ -34,6 +29,23 @@
         </a>
       }
     </div>
+    <nav id="main-navigation" class="header-actions" [hidden]="!wide() && !mobileMenuOpen()" [attr.aria-label]="appearance.text('التنقّل الرئيسي','Main navigation')">
+      @for(item of navItems; track item.route){
+        <a routerLinkActive="current" ariaCurrentWhenActive="page" [routerLink]="item.route" [attr.data-nav-view]="item.icon === 'code' ? 'practice' : null" [attr.aria-label]="appearance.text(item.ar,item.en)" [attr.title]="sidebar() && sidebarCollapsed() ? appearance.text(item.ar,item.en) : null">
+          <svg aria-hidden="true" class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            @switch(item.icon){
+              @case('home'){<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>}
+              @case('paths'){<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>}
+              @case('code'){<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-16-4 20"/>}
+              @case('folder'){<path d="M3 5h7l2 3h9v12H3z"/>}
+              @case('chart'){<path d="M4 20V10h3v10m3 0V4h3v16m3 0v-7h3v7M3 20h18"/>}
+              @case('settings'){<circle cx="12" cy="12" r="3"/><path d="m9 3-.6 2.4-2 .9L4 5.6 2.5 8l1.7 1.9-.1 2.2L2.5 14 4 16.6l2.4-.7 2 1L9 20h3l.6-2.5 2-.9 2.4.7 1.5-2.5-1.7-1.9.1-2.2L18.5 9 17 6.5l-2.4.7-2-1L12 3z" transform="translate(1 0)"/>}
+            }
+          </svg>
+          <span class="nav-label">{{appearance.text(item.ar,item.en)}}</span>
+        </a>
+      }
+    </nav>
   </header>
   <router-outlet></router-outlet>
   <learnstep-practice-host></learnstep-practice-host>
