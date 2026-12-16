@@ -210,3 +210,22 @@ it("terminates stale ranking work without treating navigation as model failure",
   expect(tutor.status().state).toBe("standby");
  }finally{tutor.toggle(false);vi.useRealTimers();}
 });
+
+it("ranks checked Arabic hints without requesting extra SmolLM2 wording",async()=>{
+  vi.stubGlobal("Worker",TestWorker);
+  const tutor=TestBed.inject(LocalTutorService);
+  tutor.select("light");
+  tutor.toggle(true);
+  const worker=TestWorker.latest!;
+  worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
+  await vi.waitFor(()=>expect(tutor.status().state).toBe("ready"));
+  const chosen=vi.fn();
+  const input={language:"ar" as const,options:["راجع الاسم","راجع نوع الحقل","راجع مكان التعريف"]};
+  const pending=tutor.composeHint(input,()=>true,chosen);
+  await vi.waitFor(()=>expect(worker.postMessage.mock.calls.length).toBe(2));
+  const req=worker.postMessage.mock.calls[1][0];
+  expect(req.compose).toBeUndefined();
+  worker.reply({id:req.id,choice:1});
+  expect(await pending).toEqual({choice:1,text:null,profile:"light"});
+  expect(chosen).toHaveBeenCalledExactlyOnceWith(1);
+});

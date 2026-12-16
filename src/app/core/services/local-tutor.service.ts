@@ -86,6 +86,14 @@ export class LocalTutorService {
     const active=()=>current()&&localTutor.enabled&&localTutor.profile===profile;
     const valid=(index:number)=>Number.isInteger(index)&&index>=0&&index<input.options.length;
     try{
+      // SmolLM2 produced no usable Arabic wording in 18 benchmark cases.
+      // Rank checked options only. Keep the full generation path for the benchmark.
+      if(profile==="light"&&input.language==="ar"){
+        const choice=await localTutor.assess(input,{current:active,retryOnFailed:true});
+        if(!active()||choice===null||!valid(choice))return null;
+        onChoice(choice);
+        return {choice,text:null,profile};
+      }
       const result=await localTutor.compose(input,{current:active,retryOnFailed:true,onChoice:index=>{if(active()&&valid(index))onChoice(index);}});
       if(!active()||!result||!valid(result.choice))return null;
       return {choice:result.choice,text:cleanGeneratedHint(result.text,input.language,input.verifiedDiagnostic||input.options[result.choice],diagnosticSymbols(input.verifiedDiagnostic||input.options[result.choice])),profile};
