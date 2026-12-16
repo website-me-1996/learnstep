@@ -13,7 +13,7 @@ export function createModelDownloader({fetcher=fetch,cacheStorage=caches,pause=d
  const inflight=new Map();
  let opened;
  const cache=()=>opened??=(async()=>{try{return await cacheStorage.open(modelDownloadCache);}catch{return null;}})();
- async function saved(key){try{return (await cache())?.match(key);}catch{return undefined;}}
+ async function saved(key){try{return await (await cache())?.match(key);}catch{return undefined;}}
  async function store(key,response){try{await (await cache())?.put(key,response);}catch{console.warn("learnstep_model_download","storage_unavailable");}}
  async function remove(key){try{await (await cache())?.delete(key);}catch{}}
  async function sha256(data){

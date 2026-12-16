@@ -81,7 +81,8 @@ self.addEventListener("fetch",event=>{
  event.respondWith((async()=>{
   let cache;
   try{cache=await caches.open(cacheName);}catch{return loadRuntime(event.request,url.pathname);}
-  const cached=await cache.match(event.request);
+  let cached;
+  try{cached=await cache.match(event.request);}catch{/* A read failure is a cache miss. */}
   if(cached&&url.pathname!=="/local-tutor-worker.js")return cached;
   try{
    const response=await loadRuntime(event.request,url.pathname);
