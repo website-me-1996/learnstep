@@ -211,10 +211,10 @@ it("terminates stale ranking work without treating navigation as model failure",
  }finally{tutor.toggle(false);vi.useRealTimers();}
 });
 
-it("ranks checked Arabic hints without requesting extra SmolLM2 wording",async()=>{
+it.each(["light","balanced"])("ranks checked Arabic hints without extra wording for %s",async profile=>{
   vi.stubGlobal("Worker",TestWorker);
   const tutor=TestBed.inject(LocalTutorService);
-  tutor.select("light");
+  tutor.select(profile);
   tutor.toggle(true);
   const worker=TestWorker.latest!;
   worker.reply({id:worker.postMessage.mock.calls[0][0].id,choice:null});
@@ -226,6 +226,6 @@ it("ranks checked Arabic hints without requesting extra SmolLM2 wording",async()
   const req=worker.postMessage.mock.calls[1][0];
   expect(req.compose).toBeUndefined();
   worker.reply({id:req.id,choice:1});
-  expect(await pending).toEqual({choice:1,text:null,profile:"light"});
+  expect(await pending).toEqual({choice:1,text:null,profile});
   expect(chosen).toHaveBeenCalledExactlyOnceWith(1);
 });
