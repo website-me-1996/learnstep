@@ -52,3 +52,20 @@ test("choice and interaction hints preserve the current failed action at both le
   assert.match(hints[1][1],/This action did not meet the task/);
  }
 });
+
+test("SQL overflow cannot satisfy a finite answer in either checker",async()=>{
+  const angular=await import("../src/app/features/practice/practice-check.ts");
+  const lab={fixture:{tables:[]}};
+  for(const check of [checkPracticeStep,angular.checkPracticeStep]){
+    for(const ordered of [true,false]){
+      const step={kind:"sql",ordered,rows:[[0.3]]};
+      const valid=await check(lab,step,"SELECT 0.1 + 0.2 AS price",{},{sql});
+      assert.ok(valid.code);
+      for(const input of ["SELECT 1e999 AS price","SELECT -1e999 AS price"]){
+        const result=await check(lab,step,input,{},{sql});
+        assert.ok(result.error);
+        assert.match(result.error[1],ordered?/row 1, column price/:/row 1 in your result/);
+      }
+    }
+  }
+});

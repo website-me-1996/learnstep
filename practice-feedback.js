@@ -14,7 +14,7 @@ export function sqlMismatch(actual, expected, ordered = false) {
     "ظهر " + actual.rows.length + " صف. المطلوب " + expected.rows.length + ". راجع الصفوف المعروضة والشرط أو الربط المستخدم.",
     "The result contains " + actual.rows.length + " rows. The task needs " + expected.rows.length + ". Check the rows and your condition or join."
   ];
-  const equal=(value,target)=>value===target || (typeof value==="number"&&typeof target==="number"&&(!Number.isInteger(value)||!Number.isInteger(target))&&Math.abs(value-target)<=8*Number.EPSILON*Math.max(1,Math.abs(value),Math.abs(target)));
+  const equal=(value,target)=>value===target || (typeof value==="number"&&typeof target==="number"&&Number.isFinite(value)&&Number.isFinite(target)&&(!Number.isInteger(value)||!Number.isInteger(target))&&Math.abs(value-target)<=8*Number.EPSILON*Math.max(1,Math.abs(value),Math.abs(target)));
   const matches=(a,b)=>a.length===b.length&&a.every((v,i)=>equal(v,b[i]));
   const pending=[...expected.rows];
   for(const [index,row] of actual.rows.entries()){

@@ -39,6 +39,7 @@ function sameRows(actual, expected, ordered) {
   const matches = (row, wanted) => row.length === wanted.length && row.every((value, index) => {
     const target = wanted[index];
     return value === target || (typeof value === "number" && typeof target === "number" &&
+      Number.isFinite(value) && Number.isFinite(target) &&
       (!Number.isInteger(value) || !Number.isInteger(target)) &&
       Math.abs(value - target) <= 8 * Number.EPSILON * Math.max(1, Math.abs(value), Math.abs(target)));
   });

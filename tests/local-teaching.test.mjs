@@ -304,6 +304,7 @@ test("local tutor failed state keeps turn-off control visible and persists off a
   };
 
   const { localTutor } = await import("../local-tutor.js?failed_test=1");
+  let reloaded;
   try {
     assert.equal(await localTutor.enable(), false);
     assert.equal(localTutor.state, "failed");
@@ -317,7 +318,7 @@ test("local tutor failed state keeps turn-off control visible and persists off a
     assert.equal(storage.getItem("learnstep-local-tutor"), "off");
     assert.equal(dom.localTutorActionLabel.textContent, "حمّل النموذج المحلي");
 
-    const { localTutor: reloaded } = await import("../local-tutor.js?failed_test=2");
+    ({ localTutor: reloaded } = await import("../local-tutor.js?failed_test=2"));
     assert.equal(reloaded.enabled, false);
     assert.equal(reloaded.state, "off");
 
@@ -330,5 +331,6 @@ test("local tutor failed state keeps turn-off control visible and persists off a
     assert.equal(localTutor.enabled, true);
   } finally {
     localTutor.disable();
+    reloaded?.disable();
   }
 });
