@@ -1,3 +1,4 @@
+import {missingColumn} from './missing-column';
 import { Component, ElementRef, ViewChild, inject, input, signal } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { RouterLink } from "@angular/router";
@@ -172,7 +173,8 @@ export class LabComponent {
     const diag=s.kind==="csharp"?diagnoseCsharpAttempt({lab:this.lab(),step:s,userCode:this.code,
       snippets:snippets(this.state()),attempt:result,language:this.a.locale()}):null;
     this.hints.set(0);
-    this.attempt.set(diag?{...result,error:diag.summary}:result);
+    const column=s.kind==="sql"&&result.error?missingColumn(this.example,result.result?.columns):undefined;
+    this.attempt.set(diag?{...result,error:diag.summary}:column?{...result,error:column}:result);
     this.before.set(false);
     this.status.set([this.label(diag?.pinpointLabel),this.label(this.attempt()?.error)].filter(Boolean).join(" · "));
     this.coach.set({profile:this.profile,track:practiceJournalContext(this.lab(),s,this.a.locale(),

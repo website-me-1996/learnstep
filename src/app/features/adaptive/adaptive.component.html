@@ -1,0 +1,54 @@
+@if(owner()===profile()){
+<section dir="rtl" class="training">
+ <small>تدريب شخصي · من غير درجات</small>
+ <h2>{{topics[topic()]}}</h2>
+ @if(warning()){<p role="alert">{{warning()}}</p>}
+ @switch(phase()){
+ @case('plan'){
+  @if(!focus()){
+   <select aria-label="المفهوم" [value]="topic()" (change)="select(menu.value)" #menu>
+    @for(k of keys;track k){<option [selected]="topic()===k" [value]="k">{{topics[k]}}</option>}
+   </select>
+  }
+  @if(row().total){
+   <p>آخر ١٤ يومًا · {{row().first}} من {{row().total}} خطوات من أول محاولة دون تلميح مسجّل. ظهر خطأ في {{row().missed}}، وبقيت {{row().pending}} دون تصحيح.</p>
+  }
+  @if(plan().due){<p>حان وقت المراجعة. جرّب سؤالًا جديدًا من الذاكرة قبل أي شرح.</p>}
+  @else if(plan().last?.ok===false){<p>نجرّب شرحًا آخر قبل السؤال التالي.</p>}
+  @else if(plan().streak){<p>نجحت مرتين متتاليتين. جرّب تمرينًا من المسار الآن، وراجع هنا بعد {{plan().delay===86400000?'يوم':'أسبوع'}} من آخر نجاح.</p>}
+  @else if(!row().total&&!plan().last){<p>جرّب مثالًا قصيرًا ثم حلّ سؤالًا مختلفًا بنفسك.</p>}
+  @if(plan().winner;as best){<p>ظهر نجاح أكثر بعد «{{methodNames[best]}}» في هذا المفهوم. سنواصل المقارنة.</p>}
+  @else{<p>لسه مفيش دليل كافٍ لترجيح طريقة شرح.</p>}
+  <button class="primary begin" (click)="start()">ابدأ · {{methodNames[plan().next]}}</button>
+  <details><summary>كيف اتحددت الخطوة؟</summary>
+  <p>نقدّم المراجعة المستحقة، ثم الأسئلة التي تحتاج إعادة المحاولة. يمكنك تغيير المفهوم من لوحة المتعلم.</p>
+  <p>نجاحات الأسئلة الجديدة بعد الشرح خلال ٢٨ يومًا، حتى آخر ١٢ محاولة لكل طريقة على هذا الجهاز.</p>
+  <p>جدول بصري · {{plan().visual.wins}} / {{plan().visual.n}}<br>يا كمبيوتر · {{plan().steps.wins}} / {{plan().steps.n}}<br>مراجعة دون شرح · {{plan().recall.wins}} / {{plan().recall.n}}</p>
+  <p>نحتاج ٣ أسئلة على الأقل في يومين مختلفين لكل طريقة، ونسبة نجاح ٦٥٪ على الأقل للأفضل، وفارق ٢٥ نقطة مئوية. النتيجة مؤشر مؤقت يخص هذا المفهوم.</p>
+  @if(!focus()){@for(r of rows();track r.topic){@if(r.total){<p>{{topics[r.topic]}} · {{r.help}} خطوات بتلميح من {{r.total}} <button (click)="select(r.topic)">راجع</button></p>}}}
+  </details>
+ }
+ @case('demo'){
+ <pre dir="ltr">{{demo().code}}</pre><p>{{demo().question}}</p>
+ @if(method()==='visual'){
+ <table><tbody>@for(pair of demo().pairs;track $index){<tr [class.current]="$index===index()"><th>{{pair[0]}}</th><td>{{ $index<=index()?pair[1]:'…' }}</td></tr>}</tbody></table>
+ }@else{<p class="current">{{demo().steps[index()]}}</p>}
+ @if(index()+1 < (method()==='visual'?demo().pairs.length:demo().steps.length)){
+ <button class="primary advance-demo" (click)="index.set(index()+1)">الخطوة التالية</button>
+ }@else{<p>ناتج المثال {{demo().answer}}</p><button class="primary try" (click)="phase.set('question')">جرّب بنفسك</button>}
+ }
+ @case('question'){
+ <p>سؤال جديد · تُحسب إجابتك الأولى فقط</p><pre dir="ltr">{{quiz().code}}</pre>
+ <label>{{quiz().question}}<input #value dir="ltr" inputmode="numeric" maxlength="4" (keydown.enter)="submit(value.value)" /></label>
+ @if(invalid()){<p role="alert">اكتب رقمًا أولًا.</p>}
+ <button class="primary verify" (click)="submit(value.value)">تحقق من إجابتي</button>
+ }
+ @case('result'){
+ <p role="status">@if(answer()===quiz().answer){صحيح، الناتج {{quiz().answer}}.}@else{كتبت {{answer()}}، والناتج {{quiz().answer}}.}</p>
+ <pre dir="ltr">{{quiz().code}}</pre>
+ @if(answer()!==quiz().answer){<p>{{quiz().steps.join(' ')}}</p>}
+ @if(answer()===quiz().answer){<p>ارجع لتمرينك وجرّب من غير مساعدة. المراجعة التالية بعد {{method()==='recall'?'أسبوع':'يوم'}}.</p>}
+ <button (click)="phase.set('plan')">راجع خطتي</button>
+ }
+ }
+</section>}

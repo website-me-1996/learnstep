@@ -1,3 +1,5 @@
+import {AdaptiveComponent} from "../adaptive/adaptive.component";
+import {identify} from "../adaptive/adaptive";
 import { Component, DestroyRef, computed, inject, input, output, signal } from "@angular/core";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
@@ -68,11 +70,22 @@ export function attemptInput(attempt:Attempt,language:"ar"|"en"="en"){
 
 @Component({
   selector:"learnstep-attempt-coach",
+  imports:[AdaptiveComponent],
   template:`
     @if(builtIn()){
       @if(stage()>0){<p role="status" dir="auto" class="attempt-hint">{{a.text(...pairForStage())}}</p>
         @if(knowledge();as k){<p class="hint-visual" dir="auto">{{a.text(k.visual[0],k.visual[1])}}</p>}}
       @if(stage()<2){<button type="button" (click)="showHint()">{{stage() ? a.text("تلميح أوضح","More detail") : a.text("تلميح لمحاولتي","Hint for my attempt")}}</button>}
+    }
+    @if(a.locale()==="ar"){
+      @if(skill();as key){<details class="adapt"><summary>تدريب قصير على نفس الفكرة</summary>@for(item of [attempt()];track item){<learnstep-adaptive [profile]="item.profile" [focus]="key" />}</details>}
+      <details class="intelligence">
+        <summary>اسأل عن محاولتك</summary>
+        <input #question maxlength="180" placeholder="مثال: إيه الفرق بين WHERE و HAVING؟"
+          aria-label="سؤال عن المحاولة" (input)="resetReply()" (keydown.enter)="$event.preventDefault();explain(question.value)" />
+        <button type="button" (click)="explain(question.value)">اشرح لي</button>
+        @if(localReply(); as reply){<p dir="auto" role="status">{{reply}}</p>}
+      </details>
     }
     @if(tutor.status().enabled){
       <button type="button" [disabled]="busy()" (click)="ask()">
@@ -93,12 +106,39 @@ export function attemptInput(attempt:Attempt,language:"ar"|"en"="en"){
     button { font:inherit; color:var(--app-accent); background:var(--app-surface);
       cursor:pointer; border:1px solid currentColor; border-radius:.7rem; min-height:44px; padding:.45rem .85rem }
     div { margin-block:.5rem; line-height:1.7; overflow-wrap:anywhere }
+    .intelligence { margin-block:.8rem; padding:.75rem; border-radius:.8rem; background:var(--app-surface); overflow-wrap:anywhere }
+    summary { cursor:pointer; color:var(--app-accent); font-weight:700 }
+    input { display:block; box-sizing:border-box; margin-block:.6rem; width:100%; background:transparent;color:inherit; border:1px solid currentColor; border-radius:.6rem;padding:.7rem;font:inherit }
+    .intelligence p { white-space:pre-wrap;line-height:1.8 }
     .hint-visual { border:1px solid var(--app-accent); padding:.65rem; border-radius:.7rem; line-height:1.7; }
   `]
 })
 export class AttemptCoachComponent {
   readonly attempt=input.required<Attempt>();
+  readonly skill=computed(()=>identify(this.attempt().track,this.attempt().task));
   readonly builtIn=input(true);
+  private requestId=0;
+  private readonly response=signal<{attempt:Attempt;message:string}|null>(null);
+  readonly localReply=computed(()=>{
+    const result=this.response();
+    return result?.attempt===this.attempt()?result.message:null;
+  });
+  resetReply(){this.requestId++;this.response.set(null);}
+  async explain(question:string){
+    const request=++this.requestId, attempt=this.attempt();
+    const current=()=>!this.ref.destroyed && request===this.requestId && this.attempt()===attempt && this.a.locale()==="ar";
+    const evidence=attempt.observed?.[0] || this.candidates()[0][0];
+    this.response.set({attempt,message:"جارٍ فتح الشرح المحلي…"});
+    try{
+      const {teach}=await import("./intelligence");
+      if(!current())return;
+      const message=teach(question.slice(0,180),attempt.track,evidence);
+      this.response.set({attempt,message});
+      if(this.builtIn() && this.stage()===0)this.showHint();
+    }catch{
+      if(current())this.response.set({attempt,message:"تعذّر تحميل الشرح. "+evidence});
+    }
+  }
   readonly hintShown=output<number>();
   private readonly hintState=signal<{attempt:Attempt;stage:number}|null>(null);
   readonly stage=computed(()=>{const state=this.hintState();return state?.attempt===this.attempt()?state.stage:0;});

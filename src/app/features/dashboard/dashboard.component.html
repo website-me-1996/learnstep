@@ -25,6 +25,7 @@
       </div>
       <small>{{a.text('الإكمال يحسب الدروس المسجلة فعليًا، لا الدروس التي فتحتها فقط.','Completion counts recorded completed lessons, not merely opened lessons.')}}</small>
     </section>
+    @if(a.locale()==="ar"){@for(user of [d.profile.id];track user){<learnstep-adaptive [profile]="user" [events]="d.journal?.events??[]" />}}
     <learnstep-skill-review [data]="d" />
     <learnstep-history-panel [data]="d" />
     @if(insights();as i){
