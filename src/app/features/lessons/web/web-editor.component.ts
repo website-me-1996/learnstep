@@ -1,6 +1,7 @@
 import {RunBenefitComponent, RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { WebPhase, webPosition } from "../../../shared/models/web-progress";
@@ -57,6 +58,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
 
   private readonly locale=inject(CurriculumLocaleService);
   private readonly rewards=inject(LearningFeedbackService);
+  private readonly tutor=inject(LocalTutorService);
   readonly tasks=computed(()=>webTasks(this.lesson()));
   readonly position=signal({phase:"edit" as WebPhase,index:0,offset:0});
   readonly task=computed(()=>this.tasks()[this.position().index]);
@@ -147,8 +149,14 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         profile:this.learner,track:this.track(),kind:failure,line,
         task:phase==="edit" ? task!.step.instruction : phase==="experiment" ? lesson.title : repair.question,
         observed:this.observed(),
-        excerpt:line ? this.editor.state.doc.line(Math.min(line,this.editor.state.doc.lines)).text : ""
+        excerpt:line ? this.editor.state.doc.line(Math.min(line,this.editor.state.doc.lines)).text : "",
+        userCode:code,
+        beforeCode:phase==="edit" ? (task?.before ?? this.previous ?? lesson.code ?? "") : (this.previous ?? ""),
+        targetCode:phase==="edit" ? (task?.target ?? "") : phase==="diagnose" ? (lesson.code ?? "") : "",
+        stepFrom:phase==="edit" ? task?.step.from : undefined,
+        stepTo:phase==="edit" ? task?.step.to : undefined
       });
+      this.tutor.noteAttemptResult(this.learner,this.track(),phase==="edit" ? task!.step.instruction : lesson.title,false);
       if (this.record(false,failure)==="failed") this.feedback.update(v=>v+this.a.text(" تعذّر تسجيل المحاولة."," Attempt could not be recorded."));
       return;
     }
@@ -165,6 +173,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     this.pane.set("code");
     this.visible.set(false);
     const reward=phase==="project" ? null : this.record(true);
+    this.tutor.noteAttemptResult(this.learner,this.track(),phase==="edit" ? task!.step.instruction : lesson.title,true);
     this.attempts=0;
     this.detail.set(0);
     this.showSolution.set(false);

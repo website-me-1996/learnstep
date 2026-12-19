@@ -1,6 +1,7 @@
 import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { LearnerActivityService } from "../../../core/services/learner-activity.service";
 import { lessonComplete } from "../../../shared/models/web-progress";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
@@ -29,6 +30,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   readonly a = inject(AppearancePreferencesService);
   private readonly locale=inject(CurriculumLocaleService);
   private readonly rewards = inject(LearningFeedbackService);
+  private readonly tutor = inject(LocalTutorService);
   private readonly actions = inject(LearnerActivityService);
   readonly completed = signal(false);
   readonly rewardError = signal(false);
@@ -189,11 +191,14 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       if(outcome.status!=="correct") this.failedAttempt.set({
         profile:this.learner,track:"database",task:this.label(this.scene.prompt),
         kind:outcome.errorType || outcome.status,excerpt:String(attempt),
+        userCode:this.scene.kind==="sql" ? String(attempt) : undefined,
+        targetCode:this.scene.kind==="sql" && typeof this.lesson().code==="string" ? this.lesson().code : undefined,
         observed:Array.isArray(outcome.feedback)?outcome.feedback:
           outcome.status==="partial"?["كمّل الخانة المظلّلة؛ الخانات السابقة صحيحة.","Complete the highlighted cell; the confirmed cells are correct."]:
           outcome.status==="order"?["الصفوف صحيحة لكن ترتيبها مختلف.","The rows are correct but in the wrong order."]:
           outcome.status==="extra"?["راجع الصف الزائد في محاولتك.","Review the extra row in your attempt."]:[this.feedback(),this.feedback()]
       });
+      this.tutor.noteAttemptResult(this.learner,"database",this.label(this.scene.prompt),outcome.status==="correct");
       this.record(outcome);
       if(this.scene.kind==="sql" && (outcome.status==="correct" || (outcome.result && !outcome.diagnostic))){
         const lesson=this.lesson();

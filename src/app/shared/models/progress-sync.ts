@@ -65,6 +65,14 @@ export interface ProgressAdaptiveTrial {
   seed: number;
 }
 
+export interface ProgressCoachOutcome {
+  track: string;
+  skill: string | null;
+  style: "visual" | "steps" | "example";
+  recovered: boolean;
+  at: number;
+}
+
 export interface ProgressSyncPayload {
   version: 1;
   state: Readonly<Partial<Record<ProgressStateKey, number>>>;
@@ -72,6 +80,7 @@ export interface ProgressSyncPayload {
   stars: readonly string[];
   assessments: readonly ProgressAssessmentEvent[];
   adaptive?: readonly ProgressAdaptiveTrial[];
+  coachOutcomes?: readonly ProgressCoachOutcome[];
   csharp: {
     lessons: Readonly<Record<string, CsharpLessonSyncRecord>>;
   };

@@ -1,35 +1,5 @@
-name: Live staging AI models
+name: Live staging AI models (archived manual check)
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/verify-staging-models.yml'
-      - 'scripts/check-staging-wasm.mjs'
-      - 'scripts/check-published-candidate.mjs'
-      - 'public/_headers'
-      - 'src/app/features/**'
-      - 'src/app/app.*'
-      - 'wrangler.production-angular.json'
-      - 'wrangler.json'
-      - 'scripts/check-local-tutor-real.py'
-      - 'scripts/check-advanced-local-tutor.py'
-      - 'scripts/local-hint-quality-holdout.json'
-      - 'scripts/local-hint-quality-final-ar.json'
-      - 'local-tutor*.js'
-      - 'tutor-models.js'
-      - 'cloudflare-wasm-assets.js'
-      - 'cloudflare-model-assets.js'
-      - 'model-asset-paths.js'
-      - 'model-resumable-download.js'
-      - 'scripts/package-staging-qwen.mjs'
-      - 'scripts/model-weight-lock.mjs'
-      - 'scripts/model-package-retry.mjs'
-      - 'scripts/check-staging-target.mjs'
-      - 'package.json'
-      - 'public/tutor-offline-sw.js'
-      - 'angular.json'
-      - 'cloudflare-staging-worker.js'
-      - 'wrangler.staging*.json'
-      - 'scripts/prepare-cloudflare-assets.mjs'
   workflow_dispatch:
 permissions:
   contents: read

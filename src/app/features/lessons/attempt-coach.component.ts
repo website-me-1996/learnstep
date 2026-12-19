@@ -1,186 +1,242 @@
-import {AdaptiveComponent} from "../adaptive/adaptive.component";
-import {identify} from "../adaptive/adaptive";
+import { AdaptiveComponent } from "../adaptive/adaptive.component";
+import { identify } from "../adaptive/adaptive";
 import { Component, DestroyRef, computed, inject, input, output, signal } from "@angular/core";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
-import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
-import {retrievedHint} from "./hint-knowledge";
+import { diagnoseCodeAttempt, type CoachingStyle, type DiagnosticAttemptInput } from "../../core/services/native-code-diagnostics";
 
-export interface Attempt {
-  profile: string;
-  track: string;
-  kind: string;
-  task: string;
-  line?: number;
-  excerpt?: string;
-  observed?: readonly [string,string];
+export interface Attempt extends DiagnosticAttemptInput {}
+
+// Exported helper kept for unit tests and grounded candidate generation.
+export function adviceFor(attempt: Attempt): [string[], string[], string[]] {
+  const diag = diagnoseCodeAttempt(attempt);
+  const observed = attempt.observed?.map(text => text.trim().slice(0, 400));
+  const hasObserved = !!(observed && observed[0] && observed[1]);
+  const lineFocus: [string, string] = attempt.kind === "concept"
+    ? ["توقّع أثر كل اختيار قبل ما تقرر.", "Predict the effect of each choice before deciding."]
+    : attempt.line
+      ? [`راجع السطر ${attempt.line} وحده.`, `Inspect line ${attempt.line} alone.`]
+      : [diag.styles.steps[0], diag.styles.steps[1]];
+  const third: [string, string] = hasObserved
+    ? [observed![0] + " " + lineFocus[0], observed![1] + " " + lineFocus[1]]
+    : lineFocus;
+  return [
+    [diag.tier1[0], diag.tier1[1]],
+    [diag.tier2[0], diag.tier2[1]],
+    third
+  ];
 }
 
-export function adviceFor(attempt:Attempt) {
-  const {track,kind,line}=attempt;
-  const focus = line ? ["راجع السطر "+line+" وحده.","Inspect line "+line+" alone."] :
-    ["راجع آخر تعديل فقط.","Inspect your last change."];
-  const trace = track==="database" ?
-    ["اختار صف واحد وتتبّع القيم اللي فضلت بعد الخطوة الحالية.","Trace a single row through the current operation."] :
-    track==="angular" ?
-    ["راجع اسم الملف، ثم حدّد الجزء المسؤول عن التغيير المطلوب.","Check the file name, then locate the part responsible for the requested change."] :
-    track==="csharp" || track==="js" ?
-    ["تتبّع قيمة واحدة من أول تعريف لها لحد مكان استخدامها.","Trace one value from its declaration to its use."] :
-    ["حدّد العنصر المطلوب وتوقّع تأثير آخر تعديل عليه.","Locate the target element and predict how your last change affects it."];
-  const byError:Record<string,string[]>={
-    syntax:["راجع علامات الفتح والإغلاق قبل موضع الخطأ مباشرة.","Check matching delimiters immediately before the error."],
-    name:["طابق الاسم حرفًا حرفًا مع تعريفه في المثال.","Match the name to its declaration one character at a time."],
-    unchanged:["غيّر القيمة المطلوبة نفسها واحتفظ بباقي المثال.","Change the requested value itself and preserve the rest of the example."],
-    output:["قارن أول فرق بين النتيجة المطلوبة ومحاولتك. غيّر حاجة واحدة وجرب.","Compare the first difference with the target. Change one thing and retry."],
-    concept:["استبعد اختيارًا واحدًا يتعارض مع المثال قبل ما تختار تاني.","Eliminate one choice that contradicts the example before retrying."],
-    input:["راجع ترتيب قيم الإدخال. كل قراءة بتاخد القيمة التالية.","Check the input order. Each read consumes the next value."],
-    order:["قارن ترتيب أول صفين بالترتيب المطلوب.","Compare the order of the first two rows to the target."],
-    extra:["حدّد أول صف زائد وراجع شرط ظهوره.","Find the first extra row and review the condition that included it."],
-    incomplete:["راجع اسم الحقل المطلوب ونوعه داخل التعريف وأكمل جسم الدالة قبل التحقق.","Check required field names and types in the declaration and finish the method body."],
-    snippet:["قارن الجزء المطلوب بمحتوى الملف المحدد خارج التعليقات.","Compare the required snippet with active code in the target file."]
-  };
-  // A missing field is meaningful for Angular, but not a general SQL/HTML
-  // diagnostic. Keep the action appropriate to the actual track.
-  const incomplete:Record<string,string[]>={
-    html:["حدّد الجزء المطلوب من العنصر وقارنه بالمثال، من غير إعادة كتابة الصفحة.","Locate the required part of the element and compare it with the example."],
-    css:["راجع المحدد والخاصية المطلوبة؛ افحص تغييرًا واحدًا فقط.","Inspect the selector and required property, one change at a time."],
-    js:["حدّد التعليمة المطلوبة التي لم تكتمل، ثم تتبّع أثرها على الناتج.","Locate the unfinished instruction and trace its effect on the output."],
-    database:["حدّد خطوة الاستعلام الناقصة وقارن الأعمدة أو الصفوف المتوقعة.","Identify the missing query operation and compare the expected rows or columns."],
-    csharp:["راجع التعريف أو التعليمة التي لم تكتمل في موضع الخطأ فقط.","Inspect the unfinished declaration or instruction at the error location."]
-  };
-  const specific=kind==="incomplete"&&Object.hasOwn(incomplete,track)?incomplete[track]:Object.hasOwn(byError,kind) ? byError[kind] : byError["output"];
-  const grounded=[specific,trace,kind==="concept" ?
-    ["توقّع أثر كل اختيار قبل ما تقرر.","Predict the effect of each choice before deciding."] : focus];
-  // Every candidate stays anchored to checked evidence, even when AI selects a different option.
-  const knowledge=retrievedHint(track,attempt.observed);
-  if(knowledge)grounded[0]=[...knowledge.action];
-  const observed=attempt.observed?.map(text=>text.trim().slice(0,400));
-  return observed?.every(Boolean) ? [observed, ...grounded.slice(0,2).map(pair=>pair.map((text,i)=>observed[i]+" "+text))] : grounded;
-}
-
-export function attemptInput(attempt:Attempt,language:"ar"|"en"="en"){
+export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
+  const diag = diagnoseCodeAttempt(attempt);
   return {
-    purpose:"error",track:attempt.track,diagnostic:attempt.kind,stage:1,language,
-    concept:attempt.task.slice(0,180),excerpt:attempt.excerpt?.slice(0,300)??"",
-    evidence:{line:attempt.line,diagnosis:attempt.observed?.[language==="ar"?0:1]?.slice(0,400)},
-    verifiedDiagnostic:attempt.observed?.[language==="ar"?0:1]?.slice(0,400),
-    options:adviceFor(attempt).map(pair=>pair[language==="ar"?0:1])
+    purpose: "error",
+    track: attempt.track,
+    diagnostic: diag.kind,
+    stage: 1,
+    language,
+    concept: attempt.task.slice(0, 180),
+    excerpt: (attempt.excerpt ?? diag.snippet).slice(0, 300),
+    evidence: { line: diag.lineNumber ?? attempt.line, diagnosis: attempt.observed?.[language === "ar" ? 0 : 1]?.slice(0, 400) },
+    verifiedDiagnostic: attempt.observed?.[language === "ar" ? 0 : 1]?.slice(0, 400),
+    options: adviceFor(attempt).map(pair => pair[language === "ar" ? 0 : 1])
   };
 }
 
 @Component({
-  selector:"learnstep-attempt-coach",
-  imports:[AdaptiveComponent],
-  template:`
-    @if(builtIn()){
-      @if(stage()>0){<p role="status" dir="auto" class="attempt-hint">{{a.text(...pairForStage())}}</p>
-        @if(knowledge();as k){<p class="hint-visual" dir="auto">{{a.text(k.visual[0],k.visual[1])}}</p>}}
-      @if(stage()<2){<button type="button" (click)="showHint()">{{stage() ? a.text("تلميح أوضح","More detail") : a.text("تلميح لمحاولتي","Hint for my attempt")}}</button>}
+  selector: "learnstep-attempt-coach",
+  imports: [AdaptiveComponent],
+  template: `
+    @if (builtIn()) {
+      @if (stage() > 0) {
+        <div class="native-hint-box" role="status" dir="auto" data-source="learnstep-native">
+          <div class="hint-head">
+            <span class="hint-badge">{{ stage() === 1 ? a.text("تلميح موجّه", "Targeted hint") : a.text("تلميح ذكي مخصّص", "Smart personalized hint") }}</span>
+            @if (analysis().diagnosis.lineNumber; as ln) {
+              <span class="hint-line">{{ a.text("السطر " + ln, "Line " + ln) }}</span>
+            }
+            @if (stage() >= 2 && tutor.status().enabled) {
+              <span class="hint-style-chip">{{ styleLabel(analysis().style) }}</span>
+            }
+          </div>
+          <p class="attempt-hint">{{ a.text(activePair()[0], activePair()[1]) }}</p>
+          @if (stage() >= 2 && tutor.status().enabled) {
+            <p class="hint-style-tip" dir="auto">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
+          }
+          @if (analysis().diagnosis.visualDiagram; as diagram) {
+            <p class="hint-visual" dir="auto">{{ a.text(diagram[0], diagram[1]) }}</p>
+          }
+          @if (stage() >= 2 && tutor.status().enabled) {
+            <small class="hint-profile-meta">
+              @if (analysis().profile.phase === 'personalized') {
+                {{ a.text("مخصّص وفق أسلوبك المثبت خلال 14 يومًا من الدراسة الفعلية.", "Tailored to your proven style from 14 days of real study.") }}
+              } @else {
+                {{ a.text("المدرّب يتعرّف على أسلوب فهمك (" + analysis().profile.calibration.readinessPercent + "% نحو خطة الـ 14 يومًا).", "Calibrating to your comprehension style (" + analysis().profile.calibration.readinessPercent + "% toward 14-day personalization).") }}
+              }
+            </small>
+          }
+        </div>
+      }
+      @if (stage() < 2) {
+        <button type="button" (click)="showHint()">
+          {{ stage() ? a.text("تلميح أوضح", "More detail") : a.text("تلميح لمحاولتي", "Hint for my attempt") }}
+        </button>
+      }
+    } @else if (tutor.status().enabled) {
+      <button type="button" (click)="toggleSmartHint()">
+        {{ smartOpen() ? a.text("إخفاء التلميح الذكي", "Hide smart hint") : a.text("تلميح ذكي لمحاولتي", "Smart hint for this attempt") }}
+      </button>
+      @if (smartOpen()) {
+        <div role="status" class="model-hint-result native-hint-box" data-source="learnstep-native" dir="auto">
+          <div class="hint-head">
+            <span class="hint-badge">{{ a.text(tutor.status().nameAr, tutor.status().nameEn) }}</span>
+            @if (analysis().diagnosis.lineNumber; as ln) {
+              <span class="hint-line">{{ a.text("السطر " + ln, "Line " + ln) }}</span>
+            }
+            <span class="hint-style-chip">{{ styleLabel(analysis().style) }}</span>
+          </div>
+          <p>{{ a.text(analysis().diagnosis.tier1[0], analysis().diagnosis.tier1[1]) }}</p>
+          <p class="hint-style-tip">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
+        </div>
+      }
     }
-    @if(a.locale()==="ar"){
-      @if(skill();as key){<details class="adapt"><summary>تدريب قصير على نفس الفكرة</summary>@for(item of [attempt()];track item){<learnstep-adaptive [profile]="item.profile" [focus]="key" />}</details>}
-      <details class="intelligence">
-        <summary>اسأل عن محاولتك</summary>
-        <input #question maxlength="180" placeholder="مثال: إيه الفرق بين WHERE و HAVING؟"
-          aria-label="سؤال عن المحاولة" (input)="resetReply()" (keydown.enter)="$event.preventDefault();explain(question.value)" />
-        <button type="button" (click)="explain(question.value)">اشرح لي</button>
-        @if(localReply(); as reply){<p dir="auto" role="status">{{reply}}</p>}
+
+    @if (a.locale() === "ar" && skill(); as key) {
+      <details class="adapt">
+        <summary>تدريب قصير على نفس الفكرة</summary>
+        @for (item of [attempt()]; track item) {
+          <learnstep-adaptive [profile]="item.profile" [focus]="key" />
+        }
       </details>
     }
-    @if(tutor.status().enabled){
-      <button type="button" [disabled]="busy()" (click)="ask()">
-        {{a.text("تلميح محلي لمحاولتي","Local hint for this attempt")}}
-      </button>
-      <div role="status" class="model-hint-result" [attr.data-source]="answer() ? (fallback() ? 'rules' : generated() ? 'local-model-generated' : 'local-model') : null" [attr.aria-busy]="busy()">
-        @if(busy()){ {{a.text("جارٍ تحليل محاولتك محليًا…","Analyzing your attempt locally…")}} }
-        @if(answer(); as pair){
-          @if(fallback()){ {{a.text("النموذج غير متاح. تلميح من قواعد الدرس","Model unavailable. Lesson hint")}} · }
-          @else { <small>{{generated()?a.text("شرح مولّد من النموذج المحلي","Explanation generated by local model"):a.text("مختار بالنموذج المحلي","Selected by local model")}} · {{modelName()}}</small> }
-          <p>{{a.text(pair[0],pair[1])}}</p>
-          @if(generated();as text){<p dir="auto">{{text}}</p>}
-        }
-      </div>
-    }
+
+    <details class="intelligence">
+      <summary>{{ a.text("اسأل عن محاولتك", "Ask about your attempt") }}</summary>
+      <input
+        #question
+        maxlength="180"
+        [placeholder]="a.text('مثال: فين المشكلة؟ أو إيه الفرق بين WHERE و HAVING؟', 'Example: Where is my mistake? or Difference between WHERE and HAVING?')"
+        [attr.aria-label]="a.text('سؤال عن المحاولة', 'Question about your attempt')"
+        (input)="resetReply()"
+        (keydown.enter)="$event.preventDefault(); explain(question.value)" />
+      <button type="button" (click)="explain(question.value)">{{ a.text("اشرح لي", "Explain") }}</button>
+      @if (localReply(); as reply) {
+        <p dir="auto" role="status">{{ reply }}</p>
+      }
+    </details>
   `,
-  styles:[`
+  styles: [`
     button { font:inherit; color:var(--app-accent); background:var(--app-surface);
       cursor:pointer; border:1px solid currentColor; border-radius:.7rem; min-height:44px; padding:.45rem .85rem }
     div { margin-block:.5rem; line-height:1.7; overflow-wrap:anywhere }
-    .intelligence { margin-block:.8rem; padding:.75rem; border-radius:.8rem; background:var(--app-surface); overflow-wrap:anywhere }
+    .native-hint-box { padding:.75rem .9rem; border-radius:.85rem; border:1px solid var(--app-line); background:var(--app-raised); display:grid; gap:.45rem }
+    .hint-head { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:0 }
+    .hint-badge,.hint-line,.hint-style-chip { font-size:.76rem; font-weight:700; padding:.15rem .55rem; border-radius:999px; background:var(--app-soft); color:var(--app-accent) }
+    .hint-line { background:var(--app-surface); border:1px solid var(--app-line); color:var(--app-ink) }
+    .attempt-hint,.hint-style-tip { margin:0 }
+    .hint-style-tip { padding:.5rem .7rem; border-radius:.65rem; background:var(--app-surface); border-inline-start:3px solid var(--app-green) }
+    .hint-profile-meta { font-size:.76rem; color:var(--app-muted) }
+    .intelligence { margin-block:.8rem; padding:.75rem; border-radius:.8rem; background:var(--app-surface); border:1px solid var(--app-line); overflow-wrap:anywhere }
     summary { cursor:pointer; color:var(--app-accent); font-weight:700 }
-    input { display:block; box-sizing:border-box; margin-block:.6rem; width:100%; background:transparent;color:inherit; border:1px solid currentColor; border-radius:.6rem;padding:.7rem;font:inherit }
-    .intelligence p { white-space:pre-wrap;line-height:1.8 }
-    .hint-visual { border:1px solid var(--app-accent); padding:.65rem; border-radius:.7rem; line-height:1.7; }
+    input { display:block; box-sizing:border-box; margin-block:.6rem; width:100%; background:transparent; color:inherit; border:1px solid currentColor; border-radius:.6rem; padding:.7rem; font:inherit }
+    .intelligence p { white-space:pre-wrap; line-height:1.8 }
+    .hint-visual { margin:0; border:1px solid var(--app-accent); padding:.55rem .7rem; border-radius:.7rem; line-height:1.7; background:var(--app-surface) }
   `]
 })
 export class AttemptCoachComponent {
-  readonly attempt=input.required<Attempt>();
-  readonly skill=computed(()=>identify(this.attempt().track,this.attempt().task));
-  readonly builtIn=input(true);
-  private requestId=0;
-  private readonly response=signal<{attempt:Attempt;message:string}|null>(null);
-  readonly localReply=computed(()=>{
-    const result=this.response();
-    return result?.attempt===this.attempt()?result.message:null;
-  });
-  resetReply(){this.requestId++;this.response.set(null);}
-  async explain(question:string){
-    const request=++this.requestId, attempt=this.attempt();
-    const current=()=>!this.ref.destroyed && request===this.requestId && this.attempt()===attempt && this.a.locale()==="ar";
-    const evidence=attempt.observed?.[0] || this.candidates()[0][0];
-    this.response.set({attempt,message:"جارٍ فتح الشرح المحلي…"});
-    try{
-      const {teach}=await import("./intelligence");
-      if(!current())return;
-      const message=teach(question.slice(0,180),attempt.track,evidence);
-      this.response.set({attempt,message});
-      if(this.builtIn() && this.stage()===0)this.showHint();
-    }catch{
-      if(current())this.response.set({attempt,message:"تعذّر تحميل الشرح. "+evidence});
-    }
-  }
-  readonly hintShown=output<number>();
-  private readonly hintState=signal<{attempt:Attempt;stage:number}|null>(null);
-  readonly stage=computed(()=>{const state=this.hintState();return state?.attempt===this.attempt()?state.stage:0;});
-  readonly candidates=computed(()=>adviceFor(this.attempt()));
-  readonly knowledge=computed(()=>retrievedHint(this.attempt().track,this.attempt().observed));
-  readonly pairForStage=computed<[string,string]>(()=>{const pair=this.candidates()[Math.max(0,this.stage()-1)];return [pair[0],pair[1]];});
-  showHint(){if(this.stage()>=2)return;const next=this.stage()+1;this.hintState.set({attempt:this.attempt(),stage:next});this.hintShown.emit(next);}
-  readonly tutor=inject(LocalTutorService);
-  readonly a=inject(AppearancePreferencesService);
-  private readonly answerPair=signal<string[]|null>(null);
-  readonly answer=computed(()=>this.resultAttempt()===this.attempt()&&this.resultLanguage()===this.a.locale()&&this.resultProfile()===this.tutor.status().profile?this.answerPair():null);
-  readonly busy=signal(false);
-  readonly fallback=signal(false);
-  private readonly resultAttempt=signal<Attempt|null>(null);
-  private readonly resultLanguage=signal<"ar"|"en">("en");
-  private readonly resultProfile=signal<"light"|"balanced"|"advanced"|null>(null);
-  private readonly generatedText=signal<string|null>(null);
-  readonly generated=computed(()=>this.answer()?this.generatedText():null);
-  readonly modelName=signal("");
-  private readonly reader=inject(LearnerStorageService);
-  private readonly ref=inject(DestroyRef);
+  readonly attempt = input.required<Attempt>();
+  readonly builtIn = input(true);
+  readonly hintShown = output<number>();
 
-  async ask(){
-    const attempt=this.attempt(),language=this.a.locale(),profile=this.tutor.status().profile;
-    const current=()=>{
-      const active=this.reader.activeProfile();
-      return !this.ref.destroyed && this.attempt()===attempt && this.a.locale()===language && this.tutor.status().profile===profile && active.ok && active.value.profile.id===attempt.profile;
+  readonly tutor = inject(LocalTutorService);
+  readonly a = inject(AppearancePreferencesService);
+  private readonly ref = inject(DestroyRef);
+
+  readonly skill = computed(() => identify(this.attempt().track, this.attempt().task));
+  readonly analysis = computed(() => this.tutor.diagnoseAttempt(this.attempt()));
+
+  private readonly hintState = signal<{ attempt: Attempt; stage: number } | null>(null);
+  readonly stage = computed(() => {
+    const state = this.hintState();
+    return state?.attempt === this.attempt() ? state.stage : 0;
+  });
+
+  private readonly smartState = signal<Attempt | null>(null);
+  readonly smartOpen = computed(() => this.smartState() === this.attempt());
+
+  readonly activePair = computed<readonly [string, string]>(() => {
+    const diag = this.analysis().diagnosis;
+    return this.stage() >= 2 ? diag.tier2 : diag.tier1;
+  });
+
+  readonly styleTip = computed<readonly [string, string]>(() => {
+    const { diagnosis, style } = this.analysis();
+    return diagnosis.styles[style];
+  });
+
+  private requestId = 0;
+  private readonly response = signal<{ attempt: Attempt; message: string } | null>(null);
+  readonly localReply = computed(() => {
+    const result = this.response();
+    return result?.attempt === this.attempt() ? result.message : null;
+  });
+
+  styleLabel(style: CoachingStyle): string {
+    const map: Record<CoachingStyle, [string, string]> = {
+      visual: ["أسلوب بصري", "Visual map"],
+      steps: ["خطوة بخطوة", "Step-by-step"],
+      example: ["مقارنة سريعة", "Quick comparison"]
     };
-    if(this.busy() || !current()) return;
-    this.resultAttempt.set(attempt);this.resultLanguage.set(language);this.resultProfile.set(profile);
-    this.answerPair.set(null);this.generatedText.set(null);this.fallback.set(false);
-    this.modelName.set(this.tutor.models[profile].name);
-    this.busy.set(true);
+    return this.a.text(...map[style]);
+  }
+
+  showHint(): void {
+    if (this.stage() >= 2) return;
+    const next = this.stage() + 1;
+    const currentAttempt = this.attempt();
+    this.hintState.set({ attempt: currentAttempt, stage: next });
+    if (this.tutor.status().enabled) {
+      this.tutor.noteHintShown(currentAttempt.profile, currentAttempt.track, currentAttempt.task, this.analysis().style);
+    }
+    this.hintShown.emit(next);
+  }
+
+  toggleSmartHint(): void {
+    const currentAttempt = this.attempt();
+    if (this.smartOpen()) {
+      this.smartState.set(null);
+      return;
+    }
+    this.smartState.set(currentAttempt);
+    this.tutor.noteHintShown(currentAttempt.profile, currentAttempt.track, currentAttempt.task, this.analysis().style);
+  }
+
+  resetReply(): void {
+    this.requestId++;
+    this.response.set(null);
+  }
+
+  async explain(question: string): Promise<void> {
+    const request = ++this.requestId;
+    const attempt = this.attempt();
+    const lang = this.a.locale();
+    const current = () => !this.ref.destroyed && request === this.requestId && this.attempt() === attempt && this.a.locale() === lang;
+    const diag = this.analysis().diagnosis;
+    const evidence = lang === "en" ? diag.tier1[1] : diag.tier1[0];
+    this.response.set({ attempt, message: this.a.text("جارٍ تحليل سؤالك محليًا…", "Analyzing your question locally…") });
     try {
-      const choices=adviceFor(attempt);
-      const result=await this.tutor.composeHint(attemptInput(attempt,language),current,index=>{
-        if(current()&&this.tutor.status().enabled)this.answerPair.set(choices[index]);
-      });
-      if(current() && this.tutor.status().enabled){
-        if(result){this.answerPair.set(choices[result.choice]);this.generatedText.set(result.text);}
-        else if(!this.answerPair()){this.answerPair.set(choices[1]??choices[0]);this.fallback.set(true);}
+      const { teach } = await import("./intelligence");
+      if (!current()) return;
+      const message = teach(question.slice(0, 180), attempt.track, evidence, lang);
+      this.response.set({ attempt, message });
+      if (this.builtIn() && this.stage() === 0) this.showHint();
+    } catch {
+      if (current()) {
+        this.response.set({
+          attempt,
+          message: this.a.text("تعذّر تحميل الشرح. ", "Could not load explanation. ") + evidence
+        });
       }
-    } finally { if(!this.ref.destroyed)this.busy.set(false); }
+    }
   }
 }

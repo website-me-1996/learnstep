@@ -3,6 +3,7 @@ import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
 import { JsonPipe, KeyValuePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
@@ -30,6 +31,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
   readonly locale=inject(CurriculumLocaleService);
   private readonly store=inject(SpecialStorage);
   private readonly rewards=inject(LearningFeedbackService);
+  private readonly tutor=inject(LocalTutorService);
   private previous:string|null=null;
   private data!:ReturnType<typeof openCsharp>;
   private runner?:DotnetRunner;
@@ -108,8 +110,10 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     if(!stage) this.failedAttempt.set(pass ? null : {
       profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,
       observed:[this.message(),this.message()],
-      excerpt:line ? this.code.split("\n")[line-1] : this.code
+      excerpt:line ? this.code.split("\n")[line-1] : this.code,
+      userCode:this.code
     });
+    if(!stage) this.tutor.noteAttemptResult(this.store.profile,"csharp",this.step.instruction,pass);
     if(!stage) this.r.verified[this.step.id]=pass;
     if(!this.save() || this.step.id==="trace") return;
     const result=this.rewards.record(this.store.profile,"csharp",{

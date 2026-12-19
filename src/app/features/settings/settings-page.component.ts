@@ -37,7 +37,7 @@ function selectedValue<T extends string>(event: Event, choices: readonly T[]): T
 export class SettingsPageComponent {
   readonly cloud=inject(AccountCloudService);
   readonly tutor = inject(LocalTutorService);
-  constructor() { void this.tutor.recommend(); }
+  constructor() { this.tutor.refreshProfile(); }
   readonly preferences = inject(AppearancePreferencesService);
   private readonly feedback = inject(LearningFeedbackService);
   readonly soundNotice = signal("");
@@ -104,6 +104,72 @@ export class SettingsPageComponent {
   lockedLabel(stars: number): string {
     const count = new Intl.NumberFormat(this.preferences.locale() === "en" ? "en-US" : "ar-EG").format(stars);
     return this.preferences.text(`تُفتح عند ${count} نجوم`, `Unlocks at ${count} stars`);
+  }
+
+  formatCount(value: number): string {
+    return new Intl.NumberFormat(this.preferences.locale() === "en" ? "en-US" : "ar-EG").format(value);
+  }
+
+  styleName(style: "visual" | "steps" | "example"): string {
+    const labels: Record<"visual" | "steps" | "example", [string, string]> = {
+      visual: ["بصري (خرائط وجداول)", "Visual (maps & tables)"],
+      steps: ["تدريجي (خطوة بخطوة)", "Step-by-step trace"],
+      example: ["مثال مصغّر ومقارنة", "Mini-example comparison"]
+    };
+    return this.preferences.text(...labels[style]);
+  }
+
+  weaknessName(family: "syntax" | "names" | "trace" | "concept"): string {
+    const labels: Record<"syntax" | "names" | "trace" | "concept", [string, string]> = {
+      syntax: ["الصياغة وعلامات الإغلاق", "Syntax & delimiters"],
+      names: ["الأسماء والأنواع والنطاق", "Names, types & scope"],
+      trace: ["تتبّع التنفيذ والناتج", "Execution & output trace"],
+      concept: ["فهم المفهوم", "Concept understanding"]
+    };
+    return this.preferences.text(...labels[family]);
+  }
+
+  skillLabel(topic: string, fallbackAr: string): string {
+    if (this.preferences.locale() !== "en") return fallbackAr;
+    const en: Record<string, string> = {
+      loop: "Loop boundaries",
+      index: "Array indexing",
+      assign: "Value updates",
+      join: "SQL key joins",
+      filter: "Row filtering",
+      html: "Element IDs",
+      css: "Inner spacing",
+      binding: "Template binding",
+      branch: "Conditionals",
+      func: "Functions & return",
+      object: "Objects & properties",
+      collection: "Collections & structures",
+      algo: "Search & algorithms",
+      aggregate: "SQL aggregation",
+      order: "Sorting & limits",
+      schema: "Keys & transactions",
+      structure: "Page structure",
+      forms: "Forms & inputs",
+      media: "Links, tables & media",
+      selector: "CSS selectors",
+      flexgrid: "Flexbox & Grid",
+      box: "Box model & units",
+      signal: "Reactive Signals",
+      component: "Components & routing"
+    };
+    return en[topic] ?? fallbackAr;
+  }
+
+  setTutorEnabled(event: Event): void {
+    if (event.target instanceof HTMLInputElement) {
+      this.tutor.toggle(event.target.checked);
+    }
+  }
+
+  setTutorStyle(event: Event): void {
+    if (event.target instanceof HTMLSelectElement) {
+      this.tutor.setStyleMode(event.target.value);
+    }
   }
 
   private report(result: ReturnType<AppearancePreferencesService["setLanguage"]>): void {

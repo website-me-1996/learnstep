@@ -28,6 +28,10 @@ function readRecords(storage:Storage, keys:LearnerStorageKeys, profileId:string)
   const adaptiveRaw=storage.getItem(adaptiveKey);
   records.set(adaptiveKey,adaptiveRaw);
   if(adaptiveRaw!==null && !Array.isArray(JSON.parse(adaptiveRaw))) throw new Error("device_storage");
+  const coachKey="learnstep-coach-profile-v1:"+profileId;
+  const coachRaw=storage.getItem(coachKey);
+  records.set(coachKey,coachRaw);
+  if(coachRaw!==null && !Array.isArray(JSON.parse(coachRaw))) throw new Error("device_storage");
   return records;
 }
 

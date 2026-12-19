@@ -444,3 +444,20 @@ learnstep-home-page .home-main .home-join-icon{display:inline-grid;place-items:c
 @media(max-width:360px){
  learnstep-home-page .home-main .home-stats{grid-template-columns:1fr}
 }
+
+/* Native Local Tutor panel in Settings */
+learnstep-settings-page .tutor-panel label.sound-switch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-block:10px;color:var(--app-ink)}
+learnstep-settings-page .native-tutor-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:8px}
+learnstep-settings-page .native-tutor-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+learnstep-settings-page .native-tutor-badges span,learnstep-settings-page .native-tutor-state,learnstep-settings-page .calibration-badge,learnstep-settings-page .skill-chip{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font-size:.76rem;font-weight:700;background:var(--app-soft);color:var(--app-accent);border:1px solid color-mix(in srgb,var(--app-accent) 20%,var(--app-line))}
+learnstep-settings-page .native-tutor-state[data-state=ready]{background:color-mix(in srgb,var(--app-green) 16%,var(--app-surface));color:var(--app-green);border-color:color-mix(in srgb,var(--app-green) 40%,var(--app-line))}
+learnstep-settings-page .native-calibration-card{display:grid;gap:10px;padding:13px 14px;margin-block:12px;border-radius:13px;border:1px solid var(--app-line);background:color-mix(in srgb,var(--app-raised) 70%,var(--app-surface))}
+learnstep-settings-page .calibration-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+learnstep-settings-page .native-calibration-card progress{width:100%;height:10px;accent-color:var(--app-green)}
+learnstep-settings-page .calibration-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+learnstep-settings-page .calibration-metrics>div{display:grid;gap:2px;padding:8px 10px;border-radius:10px;background:var(--app-surface);border:1px solid var(--app-line);min-width:0}
+learnstep-settings-page .calibration-metrics span{font-size:.76rem;color:var(--app-muted)}
+learnstep-settings-page .calibration-metrics strong{font-size:.9rem;color:var(--app-ink);font-variant-numeric:tabular-nums}
+learnstep-settings-page .calibration-summary,learnstep-settings-page .calibration-skills{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;font-size:.84rem;color:var(--app-muted)}
+learnstep-settings-page .calibration-summary strong{color:var(--app-ink)}
+@media(max-width:560px){learnstep-settings-page .calibration-metrics{grid-template-columns:1fr}}

@@ -4,6 +4,7 @@ import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
 import { answerIssue } from "./angular-answer";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AngularWorkspaceStorageService } from "../../../core/services/angular-workspace-storage.service";
@@ -30,6 +31,7 @@ export class AngularSessionComponent implements OnInit {
   private readonly store=inject(SpecialStorage);
   private readonly db=inject(AngularWorkspaceStorageService);
   private readonly rewards=inject(LearningFeedbackService);
+  private readonly tutor=inject(LocalTutorService);
   private readonly ref=inject(DestroyRef);
   private previous="";
   private session!:ReturnType<typeof workspace>;
@@ -204,8 +206,10 @@ export class AngularSessionComponent implements OnInit {
     const log=(pass:boolean,line?:number,kind?:string,observed?:[string,string])=>{
       if(!pass) this.failedAttempt.set({
         profile:this.store.profile,track:"angular",line,kind:kind??(quiz?"concept":"snippet"),
-        task:step.instruction,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code
+        task:step.instruction,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code,
+        userCode:quiz?"":code,targetCode:quiz?"":(lesson.code??"")
       });
+      this.tutor.noteAttemptResult(this.store.profile,"angular",step.instruction,pass);
       const result=this.rewards.record(this.store.profile,"angular",{
         lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id,line
       },pass,kind??(quiz?"concept":"output"));

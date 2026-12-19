@@ -130,56 +130,90 @@
     </section>
     <section class="settings-group" id="settings-ai" aria-labelledby="ai-title">
       <h2 id="ai-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 2v5M9 16h6M1 12h2m18 0h2"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/></svg></span>{{preferences.text('المدرّب الذكي','AI tutor')}}</h2>
-    <fieldset class="settings-panel tutor-panel">
-      <legend>{{ preferences.text('المدرّب المحلي', 'On-device tutor') }}</legend>
+    <fieldset class="settings-panel tutor-panel" data-native-tutor-panel>
+      <legend>{{ preferences.text('المدرّب الذكي المحلي', 'On-device native tutor') }}</legend>
       @let model = tutor.status();
-      <label>
-        {{ preferences.text('اختر النموذج', 'Choose a model') }}
-        <select #picker (change)="tutor.select(picker.value)">
-          @for (key of tutor.availableProfiles; track key) {
-            <option [value]="key" [disabled]="key === 'advanced' && !tutor.advancedAvailable" [selected]="model.profile === key">{{ tutor.models[key].name }} · ~{{ tutor.models[key].megabytes }} MB @if(key === 'advanced' && !tutor.advancedAvailable){ · {{ preferences.text('قريبًا', 'Coming soon') }}}</option>
-          }
+      @let coachProfile = tutor.learnerProfile();
+      <div class="native-tutor-header">
+        <div>
+          <strong>{{ preferences.text(model.nameAr, model.nameEn) }}</strong>
+          <div class="native-tutor-badges">
+            <span>{{ preferences.text('0 MB · بدون تنزيل', '0 MB · Zero download') }}</span>
+            <span>{{ preferences.text('عربي وإنجليزي', 'AR & EN') }}</span>
+            <span>{{ preferences.text('يعمل دون إنترنت', 'Instant offline') }}</span>
+          </div>
+        </div>
+        <span class="native-tutor-state" [attr.data-state]="model.state">
+          {{ model.enabled ? preferences.text('جاهز ومفعّل', 'Ready & active') : preferences.text('متوقف', 'Paused') }}
+        </span>
+      </div>
+      <p class="settings-note">{{ preferences.text('المحرّك الأساسي للتلميح والتلميح الذكي وتشخيص أخطاء الكود سطرًا بسطر، ويحلّل أدائك على مدار 14 يومًا لتخصيص التدريب بأسلوب الفهم الأنسب لك.', 'Primary engine for hints, smart hints, and line-targeted code diagnostics. Analyzes 14 days of real study to tailor coaching to your proven comprehension style.') }}</p>
+
+      <label class="sound-switch">
+        <span>{{ preferences.text('تفعيل التلميحات الذكية والتدريب المخصّص', 'Enable smart hints and personalized coaching') }}</span>
+        <input type="checkbox" data-native-tutor-toggle [checked]="model.enabled" (change)="setTutorEnabled($event)">
+      </label>
+
+      <label class="field-label">
+        <span>{{ preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style') }}</span>
+        <select data-native-tutor-style [attr.aria-label]="preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style')" (change)="setTutorStyle($event)">
+          <option value="auto" [selected]="model.styleMode === 'auto'">{{ preferences.text('تلقائي — يتكيّف مع أدائك بعد 14 يومًا', 'Auto — adapts to your study after 14 days') }}</option>
+          <option value="visual" [selected]="model.styleMode === 'visual'">{{ preferences.text('بصري — خرائط وجداول تغيّر القيم', 'Visual — diagrams and value maps') }}</option>
+          <option value="steps" [selected]="model.styleMode === 'steps'">{{ preferences.text('تدريجي — خطوة بخطوة («يا كمبيوتر»)', 'Step-by-step — mental execution trace') }}</option>
+          <option value="example" [selected]="model.styleMode === 'example'">{{ preferences.text('مثال مصغّر — مقارنة سطر بسطر', 'Mini-example — line-by-line comparison') }}</option>
         </select>
       </label>
-      <p class="settings-note">{{ preferences.text(tutor.models[model.profile].roleAr,tutor.models[model.profile].roleEn) }}</p>
-      @if(!tutor.advancedAvailable){
-        <section class="settings-note" data-advanced-coming-soon aria-label="Qwen2.5 1.5B">
-          <p><strong>{{tutor.models.advanced.name}} · {{preferences.text('قريبًا','Coming soon')}}</strong></p>
-          <p>{{preferences.text('مدرّب متقدم للأخطاء المعقدة ومراجعة التقدم. غير متاح للتفعيل أو التنزيل حاليًا؛ سنعتمده بعد اختبارات التوافق والجودة. يمكنك استخدام النموذجين الآخرين والتلميحات الأساسية.','Advanced coaching for complex errors and progress review. Activation and downloads are disabled until compatibility and quality checks pass. The other two models and built-in hints remain available.')}}</p>
-          <button type="button" class="secondary-button" disabled>{{preferences.text('قريبًا','Coming soon')}}</button>
-        </section>
-      }
-      @if(model.profile === 'advanced' && tutor.advancedAvailable){
-        <p role="note" class="settings-note">{{ preferences.text('تجريبي للأجهزة القوية: نحو 1.8 GB تنزيل أولي من Hugging Face، وقد يحتاج ذاكرة أكبر بكثير أثناء التشغيل. يوصى بذاكرة 8 GB أو أكثر ومساحة متاحة 3 GB. لا يعمل إلا بعد تفعيلك الصريح؛ جودة الشرح والعمل دون اتصال لم يُعتمدا بعد. التلميحات الأساسية تظل متاحة بدون النموذج.', 'Experimental for powerful devices: about 1.8 GB initial download from Hugging Face, with substantially higher runtime memory possible. At least 8 GB RAM and 3 GB available storage recommended. Explicit activation required; quality and offline operation are not yet verified. Built-in basic hints remain available.') }}</p>
-        @if(model.lastFailure?.startsWith('advanced_')){<p role="alert">{{preferences.text('الموارد المتاحة أو إعداد توفير البيانات لا يناسب النموذج المتقدم. اختر نموذجًا أخف.','Available resources or data saver prevent advanced loading. Choose a lighter model.')}}</p>}
-      }
-      <p>{{ preferences.text('المقترح لجهازك', 'Recommended for this device') }} · <bdi>{{ tutor.models[tutor.suggested()].name }}</bdi></p>
-      <details class="settings-disclosure tutor-info"><summary>{{preferences.text('الخصوصية والتنزيل','Privacy and downloads')}}</summary>
-      <p class="settings-note">{{ preferences.text('يُنزَّل النموذج عند الحاجة. التحليل على جهازك، ولا يُرسَل الكود أو سجلّك إلى النموذج الخارجي. الإعداد مشترك بين ملفات المتعلمين في هذا المتصفح.', 'Model files download when needed. Inference stays on this device; code and history are not sent to an external model. All learners in this browser share this preference.') }}</p></details>
-      <p role="status">
-        @switch(model.state) {
-          @case ('loading') {
-            {{ preferences.text('جارٍ تجهيز النموذج', 'Preparing model') }}
-            @if(model.percent !== undefined){
-              <progress max="100" [value]="model.percent"></progress> {{model.percent}}%
+
+      <section class="native-calibration-card" data-tutor-calibration [attr.data-phase]="coachProfile.phase">
+        <div class="calibration-head">
+          <strong>{{ preferences.text('تخصيص أسلوبك الدراسي (خطة 14 يومًا)', '14-day study personalization') }}</strong>
+          <span class="calibration-badge">
+            @if (coachProfile.phase === 'personalized') {
+              {{ preferences.text('مخصّص بأسلوبك', 'Personalized') }}
+            } @else {
+              {{ preferences.text('مرحلة التعرّف · ', 'Calibrating · ') }}{{ formatCount(coachProfile.calibration.readinessPercent) }}%
             }
+          </span>
+        </div>
+        <progress max="100" [value]="coachProfile.calibration.readinessPercent" [attr.aria-label]="preferences.text('تقدّم جمع بيانات أسبوعين', '14-day calibration progress')"></progress>
+        <div class="calibration-metrics">
+          <div>
+            <span>{{ preferences.text('المدة الدراسية', 'Study span') }}</span>
+            <strong>{{ formatCount(coachProfile.calibration.spanDays) }} / {{ formatCount(coachProfile.calibration.targetDays) }} {{ preferences.text('يومًا', 'days') }}</strong>
+          </div>
+          <div>
+            <span>{{ preferences.text('أيام الدراسة الفعلية', 'Active study days') }}</span>
+            <strong>{{ formatCount(coachProfile.calibration.activeDays) }} / {{ formatCount(coachProfile.calibration.targetActiveDays) }}</strong>
+          </div>
+          <div>
+            <span>{{ preferences.text('مهام مُقيّمة', 'Evaluated tasks') }}</span>
+            <strong>{{ formatCount(coachProfile.calibration.evaluatedTasks) }} / {{ formatCount(coachProfile.calibration.targetTasks) }}</strong>
+          </div>
+        </div>
+        <div class="calibration-summary">
+          <span>{{ preferences.text('الأسلوب النشط الآن:', 'Active coaching style:') }} <strong>{{ styleName(coachProfile.activeStyle) }}</strong></span>
+          @if (coachProfile.dominantWeakness; as weak) {
+            <span>{{ preferences.text('أبرز نمط أخطاء متكرر:', 'Top recurring mistake:') }} <strong>{{ weaknessName(weak.family) }}</strong></span>
           }
-          @case ('ready') { {{ preferences.text('جاهز على جهازك', 'Ready on this device') }} }
-          @case ('failed') { {{ preferences.text('تعذّر تشغيل النموذج. جرّب التحميل مجددًا؛ التدريب العادي متاح.', 'Model unavailable. Retry loading; standard practice remains available.') }} }
-          @case ('standby') { {{ preferences.text('مفعّل عند الطلب', 'Enabled on demand') }} }
-          @default { {{ preferences.text('متوقف', 'Off') }} }
+        </div>
+        @if (coachProfile.weakSkills.length) {
+          <div class="calibration-skills">
+            <span>{{ preferences.text('أولويات التمرين:', 'Practice priorities:') }}</span>
+            @for (skill of coachProfile.weakSkills; track skill.topic) {
+              <span class="skill-chip">{{ skillLabel(skill.topic, skill.label) }}</span>
+            }
+          </div>
         }
-      </p>
-      @if(model.downloaded && model.state !== 'ready'){
-        <p>{{ preferences.text('سبق تنزيل النموذج. قد يحتاج المتصفح لإعادة تنزيله.', 'Previously downloaded. Your browser may need to download it again.') }}</p>
+      </section>
+
+      <details class="settings-disclosure tutor-info">
+        <summary>{{ preferences.text('الخصوصية وكيف يعمل المدرّب', 'Privacy and how the tutor works') }}</summary>
+        <p class="settings-note">{{ preferences.text('يعمل مدرّب Learn Step بالكامل على جهازك بدون تنزيل نماذج ضخمة أو إرسال كودك لأي طرف خارجي. يحلّل محاولاتك الحقيقية لكل ملف متعلم على حدة لتحديد مكان الخطأ بدقة واختيار أسلوب الشرح الأنسب لك.', 'Learn Step Native Coach runs 100% locally on your device with zero model downloads and never sends your code externally. It analyzes each learner profile separately to pinpoint code mistakes and adapt explanations to how you learn best.') }}</p>
+      </details>
+
+      @if (tutor.unsaved()) {
+        <p role="alert">{{ preferences.text('تعذّر حفظ الإعداد على الجهاز.', 'Could not persist this preference.') }}</p>
       }
-      @if(model.state !== 'loading' && model.state !== 'ready'){
-        <button class="secondary-button enable" (click)="tutor.toggle(true)">{{ preferences.text('تحميل وتفعيل', 'Load and enable') }}</button>
-      }
-      @if(model.enabled){
-        <button class="secondary-button disable" (click)="tutor.toggle(false)">{{ preferences.text('إيقاف وتعطيل', 'Stop and disable') }}</button>
-      }
-      @if(tutor.unsaved()){<p role="alert">{{ preferences.text('تعذّر حفظ الإعداد على الجهاز.', 'Could not persist this preference.') }}</p>}
     </fieldset>
 
       <learnstep-model-panel class="settings-panel" />

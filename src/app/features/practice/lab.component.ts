@@ -12,6 +12,7 @@ import { AppearancePreferencesService } from "../../core/services/appearance-pre
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
 import { AttemptCoachComponent, Attempt } from "../lessons/attempt-coach.component";
+import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { Checkpoint, Pair, Result, Step, checkPreview, contextCode, readLab, snippets } from "./lab-model";
 
 @Component({
@@ -24,6 +25,7 @@ export class LabComponent {
   readonly next=input<Lab>();
   readonly a=inject(AppearancePreferencesService);
   private readonly feedback=inject(LearningFeedbackService);
+  private readonly tutor=inject(LocalTutorService);
   private readonly reader=inject(LearnerStorageService);
   private readonly storage=inject(LEARNER_STORAGE) as Storage|null;
   private readonly active=this.reader.activeProfile();
@@ -164,6 +166,7 @@ export class LabComponent {
     this.clear();
     this.status.set(this.a.text("إجابة صحيحة","Correct"));
     this.record(s,true);
+    this.tutor.noteAttemptResult(this.profile,practiceJournalContext(this.lab(),s,this.a.locale(),practiceTracks[this.lab().track].reward).track,this.label(s.task),true);
     if(s.kind!=="interact") this.renderPreview();
   }
   private reject(result:Result){
@@ -177,8 +180,9 @@ export class LabComponent {
     this.attempt.set(diag?{...result,error:diag.summary}:column?{...result,error:column}:result);
     this.before.set(false);
     this.status.set([this.label(diag?.pinpointLabel),this.label(this.attempt()?.error)].filter(Boolean).join(" · "));
-    this.coach.set({profile:this.profile,track:practiceJournalContext(this.lab(),s,this.a.locale(),
-      practiceTracks[this.lab().track].reward).track,task:this.label(s.task),kind,excerpt:this.code,observed:this.attempt()?.error,...(diag?{line:diag.learnerLine}:{})});
+    const track=practiceJournalContext(this.lab(),s,this.a.locale(),practiceTracks[this.lab().track].reward).track;
+    this.coach.set({profile:this.profile,track,task:this.label(s.task),kind,excerpt:this.code,userCode:this.code,targetCode:this.example,observed:this.attempt()?.error,...(diag?{line:diag.learnerLine}:{})});
+    this.tutor.noteAttemptResult(this.profile,track,this.label(s.task),false);
     this.record(s,false,kind);
   }
   async check(){

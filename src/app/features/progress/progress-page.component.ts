@@ -30,22 +30,23 @@ export class ProgressPageComponent implements OnInit {
   readonly fallback = signal(false);
   readonly trustedPlan = (summary:NonNullable<LearnerProgressSnapshot["weeklyCoaching"]>) => trustedWeeklyPlan(summary);
 
-  async askTutor() {
+  askTutor() {
     const data = this.snapshot();
     if (!data?.weeklyCoaching || this.thinking()) return;
-    const current = () => {
-      const active = this.reader.activeProfile();
-      return !this.ref.destroyed && this.snapshot()===data && active.ok && active.value.profile.id === data.profile.id;
-    };
+    const active = this.reader.activeProfile();
+    if (!active.ok || active.value.profile.id !== data.profile.id) return;
     this.thinking.set(true);
     this.recommendation.set(null);
     this.fallback.set(false);
     try {
-      const plan = await this.tutor.choose(data.weeklyCoaching, current);
-      if (current()) this.recommendation.set(plan);
-      if(current())this.fallback.set(!plan);
-    } catch { if(current())this.fallback.set(true); }
-    finally { if(!this.ref.destroyed)this.thinking.set(false); }
+      const plan = this.tutor.choose(data.weeklyCoaching);
+      this.recommendation.set(plan);
+      this.fallback.set(!plan);
+    } catch {
+      this.fallback.set(true);
+    } finally {
+      if (!this.ref.destroyed) this.thinking.set(false);
+    }
   }
   readonly appearance = inject(AppearancePreferencesService);
   private readonly progress = inject(LearnerProgressService);
