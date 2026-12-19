@@ -420,11 +420,11 @@ function diagnoseSqlLogic(userCode: string, targetCode: string): SemanticLogicDi
     };
   }
 
-  // 2. LIMIT placed before ORDER BY
-  const limitIdx = clean.search(/\bLIMIT\b/i);
-  const orderIdx = clean.search(/\bORDER\s+BY\b/i);
+  // 2. LIMIT placed before ORDER BY (scoped to the same query level, ignoring subqueries)
+  const limitIdx = topLevelClean.search(/\bLIMIT\b/i);
+  const orderIdx = topLevelClean.search(/\bORDER\s+BY\b/i);
   if (limitIdx >= 0 && orderIdx > limitIdx) {
-    const ln = lineOfOffset(clean, limitIdx);
+    const ln = lineOfOffset(topLevelClean, limitIdx);
     return {
       ruleId: "sql-limit-before-order",
       lineNumber: ln,
@@ -514,13 +514,13 @@ function diagnoseSqlLogic(userCode: string, targetCode: string): SemanticLogicDi
     };
   }
 
-  // 5. SELECT non-aggregated column + aggregate without GROUP BY
-  const selAgg = /\bSELECT\s+([\s\S]*?)\bFROM\b/i.exec(clean);
-  if (selAgg && /\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(selAgg[1]) && !/\bGROUP\s+BY\b/i.test(clean) && !/\bOVER\s*\(/i.test(selAgg[1])) {
+  // 5. SELECT non-aggregated column + aggregate without GROUP BY (top-level query only)
+  const selAgg = /\bSELECT\s+([\s\S]*?)\bFROM\b/i.exec(topLevelClean);
+  if (selAgg && /\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(selAgg[1]) && !/\bGROUP\s+BY\b/i.test(topLevelClean) && !/\bOVER\s*\(/i.test(selAgg[1])) {
     const parts = selAgg[1].split(",").map(p => p.trim()).filter(Boolean);
     const hasPlainCol = parts.some(p => !/\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(p) && /^[A-Za-z_][\w.]*(?:\s+AS\s+[A-Za-z_]\w*)?$/i.test(p));
     if (hasPlainCol) {
-      const ln = lineOfOffset(clean, selAgg.index);
+      const ln = lineOfOffset(topLevelClean, selAgg.index);
       return {
         ruleId: "sql-missing-group-by",
         lineNumber: ln,

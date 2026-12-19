@@ -193,6 +193,17 @@ describe("Deep semantic logic diagnostics (JS / SQL / C#)", () => {
       targetCode: "SELECT Name FROM Students WHERE (SELECT COUNT(*) FROM Orders) > 1;"
     });
     expect(subqueryAgg.ruleId).not.toBe("sql-agg-in-where");
+
+    // LIMIT inside a subquery followed by outer ORDER BY is valid SQL and must NOT trigger sql-limit-before-order
+    const subqueryLimit = diagnoseCodeAttempt({
+      profile: "default",
+      track: "database",
+      kind: "output",
+      task: "Order top subquery rows",
+      userCode: "SELECT Name FROM (SELECT Name, Score FROM Students LIMIT 5) AS top_rows ORDER BY Name;",
+      targetCode: "SELECT Name FROM (SELECT Name, Score FROM Students LIMIT 3) AS top_rows ORDER BY Name;"
+    });
+    expect(subqueryLimit.ruleId).not.toBe("sql-limit-before-order");
   });
 
   it("diagnoses common C# semantic logic mistakes accurately", () => {
