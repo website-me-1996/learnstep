@@ -15,8 +15,8 @@
 </ng-template>
 <main class="practice-exercise">
   <a class="practice-back" [routerLink]="['/practice',lab().track]" queryParamsHandling="preserve">{{a.text('العودة للتمارين','Back to exercises')}}</a>
-  <h1>{{label(lab().title)}}</h1>
-  <details class="practice-reference"><summary>{{a.text('هدف التمرين','Exercise goal')}}</summary><p>{{label(lab().goal)}}</p></details>
+  <h1><learnstep-bidi [text]="label(lab().title)" /></h1>
+  <details class="practice-reference"><summary>{{a.text('هدف التمرين','Exercise goal')}}</summary><p><learnstep-bidi [text]="label(lab().goal)" /></p></details>
   <progress [max]="lab().steps.length" [value]="state().answers.length" [attr.aria-label]="a.text('الخطوات المكتملة','Completed steps')"></progress>
   @if(warning()){<p role="alert">{{warning()}}</p>}
   @if(lab().fixture;as fixture){
@@ -31,15 +31,15 @@
     <article>
       @if(step;as s){
         <small class="practice-step-count">{{a.text('الخطوة','Step')}} {{state().cursor+1}} / {{lab().steps.length}}</small>
-        <h2 aria-live="polite">{{label(s.title)}}</h2>
-        <p class="practice-task">{{label(s.task)}}</p>
+        <h2 aria-live="polite"><learnstep-bidi [text]="label(s.title)" /></h2>
+        <p class="practice-task"><learnstep-bidi [text]="label(s.task)" /></p>
         @if(accepted;as answer){
           @if(answer.code){<pre dir="ltr">{{answer.code}}</pre>}
           @if(!status()){<b>{{a.text('اجتزت الخطوة','Step passed')}}</b>}
         } @else if(!blocked()){
           @if(s.kind==='choice'){
             @for(option of s.options;track $index){
-              <button class="option" (click)="choose($index)">{{label(option)}}</button>
+              <button class="option" (click)="choose($index)"><learnstep-bidi [text]="label(option)" /></button>
             }
           } @else if(s.kind!=='interact'){
             @if(context){<details><summary>{{a.text('الكود المحيط','Surrounding code')}}</summary><pre dir="ltr">{{context}}</pre></details>}
@@ -57,12 +57,12 @@
       } @else {
         <h2>{{a.text('أكملت التمرين','Exercise complete')}}</h2>
         @if(next();as item){
-          <a class="practice-next-link" [routerLink]="item.href?['/build-page']:['/practice',item.track,item.id]" queryParamsHandling="preserve">{{a.text('التمرين التالي','Next exercise')}} · {{label(item.title)}}</a>
+          <a class="practice-next-link" [routerLink]="item.href?['/build-page']:['/practice',item.track,item.id]" queryParamsHandling="preserve">{{a.text('التمرين التالي','Next exercise')}} · <learnstep-bidi [text]="label(item.title)" /></a>
         } @else {
           <a [routerLink]="['/practice',lab().track]" queryParamsHandling="preserve">{{a.text('اختار تمرينًا آخر','Choose another exercise')}}</a>
         }
       }
-      <p role="status">{{busy()?a.text('جارٍ التحقق…','Checking…'):status()}}</p>
+      <p role="status">@if(busy()){{{a.text('جارٍ التحقق…','Checking…')}}} @else {<learnstep-bidi [text]="status()" />}</p>
       @if(attempt()?.diagnostic;as detail){
         <details><summary>{{a.text('تفاصيل الخطأ','Error details')}}</summary><pre dir="ltr">{{detail}}</pre></details>
       }
@@ -79,12 +79,12 @@
                   <span class="hint-style-chip">{{styleLabel(analysis.style)}}</span>
                 }
               </div>
-              <p class="hint-text" aria-live="polite">{{guidance()}}</p>
+              <p class="hint-text" aria-live="polite"><learnstep-bidi [text]="guidance()" /></p>
               @if(nativeDiagnosisText();as diagText){
-                <p class="native-diag-text" dir="auto">{{diagText}}</p>
+                <p class="native-diag-text" dir="auto"><learnstep-bidi [text]="diagText" /></p>
               }
               @if(hints()>=2){
-                <p class="hint-style-tip" dir="auto">{{a.text(analysis.diagnosis.styles[analysis.style][0],analysis.diagnosis.styles[analysis.style][1])}}</p>
+                <p class="hint-style-tip" dir="auto"><learnstep-bidi [text]="a.text(analysis.diagnosis.styles[analysis.style][0],analysis.diagnosis.styles[analysis.style][1])" /></p>
               }
               <learnstep-reexplain-panel [angle]="activeReexplanation()" [total]="practiceReexplanations().length" />
               @if(analysis.diagnosis.visualDiagram || hints()>=2){
@@ -106,7 +106,7 @@
               }
             </div>
           } @else {
-            <p class="hint-text" aria-live="polite">{{guidance()}}</p>
+            <p class="hint-text" aria-live="polite"><learnstep-bidi [text]="guidance()" /></p>
           }
         }
         <div class="hint-actions">
@@ -152,7 +152,7 @@
         @if(output;as shown){
           <ng-container *ngTemplateOutlet="visual;context:{$implicit:shown}" />
         } @else {
-          @for(part of lab().sketch;track $index){<b>{{label(part)}}</b>}
+          @for(part of lab().sketch;track $index){<b><learnstep-bidi [text]="label(part)" /></b>}
         }
       }
       @if(!before() && attempt()?.expected;as expected){

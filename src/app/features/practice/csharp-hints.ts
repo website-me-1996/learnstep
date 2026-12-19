@@ -41,7 +41,11 @@ function expandTemplate(template:string|undefined, snippets:Record<string,string
 }
 
 function extractTemplateIdentifiers(template:string|undefined, snippets:Record<string,string> = {}) {
+  const parts = String(template || "").split("{{edit}}");
+  const beforeEdit = expandTemplate(parts[0] || "", snippets);
+  const afterEdit = expandTemplate(parts[1] || "", snippets);
   const context = expandTemplate(template, { ...snippets, edit: "" });
+  const declared = new Set<string>();
   const ids = new Set<string>();
   const declPatterns = [
     /\b(?:int|string\??|bool|double|float|decimal|char|var|long)\s+([A-Za-z_]\w*)/g,
@@ -49,24 +53,33 @@ function extractTemplateIdentifiers(template:string|undefined, snippets:Record<s
     /\bforeach\s*\(\s*[\w<>?\[\]]+\s+([A-Za-z_]\w*)\s+in\b/g,
     /\b(?:public|private|static|abstract|override)\s+[\w<>?\[\](),\s]+\s+([A-Za-z_]\w*)\s*\(([^)]*)\)/g
   ];
-  for (const pattern of declPatterns) {
-    for (const match of context.matchAll(pattern)) {
-      if (match[1]) ids.add(match[1]);
-      if (match[2]) {
-        for (const param of match[2].split(",")) {
-          const name = param.trim().split(/\s+/).at(-1);
-          if (name && /^[A-Za-z_]\w*$/.test(name)) ids.add(name);
+  const collectDecls = (source:string, target:Set<string>) => {
+    for (const pattern of declPatterns) {
+      for (const match of source.matchAll(pattern)) {
+        if (match[1]) target.add(match[1]);
+        if (match[2]) {
+          for (const param of match[2].split(",")) {
+            const name = param.trim().split(/\s+/).at(-1);
+            if (name && /^[A-Za-z_]\w*$/.test(name)) target.add(name);
+          }
         }
       }
     }
-  }
-  const expectedAfterEdit = template ? expandTemplate(template.split("{{edit}}")[1] || "", snippets) : "";
-  for (const match of expectedAfterEdit.matchAll(/\b([A-Za-z_]\w*)\b/g)) {
-    if (!["Console", "WriteLine", "Write", "string", "Join", "int", "bool", "return", "new", "var", "null", "true", "false"].includes(match[1])) {
-      ids.add(match[1]);
+  };
+  collectDecls(beforeEdit, declared);
+  collectDecls(context, ids);
+  const ignored = new Set(["Console", "WriteLine", "Write", "string", "Join", "int", "bool", "double", "decimal", "return", "new", "var", "null", "true", "false", "record", "class", "struct", "public", "private", "static", "void", "override", "abstract", "if", "else"]);
+  const expected = new Set<string>();
+  for (const match of afterEdit.matchAll(/\bConsole\.Write(?:Line)?\s*\(([^;)]+)\)/g)) {
+    for (const token of match[1].matchAll(/\b([A-Za-z_]\w*)\b/g)) {
+      const name = token[1];
+      if (!ignored.has(name) && !declared.has(name)) expected.add(name);
     }
   }
-  return { context, templateVars: [...ids] };
+  for (const match of afterEdit.matchAll(/\b([A-Za-z_]\w*)\b/g)) {
+    if (!ignored.has(match[1])) ids.add(match[1]);
+  }
+  return { context, templateVars: [...ids], declaredVars: [...declared], expectedVars: [...expected] };
 }
 
 export function buildCsharpHintOptions({ lab, step, userCode = "", snippets = {}, attempt = null, stage = 1 }:CoachInput = {}):HintOptions {
@@ -108,7 +121,7 @@ export function buildCsharpHintOptions({ lab, step, userCode = "", snippets = {}
   // Coding step (step.kind === "csharp")
   const code = String(userCode || "");
   const exampleText = normalizeExample(step?.example || step?.canonical);
-  const { templateVars } = extractTemplateIdentifiers(step?.template, snippets);
+  const { templateVars, declaredVars, expectedVars } = extractTemplateIdentifiers(step?.template, snippets);
   const diag = attempt ? diagnoseCsharpAttempt({ lab, step, userCode: code, snippets, attempt }) : null;
   const sampleIn = clip(step?.cases?.[0]?.input ?? "", 32);
   const sampleOut = clip(step?.cases?.[0]?.output ?? "", 32);
@@ -152,12 +165,18 @@ export function buildCsharpHintOptions({ lab, step, userCode = "", snippets = {}
   }
 
   // No failed attempt yet (or code edited since last attempt)
-  const varHintAr = templateVars.length
-    ? `المتغيّرات الجاهزة في الكود المحيط: ${templateVars.slice(0, 4).join("، ")}.`
-    : "راجع الكود المحيط لمعرفة أسماء المتغيّرات الجاهزة.";
-  const varHintEn = templateVars.length
-    ? `Available names in the surrounding code: ${templateVars.slice(0, 4).join(", ")}.`
-    : "Check the surrounding code for available variables.";
+  const varHintPartsAr:string[] = [];
+  const varHintPartsEn:string[] = [];
+  if (declaredVars.length) {
+    varHintPartsAr.push(`المتغيّرات الجاهزة قبل كودك: ${declaredVars.slice(0, 4).join("، ")}.`);
+    varHintPartsEn.push(`Variables declared before your code: ${declaredVars.slice(0, 4).join(", ")}.`);
+  }
+  if (expectedVars.length) {
+    varHintPartsAr.push(`المتغيّر المطلوب تعريفه ليستخدمه الكود بعدك: ${expectedVars.slice(0, 2).join("، ")}.`);
+    varHintPartsEn.push(`Variable the code below expects you to define: ${expectedVars.slice(0, 2).join(", ")}.`);
+  }
+  const varHintAr = varHintPartsAr.join(" ") || "راجع الكود المحيط لمعرفة الأسماء المتاحة.";
+  const varHintEn = varHintPartsEn.join(" ") || "Check the surrounding code for available names.";
 
   const hasTypedCode = code.trim().length > 0 && code.trim() !== String(step?.starter || "").trim();
   const stage1Ar = hasTypedCode

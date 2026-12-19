@@ -111,33 +111,48 @@ export function practiceGuidance(lab:Lab, step:Step, attempt?:Result|null):[Pair
     const [, detail] = practiceGuidance(lab, step);
     return [observed, [observed[0]+" "+detail[0],observed[1]+" "+detail[1]]];
   }
+  const hasPair = (value:unknown): value is Pair => Array.isArray(value) && value.length === 2 && Boolean(value[0]) && Boolean(value[1]);
   if (step.kind === "choice") {
     if (step.id === "review") return [
-      ["ارجع لنتيجة الخطوة اللي نفّذتها وقارنها بالاختيارات.", "Use the result you produced to compare the options."],
-      ["حدّد القيمة أو التغيير اللي السؤال بيسأل عنه من النتيجة الظاهرة.", "Find the value or change the question asks about in the displayed result."]
+      hasPair(step.hint) ? step.hint : ["ارجع لنتيجة الخطوة اللي نفّذتها وقارنها بالاختيارات.", "Use the result you produced to compare the options."],
+      hasPair(step.detailHint) ? step.detailHint : ["حدّد القيمة أو التغيير اللي السؤال بيسأل عنه من النتيجة الظاهرة.", "Find the value or change the question asks about in the displayed result."]
     ];
-    return [step.hint || outputName(step), step.detailHint || ["اقرأ المطلوب من التطبيق، واختار الفعل اللي يجهّزك للخطوة الجاية.",
-      "Read the exercise goal and choose the action that sets up the next step."]];
+    const goalAr = lab?.goal?.[0] || "";
+    const goalEn = lab?.goal?.[1] || "";
+    const fallbackStage2:Pair = goalAr && goalEn
+      ? [
+        "راجع هدف التمرين («" + goalAr + "») واستبعد الاختيار اللي بيتعارض معاه.",
+        "Re-read the exercise goal (“" + goalEn + "”) and rule out the option that contradicts it."
+      ]
+      : [
+        "اسأل نفسك: أنهي اختيار بيوصف الخطوة المطلوبة مباشرة بدون تغيير حاجة مش مطلوبة؟",
+        "Ask which option directly matches the required step without changing something unrelated."
+      ];
+    return [
+      hasPair(step.hint) ? step.hint : outputName(step),
+      hasPair(step.detailHint) ? step.detailHint : fallbackStage2
+    ];
   }
   if (step.kind === "interact") return [
-    ["اضغط على العنصر المذكور في السؤال جوّه المعاينة.", "Use the control named in the question inside the preview."],
-    ["بعد الضغط، راقب التغيير المطلوب. لو المعاينة قديمة، ارجع راجع خطوة الكود.", "After the action, look for the requested change. Use Previous step to review your code if needed."]
+    hasPair(step.hint) ? step.hint : ["اضغط على العنصر المذكور في السؤال جوّه المعاينة.", "Use the control named in the question inside the preview."],
+    hasPair(step.detailHint) ? step.detailHint : ["بعد الضغط، راقب التغيير المطلوب. لو المعاينة قديمة، ارجع راجع خطوة الكود.", "After the action, look for the requested change. Use Previous step to review your code if needed."]
   ];
   const query = step.canonical || (Array.isArray(step.example) ? step.example[1] : step.example) || "";
-  let first:Pair|undefined, next:Pair|undefined;
+  let first:Pair|undefined = hasPair(step.hint) ? step.hint : undefined;
+  let next:Pair|undefined = hasPair(step.detailHint) ? step.detailHint : undefined;
   if (step.kind === "html") {
     const tag = step.tag || /^<([\w-]+)/.exec(query)?.[1];
     const attribute = step.attribute?.[0] || /^<[^ >]+\s+([\w-]+)(?:=|\s|>)/.exec(query)?.[1];
-    first = ["ابدأ بالوسم " + tag + " للشكل المطلوب.", "Start with the " + tag + " element the task describes."];
-    next = attribute
-      ? ["حط " + attribute + " في وسم الفتح. طابق قيمتها مع المطلوب، ثم راجع اللي بين الوسمين.", "Put " + attribute + " in the opening tag. Match its value to the task and check the element's contents."]
-      : ["اكتب النص أو العناصر المطلوبة جوّه " + tag + ". راجع ترتيبها في السؤال.", "Put the requested text or elements inside " + tag + " and check their order."];
+    if (!first) first = ["ابدأ بكتابة العنصر " + tag + " المطلوب في السؤال.", "Start by writing the " + tag + " element requested in the task."];
+    if (!next) next = attribute
+      ? ["اكتب الخاصية " + attribute + " داخل وسم الفتح لـ " + tag + " وطابق قيمتها مع المطلوب.", "Add the " + attribute + " attribute inside the opening " + tag + " tag and match its value to the task."]
+      : ["اكتب المحتوى المطلوب داخل وسمَي " + tag + " وراجع تطابق النص والوسم.", "Put the requested content inside the " + tag + " tags and verify both tag and text match."];
   }
   if (step.kind === "css") {
-    first = ["العنصر المطلوب هو " + step.selector + ". الخاصية اللي هتغيّرها هي " + step.property + ".",
-      "The target is " + step.selector + ". Change the " + step.property + " property."];
-    next = ["اكتب تصريح واحد لـ " + step.property + " بالقيمة المطلوبة، وشوف فرقها في المعاينة بعد التحقق.",
-      "Enter one " + step.property + " declaration with the requested value, then check the preview."];
+    if (!first) first = ["العنصر المستهدف هو " + step.selector + " والخاصية المطلوبة هي " + step.property + ".",
+      "The target selector is " + step.selector + " and the property to set is " + step.property + "."];
+    if (!next) next = ["اكتب تصريح CSS واحد بالشكل " + step.property + ": <القيمة>; ثم جرّب قبل وبعد في المعاينة.",
+      "Write one CSS declaration as " + step.property + ": <value>; then compare Before and After in the preview."];
   }
   if (step.kind === "sql") {
     const clause = query.match(/\b(?:ON CONFLICT|WITH RECURSIVE|LEFT JOIN|INNER JOIN|GROUP BY|ORDER BY|WINDOW|OVER|HAVING|EXISTS|JOIN|CASE|LIMIT|WHERE|CREATE|INSERT|UPDATE|DELETE|SELECT)\b/gi) || [];
@@ -146,33 +161,33 @@ export function practiceGuidance(lab:Lab, step:Step, attempt?:Result|null):[Pair
     const tokens = new Set(query.toLowerCase().match(/[a-z_]\w*/g) || []);
     const relevantColumns = [...new Set((lab.fixture?.tables || []).filter(item => !!item.name&&tokens.has(item.name.toLowerCase()))
       .flatMap(item => (item.columns??[]).filter(column => tokens.has(column.toLowerCase()))))].slice(0, 4);
-    first = ["راجع " + focus + " في الأمر، وابص على البيانات في " + (table || "الجدول") + ".",
-      "Focus on " + focus + " in the statement and look at the data in " + (table || "the table") + "."];
-    next = step.cases?.[0]?.params
-      ? ["استخدم الوسيط " + Object.keys(step.cases[0].params).join("، ") + " في مكان القيمة المتغيرة.",
-        "Use " + Object.keys(step.cases[0].params).join(", ") + " for the value that changes between cases."]
+    if (!first) first = ["ركّز على عبارة " + focus + " وبص على أعمدة جدول " + (table || "التمرين") + ".",
+      "Focus on the " + focus + " clause and check the columns in " + (table || "the exercise table") + "."];
+    if (!next) next = step.cases?.[0]?.params
+      ? ["استخدم الوسيط " + Object.keys(step.cases[0].params).join("، ") + " في مكان القيمة المتغيرة بدون علامات تنصيص.",
+        "Use " + Object.keys(step.cases[0].params).join(", ") + " for the changing value without quotes."]
       : relevantColumns.length ? [
-        "في اللقطة دي ركّز على " + relevantColumns.join("، ") + ". " + outputName(step)[0],
-        "Focus on " + relevantColumns.join(", ") + " for this step. " + outputName(step)[1]
-      ] : ["راجع الجزء " + focus + " وحدّد الأعمدة اللي هتظهر أو الصفوف اللي هتتغير.", "Check " + focus + " to identify the displayed columns or affected rows."];
+        "الأعمدة المستخدمة في الخطوة دي هي: " + relevantColumns.join("، ") + " — تأكد من مطابقة الاسم والشرط المطلوب.",
+        "The columns used in this step are: " + relevantColumns.join(", ") + " — verify the column names and condition."
+      ] : ["راجع عبارة " + focus + " وتأكد من أسماء الأعمدة والصفوف المطلوبة في الجدول.", "Check the " + focus + " clause and verify the required columns and rows."];
   }
   if (step.kind === "js" || step.kind === "angular" || step.kind === "csharp") {
     const term = /\b(addEventListener|Number|querySelector|setAttribute|reduce|map|filter|find|computed|signal|FormControl|FormGroup|Injectable|return|foreach|while|if|class|interface)\b/i.exec(query)?.[1]
       || /\b(textContent|WriteLine|ReadLine)\b/.exec(query)?.[1];
-    if (term) first = [
-      "ابدأ من " + term + " في خطوتك. حدّد القيمة أو العنصر اللي السؤال طلب منك تستخدمه معها.",
-      "Start at " + term + " in your edit. Identify the value or element the task asks it to use."
+    if (!first && term) first = [
+      "ابدأ باستخدام " + term + " مع القيم والمتغيرات المذكورة في السؤال.",
+      "Start with " + term + " using the values and names stated in the task."
     ];
-    if (step.kind === "csharp" && step.detailHint) {
+    if (step.kind === "csharp" && hasPair(step.detailHint)) {
       next = [
-        step.detailHint[0] + (step.template ? " اكتب الجزء اللي مكان علامة «كودك هنا» في الكود المحيط." : ""),
-        step.detailHint[1] + (step.template ? " Fill only the marked edit in the surrounding code." : "")
+        step.detailHint[0] + (step.template && !step.detailHint[0].includes("كودك هنا") ? " اكتب الجزء اللي مكان علامة «كودك هنا» في الكود المحيط." : ""),
+        step.detailHint[1] + (step.template && !/marked edit/i.test(step.detailHint[1]) ? " Fill only the marked edit in the surrounding code." : "")
       ];
-    } else {
-      next = step.template ? [
-        "اكتب الجزء اللي مكان علامة «كودك هنا» من الكود المحيط. " + outputName(step)[0],
-        "Fill only the marked edit in the surrounding code. " + outputName(step)[1]
-      ] : step.detailHint;
+    } else if (!next && step.template) {
+      next = [
+        "اكتب الجزء المطلوب فقط مكان علامة «كودك هنا» في الكود المحيط.",
+        "Fill only the marked edit inside the surrounding code."
+      ];
     }
   }
   return [first || step.hint || outputName(step), next || step.detailHint || step.hint || outputName(step)];
