@@ -63,22 +63,14 @@ with preview() as base,sync_playwright() as pw:
  assert len(requests)==1 and 'test-only' not in requests[0]
  print('Mobile keyboard, preview, provider consent, mock response OK')
  p.goto(base+'/home')
- p.locator('[data-home-section=activity] > summary').click()
- p.locator('#idea').fill('Sample')
- p.locator('#idea').press('Enter')
- item=p.locator('learnstep-home-activity details').first
- item.locator('summary').click()
- item.locator('textarea').fill('<p>preview</p>')
- item.locator('button').first.click()
- item.locator('button').last.click()
- p.wait_for_timeout(400)
- assert item.locator('iframe').get_attribute('sandbox')==''
- assert '<p>preview</p>' in item.locator('iframe').get_attribute('srcdoc')
- p.reload()
- p.locator('[data-home-section=activity] > summary').click()
- item.locator('summary').click()
- assert item.locator('textarea').input_value()=='<p>preview</p>'
- print('Idea preview and saved experiment OK')
+ expect(p.locator('[data-home-section=activity]')).to_have_count(0)
+ expect(p.locator('[data-home-section=curriculum-chart]')).to_be_visible()
+ p.locator('[data-home-section=progress] > summary').click()
+ expect(p.locator('[data-home-chart=mastery]')).to_be_visible()
+ expect(p.locator('[data-home-chart=weekly]')).to_be_visible()
+ expect(p.locator('[data-home-chart=tracks]')).to_be_visible()
+ assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+ print('Home curriculum and progress charts OK')
  # Use a separate browser context with synthetic, profile-scoped weekly evidence.
  q=b.new_page(viewport={'width':390,'height':844})
  q.set_default_timeout(6000)

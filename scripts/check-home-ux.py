@@ -93,10 +93,16 @@ with sync_playwright() as pw:
        assert page.locator(".home-course-grid").evaluate("el=>getComputedStyle(el).gridTemplateColumns.split(' ').length")== (6 if width>=1000 else 2)
 
        expect(page.locator(".home-dashboard-stats")).to_have_count(0)
-       for section in ["progress","activity","project"]:
+       expect(page.locator('[data-home-section="activity"]')).to_have_count(0)
+       expect(page.locator('[data-home-section="curriculum-chart"]')).to_be_visible()
+       for section in ["progress","project"]:
         panel=page.locator(f'[data-home-section="{section}"]')
         panel.locator(":scope > summary").click()
         expect(panel).to_have_attribute("open","")
+        if section=="progress":
+         expect(panel.locator('[data-home-chart="mastery"]')).to_be_visible()
+         expect(panel.locator('[data-home-chart="weekly"]')).to_be_visible()
+         expect(panel.locator('[data-home-chart="tracks"]')).to_be_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),section
         panel.locator(":scope > summary").click()
        # RouterLink loads the lazy lesson route asynchronously. The home h1

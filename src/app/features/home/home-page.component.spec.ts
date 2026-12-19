@@ -169,4 +169,31 @@ describe("Angular home page", () => {
     expect(panel!.querySelector('[data-agent-check="send"]')).not.toBeNull();
   });
 
+  it("removes the daily challenge section and renders real curriculum and progress charts", async () => {
+    const weeklyProgress: LearnerProgressSnapshot = {
+      ...progress,
+      weeklyActivity: [
+        { at: Date.UTC(2026, 11, 13), attempts: 0 },
+        { at: Date.UTC(2026, 11, 14), attempts: 2 },
+        { at: Date.UTC(2026, 11, 15), attempts: 5 },
+        { at: Date.UTC(2026, 11, 16), attempts: 1 },
+        { at: Date.UTC(2026, 11, 17), attempts: 0 },
+        { at: Date.UTC(2026, 11, 18), attempts: 3 },
+        { at: Date.UTC(2026, 11, 19), attempts: 4 }
+      ]
+    };
+    const fixture = await createPage(() => of([course]), { ok: true, value: weeklyProgress });
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelector('[data-home-section="activity"]')).toBeNull();
+    expect(root.querySelector("learnstep-home-activity")).toBeNull();
+    expect(root.querySelector('[data-home-section="curriculum-chart"]')).not.toBeNull();
+    expect(root.querySelectorAll(".donut-segment")).toHaveLength(1);
+    expect(root.querySelector('[data-home-chart="mastery"]')).not.toBeNull();
+    expect(root.querySelector('[data-home-chart="weekly"]')).not.toBeNull();
+    expect(root.querySelectorAll('[data-home-chart="weekly"] .bar-rect')).toHaveLength(7);
+    expect(root.querySelector('[data-home-chart="tracks"]')).not.toBeNull();
+    expect(root.querySelector(".home-stats dd")?.textContent?.trim()).toBe("4");
+  });
+
 });
