@@ -1,7 +1,7 @@
 <main class="home-main" [attr.data-home-mode]="signedIn() ? 'learner' : 'visitor'" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   <section class="home-hero" aria-labelledby="homeGoal" [attr.data-home-ready]="!resumeLoading()">
     <div class="home-intro">
-      <span class="home-eyebrow">{{ signedIn() ? appearance.text('مساحة تعلّمك', 'Your learning space') : appearance.text('منصة تفاعلية لتعلّم البرمجة', 'Interactive coding education') }}</span>
+      <span class="home-eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>{{ signedIn() ? appearance.text('مساحة تعلّمك', 'Your learning space') : appearance.text('منصة تفاعلية لتعلّم البرمجة', 'Interactive coding education') }}</span>
       @if (resumeLoading()) {
         <h1 id="homeGoal">{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</h1>
         <p role="status">{{ appearance.text('جارٍ العثور على خطوتك التالية…', 'Finding your next step…') }}</p>
@@ -16,11 +16,11 @@
           @else if (saved.kind === 'complete') { {{ appearance.text('مسار مكتمل', 'Track complete') }} }
           @else { {{ appearance.text('اختر الدرس التالي', 'Choose the next lesson') }} }
         </p>
-        <a class="home-primary home-resume-link" data-home-primary [routerLink]="saved.route">{{ resumeAction() }} <span aria-hidden="true">←</span></a>
+        <a class="home-primary home-resume-link" data-home-primary [routerLink]="saved.route">{{ resumeAction() }} <span class="cta-arrow" aria-hidden="true">←</span></a>
       } @else {
         <h1 id="homeGoal">{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</h1>
         <p class="home-goal-description">{{ appearance.text('تعلّم فكرة واحدة، واكتب الكود بنفسك. ابدأ مجانًا دون حساب.', 'Learn one concept, write real code. Start free without an account.') }}</p>
-        <a class="home-primary" data-home-primary routerLink="/learning-paths/html/html-01-introduction">{{ appearance.text('ابدأ أول درس', 'Start first lesson') }} <span aria-hidden="true">←</span></a>
+        <a class="home-primary" data-home-primary routerLink="/learning-paths/html/html-01-introduction">{{ appearance.text('ابدأ أول درس', 'Start first lesson') }} <span class="cta-arrow" aria-hidden="true">←</span></a>
       }
     </div>
     <div class="home-visual" aria-hidden="true">
@@ -46,82 +46,323 @@
         <article><span class="home-stat-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{appearance.text('الدروس المكتملة','Completed lessons')}}</span><strong>{{formatCount(trackCompleted() ?? data.completedLessons)}}</strong><small>{{trackCompleted()!==null?appearance.text('مطابقة للمنهج الحالي','Matched to current curriculum'):appearance.text('من السجل المحفوظ','From saved record')}}</small></article>
         <article><span class="home-stat-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{appearance.text('نجوم مكتسبة','Earned stars')}}</span><strong>{{formatCount(data.earnedStars)}}</strong><small>{{appearance.text('مكافآت التقدم','Progress rewards')}}</small></article>
         <article><span class="home-stat-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5m-5 0 9-9m-4 0h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{appearance.text('نجاح خطوات الأسبوع','Weekly step success')}}</span><strong>{{formatCount(practiceRate())}}@if(practiceRate() !== null){%}</strong><small>{{appearance.text('الخطوات المجتازة من المجربة','Passed of attempted steps')}}</small></article>
-        <article><span class="home-stat-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 20h18M5 16v-5m5 5V7m5 9V4m5 12V2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{appearance.text('محاولات الأسبوع','Weekly attempts')}}</span><strong>{{formatCount(data.weeklyAttempts)}}</strong><small>{{appearance.text('آخر 7 أيام','Last 7 days')}}</small></article><article><span class="home-stat-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 7-3 7 3-3-8"/></svg></span><span>{{appearance.text('الشهادات المكتسبة','Earned certificates')}}</span><strong>{{formatCount(certificates()?.length??null)}}</strong><small>{{appearance.text('شهادات إكمال المسارات','Track completion certificates')}}</small></article>
+        <article><span class="home-stat-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 20h18M5 16v-5m5 5V7m5 9V4m5 12V2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>{{appearance.text('محاولات الأسبوع','Weekly attempts')}}</span><strong>{{formatCount(data.weeklyAttempts)}}</strong><small>{{appearance.text('آخر 7 أيام','Last 7 days')}}</small></article>
+        <article><span class="home-stat-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 7-3 7 3-3-8"/></svg></span><span>{{appearance.text('الشهادات المكتسبة','Earned certificates')}}</span><strong>{{formatCount(certificates()?.length??null)}}</strong><small>{{appearance.text('شهادات إكمال المسارات','Track completion certificates')}}</small></article>
       </section>
-
     }
   }
 
   <div class="home-secondary-sections" [attr.aria-label]="appearance.text('خيارات أخرى للتعلم', 'More learning options')">
-  <section class="home-courses home-course-section" data-home-section="courses" aria-labelledby="homeCoursesTitle">
-    <header class="home-section-heading">
-      <div>
-        <h2 id="homeCoursesTitle">{{ signedIn()?appearance.text('واصل التعلم','Continue learning'):appearance.text('اختر مسارًا للتعلم', 'Choose a learning path') }}</h2>
-      </div>
-      <a class="home-all-paths" routerLink="/learning-paths">{{appearance.text('عرض المسارات','View paths')}} <span aria-hidden="true">←</span></a>
-      @if (!loading() && !loadError()) {
-        <p>{{ formatCount(courses().length) }} {{ appearance.text('مسارات · ', 'paths · ') }}{{ formatCount(totalLessons()) }} {{ appearance.text('درسًا', 'lessons') }}</p>
-      }
-    </header>
+    <section class="home-courses home-course-section" data-home-section="courses" aria-labelledby="homeCoursesTitle">
+      <header class="home-section-heading">
+        <div class="home-section-title-group">
+          <h2 id="homeCoursesTitle">{{ signedIn() ? appearance.text('واصل التعلم','Continue learning') : appearance.text('اختر مسارًا للتعلم', 'Choose a learning path') }}</h2>
+          @if (!loading() && !loadError()) {
+            <span class="home-count-pill">{{ formatCount(courses().length) }} {{ appearance.text('مسارات · ', 'paths · ') }}{{ formatCount(totalLessons()) }} {{ appearance.text('درسًا', 'lessons') }}</span>
+          }
+        </div>
+        <a class="home-all-paths" routerLink="/learning-paths">{{appearance.text('عرض المسارات','View paths')}} <span aria-hidden="true">←</span></a>
+      </header>
 
-    @if (loading()) {
-      <p class="home-message" role="status">{{ appearance.text('جارٍ تحميل المناهج…', 'Loading curricula…') }}</p>
-    } @else if (loadError()) {
-      <div class="home-message home-error" role="alert">
-        <p>{{ appearance.text('تعذر تحميل ملفات المناهج.', 'Curriculum files could not be loaded.') }}</p>
-        <button class="home-secondary" type="button" (click)="loadCatalog()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
-      </div>
-    } @else {
-      <div class="home-course-grid">
-        @for (course of courses(); track course.track) {
-          <article class="home-course-card" [attr.data-track]="course.track">
-            <span class="home-course-mark" aria-hidden="true">@switch(course.track){@case('html'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#E44D26" d="M5 3h38l-3.5 37L24 45 8.5 40z"/><path fill="#F16529" d="M24 6h16l-3 31-13 4z"/><path fill="#fff" d="M13 12h23l-.6 5H18.5l.4 5H35l-1.4 13L24 38l-9.6-3-.7-7h5.2l.3 3.4 4.8 1.4 4.7-1.4.5-4.4H14z"/></svg>}@case('css'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#1572B6" d="M5 3h38l-3.5 37L24 45 8.5 40z"/><path fill="#33A9DC" d="M24 6h16l-3 31-13 4z"/><path fill="#fff" d="M13 12h23l-.7 5-13 5h12l-1.3 13L24 38l-9.5-3-.6-7h5l.3 3.5 4.8 1.5 4.8-1.5.5-4.5H14l-.5-5 13-5H13z"/></svg>}@case('js'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="4" fill="#F7DF1E"/><path d="M23 17v16c0 6-5 8-10 5l-2-3 4-2c1 3 4 3 4 0V17zm16 5-4 2c-2-4-7-2-5 0 1 2 10 3 10 9 0 8-12 9-15 3l4-2c2 4 7 3 7 0 0-2-10-3-10-9 0-7 10-8 13-3z" fill="#252525"/></svg>}@case('database'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="24" cy="10" rx="17" ry="7" fill="#38A7DD"/><path d="M7 11v9c0 9 34 9 34 0v-9c-5 7-29 7-34 0zm0 12v9c0 9 34 9 34 0v-9c-5 7-29 7-34 0zm0 12v4c0 8 34 8 34 0v-4c-5 7-29 7-34 0z" fill="#0878B5"/></svg>}@case('csharp'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#783CBA" d="m24 2 20 11v22L24 46 4 35V13z"/><path fill="#A36DE1" d="M24 2v44L4 35V13z"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M25 15a10 10 0 1 0 0 18"/><path stroke="#fff" stroke-width="2" d="m33 17-4 15m10-15-4 15m-8-10h14m-15 5h14"/></svg>}@case('angular'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#DD0031" d="M24 2 3 10l3 27 18 9 18-9 3-27z"/><path fill="#B80027" d="M24 2v44l18-9 3-27z"/><path fill="#fff" d="m24 9 13 29h-6l-3-7h-8l-3 7h-6zm0 11-3 7h6z"/></svg>}}</span>
-            <h3 [attr.title]="courseTitle(course)"><bdi>{{cardTitle(course.track)}}</bdi></h3>
-            <p class="home-course-description" [attr.title]="courseDescription(course)">{{cardDescription(course.track)}}</p>
-            @if(signedIn() && trackRow(course.track); as row){
-              @if(row.percent!==null){<div class="home-track-progress"><small>{{formatCount(row.percent)}}%</small><progress max="100" [value]="row.percent" [attr.aria-label]="courseTitle(course)"></progress></div>}
+      @if (loading()) {
+        <p class="home-message" role="status">{{ appearance.text('جارٍ تحميل المناهج…', 'Loading curricula…') }}</p>
+      } @else if (loadError()) {
+        <div class="home-message home-error" role="alert">
+          <p>{{ appearance.text('تعذر تحميل ملفات المناهج.', 'Curriculum files could not be loaded.') }}</p>
+          <button class="home-secondary" type="button" (click)="loadCatalog()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
+        </div>
+      } @else {
+        <div class="home-course-grid">
+          @for (course of courses(); track course.track) {
+            <article class="home-course-card" [attr.data-track]="course.track">
+              <span class="home-course-mark" aria-hidden="true">@switch(course.track){@case('html'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#E44D26" d="M5 3h38l-3.5 37L24 45 8.5 40z"/><path fill="#F16529" d="M24 6h16l-3 31-13 4z"/><path fill="#fff" d="M13 12h23l-.6 5H18.5l.4 5H35l-1.4 13L24 38l-9.6-3-.7-7h5.2l.3 3.4 4.8 1.4 4.7-1.4.5-4.4H14z"/></svg>}@case('css'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#1572B6" d="M5 3h38l-3.5 37L24 45 8.5 40z"/><path fill="#33A9DC" d="M24 6h16l-3 31-13 4z"/><path fill="#fff" d="M13 12h23l-.7 5-13 5h12l-1.3 13L24 38l-9.5-3-.6-7h5l.3 3.5 4.8 1.5 4.8-1.5.5-4.5H14l-.5-5 13-5H13z"/></svg>}@case('js'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3" y="3" width="42" height="42" rx="4" fill="#F7DF1E"/><path d="M23 17v16c0 6-5 8-10 5l-2-3 4-2c1 3 4 3 4 0V17zm16 5-4 2c-2-4-7-2-5 0 1 2 10 3 10 9 0 8-12 9-15 3l4-2c2 4 7 3 7 0 0-2-10-3-10-9 0-7 10-8 13-3z" fill="#252525"/></svg>}@case('database'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><ellipse cx="24" cy="10" rx="17" ry="7" fill="#38A7DD"/><path d="M7 11v9c0 9 34 9 34 0v-9c-5 7-29 7-34 0zm0 12v9c0 9 34 9 34 0v-9c-5 7-29 7-34 0zm0 12v4c0 8 34 8 34 0v-4c-5 7-29 7-34 0z" fill="#0878B5"/></svg>}@case('csharp'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#783CBA" d="m24 2 20 11v22L24 46 4 35V13z"/><path fill="#A36DE1" d="M24 2v44L4 35V13z"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M25 15a10 10 0 1 0 0 18"/><path stroke="#fff" stroke-width="2" d="m33 17-4 15m10-15-4 15m-8-10h14m-15 5h14"/></svg>}@case('angular'){<svg aria-hidden="true" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill="#DD0031" d="M24 2 3 10l3 27 18 9 18-9 3-27z"/><path fill="#B80027" d="M24 2v44l18-9 3-27z"/><path fill="#fff" d="m24 9 13 29h-6l-3-7h-8l-3 7h-6zm0 11-3 7h6z"/></svg>}}</span>
+              <h3 [attr.title]="courseTitle(course)"><bdi>{{cardTitle(course.track)}}</bdi></h3>
+              <p class="home-course-description" [attr.title]="courseDescription(course)">{{cardDescription(course.track)}}</p>
+              @if(signedIn() && trackRow(course.track); as row){
+                @if(row.percent!==null){<div class="home-track-progress"><small>{{formatCount(row.percent)}}%</small><progress max="100" [value]="row.percent" [attr.aria-label]="courseTitle(course)"></progress></div>}
+              }
+              <a [routerLink]="['/learning-paths', course.track]" [attr.aria-label]="courseTitle(course)">
+                @if(signedIn()) { {{appearance.text('متابعة','Continue')}} } @else { {{ formatCount(course.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }} }
+                <span aria-hidden="true">←</span>
+              </a>
+            </article>
+          }
+        </div>
+      }
+    </section>
+
+    @if (!loading() && !loadError() && curriculumChart().length) {
+      <section class="home-curriculum-overview" data-home-section="curriculum-chart" aria-labelledby="homeCurriculumChartTitle">
+        <header class="home-section-heading">
+          <div class="home-section-title-group">
+            <span class="home-section-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
+            </span>
+            <div>
+              <h2 id="homeCurriculumChartTitle">{{ appearance.text('خريطة المنهج وتوزيع الدروس', 'Curriculum map & lesson distribution') }}</h2>
+              <span class="home-chart-subtitle">{{ appearance.text('نظرة بصرية سريعة على حجم كل مسار في المنصة', 'Visual breakdown of lesson depth across every learning path') }}</span>
+            </div>
+          </div>
+          <span class="home-count-pill">{{ formatCount(totalLessons()) }} {{ appearance.text('درسًا تفاعليًا', 'interactive lessons') }}</span>
+        </header>
+
+        <div class="curriculum-chart-layout">
+          <div class="curriculum-donut-panel">
+            <svg class="curriculum-donut-svg" viewBox="0 0 120 120" role="img" [attr.aria-label]="appearance.text('توزيع الدروس عبر المسارات', 'Lesson distribution across tracks')">
+              <circle class="donut-track" cx="60" cy="60" r="42" fill="none" stroke-width="14"/>
+              <g transform="rotate(-90 60 60)">
+                @for (seg of curriculumChart(); track seg.track) {
+                  <circle
+                    class="donut-segment"
+                    cx="60"
+                    cy="60"
+                    r="42"
+                    fill="none"
+                    stroke-width="14"
+                    stroke-linecap="butt"
+                    [attr.stroke]="seg.color"
+                    [attr.stroke-dasharray]="seg.dashLength + ' ' + seg.dashGap"
+                    [attr.stroke-dashoffset]="seg.dashOffset">
+                    <title>{{ seg.label }}: {{ formatCount(seg.totalLessons) }} ({{ formatCount(seg.sharePercent) }}%)</title>
+                  </circle>
+                }
+              </g>
+              <text class="donut-total" x="60" y="57" text-anchor="middle">{{ formatCount(totalLessons()) }}</text>
+              <text class="donut-label" x="60" y="72" text-anchor="middle">{{ appearance.text('درسًا', 'lessons') }}</text>
+            </svg>
+            <div class="curriculum-legend" aria-hidden="true">
+              @for (seg of curriculumChart(); track seg.track) {
+                <span class="curriculum-legend-chip">
+                  <i [style.background]="seg.color"></i>
+                  <bdi>{{ seg.label }}</bdi>
+                </span>
+              }
+            </div>
+          </div>
+
+          <div class="curriculum-bars-panel" [attr.aria-label]="appearance.text('عدد الدروس لكل مسار', 'Lessons per track')">
+            @for (seg of curriculumChart(); track seg.track) {
+              <a class="curriculum-bar-row" [routerLink]="['/learning-paths', seg.track]" [attr.aria-label]="seg.fullTitle + ' — ' + formatCount(seg.totalLessons)">
+                <div class="curriculum-bar-head">
+                  <span class="curriculum-bar-name">
+                    <i class="track-dot" [style.background]="seg.color" aria-hidden="true"></i>
+                    <bdi>{{ seg.label }}</bdi>
+                  </span>
+                  <span class="curriculum-bar-meta">
+                    <strong>{{ formatCount(seg.totalLessons) }}</strong>
+                    <small>{{ formatCount(seg.sharePercent) }}%</small>
+                  </span>
+                </div>
+                <div class="curriculum-bar-track" aria-hidden="true">
+                  <span class="curriculum-bar-fill" [style.width.%]="seg.barPercent" [style.background]="seg.color"></span>
+                </div>
+              </a>
             }
-            <a [routerLink]="['/learning-paths', course.track]" [attr.aria-label]="courseTitle(course)">
-              @if(signedIn()) { {{appearance.text('متابعة','Continue')}} } @else { {{ formatCount(course.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }} }
-              <span aria-hidden="true">←</span>
-            </a>
-          </article>
+          </div>
+        </div>
+      </section>
+    }
+
+    <details class="home-disclosure home-progress-disclosure" data-home-section="progress">
+      <summary>
+        <span class="disclosure-summary-content">
+          <span class="disclosure-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+          </span>
+          <span class="disclosure-title">{{ appearance.text('تقدمي', 'My progress') }}</span>
+        </span>
+        <span class="disclosure-summary-meta">
+          @if (progress()) {
+            <span class="disclosure-badge">{{ formatCount(progressRing().percent) }}%</span>
+          }
+          <svg class="disclosure-chevron" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </summary>
+      <div class="home-progress" [attr.aria-label]="appearance.text('ملخص ملف المتعلم النشط', 'Active learner summary')">
+        @if (progress(); as data) {
+          <div class="home-progress-header">
+            <div class="home-progress-identity">
+              <span class="home-progress-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+              </span>
+              <div>
+                <h2>{{ appearance.text('ملف المتعلم الحالي', 'Active learner') }}</h2>
+                <span class="home-profile-name">{{ data.profile.name }}</span>
+              </div>
+            </div>
+            <a class="home-progress-cta" routerLink="/progress">{{ appearance.text('عرض تفاصيل التقدم', 'View progress details') }} <span aria-hidden="true">←</span></a>
+          </div>
+
+          <dl class="home-stats">
+            <div class="home-stat-tile" data-stat="lessons">
+              <span class="home-stat-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1v15"/></svg></span>
+              <dt>{{ appearance.text('دروس مكتملة', 'Lessons completed') }}</dt>
+              <dd>{{ formatCount(data.completedLessons) }}</dd>
+              @if (totalLessons() > 0) {
+                <small>{{ appearance.text('من أصل', 'of') }} {{ formatCount(totalLessons()) }}</small>
+              }
+            </div>
+            <div class="home-stat-tile" data-stat="examples">
+              <span class="home-stat-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg></span>
+              <dt>{{ appearance.text('أمثلة شُغّلت', 'Examples run') }}</dt>
+              <dd>{{ formatCount(data.examplesRun) }}</dd>
+              <small>{{ appearance.text('تجارب عملية', 'Hands-on runs') }}</small>
+            </div>
+            <div class="home-stat-tile" data-stat="stars">
+              <span class="home-stat-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg></span>
+              <dt>{{ appearance.text('نجوم مكتسبة', 'Stars earned') }}</dt>
+              <dd>{{ formatCount(data.earnedStars) }}</dd>
+              <small>{{ appearance.text('مكافآت التقدم', 'Progress rewards') }}</small>
+            </div>
+            <div class="home-stat-tile" data-stat="weekly">
+              <span class="home-stat-badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-4m4 4V8m4 8v-6m4 6V4"/></svg></span>
+              <dt>{{ appearance.text('محاولات هذا الأسبوع', 'Attempts this week') }}</dt>
+              <dd>{{ formatCount(data.weeklyAttempts) }}</dd>
+              <small>{{ appearance.text('آخر 7 أيام', 'Last 7 days') }}</small>
+            </div>
+          </dl>
+
+          <div class="home-progress-charts">
+            <article class="home-chart-card home-ring-card" data-home-chart="mastery">
+              <div class="home-chart-head">
+                <h3>{{ appearance.text('نسبة إكمال المنهج', 'Overall mastery') }}</h3>
+                <span class="home-chart-pill">{{ formatCount(progressRing().completed) }} / {{ formatCount(progressRing().total) }}</span>
+              </div>
+              <div class="home-ring-body">
+                <svg class="progress-ring-svg" viewBox="0 0 120 120" role="img" [attr.aria-label]="appearance.text('نسبة الإكمال الكلية', 'Overall completion percentage') + ': ' + formatCount(progressRing().percent) + '%'">
+                  <defs>
+                    <linearGradient id="ls-ring-grad" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" class="ring-stop-a"/>
+                      <stop offset="1" class="ring-stop-b"/>
+                    </linearGradient>
+                  </defs>
+                  <circle class="ring-track" cx="60" cy="60" r="44" fill="none" stroke-width="11"/>
+                  <circle
+                    class="ring-value"
+                    cx="60"
+                    cy="60"
+                    r="44"
+                    fill="none"
+                    stroke="url(#ls-ring-grad)"
+                    stroke-width="11"
+                    stroke-linecap="round"
+                    transform="rotate(-90 60 60)"
+                    [attr.stroke-dasharray]="progressRing().circumference"
+                    [attr.stroke-dashoffset]="progressRing().dashOffset"/>
+                  <text class="ring-percent" x="60" y="58" text-anchor="middle">{{ formatCount(progressRing().percent) }}%</text>
+                  <text class="ring-caption" x="60" y="73" text-anchor="middle">{{ appearance.text('مكتمل', 'complete') }}</text>
+                </svg>
+                <div class="home-ring-details">
+                  <div class="ring-metric">
+                    <span>{{ appearance.text('دروس مكتملة', 'Completed') }}</span>
+                    <strong>{{ formatCount(progressRing().completed) }}</strong>
+                  </div>
+                  <div class="ring-metric">
+                    <span>{{ appearance.text('تصحيحات ناجحة', 'Corrections') }}</span>
+                    <strong>{{ formatCount(data.corrections) }}</strong>
+                  </div>
+                  <div class="ring-metric">
+                    <span>{{ appearance.text('دقائق التركيز', 'Focus minutes') }}</span>
+                    <strong>{{ formatCount(data.focusMinutes) }}</strong>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="home-chart-card home-weekly-card" data-home-chart="weekly">
+              <div class="home-chart-head">
+                <h3>{{ appearance.text('نشاط آخر 7 أيام', 'Last 7 days activity') }}</h3>
+                <span class="home-chart-pill">{{ formatCount(data.weeklyAttempts) }} {{ appearance.text('محاولة', 'attempts') }}</span>
+              </div>
+              @if (weeklyBars().length) {
+                <svg class="weekly-bars-svg" viewBox="0 0 280 118" role="img" [attr.aria-label]="appearance.text('مخطط المحاولات خلال آخر 7 أيام', 'Attempts chart over the last 7 days')">
+                  <line class="chart-grid-line" x1="6" y1="24" x2="274" y2="24"/>
+                  <line class="chart-grid-line" x1="6" y1="58" x2="274" y2="58"/>
+                  <line class="chart-base-line" x1="6" y1="92" x2="274" y2="92"/>
+                  @for (bar of weeklyBars(); track bar.at) {
+                    <g>
+                      @if (bar.attempts > 0) {
+                        <text class="bar-value" [attr.x]="bar.cx" [attr.y]="bar.y - 5" text-anchor="middle">{{ formatCount(bar.attempts) }}</text>
+                      }
+                      <rect
+                        class="bar-rect"
+                        [class.bar-empty]="bar.attempts === 0"
+                        [class.bar-peak]="bar.isPeak"
+                        [attr.x]="bar.x"
+                        [attr.y]="bar.y"
+                        [attr.width]="bar.width"
+                        [attr.height]="bar.height"
+                        rx="6">
+                        <title>{{ bar.label }}: {{ formatCount(bar.attempts) }}</title>
+                      </rect>
+                      <text class="bar-label" [attr.x]="bar.cx" y="109" text-anchor="middle">{{ bar.label }}</text>
+                    </g>
+                  }
+                </svg>
+                @if (!weeklyHasActivity()) {
+                  <span class="home-chart-empty-note">{{ appearance.text('جرّب تمرينًا اليوم ليبدأ المخطط بالامتلاء.', 'Try an exercise today to populate your weekly trend.') }}</span>
+                }
+              } @else {
+                <span class="home-chart-empty-note">{{ appearance.text('لا توجد بيانات نشاط يومي مسجّلة بعد.', 'Daily activity data is not recorded yet.') }}</span>
+              }
+            </article>
+
+            @if (trackProgressBars().length) {
+              <article class="home-chart-card home-tracks-card" data-home-chart="tracks">
+                <div class="home-chart-head">
+                  <h3>{{ appearance.text('تقدمك عبر المسارات الستة', 'Progress across the 6 tracks') }}</h3>
+                  <span class="home-chart-pill">{{ formatCount(trackProgressBars().length) }} {{ appearance.text('مسارات', 'tracks') }}</span>
+                </div>
+                <div class="track-progress-list">
+                  @for (item of trackProgressBars(); track item.track) {
+                    <a class="track-progress-row" [routerLink]="['/learning-paths', item.track]" [attr.aria-label]="item.title">
+                      <div class="track-progress-head">
+                        <span class="track-progress-name">
+                          <i class="track-dot" [style.background]="item.color" aria-hidden="true"></i>
+                          <bdi>{{ item.label }}</bdi>
+                        </span>
+                        <span class="track-progress-meta">
+                          @if (item.hasData) {
+                            <strong>{{ formatCount(item.completed) }} / {{ formatCount(item.total) }}</strong>
+                            <small>{{ formatCount(item.percent) }}%</small>
+                          } @else {
+                            <small>{{ formatCount(item.total) }} {{ appearance.text('درسًا', 'lessons') }}</small>
+                          }
+                        </span>
+                      </div>
+                      <div class="track-progress-rail" aria-hidden="true">
+                        <span class="track-progress-fill" [style.width.%]="item.percent" [style.background]="item.color"></span>
+                      </div>
+                    </a>
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        } @else if (progressError()) {
+          <h2>{{ appearance.text('ملف المتعلم الحالي', 'Active learner') }}</h2>
+          <p class="home-error" role="alert">{{ progressErrorCopy() }}</p>
+          <button class="home-secondary" type="button" (click)="loadProgress()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
+        } @else {
+          <h2>{{ appearance.text('ملف المتعلم الحالي', 'Active learner') }}</h2>
+          <p role="status">{{ appearance.text('جارٍ قراءة تقدمك المحفوظ…', 'Reading your saved progress…') }}</p>
         }
       </div>
-    }
-  </section>
-
-    <details class="home-disclosure" data-home-section="progress">
-      <summary>{{ appearance.text('تقدمي', 'My progress') }}</summary>
-    <div class="home-progress" [attr.aria-label]="appearance.text('ملخص ملف المتعلم النشط', 'Active learner summary')">
-      <h2>{{ appearance.text('ملف المتعلم الحالي', 'Active learner') }}</h2>
-      @if (progress(); as data) {
-        <p class="home-profile-name">{{ data.profile.name }}</p>
-        <dl class="home-stats">
-          <div><dt>{{ appearance.text('دروس مكتملة', 'Lessons completed') }}</dt><dd>{{ formatCount(data.completedLessons) }}</dd></div>
-          <div><dt>{{ appearance.text('أمثلة شُغّلت', 'Examples run') }}</dt><dd>{{ formatCount(data.examplesRun) }}</dd></div>
-          <div><dt>{{ appearance.text('نجوم مكتسبة', 'Stars earned') }}</dt><dd>{{ formatCount(data.earnedStars) }}</dd></div>
-          <div><dt>{{ appearance.text('محاولات هذا الأسبوع', 'Attempts this week') }}</dt><dd>{{ formatCount(data.weeklyAttempts) }}</dd></div>
-        </dl>
-        <a routerLink="/progress">{{ appearance.text('عرض تفاصيل التقدم', 'View progress details') }} <span aria-hidden="true">←</span></a>
-      } @else if (progressError()) {
-        <p class="home-error" role="alert">{{ progressErrorCopy() }}</p>
-        <button class="home-secondary" type="button" (click)="loadProgress()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
-      } @else {
-        <p role="status">{{ appearance.text('جارٍ قراءة تقدمك المحفوظ…', 'Reading your saved progress…') }}</p>
-      }
-    </div>
       @if (resume()) { <p class="home-resume-note">{{ resumeDescription() }}</p> }
     </details>
 
-    @if (topic(); as current) {
-      <details class="home-disclosure" data-home-section="activity">
-        <summary>{{ appearance.text('تحدي اليوم وأفكاري', 'Daily challenge and ideas') }}</summary>
-        <learnstep-home-activity [topic]="current" (changed)="project.load()" />
-      </details>
-    }
     <details class="home-disclosure" data-home-section="project" [open]="signedIn()">
-      <summary>{{ appearance.text('مشروعاتي المحفوظة', 'My saved projects') }}</summary>
+      <summary>
+        <span class="disclosure-summary-content">
+          <span class="disclosure-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2 3h9v11H3z"/></svg>
+          </span>
+          <span class="disclosure-title">{{ appearance.text('مشروعاتي المحفوظة', 'My saved projects') }}</span>
+        </span>
+        <span class="disclosure-summary-meta">
+          <svg class="disclosure-chevron" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </span>
+      </summary>
       <learnstep-saved-project-data #project />
       <a class="home-text-link" routerLink="/project">{{ appearance.text('افتح مشروعاتي', 'Open my projects') }}</a>
     </details>
@@ -130,19 +371,38 @@
   @if(signedIn()){
     @if(progress();as data){
       <section class="home-utility">
-       <article class="home-widget"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5m-5 0 9-9m-4 0h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{appearance.text('خطوتك التالية الصغيرة','Your next small step')}}</h2><p>{{resumeCourseTitle() || appearance.text('ابدأ بمفهوم صغير وجرّبه.','Start with one small concept.')}}</p><a routerLink="/dashboard">{{appearance.text('افتح خطة التعلم','Open learning plan')}}</a></article>
-       <article class="home-widget"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v3M7 8h10a4 4 0 0 1 4 4v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-5a4 4 0 0 1 4-4zm1 5h.1m7.9 0h.1M9 17h6M1 13h2m18 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{appearance.text('المدرب الذكي المحلي','Local AI tutor')}}</h2><p>{{appearance.text('تلميحات وشرح يساعدانك أثناء التطبيق.','Hints and explanations while you practice.')}}</p><a routerLink="/settings" fragment="settings-ai">{{appearance.text('إعدادات المدرب','Tutor settings')}}</a></article>
-       <article class="home-widget"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 15l-3 7 7-3 7 3-3-7M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{appearance.text('شهاداتي','My certificates')}}</h2><p>{{appearance.text('شهادات الإكمال المحفوظة في ملفك.','Completion certificates saved in your profile.')}}</p><a routerLink="/profile">{{appearance.text('عرض الشهادات','View certificates')}}</a></article>
-       </section>
+        <article class="home-widget"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5m-5 0 9-9m-4 0h4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{appearance.text('خطوتك التالية الصغيرة','Your next small step')}}</h2><p>{{resumeCourseTitle() || appearance.text('ابدأ بمفهوم صغير وجرّبه.','Start with one small concept.')}}</p><a routerLink="/dashboard">{{appearance.text('افتح خطة التعلم','Open learning plan')}}</a></article>
+        <article class="home-widget"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v3M7 8h10a4 4 0 0 1 4 4v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-5a4 4 0 0 1 4-4zm1 5h.1m7.9 0h.1M9 17h6M1 13h2m18 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{appearance.text('المدرب الذكي المحلي','Local AI tutor')}}</h2><p>{{appearance.text('تلميحات وشرح يساعدانك أثناء التطبيق.','Hints and explanations while you practice.')}}</p><a routerLink="/settings" fragment="settings-ai">{{appearance.text('إعدادات المدرب','Tutor settings')}}</a></article>
+        <article class="home-widget"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 15l-3 7 7-3 7 3-3-7M12 2a7 7 0 1 0 0 14 7 7 0 0 0 0-14z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{appearance.text('شهاداتي','My certificates')}}</h2><p>{{appearance.text('شهادات الإكمال المحفوظة في ملفك.','Completion certificates saved in your profile.')}}</p><a routerLink="/profile">{{appearance.text('عرض الشهادات','View certificates')}}</a></article>
+      </section>
       <section class="home-dashboard-widgets">
         <article class="home-widget">
           <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M3 20h18M5 16v-5m5 5V7m5 9V4m5 12V2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{appearance.text('نشاط التعلم','Learning activity')}}</h2>
-          @if (data.weeklyActivity.length) {
-            <div class="home-activity-chart">
-              @for(day of data.weeklyActivity; track day.at){
-                <div><strong>{{formatCount(day.attempts)}}</strong><meter min="0" [max]="weeklyMax()" [value]="day.attempts" [attr.aria-label]="dayLabel(day.at)"></meter><small>{{dayLabel(day.at)}}</small></div>
+          @if (weeklyBars().length) {
+            <svg class="weekly-bars-svg" viewBox="0 0 280 118" role="img" [attr.aria-label]="appearance.text('نشاط التعلم خلال الأسبوع','Weekly learning activity')">
+              <line class="chart-grid-line" x1="6" y1="24" x2="274" y2="24"/>
+              <line class="chart-grid-line" x1="6" y1="58" x2="274" y2="58"/>
+              <line class="chart-base-line" x1="6" y1="92" x2="274" y2="92"/>
+              @for (bar of weeklyBars(); track bar.at) {
+                <g>
+                  @if (bar.attempts > 0) {
+                    <text class="bar-value" [attr.x]="bar.cx" [attr.y]="bar.y - 5" text-anchor="middle">{{ formatCount(bar.attempts) }}</text>
+                  }
+                  <rect
+                    class="bar-rect"
+                    [class.bar-empty]="bar.attempts === 0"
+                    [class.bar-peak]="bar.isPeak"
+                    [attr.x]="bar.x"
+                    [attr.y]="bar.y"
+                    [attr.width]="bar.width"
+                    [attr.height]="bar.height"
+                    rx="6">
+                    <title>{{ bar.label }}: {{ formatCount(bar.attempts) }}</title>
+                  </rect>
+                  <text class="bar-label" [attr.x]="bar.cx" y="109" text-anchor="middle">{{ bar.label }}</text>
+                </g>
               }
-            </div>
+            </svg>
           } @else {<p>{{appearance.text('لا توجد بيانات نشاط متاحة بعد.','Activity data is not available yet.')}}</p>}
           <a routerLink="/dashboard">{{appearance.text('افتح لوحة المتعلم والتحليل','Open learning dashboard and insights')}}</a>
         </article>
@@ -152,20 +412,34 @@
           <progress [max]="themeCount" [value]="unlockedThemes()" [attr.aria-label]="appearance.text('الثيمات المفتوحة','Unlocked themes')"></progress>
           <a routerLink="/settings">{{appearance.text('استكشف الثيمات','Explore themes')}}</a>
         </article>
-      <article class="home-widget home-certificate"><h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 7-3 7 3-3-8"/></svg>{{appearance.text('آخر شهادة مكتسبة','Latest certificate')}}</h2>
-      @if(latestCertificate();as cert){<div class="home-certificate-preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 7-3 7 3-3-8"/></svg><strong>{{certificateTitle(cert.track)}}</strong><small>{{certDate(cert.issuedAt)}}</small></div>}
-      @else{<p>{{certificates()===null?appearance.text('بيانات الشهادات غير متاحة.','Certificate data unavailable.'):appearance.text('ستظهر شهادتك الأولى هنا عند إكمال مسار.','Your first certificate appears here after completing a track.')}}</p>}
-      <a routerLink="/profile">{{appearance.text('عرض كل الشهادات','View all certificates')}}</a></article></section>
-
+        <article class="home-widget home-certificate">
+          <h2><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 7-3 7 3-3-8"/></svg>{{appearance.text('آخر شهادة مكتسبة','Latest certificate')}}</h2>
+          @if(latestCertificate();as cert){<div class="home-certificate-preview"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8 14-3 8 7-3 7 3-3-8"/></svg><strong>{{certificateTitle(cert.track)}}</strong><small>{{certDate(cert.issuedAt)}}</small></div>}
+          @else{<p>{{certificates()===null?appearance.text('بيانات الشهادات غير متاحة.','Certificate data unavailable.'):appearance.text('ستظهر شهادتك الأولى هنا عند إكمال مسار.','Your first certificate appears here after completing a track.')}}</p>}
+          <a routerLink="/profile">{{appearance.text('عرض كل الشهادات','View all certificates')}}</a>
+        </article>
+      </section>
     }
   }
   <nav class="home-quick-links" [attr.aria-label]="appearance.text('تدريب إضافي', 'Additional practice')">
-    <a routerLink="/practice/web">{{ appearance.text('التمارين', 'Practice exercises') }}</a>
-    <a routerLink="/build-page">{{ appearance.text('مشروع الويب الموجّه', 'Guided web project') }}</a>
+    <a class="home-quick-card" routerLink="/practice/web">
+      <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-16-4 20"/></svg></span>
+      <span>{{ appearance.text('التمارين', 'Practice exercises') }}</span>
+    </a>
+    <a class="home-quick-card" routerLink="/build-page">
+      <span class="quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 20V9"/></svg></span>
+      <span>{{ appearance.text('مشروع الويب الموجّه', 'Guided web project') }}</span>
+    </a>
   </nav>
   @if (!signedIn()) {
     <section class="home-join">
-      <div><h2>{{appearance.text('تعلّم على أجهزتك','Learn across devices')}}</h2><p>{{appearance.text('تسجيل الدخول اختياري. يمكنك حفظ تقدمك ومزامنته بحساب Google.','Sign-in is optional. Save and sync your progress with Google.')}}</p></div>
+      <div class="home-join-copy">
+        <span class="home-join-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.36L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.36L21 8"/><path d="M3 21v-5h5"/><path d="M21 3v5h-5"/></svg></span>
+        <div>
+          <h2>{{appearance.text('تعلّم على أجهزتك','Learn across devices')}}</h2>
+          <p>{{appearance.text('تسجيل الدخول اختياري. يمكنك حفظ تقدمك ومزامنته بحساب Google.','Sign-in is optional. Save and sync your progress with Google.')}}</p>
+        </div>
+      </div>
       @if(cloud.phase()==='guest'){
         <a class="home-secondary" href="/api/account/v1/login">{{appearance.text('الدخول بحساب Google','Sign in with Google')}}</a>
       } @else {

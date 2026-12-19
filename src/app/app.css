@@ -1,8 +1,18 @@
 /* Shared Angular navigation: single set of links, responsive without modal overlays. */
 .preview-shell{width:min(100% - 32px,1120px);margin-inline:auto;position:relative}
 .preview-header{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;min-height:64px;margin-block-start:12px;padding:.45rem clamp(.6rem,2vw,1rem);background:var(--app-surface);border:1px solid var(--app-line);border-radius:16px;box-shadow:0 3px 16px #142d460b}
-.brand{display:inline-flex;min-width:0;max-width:100%;min-height:48px;align-items:center;gap:8px;color:var(--app-ink);text-decoration:none}
-.brand img{flex:none}.brand span{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.brand{display:inline-flex;min-width:0;max-width:100%;min-height:48px;align-items:center;gap:10px;color:var(--app-ink);text-decoration:none}
+.brand-mark{flex:none;width:36px;height:36px;border-radius:10px;filter:drop-shadow(0 3px 8px color-mix(in srgb,var(--app-accent) 26%,transparent));transition:transform .18s ease,filter .18s ease}
+.brand:hover .brand-mark{transform:translateY(-1px) scale(1.03);filter:drop-shadow(0 5px 12px color-mix(in srgb,var(--app-accent) 34%,transparent))}
+.brand-stop-start{stop-color:var(--app-accent)}
+.brand-stop-end{stop-color:var(--app-green)}
+.brand-rim{stroke:color-mix(in srgb,var(--app-surface) 42%,transparent)}
+.brand-steps{stroke:var(--app-surface)}
+.brand-arrow{stroke:color-mix(in srgb,var(--app-surface) 92%,var(--app-soft))}
+.brand-code{stroke:color-mix(in srgb,var(--app-surface) 80%,transparent)}
+.brand-dot{fill:color-mix(in srgb,var(--app-surface) 88%,var(--app-soft))}
+.brand-wordmark{min-width:0;overflow-wrap:anywhere;line-height:1.2;display:inline-flex;align-items:center}
+.brand-wordmark strong{font-size:1.05rem;font-weight:800;letter-spacing:-.02em;background:linear-gradient(115deg,var(--app-ink) 35%,var(--app-accent));-webkit-background-clip:text;background-clip:text;color:transparent}
 .menu-toggle{display:inline-grid;place-items:center;flex:none;width:44px;height:44px;min-height:44px;padding:0;border:1px solid var(--app-line);border-radius:10px;background:var(--app-raised);color:var(--app-accent);cursor:pointer}
 .menu-toggle[hidden],.header-actions[hidden]{display:none!important}
 .header-actions{display:flex;flex-wrap:wrap;align-items:center;gap:4px;min-width:0;max-width:100%;margin-inline-start:auto}

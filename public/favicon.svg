@@ -1,16 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="tile" x2="1" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#13231c"/>
-      <stop offset="1" stop-color="#071610"/>
+    <linearGradient id="ls-bg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B89BD"/>
+      <stop offset="0.55" stop-color="#086A96"/>
+      <stop offset="1" stop-color="#087B70"/>
     </linearGradient>
-    <linearGradient id="step" x1="0" y1="1" x2="1" y2="0" gradientUnits="objectBoundingBox">
-      <stop stop-color="#5eead4"/>
-      <stop offset="1" stop-color="#b5fff0"/>
+    <linearGradient id="ls-rim" x1="12" y1="6" x2="52" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="1" stop-color="#7EE8FA" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="ls-step" x1="14" y1="46" x2="50" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E0F7FF"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" fill="url(#tile)"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="14" fill="none" stroke="#7df2bd" stroke-opacity=".32"/>
-  <path d="M14 45h11V34h11V23h14" fill="none" stroke="url(#step)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M16 25l5 4-5 4M43 39l5 4-5 4" fill="none" stroke="#dbffef" stroke-opacity=".85" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#ls-bg)"/>
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="url(#ls-rim)" stroke-width="1.5"/>
+  <path d="M15 44h10V33h11V22h11" stroke="url(#ls-step)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42.5 16.5L48.5 22l-6 5.5" stroke="#8CF2E3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 20.5l-4.5 4.2 4.5 4.2" stroke="#D2F4FF" stroke-opacity="0.88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="44" r="3.4" fill="#8CF2E3"/>
 </svg>

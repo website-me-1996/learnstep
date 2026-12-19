@@ -24,8 +24,7 @@
 .benefit-icon,.home-course-mark{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:10px;background:var(--app-soft);color:var(--app-accent);font:700 .86rem system-ui}
 .home-dashboard-stats article,.home-widget{display:grid;gap:8px;align-content:start}.home-dashboard-stats article{border-block-start:3px solid var(--app-accent)}
 .home-dashboard-stats article span,.home-dashboard-stats small{font-size:.83rem;color:var(--app-muted)}.home-dashboard-stats strong,.home-widget>strong{font-size:1.65rem;color:var(--app-accent)}
-.home-widget a{font-size:.88rem}.home-widget progress,.home-activity-chart meter{width:100%;min-width:0;accent-color:var(--app-accent)}
-.home-activity-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.home-activity-chart div{display:grid;gap:6px;text-align:center;min-width:0}.home-activity-chart small{font-size:.72rem;overflow-wrap:anywhere}
+.home-widget a{font-size:.88rem}.home-widget progress{width:100%;min-width:0;accent-color:var(--app-accent)}
 .home-course-section,.home-courses{display:grid;gap:16px}.home-section-heading{display:flex;align-items:end;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .home-section-heading h2,.home-progress h2{margin:0;font-size:1.25rem}
 .home-course-card{display:flex;flex-direction:column;gap:10px;border-block-start:4px solid var(--track-accent,var(--app-accent))}

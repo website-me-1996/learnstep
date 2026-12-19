@@ -318,3 +318,129 @@ learnstep-home-page .home-main .home-course-card a:hover{border-color:var(--app-
 learnstep-home-page .home-main .home-visitor-benefits article{background:linear-gradient(135deg,var(--app-surface),color-mix(in srgb,var(--app-soft) 26%,var(--app-surface)))}
 :root[data-theme=emerald] learnstep-home-page .home-main :is(.home-dashboard-stats article,.home-course-card,.home-widget){background:linear-gradient(145deg,#1b5156,#102d34 65%);border-color:#397e77;box-shadow:inset 0 1px 0 #91f6cf38,0 6px 16px #001c2055}
 :root[data-theme=amber] learnstep-home-page .home-main :is(.home-dashboard-stats article,.home-course-card,.home-widget){background:linear-gradient(145deg,#fffcf6,#fff2d8);border-color:#eedbb8}
+
+/* Elevated Homepage composition, curriculum charts, and My Progress analytics. */
+learnstep-home-page .home-main{gap:18px}
+learnstep-home-page .home-main .home-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--app-surface) 84%,var(--app-soft));border:1px solid color-mix(in srgb,var(--app-accent) 26%,var(--app-line));font-size:.78rem;letter-spacing:.01em}
+learnstep-home-page .home-main .eyebrow-dot{width:7px;height:7px;border-radius:50%;background:var(--app-green);box-shadow:0 0 0 3px color-mix(in srgb,var(--app-green) 22%,transparent);flex:none}
+learnstep-home-page .home-main .home-intro [data-home-primary]{transition:transform .16s ease,box-shadow .16s ease,filter .16s ease}
+learnstep-home-page .home-main .home-intro [data-home-primary]:hover{transform:translateY(-1px);box-shadow:0 8px 20px color-mix(in srgb,var(--app-accent) 32%,transparent);filter:brightness(1.04)}
+learnstep-home-page .home-main .home-visitor-benefits article{transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+learnstep-home-page .home-main .home-visitor-benefits article:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--app-accent) 45%,var(--app-line))}
+learnstep-home-page .home-main .home-section-heading{align-items:center}
+learnstep-home-page .home-main .home-section-title-group{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-width:0}
+learnstep-home-page .home-main .home-section-icon{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:11px;background:var(--app-soft);color:var(--app-accent);border:1px solid color-mix(in srgb,var(--app-accent) 20%,var(--app-line));flex:none}
+learnstep-home-page .home-main .home-count-pill{display:inline-flex;align-items:center;padding:4px 11px;border-radius:999px;background:var(--app-soft);color:var(--app-accent);border:1px solid color-mix(in srgb,var(--app-accent) 18%,var(--app-line));font-size:.78rem;font-weight:700;max-width:100%}
+learnstep-home-page .home-main .home-chart-subtitle{display:block;font-size:.82rem;color:var(--app-muted);margin-top:2px}
+learnstep-home-page .home-main .home-course-card{border-block-start:3px solid var(--track-accent,var(--app-accent));transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+learnstep-home-page .home-main .home-course-card:hover{transform:translateY(-3px);box-shadow:0 10px 24px color-mix(in srgb,var(--app-ink) 10%,transparent);border-color:color-mix(in srgb,var(--track-accent,var(--app-accent)) 55%,var(--app-line))}
+
+/* Homepage Curriculum Distribution Chart */
+learnstep-home-page .home-main .home-curriculum-overview{display:grid;gap:16px;min-width:0;padding:clamp(14px,2.2vw,22px);border:1px solid var(--app-line);border-radius:18px;background:linear-gradient(155deg,var(--app-surface),color-mix(in srgb,var(--app-soft) 28%,var(--app-surface)));box-shadow:var(--ui-shadow)}
+learnstep-home-page .home-main .curriculum-chart-layout{display:grid;grid-template-columns:minmax(210px,.82fr) minmax(0,1.35fr);gap:18px;align-items:center;min-width:0}
+learnstep-home-page .home-main .curriculum-donut-panel{display:grid;justify-items:center;gap:12px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--app-raised) 70%,var(--app-surface));border:1px solid var(--app-line);min-width:0}
+learnstep-home-page .home-main .curriculum-donut-svg{width:min(100%,176px);height:auto;display:block}
+learnstep-home-page .home-main .donut-track{stroke:color-mix(in srgb,var(--app-line) 75%,transparent)}
+learnstep-home-page .home-main .donut-segment{transition:opacity .18s ease}
+learnstep-home-page .home-main .donut-total{fill:var(--app-ink);font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+learnstep-home-page .home-main .donut-label{fill:var(--app-muted);font-size:10.5px;font-weight:650}
+learnstep-home-page .home-main .curriculum-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;max-width:100%}
+learnstep-home-page .home-main .curriculum-legend-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:999px;background:var(--app-surface);border:1px solid var(--app-line);font-size:.73rem;font-weight:650;color:var(--app-ink)}
+learnstep-home-page .home-main .curriculum-legend-chip i,.home-main .track-dot{width:8px;height:8px;border-radius:50%;flex:none}
+learnstep-home-page .home-main .curriculum-bars-panel{display:grid;gap:8px;min-width:0}
+learnstep-home-page .home-main .curriculum-bar-row{display:grid;gap:6px;padding:8px 11px;border-radius:12px;border:1px solid transparent;background:color-mix(in srgb,var(--app-raised) 52%,transparent);text-decoration:none;color:var(--app-ink);transition:background .15s ease,border-color .15s ease,transform .15s ease;min-width:0}
+learnstep-home-page .home-main .curriculum-bar-row:hover{background:var(--app-raised);border-color:color-mix(in srgb,var(--app-accent) 35%,var(--app-line));transform:translateY(-1px)}
+learnstep-home-page .home-main .curriculum-bar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+learnstep-home-page .home-main .curriculum-bar-name{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:.88rem;min-width:0}
+learnstep-home-page .home-main .curriculum-bar-meta{display:inline-flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;flex:none}
+learnstep-home-page .home-main .curriculum-bar-meta strong{font-size:.9rem;color:var(--app-ink)}
+learnstep-home-page .home-main .curriculum-bar-meta small{font-size:.75rem;color:var(--app-muted)}
+learnstep-home-page .home-main .curriculum-bar-track,.home-main .track-progress-rail{height:8px;border-radius:999px;background:color-mix(in srgb,var(--app-line) 75%,transparent);overflow:hidden}
+learnstep-home-page .home-main .curriculum-bar-fill,.home-main .track-progress-fill{display:block;height:100%;border-radius:999px;transition:width .35s ease}
+
+/* Polished Disclosures & My Progress Analytics */
+learnstep-home-page .home-main .home-disclosure{box-shadow:var(--ui-shadow);transition:border-color .16s ease}
+learnstep-home-page .home-main .home-disclosure:hover{border-color:color-mix(in srgb,var(--app-accent) 38%,var(--app-line))}
+learnstep-home-page .home-main .home-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;list-style:none}
+learnstep-home-page .home-main .home-disclosure>summary::-webkit-details-marker{display:none}
+learnstep-home-page .home-main .disclosure-summary-content{display:inline-flex;align-items:center;gap:10px;min-width:0}
+learnstep-home-page .home-main .disclosure-icon{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--app-soft);color:var(--app-accent);flex:none}
+learnstep-home-page .home-main .disclosure-title{font-size:1rem;font-weight:750;min-width:0}
+learnstep-home-page .home-main .disclosure-summary-meta{display:inline-flex;align-items:center;gap:8px;flex:none;color:var(--app-muted)}
+learnstep-home-page .home-main .disclosure-badge{padding:2px 9px;border-radius:999px;background:var(--app-soft);color:var(--app-accent);font-size:.78rem;font-weight:750;font-variant-numeric:tabular-nums}
+learnstep-home-page .home-main .disclosure-chevron{transition:transform .2s ease}
+learnstep-home-page .home-main .home-disclosure[open] .disclosure-chevron{transform:rotate(180deg)}
+
+learnstep-home-page .home-main .home-progress{display:grid;gap:16px;min-width:0}
+learnstep-home-page .home-main .home-progress-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--app-line) 75%,transparent)}
+learnstep-home-page .home-main .home-progress-identity{display:flex;align-items:center;gap:12px;min-width:0}
+learnstep-home-page .home-main .home-progress-avatar{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--app-accent),var(--app-green));color:var(--app-surface);flex:none}
+learnstep-home-page .home-main .home-progress-identity h2{margin:0;font-size:1.08rem}
+learnstep-home-page .home-main .home-progress-identity .home-profile-name{display:block;font-size:.86rem;color:var(--app-muted);font-weight:650}
+learnstep-home-page .home-main .home-progress-cta{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;padding:8px 15px;border-radius:11px;border:1px solid color-mix(in srgb,var(--app-accent) 45%,var(--app-line));background:var(--app-soft);color:var(--app-accent);font-weight:750;font-size:.88rem;text-decoration:none;transition:background .15s ease,transform .15s ease}
+learnstep-home-page .home-main .home-progress-cta:hover{background:var(--app-accent);color:var(--app-surface);transform:translateY(-1px)}
+
+learnstep-home-page .home-main .home-stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+learnstep-home-page .home-main .home-stat-tile{position:relative;display:grid;gap:4px;padding:13px 14px;border-radius:14px;border:1px solid var(--app-line);background:linear-gradient(155deg,var(--app-raised),color-mix(in srgb,var(--app-soft) 55%,var(--app-surface)));min-width:0}
+learnstep-home-page .home-main .home-stat-badge{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--app-surface);color:var(--app-accent);border:1px solid color-mix(in srgb,var(--app-accent) 22%,var(--app-line));margin-bottom:4px}
+learnstep-home-page .home-main .home-stat-tile dt{color:var(--app-muted);font-size:.8rem;font-weight:650}
+learnstep-home-page .home-main .home-stat-tile dd{margin:0;font-size:1.55rem;font-weight:800;color:var(--app-ink);line-height:1.15;font-variant-numeric:tabular-nums}
+learnstep-home-page .home-main .home-stat-tile small{color:var(--app-muted);font-size:.74rem}
+
+learnstep-home-page .home-main .home-progress-charts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;min-width:0}
+learnstep-home-page .home-main .home-chart-card{display:grid;gap:12px;align-content:start;padding:15px;border-radius:15px;border:1px solid var(--app-line);background:color-mix(in srgb,var(--app-raised) 62%,var(--app-surface));min-width:0}
+learnstep-home-page .home-main .home-tracks-card{grid-column:1/-1}
+learnstep-home-page .home-main .home-chart-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-width:0}
+learnstep-home-page .home-main .home-chart-head h3{margin:0;font-size:.95rem;color:var(--app-ink)}
+learnstep-home-page .home-main .home-chart-pill{padding:2px 9px;border-radius:999px;background:var(--app-surface);border:1px solid var(--app-line);color:var(--app-accent);font-size:.76rem;font-weight:700;font-variant-numeric:tabular-nums}
+learnstep-home-page .home-main .home-ring-body{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:16px;min-width:0}
+learnstep-home-page .home-main .progress-ring-svg{width:132px;max-width:100%;height:auto;flex:none}
+learnstep-home-page .home-main .ring-stop-a{stop-color:var(--app-accent)}
+learnstep-home-page .home-main .ring-stop-b{stop-color:var(--app-green)}
+learnstep-home-page .home-main .ring-track{stroke:color-mix(in srgb,var(--app-line) 80%,transparent)}
+learnstep-home-page .home-main .ring-value{transition:stroke-dashoffset .4s ease}
+learnstep-home-page .home-main .ring-percent{fill:var(--app-ink);font-size:21px;font-weight:800;font-variant-numeric:tabular-nums}
+learnstep-home-page .home-main .ring-caption{fill:var(--app-muted);font-size:10px;font-weight:650}
+learnstep-home-page .home-main .home-ring-details{display:grid;gap:8px;flex:1 1 130px;min-width:0}
+learnstep-home-page .home-main .ring-metric{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:10px;background:var(--app-surface);border:1px solid var(--app-line);font-size:.8rem;min-width:0}
+learnstep-home-page .home-main .ring-metric span{color:var(--app-muted)}
+learnstep-home-page .home-main .ring-metric strong{color:var(--app-ink);font-variant-numeric:tabular-nums}
+
+learnstep-home-page .home-main .weekly-bars-svg{width:100%;max-width:100%;height:auto;display:block}
+learnstep-home-page .home-main .chart-grid-line{stroke:var(--app-line);stroke-width:1;stroke-dasharray:3 4;opacity:.75}
+learnstep-home-page .home-main .chart-base-line{stroke:var(--app-line);stroke-width:1.2}
+learnstep-home-page .home-main .bar-rect{fill:var(--app-accent);opacity:.82}
+learnstep-home-page .home-main .bar-rect.bar-peak{fill:var(--app-green);opacity:1}
+learnstep-home-page .home-main .bar-rect.bar-empty{fill:var(--app-line);opacity:.55}
+learnstep-home-page .home-main .bar-value{fill:var(--app-ink);font-size:10px;font-weight:750;font-variant-numeric:tabular-nums}
+learnstep-home-page .home-main .bar-label{fill:var(--app-muted);font-size:9.5px;font-weight:650}
+learnstep-home-page .home-main .home-chart-empty-note{font-size:.8rem;color:var(--app-muted)}
+
+learnstep-home-page .home-main .track-progress-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px;min-width:0}
+learnstep-home-page .home-main .track-progress-row{display:grid;gap:6px;padding:9px 11px;border-radius:11px;background:var(--app-surface);border:1px solid var(--app-line);text-decoration:none;color:var(--app-ink);transition:border-color .15s ease,transform .15s ease;min-width:0}
+learnstep-home-page .home-main .track-progress-row:hover{border-color:var(--app-accent);transform:translateY(-1px)}
+learnstep-home-page .home-main .track-progress-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+learnstep-home-page .home-main .track-progress-name{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:700;min-width:0}
+learnstep-home-page .home-main .track-progress-meta{display:inline-flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums;flex:none}
+learnstep-home-page .home-main .track-progress-meta strong{font-size:.84rem;color:var(--app-ink)}
+learnstep-home-page .home-main .track-progress-meta small{font-size:.75rem;color:var(--app-muted)}
+
+/* Quick links & Join Banner Polish */
+learnstep-home-page .home-main .home-quick-links{gap:10px}
+learnstep-home-page .home-main .home-quick-card{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 15px;border-radius:12px;border:1px solid var(--app-line);background:var(--app-surface);color:var(--app-ink);text-decoration:none;font-weight:700;font-size:.9rem;box-shadow:var(--ui-shadow);transition:border-color .15s ease,transform .15s ease,background .15s ease}
+learnstep-home-page .home-main .home-quick-card:hover{border-color:var(--app-accent);background:var(--app-soft);color:var(--app-accent);transform:translateY(-1px)}
+learnstep-home-page .home-main .quick-icon{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--app-soft);color:var(--app-accent);flex:none}
+learnstep-home-page .home-main .home-join{box-shadow:var(--ui-shadow)}
+learnstep-home-page .home-main .home-join-copy{display:flex;align-items:center;gap:14px;min-width:0}
+learnstep-home-page .home-main .home-join-icon{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:13px;background:var(--app-surface);color:var(--app-accent);border:1px solid color-mix(in srgb,var(--app-accent) 24%,var(--app-line));flex:none}
+
+:root[data-theme=emerald] learnstep-home-page .home-main :is(.home-curriculum-overview,.home-chart-card,.home-stat-tile,.home-quick-card){background:linear-gradient(145deg,#174951,#102d34 65%);border-color:#397e77;box-shadow:inset 0 1px 0 #91f6cf30,0 6px 16px #001c2055}
+:root[data-theme=amber] learnstep-home-page .home-main :is(.home-curriculum-overview,.home-chart-card,.home-stat-tile,.home-quick-card){background:linear-gradient(145deg,#fffcf6,#fff2d8);border-color:#eedbb8}
+
+@media(max-width:740px){
+ learnstep-home-page .home-main .curriculum-chart-layout,learnstep-home-page .home-main .home-progress-charts,learnstep-home-page .home-main .track-progress-list{grid-template-columns:1fr}
+ learnstep-home-page .home-main .home-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){
+ learnstep-home-page .home-main .home-stats{grid-template-columns:1fr}
+}

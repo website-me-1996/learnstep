@@ -3,8 +3,6 @@ import { LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { certificateKey, parseCertificates, type CompletionCertificate } from "../../shared/models/certificates";
 import { AccountCloudService } from "../../core/services/account-cloud.service";
 import { APPEARANCE_THEMES } from "../../shared/models/appearance-preferences";
-import { HomeActivityComponent } from "./components/home-activity.component";
-import { Topic } from "../../core/services/learner-activity.service";
 import { Component, DestroyRef, HostListener, OnInit, computed, effect, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { EMPTY, Subject, takeUntil, catchError } from "rxjs";
@@ -27,8 +25,58 @@ interface ResumeCard {
   lessonNumber?: number;
 }
 
+interface CurriculumChartSegment {
+  track: CourseTrack;
+  label: string;
+  fullTitle: string;
+  totalLessons: number;
+  sharePercent: number;
+  barPercent: number;
+  color: string;
+  dashLength: number;
+  dashGap: number;
+  dashOffset: number;
+}
+
+interface WeeklyBarPoint {
+  at: number;
+  attempts: number;
+  label: string;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  cx: number;
+  isPeak: boolean;
+}
+
+interface TrackProgressBar {
+  track: CourseTrack;
+  label: string;
+  title: string;
+  color: string;
+  completed: number | null;
+  total: number;
+  percent: number;
+  hasData: boolean;
+}
+
+const TRACK_COLORS: Record<CourseTrack, string> = {
+  html: "#ea580c",
+  css: "#2563eb",
+  js: "#eab308",
+  database: "#0d9488",
+  angular: "#e11d48",
+  csharp: "#7c3aed"
+};
+
+const CURRICULUM_DONUT_RADIUS = 42;
+const CURRICULUM_DONUT_CIRCUMFERENCE = 2 * Math.PI * CURRICULUM_DONUT_RADIUS;
+const PROGRESS_RING_RADIUS = 44;
+const PROGRESS_RING_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RING_RADIUS;
+
 @Component({
-  imports: [HomeActivityComponent, ModelPanelComponent, RouterLink, SavedProjectDataComponent],
+  imports: [ModelPanelComponent, RouterLink, SavedProjectDataComponent],
   selector: "learnstep-home-page",
   styleUrl: "./home-page.component.css",
   templateUrl: "./home-page.component.html"
@@ -49,7 +97,6 @@ export class HomePageComponent implements OnInit {
   readonly loading = signal(true);
   readonly loadError = signal(false);
   readonly progressError = signal<Extract<LearnerProgressResult, { ok: false }>["error"] | null>(null);
-  readonly topic = signal<Topic | null>(null);
   readonly resume = signal<ResumeCard | null>(null);
   readonly resumeLoading = signal(true);
   readonly resumeError = signal<LearnerResumeError | null>(null);
@@ -58,30 +105,134 @@ export class HomePageComponent implements OnInit {
   private readonly completion = inject(TrackCompletionService);
   private readonly storage = inject(LEARNER_STORAGE);
   readonly trackRows = signal<TrackCompletion[]>([]);
-  readonly certificates = signal<CompletionCertificate[]|null>(null);
-  readonly latestCertificate = computed(() => [...(this.certificates()??[])].sort((a,b)=>b.issuedAt-a.issuedAt)[0]??null);
+  readonly certificates = signal<CompletionCertificate[] | null>(null);
+  readonly latestCertificate = computed(() => [...(this.certificates() ?? [])].sort((a, b) => b.issuedAt - a.issuedAt)[0] ?? null);
   readonly trackCompleted = computed(() => {
-    const rows=this.trackRows();
-    return rows.length===6&&rows.every(r=>r.completed!==null)?rows.reduce((n,r)=>n+r.completed!,0):null;
+    const rows = this.trackRows();
+    return rows.length === 6 && rows.every(r => r.completed !== null) ? rows.reduce((n, r) => n + r.completed!, 0) : null;
   });
-  constructor(){
-    effect(onCleanup=>{
-      const profile=this.progress()?.profile.id, account=this.cloud.account(), phase=this.cloud.phase();
-      let active=true;onCleanup(()=>{active=false;});
-      this.trackRows.set([]);this.certificates.set(null);
-      if(!profile||!account||phase!=="ready")return;
-      try {
-        if(this.storage){const raw=this.storage.getItem(certificateKey(profile));this.certificates.set(parseCertificates(raw===null?null:JSON.parse(raw)));}
-      }catch{}
-      void this.completion.read(profile).then(rows=>{
-        if(active&&!this.destroyRef.destroyed)this.trackRows.set(rows);
-      }).catch(()=>{});
+
+  readonly curriculumChart = computed<readonly CurriculumChartSegment[]>(() => {
+    const list = this.courses();
+    const total = list.reduce((sum, item) => sum + item.totalLessons, 0);
+    if (!list.length || total <= 0) return [];
+    const maxLessons = Math.max(1, ...list.map(item => item.totalLessons));
+    const gap = list.length > 1 ? 3.2 : 0;
+    let offset = 0;
+    return list.map(course => {
+      const fraction = course.totalLessons / total;
+      const arc = fraction * CURRICULUM_DONUT_CIRCUMFERENCE;
+      const dashLength = Math.max(0, arc - gap);
+      const dashGap = Math.max(0, CURRICULUM_DONUT_CIRCUMFERENCE - dashLength);
+      const segment: CurriculumChartSegment = {
+        track: course.track,
+        label: this.cardTitle(course.track),
+        fullTitle: this.courseTitle(course),
+        totalLessons: course.totalLessons,
+        sharePercent: Math.round(fraction * 100),
+        barPercent: Math.max(8, Math.round((course.totalLessons / maxLessons) * 100)),
+        color: TRACK_COLORS[course.track],
+        dashLength,
+        dashGap,
+        dashOffset: -offset
+      };
+      offset += arc;
+      return segment;
+    });
+  });
+
+  readonly progressRing = computed(() => {
+    const data = this.progress();
+    const total = this.totalLessons();
+    const completed = this.trackCompleted() ?? data?.completedLessons ?? 0;
+    const clampedCompleted = Math.max(0, completed);
+    const percent = total > 0 ? Math.min(100, Math.round((clampedCompleted / total) * 100)) : 0;
+    const dashOffset = PROGRESS_RING_CIRCUMFERENCE * (1 - percent / 100);
+    return {
+      completed: clampedCompleted,
+      total,
+      percent,
+      circumference: PROGRESS_RING_CIRCUMFERENCE,
+      dashOffset
+    };
+  });
+
+  readonly weeklyBars = computed<readonly WeeklyBarPoint[]>(() => {
+    const days = this.progress()?.weeklyActivity ?? [];
+    if (!days.length) return [];
+    const max = Math.max(1, ...days.map(day => day.attempts));
+    const slotWidth = 280 / days.length;
+    const barWidth = Math.min(24, Math.max(14, Math.floor(slotWidth * 0.56)));
+    const baselineY = 92;
+    const maxBarHeight = 68;
+    return days.map((day, index) => {
+      const height = day.attempts > 0 ? Math.max(8, Math.round((day.attempts / max) * maxBarHeight)) : 4;
+      const cx = Math.round(index * slotWidth + slotWidth / 2);
+      return {
+        at: day.at,
+        attempts: day.attempts,
+        label: this.dayLabel(day.at),
+        x: Math.round(cx - barWidth / 2),
+        y: baselineY - height,
+        width: barWidth,
+        height,
+        cx,
+        isPeak: day.attempts > 0 && day.attempts === max
+      };
+    });
+  });
+
+  readonly weeklyHasActivity = computed(() => (this.progress()?.weeklyActivity ?? []).some(day => day.attempts > 0));
+
+  readonly trackProgressBars = computed<readonly TrackProgressBar[]>(() => {
+    const list = this.courses();
+    if (!list.length) return [];
+    return list.map(course => {
+      const row = this.trackRow(course.track);
+      const total = row?.total ?? course.totalLessons;
+      const completed = row?.completed ?? null;
+      const percent = row?.percent ?? (completed !== null && total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0);
+      return {
+        track: course.track,
+        label: this.cardTitle(course.track),
+        title: this.courseTitle(course),
+        color: TRACK_COLORS[course.track],
+        completed,
+        total,
+        percent,
+        hasData: completed !== null
+      };
+    });
+  });
+
+  constructor() {
+    effect(onCleanup => {
+      const profile = this.progress()?.profile.id;
+      const account = this.cloud.account();
+      const phase = this.cloud.phase();
+      let active = true;
+      onCleanup(() => { active = false; });
+      this.trackRows.set([]);
+      this.certificates.set(null);
+      if (!profile) return;
+      if (account && phase === "ready") {
+        try {
+          if (this.storage) {
+            const raw = this.storage.getItem(certificateKey(profile));
+            this.certificates.set(parseCertificates(raw === null ? null : JSON.parse(raw)));
+          }
+        } catch {}
+      }
+      void this.completion.read(profile).then(rows => {
+        if (active && !this.destroyRef.destroyed) this.trackRows.set(rows);
+      }).catch(() => {});
     });
   }
-  trackRow(track:CourseTrack){return this.trackRows().find(row=>row.track===track);}
-  certDate(at:number){return new Intl.DateTimeFormat(this.appearance.locale()==="en"?"en-US":"ar-EG",{dateStyle:"medium"}).format(at);}
-  certificateTitle(track:CourseTrack){const course=this.courses().find(x=>x.track===track);return course?this.courseTitle(course):track;}
 
+  trackRow(track: CourseTrack) { return this.trackRows().find(row => row.track === track); }
+  trackColor(track: CourseTrack): string { return TRACK_COLORS[track]; }
+  certDate(at: number) { return new Intl.DateTimeFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG", { dateStyle: "medium" }).format(at); }
+  certificateTitle(track: CourseTrack) { const course = this.courses().find(x => x.track === track); return course ? this.courseTitle(course) : track; }
 
   ngOnInit(): void {
     this.loadCatalog();
@@ -125,7 +276,6 @@ export class HomePageComponent implements OnInit {
     this.resumeRefresh.next();
     this.resumeLoading.set(true);
     this.resume.set(null);
-    this.topic.set(null);
     this.resumeError.set(null);
     const result = this.resumeReader.selection();
     if (!result.ok) {
@@ -134,18 +284,17 @@ export class HomePageComponent implements OnInit {
       return;
     }
     if (result.value === null) {
-      this.topic.set({ track: "html", index: 0, title: "HTML" });
       this.resumeLoading.set(false);
       return;
     }
     if (result.value.kind === "track") {
       const { track, lessonId } = result.value;
       if (lessonId) {
-        this.curriculum.loadCourse(track).pipe(takeUntil(this.resumeRefresh),takeUntilDestroyed(this.destroyRef)).subscribe({
+        this.curriculum.loadCourse(track).pipe(takeUntil(this.resumeRefresh), takeUntilDestroyed(this.destroyRef)).subscribe({
           next: course => {
             const index = course.lessons.findIndex(lesson => lesson.id === lessonId);
-            this.resume.set(index < 0 ? { kind:"track", track, route:["/learning-paths",track] } :
-              { kind:"lesson", track, route:["/learning-paths",track,lessonId], lessonNumber:index+1 });
+            this.resume.set(index < 0 ? { kind: "track", track, route: ["/learning-paths", track] } :
+              { kind: "lesson", track, route: ["/learning-paths", track, lessonId], lessonNumber: index + 1 });
             this.resumeLoading.set(false);
           },
           error: () => {
@@ -187,7 +336,6 @@ export class HomePageComponent implements OnInit {
       }
 
       const currentIndex = matches[0].index;
-      this.topic.set({ track: course.track, index: Number(selection.legacyId.split(":")[1]), title: matches[0].lesson.title });
       const targetIndex = selection.completed ? currentIndex + 1 : currentIndex;
       const target = course.lessons[targetIndex];
       if (!target && !selection.completed) {
@@ -293,18 +441,18 @@ export class HomePageComponent implements OnInit {
   }
 
   cardTitle(track: CourseTrack): string {
-    const titles: Record<CourseTrack,string> = {html:"HTML",css:"CSS",js:"JavaScript",database:"SQL",angular:"Angular",csharp:"C#"};
+    const titles: Record<CourseTrack, string> = { html: "HTML", css: "CSS", js: "JavaScript", database: "SQL", angular: "Angular", csharp: "C#" };
     return titles[track];
   }
 
   cardDescription(track: CourseTrack): string {
-    const copy: Record<CourseTrack,[string,string]> = {
-      html:["أساسيات بناء صفحات الويب","Build web page structure"],
-      css:["تصميم وتنسيق واجهات الويب","Style web interfaces"],
-      js:["برمجة الويب التفاعلية","Make web pages interactive"],
-      database:["قواعد البيانات والاستعلامات","Databases and queries"],
-      angular:["تطوير تطبيقات الويب الحديثة","Build modern web apps"],
-      csharp:["أساسيات البرمجة وتطوير التطبيقات","Programming and app development"]
+    const copy: Record<CourseTrack, [string, string]> = {
+      html: ["أساسيات بناء صفحات الويب", "Build web page structure"],
+      css: ["تصميم وتنسيق واجهات الويب", "Style web interfaces"],
+      js: ["برمجة الويب التفاعلية", "Make web pages interactive"],
+      database: ["قواعد البيانات والاستعلامات", "Databases and queries"],
+      angular: ["تطوير تطبيقات الويب الحديثة", "Build modern web apps"],
+      csharp: ["أساسيات البرمجة وتطوير التطبيقات", "Programming and app development"]
     };
     return this.appearance.text(...copy[track]);
   }
