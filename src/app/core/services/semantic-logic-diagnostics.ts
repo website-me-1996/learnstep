@@ -47,6 +47,185 @@ function lineText(code: string, lineNumber: number): string {
   return clip(lines[Math.max(0, lineNumber - 1)] || "", 52);
 }
 
+function extractBalancedBlock(code: string, openBraceIdx: number): { body: string; endIndex: number } | null {
+  if (openBraceIdx < 0 || openBraceIdx >= code.length || code[openBraceIdx] !== "{") return null;
+  let depth = 0;
+  for (let i = openBraceIdx; i < code.length; i++) {
+    const ch = code[i];
+    if (ch === "{") depth++;
+    else if (ch === "}") {
+      depth--;
+      if (depth === 0) {
+        return { body: code.slice(openBraceIdx + 1, i), endIndex: i };
+      }
+    }
+  }
+  return null;
+}
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function stripParamDefaults(params: string): string {
+  let out = "";
+  let depth = 0;
+  let inDefault = false;
+  for (let i = 0; i < params.length; i++) {
+    const ch = params[i];
+    if (ch === "(" || ch === "[" || ch === "{") {
+      depth++;
+      if (!inDefault) out += ch;
+    } else if (ch === ")" || ch === "]" || ch === "}") {
+      depth = Math.max(0, depth - 1);
+      if (!inDefault) out += ch;
+    } else if (ch === "=" && depth === 0 && params[i + 1] !== "=") {
+      inDefault = true;
+    } else if (ch === "," && depth === 0) {
+      inDefault = false;
+      out += ch;
+    } else if (!inDefault) {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function headerBindsName(beforeBrace: string, varName: string): boolean {
+  const nameRe = new RegExp(`\\b${escapeRe(varName)}\\b`);
+  const trimmed = beforeBrace.trimEnd();
+  // Single-param arrow: `title => {`
+  const singleArrow = /([a-zA-Z_$][\w$]*)\s*=>\s*$/.exec(trimmed);
+  if (singleArrow) return singleArrow[1] === varName;
+  // Parenthesized function / method / arrow params ending right before `{` or `=> {`
+  const parenTail = /(?:=>\s*)?$/.exec(trimmed);
+  if (!parenTail) return false;
+  const endPos = trimmed.length - parenTail[0].length;
+  if (endPos <= 0 || trimmed[endPos - 1] !== ")") return false;
+  let depth = 0;
+  let openIdx = -1;
+  for (let i = endPos - 1; i >= 0; i--) {
+    if (trimmed[i] === ")") depth++;
+    else if (trimmed[i] === "(") {
+      depth--;
+      if (depth === 0) {
+        openIdx = i;
+        break;
+      }
+    }
+  }
+  if (openIdx < 0) return false;
+  const beforeParen = trimmed.slice(0, openIdx).trimEnd();
+  const isArrow = /=>\s*$/.test(trimmed);
+  const isFuncOrCatch = /\bfunction(?:\s*\*|\s+[a-zA-Z_$][\w$]*)?\s*$/.test(beforeParen) || /\bcatch\s*$/.test(beforeParen);
+  const isControl = /\b(?:if|for|while|switch|with)\s*$/.test(beforeParen);
+  if (!isArrow && (!isFuncOrCatch || isControl)) return false;
+  const params = stripParamDefaults(trimmed.slice(openIdx + 1, endPos - 1));
+  return nameRe.test(params);
+}
+
+function hasDirectBindingInBlock(body: string, varName: string): boolean {
+  const nameRe = new RegExp(`\\b${escapeRe(varName)}\\b`);
+  // Mask nested `{ ... }` so declarations in deeper blocks only shadow those deeper blocks.
+  let top = "";
+  let depth = 0;
+  for (let i = 0; i < body.length; i++) {
+    const ch = body[i];
+    if (ch === "{") {
+      depth++;
+      top += " ";
+    } else if (ch === "}") {
+      depth = Math.max(0, depth - 1);
+      top += " ";
+    } else if (depth === 0) {
+      top += ch;
+    } else {
+      top += ch === "\n" ? "\n" : " ";
+    }
+  }
+  const declRe = /\b(?:let|const|var|function|class)\s+([^;=\n]+)/g;
+  let m: RegExpExecArray | null;
+  while ((m = declRe.exec(top))) {
+    if (nameRe.test(m[1])) return true;
+  }
+  return false;
+}
+
+function findConstReassignment(clean: string, constDeclStart: number, afterEqIdx: number, varName: string): number {
+  let declDepth = 0;
+  for (let i = 0; i < constDeclStart; i++) {
+    if (clean[i] === "{") declDepth++;
+    else if (clean[i] === "}") declDepth = Math.max(0, declDepth - 1);
+  }
+  // Skip past the initializer expression at declDepth.
+  let i = afterEqIdx;
+  let parenDepth = 0;
+  let braceDepth = 0;
+  while (i < clean.length) {
+    const ch = clean[i];
+    if (ch === "(" || ch === "[") parenDepth++;
+    else if (ch === ")" || ch === "]") parenDepth = Math.max(0, parenDepth - 1);
+    else if (ch === "{") braceDepth++;
+    else if (ch === "}") {
+      if (braceDepth === 0 && parenDepth === 0) break;
+      braceDepth = Math.max(0, braceDepth - 1);
+    } else if (parenDepth === 0 && braceDepth === 0 && (ch === ";" || ch === "\n")) {
+      i++;
+      break;
+    }
+    i++;
+  }
+
+  const esc = escapeRe(varName);
+  const assignHereRe = new RegExp(`^${esc}\\s*(?:=(?!=)|\\+=|-=|\\*=|\\/=|%=|\\+\\+|--)`);
+  const prefixHereRe = new RegExp(`^(?:\\+\\+|--)\\s*${esc}\\b`);
+  let depth = declDepth;
+  while (i < clean.length) {
+    const ch = clean[i];
+    if (ch === "{") {
+      const before = clean.slice(Math.max(0, i - 160), i);
+      const block = extractBalancedBlock(clean, i);
+      if (block && (headerBindsName(before, varName) || hasDirectBindingInBlock(block.body, varName))) {
+        i = block.endIndex + 1;
+        continue;
+      }
+      depth++;
+      i++;
+      continue;
+    }
+    if (ch === "}") {
+      depth--;
+      if (depth < declDepth) return -1;
+      i++;
+      continue;
+    }
+    const prevNonSpace = (() => {
+      for (let k = i - 1; k >= 0; k--) {
+        if (!/\s/.test(clean[k])) return clean[k];
+      }
+      return "";
+    })();
+    const prevChar = i > 0 ? clean[i - 1] : "";
+    const atIdentBoundary = !/[\w$]/.test(prevChar);
+    if (atIdentBoundary && prevNonSpace !== ".") {
+      const slice = clean.slice(i, i + varName.length + 12);
+      const prefix = prefixHereRe.exec(slice);
+      if (prefix) {
+        return i + prefix[0].indexOf(varName);
+      }
+      if (assignHereRe.test(slice)) {
+        // Ensure not inside a parameter list / destructuring default or member access.
+        const beforeWord = clean.slice(Math.max(0, i - 16), i);
+        if (!/\b(?:let|const|var)\s+$/.test(beforeWord)) {
+          return i;
+        }
+      }
+    }
+    i++;
+  }
+  return -1;
+}
+
 function diagnoseJsLogic(userCode: string, targetCode: string): SemanticLogicDiagnosis | null {
   const clean = stripStringsAndComments(userCode, false);
   const cleanTarget = stripStringsAndComments(targetCode, false);
@@ -147,14 +326,14 @@ function diagnoseJsLogic(userCode: string, targetCode: string): SemanticLogicDia
     };
   }
 
-  // 4. Reassigning a const variable
-  const constDecl = /\bconst\s+([a-zA-Z_$][\w$]*)\s*=/.exec(clean);
-  if (constDecl) {
+  // 4. Reassigning a const variable (lexical scope aware: ignores shadowed params/locals)
+  const constDeclRe = /\bconst\s+([a-zA-Z_$][\w$]*)\s*=/g;
+  let constDecl: RegExpExecArray | null;
+  while ((constDecl = constDeclRe.exec(clean))) {
     const varName = constDecl[1];
-    const after = clean.slice(constDecl.index + constDecl[0].length);
-    const reassign = new RegExp(`(?:^|[;{\\n\\s])(${varName})\\s*(?:=(?!=)|\\+=|-=|\\*=|\\+\\+|--)`).exec(after);
-    if (reassign) {
-      const ln = lineOfOffset(clean, constDecl.index + constDecl[0].length + reassign.index + reassign[0].indexOf(varName));
+    const hitOffset = findConstReassignment(clean, constDecl.index, constDecl.index + constDecl[0].length, varName);
+    if (hitOffset >= 0) {
+      const ln = lineOfOffset(clean, hitOffset);
       return {
         ruleId: "js-const-reassign",
         lineNumber: ln,
@@ -183,49 +362,58 @@ function diagnoseJsLogic(userCode: string, targetCode: string): SemanticLogicDia
     }
   }
 
-  // 5. Array .map() / .filter() block callback missing return
-  const cbNoRet = /\.(map|filter)\s*\(\s*(?:\([^)]*\)|[a-zA-Z_$][\w$]*)\s*=>\s*\{([^}]*)\}\s*\)/.exec(clean);
-  if (cbNoRet && !/\breturn\b/.test(cbNoRet[2])) {
-    const ln = lineOfOffset(clean, cbNoRet.index);
-    const method = cbNoRet[1];
-    return {
-      ruleId: "js-callback-missing-return",
-      lineNumber: ln,
-      snippet: lineText(userCode, ln),
-      tier1: [
-        `في السطر ${arNum(ln)} فتحت أقواس \`{ ... }\` داخل \`.${method}()\` بدون \`return\` — فكل عنصر بيرجع \`undefined\`!`,
-        `On line ${ln}, your \`.${method}()\` callback uses braces \`{ ... }\` without \`return\`, so every item evaluates to \`undefined\`.`
-      ],
-      tier2: [
-        `أضف \`return\` قبل التعبير داخل \`{ ... }\` أو احذف الأقواس \`{ }\` ليكون الإرجاع تلقائيًا.`,
-        `Add \`return\` inside \`{ ... }\` on line ${ln}, or drop the braces for an implicit arrow return.`
-      ],
-      visual: [
-        `x => x * 2 ✅ (إرجاع تلقائي)  |  x => { return x * 2; } ✅  |  x => { x * 2 } ❌`,
-        `x => x * 2 ✅ (implicit return)  |  x => { return x * 2; } ✅  |  x => { x * 2 } ❌`
-      ],
-      steps: [
-        `يا كمبيوتر: لما أشوف \`{ }\` بعد \`=>\` بعتبرها جسم دالة كامل ومستني كلمة \`return\` علشان أعرف النتيجة.`,
-        `Step-by-step: braces after \`=>\` start a function block, which returns \`undefined\` unless \`return\` is written.`
-      ],
-      analogy: [
-        `زي عامل فرز في مصنع بيفحص المنتج بس ما بيقولش "مقبول" أو "مرفوض" — فالصندوق بيفضل فاضي!`,
-        `Like a factory inspector checking each item without saying keep/reject — nothing reaches the output!`
-      ]
-    };
+  // 5. Array .map() / .filter() block callback missing return (balanced braces)
+  const cbStartRe = /\.(map|filter)\s*\(\s*(?:\([^)]*\)|[a-zA-Z_$][\w$]*)\s*=>\s*\{/g;
+  let cbMatch: RegExpExecArray | null;
+  while ((cbMatch = cbStartRe.exec(clean))) {
+    const braceIdx = cbMatch.index + cbMatch[0].length - 1;
+    const block = extractBalancedBlock(clean, braceIdx);
+    if (block && !/\breturn\b/.test(block.body)) {
+      const ln = lineOfOffset(clean, cbMatch.index);
+      const method = cbMatch[1];
+      return {
+        ruleId: "js-callback-missing-return",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} فتحت أقواس \`{ ... }\` داخل \`.${method}()\` بدون \`return\` — فكل عنصر بيرجع \`undefined\`!`,
+          `On line ${ln}, your \`.${method}()\` callback uses braces \`{ ... }\` without \`return\`, so every item evaluates to \`undefined\`.`
+        ],
+        tier2: [
+          `أضف \`return\` قبل التعبير داخل \`{ ... }\` أو احذف الأقواس \`{ }\` ليكون الإرجاع تلقائيًا.`,
+          `Add \`return\` inside \`{ ... }\` on line ${ln}, or drop the braces for an implicit arrow return.`
+        ],
+        visual: [
+          `x => x * 2 ✅ (إرجاع تلقائي)  |  x => { return x * 2; } ✅  |  x => { x * 2 } ❌`,
+          `x => x * 2 ✅ (implicit return)  |  x => { return x * 2; } ✅  |  x => { x * 2 } ❌`
+        ],
+        steps: [
+          `يا كمبيوتر: لما أشوف \`{ }\` بعد \`=>\` بعتبرها جسم دالة كامل ومستني كلمة \`return\` علشان أعرف النتيجة.`,
+          `Step-by-step: braces after \`=>\` start a function block, which returns \`undefined\` unless \`return\` is written.`
+        ],
+        analogy: [
+          `زي عامل فرز في مصنع بيفحص المنتج بس ما بيقولش "مقبول" أو "مرفوض" — فالصندوق بيفضل فاضي!`,
+          `Like a factory inspector checking each item without saying keep/reject — nothing reaches the output!`
+        ]
+      };
+    }
   }
 
-  // 6. Accumulator overwritten inside a loop: sum = item instead of sum += item
-  const accDecl = /\b(?:let|var)\s+(sum|total|count|acc|result)\s*=\s*0\b/.exec(clean);
-  if (accDecl) {
+  // 6. Accumulator overwritten inside a loop: sum = item instead of sum += item (balanced braces)
+  const accDeclRe = /\b(?:let|var)\s+(sum|total|count|acc|result)\s*=\s*0\b/g;
+  let accDecl: RegExpExecArray | null;
+  while ((accDecl = accDeclRe.exec(clean))) {
     const accName = accDecl[1];
-    const loopMatch = /\b(?:for|while)\s*\([^)]*\)\s*\{([\s\S]*?)\}/.exec(clean);
-    if (loopMatch) {
-      const body = loopMatch[1];
-      const overwriteRe = new RegExp(`\\b${accName}\\s*=(?!=)\\s*([^;\\n]+)`);
-      const ow = overwriteRe.exec(body);
-      if (ow && !new RegExp(`\\b${accName}\\b`).test(ow[1])) {
-        const ln = lineOfOffset(clean, loopMatch.index + loopMatch[0].indexOf(ow[0]));
+    const loopStartRe = /\b(?:for|while)\s*\([^)]*\)\s*\{/g;
+    let loopMatch: RegExpExecArray | null;
+    while ((loopMatch = loopStartRe.exec(clean))) {
+      const braceIdx = loopMatch.index + loopMatch[0].length - 1;
+      const block = extractBalancedBlock(clean, braceIdx);
+      if (!block) continue;
+      const overwriteRe = new RegExp(`(?<!\\.)(?<!\\b(?:let|const|var)\\s+)\\b${escapeRe(accName)}\\s*=(?!=)\\s*([^;\\n]+)`);
+      const ow = overwriteRe.exec(block.body);
+      if (ow && !new RegExp(`\\b${escapeRe(accName)}\\b`).test(ow[1])) {
+        const ln = lineOfOffset(clean, braceIdx + 1 + ow.index);
         return {
           ruleId: "js-accumulator-overwrite",
           lineNumber: ln,
@@ -255,35 +443,46 @@ function diagnoseJsLogic(userCode: string, targetCode: string): SemanticLogicDia
     }
   }
 
-  // 7. Function uses console.log instead of return when target expects return
-  if (/\breturn\b/.test(cleanTarget) && /\bfunction\b/.test(clean) && /\bconsole\.log\b/.test(clean) && !/\breturn\b/.test(clean)) {
-    const logMatch = /\bconsole\.log\b/.exec(clean)!;
-    const ln = lineOfOffset(clean, logMatch.index);
-    return {
-      ruleId: "js-log-instead-of-return",
-      lineNumber: ln,
-      snippet: lineText(userCode, ln),
-      tier1: [
-        `في السطر ${arNum(ln)} طبعت النتيجة بـ \`console.log\` لكن الدالة ما فيهاش \`return\` — فالمستدعي هيستلم \`undefined\`.`,
-        `On line ${ln}, the function calls \`console.log\` instead of \`return\`, so the caller receives \`undefined\`.`
-      ],
-      tier2: [
-        `الدالة المطلوبة لازم تُرجع القيمة باستخدام \`return\` بدل الاكتفاء بطباعتها على الشاشة.`,
-        `Use \`return\` to send the computed value back to the caller rather than only printing it.`
-      ],
-      visual: [
-        `console.log (عرض على الشاشة فقط)  ↔  return (إرجاع القيمة للمستدعي)`,
-        `console.log (display only)  ↔  return (hands value back to caller)`
-      ],
-      steps: [
-        `يا كمبيوتر: \`console.log\` بيطبع الرقم للعين بس ما بيسلّموش للكود اللي نادى الدالة؛ \`return\` هو اللي بيسلّم القيمة.`,
-        `Step-by-step: \`console.log\` prints to the console without passing data back; \`return\` delivers the value to the caller.`
-      ],
-      analogy: [
-        `الفرق بين إنك تقول لحد الرقم بصوت عالي (\`console.log\`) وبين إنك تديله الورقة في إيده يستخدمها (\`return\`).`,
-        `Saying a number out loud (\`console.log\`) vs handing over the written result so another step can use it (\`return\`).`
-      ]
-    };
+  // 7. Function uses console.log instead of return when target expects return (per-function balanced body)
+  if (/\breturn\b/.test(cleanTarget)) {
+    const fnStartRe = /\bfunction\b[^{]*\{/g;
+    let fnMatch: RegExpExecArray | null;
+    while ((fnMatch = fnStartRe.exec(clean))) {
+      const braceIdx = fnMatch.index + fnMatch[0].length - 1;
+      const block = extractBalancedBlock(clean, braceIdx);
+      if (!block) continue;
+      if (/\bconsole\.log\b/.test(block.body) && !/\breturn\b/.test(block.body)) {
+        // Avoid flagging unrelated helper loggers when another function in the snippet already returns.
+        if (/\breturn\b/.test(clean)) continue;
+        const logIdx = block.body.search(/\bconsole\.log\b/);
+        const ln = lineOfOffset(clean, braceIdx + 1 + logIdx);
+        return {
+          ruleId: "js-log-instead-of-return",
+          lineNumber: ln,
+          snippet: lineText(userCode, ln),
+          tier1: [
+            `في السطر ${arNum(ln)} طبعت النتيجة بـ \`console.log\` لكن الدالة ما فيهاش \`return\` — فالمستدعي هيستلم \`undefined\`.`,
+            `On line ${ln}, the function calls \`console.log\` instead of \`return\`, so the caller receives \`undefined\`.`
+          ],
+          tier2: [
+            `الدالة المطلوبة لازم تُرجع القيمة باستخدام \`return\` بدل الاكتفاء بطباعتها على الشاشة.`,
+            `Use \`return\` to send the computed value back to the caller rather than only printing it.`
+          ],
+          visual: [
+            `console.log (عرض على الشاشة فقط)  ↔  return (إرجاع القيمة للمستدعي)`,
+            `console.log (display only)  ↔  return (hands value back to caller)`
+          ],
+          steps: [
+            `يا كمبيوتر: \`console.log\` بيطبع الرقم للعين بس ما بيسلّموش للكود اللي نادى الدالة؛ \`return\` هو اللي بيسلّم القيمة.`,
+            `Step-by-step: \`console.log\` prints to the console without passing data back; \`return\` delivers the value to the caller.`
+          ],
+          analogy: [
+            `الفرق بين إنك تقول لحد الرقم بصوت عالي (\`console.log\`) وبين إنك تديله الورقة في إيده يستخدمها (\`return\`).`,
+            `Saying a number out loud (\`console.log\`) vs handing over the written result so another step can use it (\`return\`).`
+          ]
+        };
+      }
+    }
   }
 
   // 8. Off-by-one numeric bound vs target (< vs <=)
@@ -318,12 +517,16 @@ function diagnoseJsLogic(userCode: string, targetCode: string): SemanticLogicDia
     };
   }
 
-  // 9. while loop whose condition variable is never updated inside body
-  const whileMatch = /\bwhile\s*\(\s*([a-zA-Z_$][\w$]*)\s*(?:<|<=|>|>=|!=|!==)\s*[^)]+\)\s*\{([\s\S]*?)\}/.exec(clean);
-  if (whileMatch) {
+  // 9. while loop whose condition variable is never updated inside body (balanced braces)
+  const whileStartRe = /\bwhile\s*\(\s*([a-zA-Z_$][\w$]*)\s*(?:<|<=|>|>=|!=|!==)\s*[^)]+\)\s*\{/g;
+  let whileMatch: RegExpExecArray | null;
+  while ((whileMatch = whileStartRe.exec(clean))) {
     const condVar = whileMatch[1];
-    const body = whileMatch[2];
-    const mutates = new RegExp(`\\b${condVar}\\s*(?:\\+\\+|--|=|\\+=|-=|\\*=|/=)|(?:\\+\\+|--)\\s*${condVar}\\b`).test(body);
+    const braceIdx = whileMatch.index + whileMatch[0].length - 1;
+    const block = extractBalancedBlock(clean, braceIdx);
+    if (!block) continue;
+    const esc = escapeRe(condVar);
+    const mutates = new RegExp(`\\b${esc}\\s*(?:\\+\\+|--|=|\\+=|-=|\\*=|/=)|(?:\\+\\+|--)\\s*${esc}\\b`).test(block.body);
     if (!mutates) {
       const ln = lineOfOffset(clean, whileMatch.index);
       return {
@@ -384,12 +587,18 @@ function stripSqlSubqueries(sql: string): string {
   return out;
 }
 
+function extractOrderByClause(sql: string): string {
+  const m = /\bORDER\s+BY\b([\s\S]*?)(?:\bLIMIT\b|\bOFFSET\b|\bFETCH\b|;|$)/i.exec(sql);
+  return m ? m[1] : "";
+}
+
 function diagnoseSqlLogic(userCode: string, targetCode: string): SemanticLogicDiagnosis | null {
   const clean = stripStringsAndComments(userCode, true);
   const cleanTarget = stripStringsAndComments(targetCode, true);
+  const topLevelClean = stripSqlSubqueries(clean);
+  const topLevelTarget = stripSqlSubqueries(cleanTarget);
 
   // 1. Aggregate function inside WHERE clause (at the same query level, ignoring subqueries)
-  const topLevelClean = stripSqlSubqueries(clean);
   const whereAgg = /\bWHERE\b([\s\S]*?)(?:\bGROUP\s+BY\b|\bORDER\s+BY\b|\bLIMIT\b|;|$)/i.exec(topLevelClean);
   if (whereAgg && /\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(whereAgg[1])) {
     const ln = lineOfOffset(topLevelClean, whereAgg.index);
@@ -452,10 +661,10 @@ function diagnoseSqlLogic(userCode: string, targetCode: string): SemanticLogicDi
     };
   }
 
-  // 3. JOIN missing ON/USING condition (excluding CROSS JOIN / NATURAL JOIN)
-  const joinMatch = /\b(?:(INNER|LEFT|RIGHT|FULL)\s+(?:OUTER\s+)?)?JOIN\s+([A-Za-z_][\w]*)/i.exec(clean);
-  if (joinMatch && !/\b(?:CROSS|NATURAL)\s+JOIN\b/i.test(clean) && !/\b(?:ON|USING)\b/i.test(clean.slice(joinMatch.index))) {
-    const ln = lineOfOffset(clean, joinMatch.index);
+  // 3. JOIN missing ON/USING condition (excluding CROSS JOIN / NATURAL JOIN, scoped to top level)
+  const joinMatch = /\b(?:(INNER|LEFT|RIGHT|FULL)\s+(?:OUTER\s+)?)?JOIN\s+([A-Za-z_][\w]*)/i.exec(topLevelClean);
+  if (joinMatch && !/\b(?:CROSS|NATURAL)\s+JOIN\b/i.test(topLevelClean) && !/\b(?:ON|USING)\b/i.test(topLevelClean.slice(joinMatch.index))) {
+    const ln = lineOfOffset(topLevelClean, joinMatch.index);
     return {
       ruleId: "sql-join-missing-on",
       lineNumber: ln,
@@ -580,12 +789,14 @@ function diagnoseSqlLogic(userCode: string, targetCode: string): SemanticLogicDi
     };
   }
 
-  // 7. ORDER BY direction mismatch vs target
-  if (/\bORDER\s+BY\b/i.test(clean) && /\bORDER\s+BY\b/i.test(cleanTarget)) {
-    const targetDesc = /\bDESC\b/i.test(cleanTarget);
-    const userDesc = /\bDESC\b/i.test(clean);
+  // 7. ORDER BY direction mismatch vs target (scoped strictly to top-level ORDER BY clause)
+  const userOrder = extractOrderByClause(topLevelClean);
+  const targetOrder = extractOrderByClause(topLevelTarget);
+  if (userOrder && targetOrder) {
+    const targetDesc = /\bDESC\b/i.test(targetOrder);
+    const userDesc = /\bDESC\b/i.test(userOrder);
     if (targetDesc !== userDesc) {
-      const ln = lineOfOffset(clean, clean.search(/\bORDER\s+BY\b/i));
+      const ln = lineOfOffset(topLevelClean, topLevelClean.search(/\bORDER\s+BY\b/i));
       return {
         ruleId: "sql-order-direction",
         lineNumber: ln,
@@ -622,9 +833,9 @@ function diagnoseSqlLogic(userCode: string, targetCode: string): SemanticLogicDi
     }
   }
 
-  // 8. Missing DISTINCT when target expects SELECT DISTINCT
-  if (/\bSELECT\s+DISTINCT\b/i.test(cleanTarget) && /\bSELECT\b/i.test(clean) && !/\bDISTINCT\b/i.test(clean)) {
-    const ln = lineOfOffset(clean, clean.search(/\bSELECT\b/i));
+  // 8. Missing DISTINCT when top-level target expects SELECT DISTINCT
+  if (/\bSELECT\s+DISTINCT\b/i.test(topLevelTarget) && /\bSELECT\b/i.test(topLevelClean) && !/\bSELECT\s+DISTINCT\b/i.test(topLevelClean)) {
+    const ln = lineOfOffset(topLevelClean, topLevelClean.search(/\bSELECT\b/i));
     return {
       ruleId: "sql-missing-distinct",
       lineNumber: ln,
@@ -759,16 +970,20 @@ function diagnoseCsharpLogic(userCode: string, targetCode: string): SemanticLogi
     };
   }
 
-  // 4. Accumulator overwritten inside loop in C#
-  const csAcc = /\b(?:int|double|decimal)\s+(sum|total|count)\s*=\s*0(?:\.0)?\s*;/.exec(clean);
-  if (csAcc) {
+  // 4. Accumulator overwritten inside loop in C# (balanced braces)
+  const csAccRe = /\b(?:int|double|decimal)\s+(sum|total|count)\s*=\s*0(?:\.0)?\s*;/g;
+  let csAcc: RegExpExecArray | null;
+  while ((csAcc = csAccRe.exec(clean))) {
     const accName = csAcc[1];
-    const loopMatch = /\b(?:for|foreach|while)\s*\([^)]*\)\s*\{([\s\S]*?)\}/.exec(clean);
-    if (loopMatch) {
-      const body = loopMatch[1];
-      const redecl = new RegExp(`\\b(?:int|double|decimal|var)\\s+${accName}\\s*=`).exec(body);
+    const loopStartRe = /\b(?:for|foreach|while)\s*\([^)]*\)\s*\{/g;
+    let loopMatch: RegExpExecArray | null;
+    while ((loopMatch = loopStartRe.exec(clean))) {
+      const braceIdx = loopMatch.index + loopMatch[0].length - 1;
+      const block = extractBalancedBlock(clean, braceIdx);
+      if (!block) continue;
+      const redecl = new RegExp(`\\b(?:int|double|decimal|var)\\s+${escapeRe(accName)}\\s*=`).exec(block.body);
       if (redecl) {
-        const ln = lineOfOffset(clean, loopMatch.index + loopMatch[0].indexOf(redecl[0]));
+        const ln = lineOfOffset(clean, braceIdx + 1 + redecl.index);
         return {
           ruleId: "cs-loop-redeclaration",
           lineNumber: ln,
@@ -795,9 +1010,9 @@ function diagnoseCsharpLogic(userCode: string, targetCode: string): SemanticLogi
           ]
         };
       }
-      const ow = new RegExp(`\\b${accName}\\s*=(?!=)\\s*([^;\\n]+)`).exec(body);
-      if (ow && !new RegExp(`\\b${accName}\\b`).test(ow[1])) {
-        const ln = lineOfOffset(clean, loopMatch.index + loopMatch[0].indexOf(ow[0]));
+      const ow = new RegExp(`(?<!\\.)\\b${escapeRe(accName)}\\s*=(?!=)\\s*([^;\\n]+)`).exec(block.body);
+      if (ow && !new RegExp(`\\b${escapeRe(accName)}\\b`).test(ow[1])) {
+        const ln = lineOfOffset(clean, braceIdx + 1 + ow.index);
         return {
           ruleId: "cs-accumulator-overwrite",
           lineNumber: ln,
@@ -858,35 +1073,41 @@ function diagnoseCsharpLogic(userCode: string, targetCode: string): SemanticLogi
     };
   }
 
-  // 6. Non-void method prints with Console.WriteLine instead of returning
-  const methodMatch = /\b(?:public\s+|private\s+)?(?:static\s+)?(int|double|decimal|string|bool)\s+[A-Za-z_]\w*\s*\([^)]*\)\s*\{([\s\S]*?)\}/.exec(clean);
-  if (methodMatch && !/\breturn\b/.test(methodMatch[2])) {
-    const ln = lineOfOffset(clean, methodMatch.index);
-    return {
-      ruleId: "cs-missing-return",
-      lineNumber: ln,
-      snippet: lineText(userCode, ln),
-      tier1: [
-        `في السطر ${arNum(ln)} الدالة نوع إرجاعها \`${methodMatch[1]}\` لكنها ما فيهاش \`return\` — في C# الدالة غير \`void\` لازم تُرجع قيمة من نفس نوعها.`,
-        `On line ${ln}, this \`${methodMatch[1]}\` method has no \`return\` statement — non-\`void\` methods in C# must return a matching value.`
-      ],
-      tier2: [
-        `أضف \`return ...;\` بقيمة من نوع \`${methodMatch[1]}\` في نهاية الدالة.`,
-        `Add \`return ...;\` with a \`${methodMatch[1]}\` value before the method ends.`
-      ],
-      visual: [
-        `نوع الدالة (${methodMatch[1]}) ← return قيمة من نفس النوع ✅`,
-        `Method type (${methodMatch[1]}) → return matching value ✅`
-      ],
-      steps: [
-        `يا كمبيوتر: الطباعة بـ \`Console.WriteLine\` لا تغني عن \`return\`؛ المترجم ينتظر قيمة مُرجَعة من نوع \`${methodMatch[1]}\`.`,
-        `Step-by-step: printing does not satisfy a \`${methodMatch[1]}\` return type; the compiler requires a \`return\` statement.`
-      ],
-      analogy: [
-        `زي دالة موعودة ترجّعلك فاتورة (\`${methodMatch[1]}\`) بس اكتفت إنها تقرأها بصوت عالي وما سلّمتهاش!`,
-        `Like a method promising to hand back a receipt (\`${methodMatch[1]}\`), but only reading it aloud without returning it!`
-      ]
-    };
+  // 6. Non-void method missing return statement (balanced braces)
+  const methodStartRe = /\b(?:public\s+|private\s+|protected\s+|internal\s+)?(?:static\s+|async\s+)*(int|double|decimal|string|bool)\s+[A-Za-z_]\w*\s*\([^)]*\)\s*\{/g;
+  let methodMatch: RegExpExecArray | null;
+  while ((methodMatch = methodStartRe.exec(clean))) {
+    const braceIdx = methodMatch.index + methodMatch[0].length - 1;
+    const block = extractBalancedBlock(clean, braceIdx);
+    if (!block) continue;
+    if (!/\breturn\b/.test(block.body)) {
+      const ln = lineOfOffset(clean, methodMatch.index);
+      return {
+        ruleId: "cs-missing-return",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} الدالة نوع إرجاعها \`${methodMatch[1]}\` لكنها ما فيهاش \`return\` — في C# الدالة غير \`void\` لازم تُرجع قيمة من نفس نوعها.`,
+          `On line ${ln}, this \`${methodMatch[1]}\` method has no \`return\` statement — non-\`void\` methods in C# must return a matching value.`
+        ],
+        tier2: [
+          `أضف \`return ...;\` بقيمة من نوع \`${methodMatch[1]}\` في نهاية الدالة.`,
+          `Add \`return ...;\` with a \`${methodMatch[1]}\` value before the method ends.`
+        ],
+        visual: [
+          `نوع الدالة (${methodMatch[1]}) ← return قيمة من نفس النوع ✅`,
+          `Method type (${methodMatch[1]}) → return matching value ✅`
+        ],
+        steps: [
+          `يا كمبيوتر: الطباعة بـ \`Console.WriteLine\` لا تغني عن \`return\`؛ المترجم ينتظر قيمة مُرجَعة من نوع \`${methodMatch[1]}\`.`,
+          `Step-by-step: printing does not satisfy a \`${methodMatch[1]}\` return type; the compiler requires a \`return\` statement.`
+        ],
+        analogy: [
+          `زي دالة موعودة ترجّعلك فاتورة (\`${methodMatch[1]}\`) بس اكتفت إنها تقرأها بصوت عالي وما سلّمتهاش!`,
+          `Like a method promising to hand back a receipt (\`${methodMatch[1]}\`), but only reading it aloud without returning it!`
+        ]
+      };
+    }
   }
 
   return null;

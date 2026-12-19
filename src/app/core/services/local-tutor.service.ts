@@ -161,6 +161,7 @@ export class LocalTutorService {
     style: CoachingStyle;
     profile: LearnerCoachProfile;
   } {
+    this.revision();
     const profile = this.learnerModel.profile(this.prefs().styleMode, attempt.profile);
     const diagnosis = diagnoseCodeAttempt(attempt);
     const style = profile.activeStyle;

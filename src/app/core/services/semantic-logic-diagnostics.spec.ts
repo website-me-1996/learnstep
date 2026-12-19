@@ -204,6 +204,28 @@ describe("Deep semantic logic diagnostics (JS / SQL / C#)", () => {
       targetCode: "SELECT Name FROM (SELECT Name, Score FROM Students LIMIT 3) AS top_rows ORDER BY Name;"
     });
     expect(subqueryLimit.ruleId).not.toBe("sql-limit-before-order");
+
+    // Nested ORDER BY DESC in a subquery with ascending outer ORDER BY must NOT trigger sql-order-direction
+    const nestedOrder = diagnoseCodeAttempt({
+      profile: "default",
+      track: "database",
+      kind: "output",
+      task: "Sort top rows ascending by name",
+      userCode: "SELECT Name FROM (SELECT Name, Score FROM Students ORDER BY Score DESC LIMIT 5) t ORDER BY Name;",
+      targetCode: "SELECT Name FROM (SELECT Name, Score FROM Students ORDER BY Score DESC LIMIT 3) t ORDER BY Name;"
+    });
+    expect(nestedOrder.ruleId).not.toBe("sql-order-direction");
+
+    // Subquery SELECT DISTINCT must NOT trigger sql-missing-distinct on outer query
+    const subqueryDistinct = diagnoseCodeAttempt({
+      profile: "default",
+      track: "database",
+      kind: "output",
+      task: "List students from distinct cities",
+      userCode: "SELECT Name FROM Students WHERE City IN (SELECT DISTINCT City FROM Branches);",
+      targetCode: "SELECT Name FROM Students WHERE City IN (SELECT DISTINCT City FROM ActiveBranches);"
+    });
+    expect(subqueryDistinct.ruleId).not.toBe("sql-missing-distinct");
   });
 
   it("diagnoses common C# semantic logic mistakes accurately", () => {
@@ -279,6 +301,74 @@ describe("Deep semantic logic diagnostics (JS / SQL / C#)", () => {
     });
     expect(tsNumber.kind).not.toBe("typo");
     expect(tsNumber.tier1[0]).not.toContain("`Number`");
+  });
+
+  it("handles nested braces, lexical shadowing, and unrelated helper functions without false positives", () => {
+    // C# method with nested if { ... } followed by return must NOT trigger cs-missing-return
+    const csNestedReturn = diagnoseCodeAttempt({
+      profile: "default",
+      track: "csharp",
+      kind: "output",
+      task: "Clamp positive value",
+      userCode: "int Clamp(int x) {\n  if (x < 0) {\n    x = 0;\n  }\n  return x;\n}",
+      targetCode: "int Clamp(int x) {\n  if (x < 0) { return 0; }\n  return x;\n}"
+    });
+    expect(csNestedReturn.ruleId).not.toBe("cs-missing-return");
+
+    // JS .map callback with nested if { return ... } must NOT trigger js-callback-missing-return
+    const jsNestedMap = diagnoseCodeAttempt({
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Transform positives",
+      userCode: "const out = nums.map(x => {\n  if (x > 0) {\n    return x * 2;\n  }\n  return 0;\n});",
+      targetCode: "const out = nums.map(x => x > 0 ? x * 2 : 0);"
+    });
+    expect(jsNestedMap.ruleId).not.toBe("js-callback-missing-return");
+
+    // JS const shadowed by function parameter must NOT trigger js-const-reassign
+    const jsShadowedParam = diagnoseCodeAttempt({
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Format title",
+      userCode: "const title = 'hello';\nfunction format(title) {\n  title = title.trim();\n  return title;\n}",
+      targetCode: "const title = 'hello';\nfunction format(t) {\n  return t.trim().toUpperCase();\n}"
+    });
+    expect(jsShadowedParam.ruleId).not.toBe("js-const-reassign");
+
+    // JS const shadowed inside block scope must NOT trigger js-const-reassign
+    const jsShadowedBlock = diagnoseCodeAttempt({
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Block scope example",
+      userCode: "const score = 10;\nif (true) {\n  let score = 5;\n  score += 1;\n}",
+      targetCode: "const score = 10;\nconsole.log(score);"
+    });
+    expect(jsShadowedBlock.ruleId).not.toBe("js-const-reassign");
+
+    // JS while loop mutating counter inside nested if { ... } must NOT trigger js-while-no-update
+    const jsWhileNested = diagnoseCodeAttempt({
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Advance counter conditionally",
+      userCode: "let i = 0;\nwhile (i < 5) {\n  if (true) {\n    i++;\n  }\n}",
+      targetCode: "let i = 0;\nwhile (i < 5) { i += 2; }"
+    });
+    expect(jsWhileNested.ruleId).not.toBe("js-while-no-update");
+
+    // Helper logger function alongside a returning function must NOT falsely trigger js-log-instead-of-return
+    const jsHelperLogger = diagnoseCodeAttempt({
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Double number",
+      userCode: "function log() { console.log('hi'); }\nfunction double(x) { return x * 3; }",
+      targetCode: "function double(x) { return x * 2; }"
+    });
+    expect(jsHelperLogger.ruleId).not.toBe("js-log-instead-of-return");
   });
 });
 

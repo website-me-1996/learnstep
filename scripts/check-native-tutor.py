@@ -69,10 +69,11 @@ with preview() as base, sync_playwright() as pw:
         reexplain_btn = coach.locator("[data-reexplain-btn]")
         expect(reexplain_btn).to_be_visible()
         reexplain_btn.click()
-        expect(coach.locator("[data-reexplain-text]")).to_contain_text("(1/3)")
+        expect(coach.locator("[data-reexplain-text]")).to_contain_text("1/3")
+        expect(reexplain_btn).to_contain_text("زاوية شرح تانية" if lang == "ar" else "Next angle")
         angle1 = coach.locator("[data-reexplain-text]").inner_text()
         reexplain_btn.click()
-        expect(coach.locator("[data-reexplain-text]")).to_contain_text("(2/3)")
+        expect(coach.locator("[data-reexplain-text]")).to_contain_text("2/3")
         angle2 = coach.locator("[data-reexplain-text]").inner_text()
         assert angle2 != angle1, (angle1, angle2)
 
@@ -83,9 +84,11 @@ with preview() as base, sync_playwright() as pw:
         expect(qa.locator("p[role=status]")).to_contain_text("price")
 
         # Verify Egyptian Arabic / English re-explanation inside Ask about your attempt
+        # stays inside Q&A without overwriting the hint box panel above
         qa.locator("input").fill("بسطها" if lang == "ar" else "explain another way")
         qa.get_by_role("button", name="اشرح لي" if lang == "ar" else "Explain").click()
-        expect(qa.locator("p[role=status]")).to_contain_text("(3/3)")
+        expect(qa.locator("p[role=status]")).to_contain_text("1/3")
+        expect(coach.locator("[data-reexplain-text]")).to_contain_text("2/3")
 
         # 2b. Practice: ONE unified hint button (no duplicate smart-hint button) + re-explain
         page.goto(base + "/practice/web/reading-card")
@@ -101,7 +104,7 @@ with preview() as base, sync_playwright() as pw:
         expect(lab.locator(".hint-text")).to_be_visible()
         expect(lab.locator("[data-reexplain-btn]")).to_be_visible()
         lab.locator("[data-reexplain-btn]").click()
-        expect(lab.locator("[data-reexplain-text]")).to_contain_text("(1/3)")
+        expect(lab.locator("[data-reexplain-text]")).to_contain_text("1/3")
         lab.locator("button.hint").click()
         expect(lab.locator(".hint-style-tip")).to_be_visible()
         # Advance to step 2 (code editor) and verify unified hint works for code attempts too

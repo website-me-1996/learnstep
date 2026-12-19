@@ -1,3 +1,4 @@
+import { computed } from "@angular/core";
 import { TestBed } from "@angular/core/testing";
 import { afterEach, describe, expect, it } from "vitest";
 import { LocalTutorService, weeklyInput, trustedWeeklyPlan } from "./local-tutor.service";
@@ -208,5 +209,23 @@ describe("Learn Step Native Local Tutor", () => {
     expect(tutor.choose(coach)?.id).toBe(selected?.id);
     tutor.toggle(false);
     expect(tutor.choose(coach)).toBeNull();
+  });
+
+  it("re-evaluates diagnoseAttempt reactively inside computed() when tutor style or profile updates", () => {
+    const tutor = TestBed.inject(LocalTutorService);
+    const attempt = {
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Fix loop",
+      userCode: "for (let i = 0; i <= items.length; i++) {}"
+    };
+    const activeStyle = computed(() => tutor.diagnoseAttempt(attempt).style);
+    tutor.setStyleMode("visual");
+    expect(activeStyle()).toBe("visual");
+    tutor.setStyleMode("steps");
+    expect(activeStyle()).toBe("steps");
+    tutor.refreshProfile();
+    expect(activeStyle()).toBe("steps");
   });
 });

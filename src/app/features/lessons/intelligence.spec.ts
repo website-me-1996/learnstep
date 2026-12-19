@@ -1,5 +1,6 @@
 import {it,expect} from 'vitest';
 import {teach} from './intelligence';
+import {BILINGUAL_CONCEPTS} from './bilingual-concepts';
 import {catalog} from './intelligence-catalog';
 import {missingColumn} from '../practice/missing-column';
 it('keeps the checker authoritative',()=>{
@@ -68,6 +69,21 @@ it('handles Egyptian Arabic & English concept contrasts and re-explanation follo
 
   expect(teach('بسطها شوية','js','Line 1','ar',undefined,()=>'ALT-AR')).toBe('ALT-AR');
   expect(teach('explain another way','js','Line 1','en',undefined,()=>'ALT-EN')).toBe('ALT-EN');
+
+  // Every English concept & example must stay strictly Arabic-free
+  for(const entry of BILINGUAL_CONCEPTS){
+    expect(entry.en).not.toMatch(/[\u0600-\u06FF]/);
+    if(entry.example){
+      const enExample=Array.isArray(entry.example)?entry.example[1]:entry.example;
+      expect(enExample).not.toMatch(/[\u0600-\u06FF]/);
+    }
+  }
+  const divSpanEn=teach('example of div and span','html','','en');
+  expect(divSpanEn).toContain('Price:');
+  expect(divSpanEn).not.toMatch(/[\u0600-\u06FF]/);
+  const hrefSrcEn=teach('example of href and src','html','','en');
+  expect(hrefSrcEn).toContain('About');
+  expect(hrefSrcEn).not.toMatch(/[\u0600-\u06FF]/);
 });
 it('keeps all concepts',()=>expect(new Set(catalog.map(x=>x.id)).size).toBe(614));
 it('names a single missing field without guessing aliases',()=>{
