@@ -24,6 +24,9 @@
     "protocol": "learnstep-link/v1",
     "exports": [{ "network": "learnstep", "front_man": "next_step", "url": "learnstep" }]
   },
+  "actions": {
+    "agentTools": ["learning_context"]
+  },
   "deployment": {
     "mode": "static",
     "self_contained_runtime": true,

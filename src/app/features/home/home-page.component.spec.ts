@@ -158,4 +158,15 @@ describe("Angular home page", () => {
     expect(fixture.nativeElement.textContent).toContain("did not match exactly one lesson");
   });
 
+  it("includes a collapsed optional agent network panel with conformance marks on the home page", async () => {
+    const fixture = await createPage(() => of([course]), { ok: true, value: progress });
+    const panel = fixture.nativeElement.querySelector("learnstep-model-panel") as HTMLElement | null;
+    expect(panel).not.toBeNull();
+    expect(panel!.querySelector("details")?.hasAttribute("open")).toBe(false);
+    expect(panel!.querySelector('[data-agent-check="key"]')).not.toBeNull();
+    expect(panel!.querySelector('[data-agent-check="key-save"]')).not.toBeNull();
+    expect(panel!.querySelector('[data-agent-check="input"]')).not.toBeNull();
+    expect(panel!.querySelector('[data-agent-check="send"]')).not.toBeNull();
+  });
+
 });

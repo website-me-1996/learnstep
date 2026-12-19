@@ -125,6 +125,7 @@
       <learnstep-saved-project-data #project />
       <a class="home-text-link" routerLink="/project">{{ appearance.text('افتح مشروعاتي', 'Open my projects') }}</a>
     </details>
+    <learnstep-model-panel class="home-agent-panel" data-home-section="agent-network" />
   </div>
   @if(signedIn()){
     @if(progress();as data){

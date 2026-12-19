@@ -19,7 +19,7 @@
 .home-visitor-benefits,.home-course-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 .home-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-dashboard-widgets{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
-.home-visitor-benefits article,.home-dashboard-stats article,.home-widget,.home-join,.home-course-section,.home-course-card,.home-disclosure,.home-message{min-width:0;padding:clamp(12px,2vw,20px);background:var(--app-surface);border:1px solid var(--app-line);border-radius:16px;overflow-wrap:anywhere}
+.home-visitor-benefits article,.home-dashboard-stats article,.home-widget,.home-join,.home-course-section,.home-course-card,.home-disclosure,.home-agent-panel,.home-message{min-width:0;padding:clamp(12px,2vw,20px);background:var(--app-surface);border:1px solid var(--app-line);border-radius:16px;overflow-wrap:anywhere}
 .home-visitor-benefits h2,.home-widget h2,.home-join h2{font-size:1.02rem;margin:8px 0}.home-visitor-benefits p,.home-join p,.home-widget p,.home-course-description,.home-section-heading p,.home-resume-note{font-size:.88rem;color:var(--app-muted);margin:0;line-height:1.7}
 .benefit-icon,.home-course-mark{display:inline-grid;place-items:center;width:2.25rem;height:2.25rem;border-radius:10px;background:var(--app-soft);color:var(--app-accent);font:700 .86rem system-ui}
 .home-dashboard-stats article,.home-widget{display:grid;gap:8px;align-content:start}.home-dashboard-stats article{border-block-start:3px solid var(--app-accent)}
