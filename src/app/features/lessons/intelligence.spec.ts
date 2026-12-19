@@ -38,11 +38,16 @@ it('defaults concept retrieval to the active attempt track while honoring explic
   const globalFallback=teach('اشرح الدوال','','');
   expect(globalFallback).toContain('الدوال');
 });
-it('supports English diagnostic and conceptual Q&A alongside Arabic',()=>{
+it('supports English diagnostic and conceptual Q&A without leaking Arabic catalog text',()=>{
   expect(teach('where is my error?','js','Line 2: check condition','en')).toBe('Line 2: check condition');
   expect(teach('difference between where and having','database','','en')).toContain('GROUP BY');
   expect(teach('compare inner and left join','database','','en')).toContain('NULL');
   expect(teach('how does a signal work?','angular','','en')).toContain('count()');
+  const groupCount=teach('explain GROUP BY and COUNT','database','Check COUNT clause','en');
+  expect(groupCount).toContain('GROUP BY');
+  expect(groupCount).not.toMatch(/[\u0600-\u06FF]/);
+  const translated=teach('explain CSS','css','Check selector','en',(_t,text)=>text.includes('CSS')?'CSS styles web pages.':'Styled lesson');
+  expect(translated).not.toMatch(/[\u0600-\u06FF]/);
 });
 it('keeps all concepts',()=>expect(new Set(catalog.map(x=>x.id)).size).toBe(614));
 it('names a single missing field without guessing aliases',()=>{

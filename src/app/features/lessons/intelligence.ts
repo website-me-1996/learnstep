@@ -76,7 +76,30 @@ const tokenList = (s: string) => new Set(norm(s).split(/[^\p{L}\d#+]+/u));
 let index: { x: Lesson; title: Set<string>; body: Set<string> }[] | undefined;
 let tracks: Set<string> | undefined;
 
-export function teach(q: string, trackId: string, evidence: string, lang: "ar" | "en" = "ar") {
+const HAS_ARABIC = /[\u0600-\u06FF]/;
+
+const EN_CONCEPTS: readonly { pattern: RegExp; text: string }[] = [
+  { pattern: /\bgroup\s*by\b|\bcount\b|\bsum\b|\bavg\b|\baggregat/, text: "GROUP BY collects rows with matching column values into groups so aggregate functions like COUNT(), SUM(), and AVG() compute one summary value per group." },
+  { pattern: /\border\s*by\b|\bdesc\b|\basc\b|\blimit\b/, text: "ORDER BY sorts output rows (ASC for lowest-to-highest, DESC for highest-to-lowest), and LIMIT restricts how many rows are returned." },
+  { pattern: /\bnull\b/, text: "In SQL, NULL means a missing or unknown value. Test for it using IS NULL or IS NOT NULL rather than = NULL." },
+  { pattern: /\bpadding\b|\bmargin\b|\bbox\b/, text: "In the CSS box model, padding is inner space between content and border, while margin is outer space separating the element from neighbors." },
+  { pattern: /\bflex|\bjustify|\balign|\bgrid\b/, text: "Flexbox arranges items along a single main axis (justify-content) and cross axis (align-items), while CSS Grid arranges items across both rows and columns." },
+  { pattern: /\bselector\b|\bspecificity\b/, text: "CSS selectors target elements (by tag, .class, or #id). When rules conflict, the more specific selector wins (ID > class > tag)." },
+  { pattern: /\barray\b|\bindex\b|\blength\b/, text: "Arrays are zero-indexed: the first item is at index 0 and the last item is at array.length - 1." },
+  { pattern: /\bfunction\b|\breturn\b/, text: "A function groups reusable logic. Use return to send a computed value back to the caller (printing to the console does not return a value)." },
+  { pattern: /\bconst\b|\blet\b|\bvariable\b/, text: "Use const when a variable binding should not be reassigned, and let when its value will change over time." },
+  { pattern: /\bcomponent\b|\btemplate\b|\bbinding\b|\binterpolation\b/, text: "An Angular component pairs a TypeScript class with an HTML template. Use {{ property }} for text interpolation, [prop] for property binding, and (event) for event handling." },
+  { pattern: /\bsignal\b|\bcomputed\b/, text: "In Angular, a signal holds reactive state. Read its value with parentheses like count(), update it with set()/update(), and derive values with computed()." },
+  { pattern: /\bclass\b|\bobject\b|\bconstructor\b/, text: "A class defines a blueprint of properties and methods; an object is a concrete instance created from that blueprint." }
+];
+
+export function teach(
+  q: string,
+  trackId: string,
+  evidence: string,
+  lang: "ar" | "en" = "ar",
+  translate?: (track: string, text: string) => string
+) {
   const s = norm(q.trim());
   const example = /مثال|example/.test(s);
   const diagnostic = /غلط|خطا|مش شغال|فين المشكل|error|wrong|تلميح|hint|bug|fix|fail/.test(s);
@@ -148,7 +171,18 @@ export function teach(q: string, trackId: string, evidence: string, lang: "ar" |
   }
 
   for (const [name, id] of [["cross", "074-cross"], ["self", "073-self"], ["right", "071-right-full"], ["full", "071-right-full"]]) {
-    if (s.includes(name) && s.includes("join")) return explainTopic("database-" + id + "-join");
+    if (s.includes(name) && s.includes("join")) {
+      if (lang === "en") {
+        const enJoins: Record<string, string> = {
+          cross: "CROSS JOIN pairs every row of the first table with every row of the second table (Cartesian product).",
+          self: "A SELF JOIN joins a table to itself using two table aliases to compare rows within the same table.",
+          right: "RIGHT JOIN keeps all rows from the right table and fills unmatched left columns with NULL.",
+          full: "FULL JOIN keeps all rows from both tables, filling unmatched columns on either side with NULL."
+        };
+        return enJoins[name];
+      }
+      return explainTopic("database-" + id + "-join");
+    }
   }
 
   if (/\bjoin\b|جوين|ربط الجد/.test(s)) {
@@ -172,8 +206,10 @@ export function teach(q: string, trackId: string, evidence: string, lang: "ar" |
     return lang === "en" ? (example ? labs[key][5] : labs[key][6]) : labs[key][example ? 5 : 4];
   }
 
-  if (lang === "en" && /\bsignal\b|\bcomputed\b/.test(s)) {
-    return "In Angular, a signal holds reactive state. Read its current value by calling it with parentheses like count(), update it with set() or update(), and derive values with computed().";
+  if (lang === "en") {
+    for (const entry of EN_CONCEPTS) {
+      if (entry.pattern.test(s)) return entry.text;
+    }
   }
 
   const words = [...new Set(norm(s)
@@ -200,14 +236,26 @@ export function teach(q: string, trackId: string, evidence: string, lang: "ar" |
 
   const best = ranked[0];
   if (best?.n >= 3 && best.n === ranked[1]?.n) {
-    return lang === "en"
-      ? `Which lesson did you mean: ${best.x.title} or ${ranked[1].x.title}?`
-      : "تقصد أي درس؟ " + best.x.title + " أم " + ranked[1].x.title + "؟";
+    if (lang === "en") {
+      const t1 = translate ? translate(best.x.track, best.x.title) : best.x.title;
+      const t2 = translate ? translate(ranked[1].x.track, ranked[1].x.title) : ranked[1].x.title;
+      if (!HAS_ARABIC.test(t1) && !HAS_ARABIC.test(t2)) {
+        return `Which lesson did you mean: ${t1} or ${t2}?`;
+      }
+      return `Multiple lessons matched your question. Focus on your current attempt: ${evidence}`;
+    }
+    return "تقصد أي درس؟ " + best.x.title + " أم " + ranked[1].x.title + "؟";
   }
   if (best?.n >= 3) {
-    return lang === "en"
-      ? `From lesson “${best.x.title}”:\n${best.x.concept}`
-      : "من درس «" + best.x.title + "»\n" + best.x.concept;
+    if (lang === "en") {
+      const titleEn = translate ? translate(best.x.track, best.x.title) : best.x.title;
+      const conceptEn = translate ? translate(best.x.track, best.x.concept) : best.x.concept;
+      if (!HAS_ARABIC.test(conceptEn) && !HAS_ARABIC.test(titleEn)) {
+        return `From lesson “${titleEn}”:\n${conceptEn}`;
+      }
+      return `Check this concept in your current attempt: ${evidence}`;
+    }
+    return "من درس «" + best.x.title + "»\n" + best.x.concept;
   }
   return lang === "en"
     ? `I could not match a specific concept for that question. Here is what your attempt shows: ${evidence}`

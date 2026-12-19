@@ -36,6 +36,7 @@ interface StoredTutorPrefs {
 interface PendingHintTracker {
   profileId: string;
   track: string;
+  task: string;
   skill: string | null;
   style: CoachingStyle;
   at: number;
@@ -168,14 +169,14 @@ export class LocalTutorService {
 
   noteHintShown(profileId: string, track: string, task: string, style: CoachingStyle): void {
     const skill = identify(track, task);
-    this.pendingHint = { profileId, track, skill, style, at: Date.now() };
+    this.pendingHint = { profileId, track, task: task.trim(), skill, style, at: Date.now() };
   }
 
   noteAttemptResult(profileId: string, track: string, task: string, passed: boolean): void {
     const pending = this.pendingHint;
     if (!pending) return;
     const withinWindow = Date.now() - pending.at <= 30 * 60 * 1000;
-    if (!withinWindow || pending.profileId !== profileId || pending.track !== track) {
+    if (!withinWindow || pending.profileId !== profileId || pending.track !== track || pending.task !== task.trim()) {
       if (!withinWindow) this.pendingHint = null;
       return;
     }

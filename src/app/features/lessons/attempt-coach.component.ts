@@ -3,6 +3,7 @@ import { identify } from "../adaptive/adaptive";
 import { Component, DestroyRef, computed, inject, input, output, signal } from "@angular/core";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
+import { CurriculumLocaleService } from "../../core/services/curriculum-locale.service";
 import { diagnoseCodeAttempt, type CoachingStyle, type DiagnosticAttemptInput } from "../../core/services/native-code-diagnostics";
 
 export interface Attempt extends DiagnosticAttemptInput {}
@@ -150,6 +151,7 @@ export class AttemptCoachComponent {
 
   readonly tutor = inject(LocalTutorService);
   readonly a = inject(AppearancePreferencesService);
+  private readonly locale = inject(CurriculumLocaleService);
   private readonly ref = inject(DestroyRef);
 
   readonly skill = computed(() => identify(this.attempt().track, this.attempt().task));
@@ -227,7 +229,13 @@ export class AttemptCoachComponent {
     try {
       const { teach } = await import("./intelligence");
       if (!current()) return;
-      const message = teach(question.slice(0, 180), attempt.track, evidence, lang);
+      const message = teach(
+        question.slice(0, 180),
+        attempt.track,
+        evidence,
+        lang,
+        lang === "en" ? (track, text) => this.locale.translate(track as never, text) : undefined
+      );
       this.response.set({ attempt, message });
       if (this.builtIn() && this.stage() === 0) this.showHint();
     } catch {

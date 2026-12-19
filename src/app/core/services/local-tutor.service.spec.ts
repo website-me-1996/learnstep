@@ -156,9 +156,13 @@ describe("Learn Step Native Local Tutor", () => {
     expect(personalized.styleStats.steps.rate).toBe(25);
   });
 
-  it("records hint-to-recovery outcomes into the active profile storage", () => {
+  it("records hint-to-recovery outcomes only for the exact hinted task in the active profile", () => {
     const tutor = TestBed.inject(LocalTutorService);
     tutor.noteHintShown("default", "js", "for loop boundaries", "steps");
+    // Unrelated task in the same track must NOT consume or skew the hinted task's outcome.
+    tutor.noteAttemptResult("default", "js", "different task in same track", false);
+    expect(localStorage.getItem("learnstep-coach-profile-v1:default")).toBeNull();
+    // Matching task records the real recovery.
     tutor.noteAttemptResult("default", "js", "for loop boundaries", true);
     const saved = JSON.parse(localStorage.getItem("learnstep-coach-profile-v1:default") || "[]");
     expect(saved).toHaveLength(1);
