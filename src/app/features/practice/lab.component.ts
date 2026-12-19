@@ -1,5 +1,5 @@
 import {missingColumn} from './missing-column';
-import { Component, ElementRef, ViewChild, inject, input, signal } from "@angular/core";
+import { Component, ElementRef, ViewChild, computed, inject, input, signal } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { Lab, practiceTracks } from "../../../../practice-catalog.js";
@@ -13,6 +13,8 @@ import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/lear
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
 import { AttemptCoachComponent, Attempt } from "../lessons/attempt-coach.component";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
+import type { CoachingStyle } from "../../core/services/native-code-diagnostics";
+import { buildReexplanations } from "../../core/services/reexplain";
 import { Checkpoint, Pair, Result, Step, checkPreview, contextCode, readLab, snippets } from "./lab-model";
 
 @Component({
@@ -25,7 +27,7 @@ export class LabComponent {
   readonly next=input<Lab>();
   readonly a=inject(AppearancePreferencesService);
   private readonly feedback=inject(LearningFeedbackService);
-  private readonly tutor=inject(LocalTutorService);
+  readonly tutor=inject(LocalTutorService);
   private readonly reader=inject(LearnerStorageService);
   private readonly storage=inject(LEARNER_STORAGE) as Storage|null;
   private readonly active=this.reader.activeProfile();
@@ -47,6 +49,20 @@ export class LabComponent {
   readonly attempt=signal<Result|null>(null);
   readonly coach=signal<Attempt|null>(null);
   readonly hints=signal(0);
+  readonly reexplainIndex=signal(-1);
+  readonly coachAnalysis=computed(()=>{
+    const failed=this.coach();
+    return failed && this.tutor.status().enabled ? this.tutor.diagnoseAttempt(failed) : null;
+  });
+  readonly practiceReexplanations=computed(()=>{
+    const failed=this.coach();
+    const analysis=this.coachAnalysis();
+    return failed && analysis ? buildReexplanations(failed, analysis.diagnosis) : [];
+  });
+  readonly activeReexplanation=computed(()=>{
+    const idx=this.reexplainIndex();
+    return idx >= 0 ? this.practiceReexplanations()[idx] ?? null : null;
+  });
   readonly solution=signal(false);
   readonly before=signal(false);
   readonly preview=signal(false);
@@ -84,6 +100,29 @@ export class LabComponent {
     }).fallback : practiceGuidance(this.lab(),step,this.attempt())[stage-1];
     return this.label(pair);
   }
+  get nativeDiagnosisText():string{
+    const analysis=this.coachAnalysis();
+    if(!analysis || this.hints()<=0) return "";
+    const diag=analysis.diagnosis;
+    const pair=this.hints()>=2 ? diag.tier2 : diag.tier1;
+    const text=this.a.text(pair[0], pair[1]).trim();
+    const base=this.guidance.trim();
+    if(!text || base===text || base.includes(text) || text.includes(base)) return "";
+    return text;
+  }
+  styleLabel(style:CoachingStyle):string{
+    const map:Record<CoachingStyle,[string,string]>={
+      visual:["أسلوب بصري","Visual map"],
+      steps:["خطوة بخطوة","Step-by-step"],
+      example:["مقارنة سريعة","Quick comparison"]
+    };
+    return this.a.text(...map[style]);
+  }
+  reexplainPractice():void{
+    const angles=this.practiceReexplanations();
+    if(!angles.length) return;
+    this.reexplainIndex.update(i=>(i+1)%angles.length);
+  }
   label(value?:Pair){return value?this.a.text(...value):"";}
 
   ngOnInit(){
@@ -120,7 +159,7 @@ export class LabComponent {
   }
   private clear(){
     this.status.set("");this.attempt.set(null);this.coach.set(null);
-    this.hints.set(0);this.solution.set(false);this.before.set(false);
+    this.hints.set(0);this.reexplainIndex.set(-1);this.solution.set(false);this.before.set(false);
   }
   edit(value:string){
     if(this.busy() || !this.step || this.accepted) return;
@@ -145,6 +184,11 @@ export class LabComponent {
   hint(){
     if(this.blocked() || !this.step || this.hints()>=2 || this.accepted) return;
     this.hints.update(n=>n+1);
+    const failed=this.coach();
+    const analysis=this.coachAnalysis();
+    if(failed && analysis){
+      this.tutor.noteHintShown(this.profile,failed.track,failed.task,analysis.style,failed.attemptKey);
+    }
     this.record(this.step,false,undefined,this.hints());
   }
   choose(index:number){
@@ -176,6 +220,7 @@ export class LabComponent {
     const diag=s.kind==="csharp"?diagnoseCsharpAttempt({lab:this.lab(),step:s,userCode:this.code,
       snippets:snippets(this.state()),attempt:result,language:this.a.locale()}):null;
     this.hints.set(0);
+    this.reexplainIndex.set(-1);
     const column=s.kind==="sql"&&result.error?missingColumn(this.example,result.result?.columns):undefined;
     this.attempt.set(diag?{...result,error:diag.summary}:column?{...result,error:column}:result);
     this.before.set(false);

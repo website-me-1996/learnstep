@@ -51,6 +51,24 @@ it('supports English diagnostic and conceptual Q&A without leaking Arabic catalo
   expect(teach('what is class?','css','','en')).toContain('.class selector');
   expect(teach('what is class?','csharp','','en')).toContain('blueprint');
 });
+it('handles Egyptian Arabic & English concept contrasts and re-explanation follow-ups',()=>{
+  expect(teach('الفرق بين let و const','js','')).toContain('const');
+  expect(teach('ايه الفرق بين padding و margin','css','')).toContain('padding');
+  expect(teach('الفرق بين map و filter','js','')).toContain('map');
+  expect(teach('الفرق بين Write و WriteLine','csharp','')).toContain('WriteLine');
+  expect(teach('الفرق بين primary key و foreign key','database','')).toContain('PRIMARY KEY');
+
+  const enFlexGrid=teach('flexbox vs grid','css','','en');
+  expect(enFlexGrid).toContain('Flexbox');
+  expect(enFlexGrid).not.toMatch(/[\u0600-\u06FF]/);
+
+  const enLetConst=teach('difference between let and const','js','','en');
+  expect(enLetConst).toContain('const');
+  expect(enLetConst).not.toMatch(/[\u0600-\u06FF]/);
+
+  expect(teach('بسطها شوية','js','Line 1','ar',undefined,()=>'ALT-AR')).toBe('ALT-AR');
+  expect(teach('explain another way','js','Line 1','en',undefined,()=>'ALT-EN')).toBe('ALT-EN');
+});
 it('keeps all concepts',()=>expect(new Set(catalog.map(x=>x.id)).size).toBe(614));
 it('names a single missing field without guessing aliases',()=>{
   const query='SELECT Name, Score FROM Students';
