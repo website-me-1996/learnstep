@@ -99,6 +99,18 @@ describe("Learn Step Native Local Tutor", () => {
     });
     expect(validOrders.kind).not.toBe("typo");
     expect(validOrders.tier1[0]).not.toContain("`ORDER`");
+
+    // Uppercase SQL string literals like 'FRON' must NOT be treated as keyword typos.
+    const quotedLiteral = diagnoseCodeAttempt({
+      profile: "default",
+      track: "database",
+      kind: "output",
+      task: "Filter by code",
+      userCode: "SELECT * FROM Orders WHERE Code = 'FRON';",
+      targetCode: "SELECT * FROM Orders WHERE Code = 'MAIN';"
+    });
+    expect(quotedLiteral.kind).not.toBe("typo");
+    expect(quotedLiteral.tier1[0]).not.toContain("`FROM`");
   });
 
   it("tracks 14-day study calibration and unlocks proven style personalization after two weeks", () => {

@@ -664,9 +664,10 @@ function diagnoseSql(userCode: string): LanguageDiagnosis | null {
         tier3: `أضف \`'\` لإغلاق النص في السطر ${arNum(lineNum)}.`
       };
     }
-    // Check SQL keyword typos only in clause-leading positions (never after FROM/JOIN/INTO/TABLE/AS/dot/comma
-    // where table/column identifiers like `Orders` or `Users` legitimately appear).
-    const tokens = line.match(/[A-Za-z_][A-Za-z0-9_]*|[.,()]/g) || [];
+    // Check SQL keyword typos only in clause-leading positions outside quoted string literals
+    // (never after FROM/JOIN/INTO/TABLE/AS/dot/comma where identifiers legitimately appear).
+    const unquoted = line.replace(/'(?:''|[^'])*'|"(?:""|[^"])*"/g, " ");
+    const tokens = unquoted.match(/[A-Za-z_][A-Za-z0-9_]*|[.,()]/g) || [];
     const identifierIntroducers = new Set(["FROM", "JOIN", "INTO", "UPDATE", "TABLE", "AS", "ON", "SELECT", ".", ","]);
     for (let idx = 0; idx < tokens.length; idx++) {
       const wd = tokens[idx];
