@@ -15,7 +15,7 @@ import {AppearancePreferencesService} from "../../core/services/appearance-prefe
         <label>{{a.text("المفتاح","API key")}}<input #key data-agent-check="key" type="password" dir="ltr" maxlength="2048" autocomplete="off" [disabled]="keyless.checked"></label>
         <label><input #keyless type="checkbox" (change)="key.value=''">{{a.text("المزوّد لا يحتاج مفتاحًا","Provider needs no key")}}</label>
         <div class="panel-actions">
-          <button type="submit" data-agent-check="key-save">{{a.text("تفعيل لهذه الجلسة (Apply)","Enable for this session")}}</button>
+          <button type="submit" data-agent-check="key-save">{{a.text("تفعيل لهذه الجلسة","Enable for this session")}}</button>
           <button type="button" (click)="clear();key.value='';keyless.checked=false">{{a.text("مسح الإعدادات","Clear settings")}}</button>
         </div>
       </form>
@@ -47,7 +47,7 @@ import {AppearancePreferencesService} from "../../core/services/appearance-prefe
         @if(running()){<button type="button" data-network="cancel" (click)="cancel()">{{a.text("إيقاف الطلب","Cancel request")}}</button>}
         <p role="status" data-network-status>{{networkStatus()}}</p>
         @if(history().length){
-          <ol class="chat-history">@for(entry of history();track $index){<li dir="auto">{{entry}}</li>}</ol>
+          <ol class="chat-history">@for(turn of history();track $index){<li dir="auto"><strong class="chat-prompt">{{turn.prompt}}</strong><p class="chat-reply">{{turn.reply}}</p></li>}</ol>
         }
         @if(result()){<output data-network-result dir="auto">{{result()}}</output>}
         @if(events().length){
@@ -69,6 +69,8 @@ import {AppearancePreferencesService} from "../../core/services/appearance-prefe
     .network{border-top:1px solid var(--app-line);margin-top:1rem;padding-top:.75rem}
     .network output,.chat-history li{display:block;white-space:pre-wrap;overflow-wrap:anywhere;padding:.65rem;background:var(--app-raised);border-radius:.6rem}
     .chat-history{list-style:none;padding:0;margin:0 0 .5rem;display:grid;gap:.5rem}
+    .chat-prompt{display:block;font-size:.92rem;color:var(--app-accent);margin-bottom:.25rem}
+    .chat-reply{margin:0}
     .network textarea{width:100%;resize:vertical}
     .trace ol{padding-inline-start:1.4rem;max-height:16rem;overflow:auto}
     .network a{color:var(--app-accent)}
@@ -81,9 +83,10 @@ export class ModelPanelComponent {
   readonly notice=signal("");
   readonly running=signal<"local"|"peer"|null>(null);
   readonly networkStatus=signal("");
-  readonly history=signal<readonly string[]>([]);
+  readonly history=signal<readonly {prompt:string;reply:string}[]>([]);
   readonly result=signal("");
   readonly events=signal<NetworkTrace[]>([]);
+  private lastPrompt="";
   private readonly confirmation=inject(ConfirmationService);
   private readonly ref=inject(DestroyRef);
   private controller?:AbortController;
@@ -137,7 +140,9 @@ export class ModelPanelComponent {
       return;
     }
     const prior=this.result().trim();
-    if(prior)this.history.update(items=>[...items,prior].slice(-20));
+    if(prior&&this.lastPrompt){
+      this.history.update(items=>[...items,{prompt:this.lastPrompt,reply:prior}].slice(-6));
+    }
     const controller=new AbortController();
     this.controller=controller;this.running.set(kind);this.events.set([]);this.result.set("");
     this.networkStatus.set(this.a.text("يجري تشغيل الشبكة…","Running network…"));
@@ -146,8 +151,9 @@ export class ModelPanelComponent {
       const options={signal:controller.signal,onText:(text:string)=>{
         if(current())this.result.update(previous=>(previous+text).slice(0,12000));
       }};
-      const localMessage=request.trim()||this.a.text("اقترح تمرين HTML عامًا قصيرًا للمبتدئ. راجع المسارات المتاحة.","Suggest one short public HTML exercise for a beginner. Review the available tracks.");
-      const response=kind==="local"?await this.runtime.runLocal(localMessage,options):
+      const localPrompt=request.trim()||this.a.text("اقترح تمرين HTML عامًا قصيرًا للمبتدئ. راجع المسارات المتاحة.","Suggest one short public HTML exercise for a beginner. Review the available tracks.");
+      this.lastPrompt=kind==="local"?localPrompt:request.trim();
+      const response=kind==="local"?await this.runtime.runLocal(this.composeLocalMessage(localPrompt),options):
         await this.runtime.runPeer(url.trim(),request.trim(),options);
       if(current()){
         this.result.set(response.text.slice(0,12000));
@@ -183,11 +189,19 @@ export class ModelPanelComponent {
       this.notice.set(this.a.text("لم يتم التفعيل. تحقق من العنوان والنموذج والمفتاح.","Not enabled. Check URL, model and key."));
     }finally{field.value="";}
   }
+  private composeLocalMessage(prompt:string){
+    const turns=this.history().slice(-3);
+    if(!turns.length)return prompt.slice(0,1600);
+    const context=turns.map(t=>`Q: ${t.prompt.slice(0,140)}\nA: ${t.reply.slice(0,200)}`).join("\n");
+    const combined=`${context}\nCurrent: ${prompt}`;
+    return combined.length<=1600?combined:prompt.slice(0,1600);
+  }
   clear(){
     this.cancel();
     setModelConfiguration(null);
     this.configuration.set(null);
     this.history.set([]);
+    this.lastPrompt="";
     this.result.set("");
     this.notice.set(this.a.text("تم مسح الإعدادات.","Settings cleared."));
   }
