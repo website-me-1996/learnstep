@@ -69,9 +69,9 @@
       @if(step && !accepted && !busy() && !blocked()){
         @if(hints()){
           @if(coachAnalysis();as analysis){
-            <div class="native-hint-box" role="status" dir="auto" data-source="learnstep-native">
+            <div class="native-hint-box" role="region" [attr.aria-label]="a.text('تلميح التمرين','Practice hint')" dir="auto" data-source="learnstep-native">
               <div class="hint-head">
-                <span class="hint-badge">{{hints()===1?a.text('تلميح ذكي موجّه','Smart targeted hint'):a.text('تلميح ذكي مخصّص','Smart personalized hint')}}</span>
+                <span class="hint-badge">{{hints()===1?a.text('تلميح موجّه','Targeted hint'):a.text('تلميح مخصّص','Personalized hint')}}</span>
                 @if(analysis.diagnosis.lineNumber;as ln){
                   <span class="hint-line">{{a.text('السطر '+ln,'Line '+ln)}}</span>
                 }
@@ -79,43 +79,43 @@
                   <span class="hint-style-chip">{{styleLabel(analysis.style)}}</span>
                 }
               </div>
-              <p class="hint-text" aria-live="polite">{{guidance}}</p>
-              @if(nativeDiagnosisText;as diagText){
+              <p class="hint-text" aria-live="polite">{{guidance()}}</p>
+              @if(nativeDiagnosisText();as diagText){
                 <p class="native-diag-text" dir="auto">{{diagText}}</p>
               }
               @if(hints()>=2){
                 <p class="hint-style-tip" dir="auto">{{a.text(analysis.diagnosis.styles[analysis.style][0],analysis.diagnosis.styles[analysis.style][1])}}</p>
               }
-              @if(analysis.diagnosis.visualDiagram;as diagram){
-                <p class="hint-visual" dir="auto">{{a.text(diagram[0],diagram[1])}}</p>
-              }
-              @if(activeReexplanation();as alt){
-                <div class="reexplain-panel" data-reexplain-text dir="auto">
-                  <span class="reexplain-label">{{a.text(alt.label[0],alt.label[1])}} ({{alt.index+1}}/3)</span>
-                  <p>{{a.text(alt.text[0],alt.text[1])}}</p>
-                </div>
-              }
-              @if(hints()>=2){
-                <small class="hint-profile-meta">
-                  @if(analysis.profile.phase==='personalized'){
-                    {{a.text('مخصّص وفق أسلوبك المثبت خلال 14 يومًا من الدراسة الفعلية.','Tailored to your proven style from 14 days of real study.')}}
-                  } @else {
-                    {{a.text('المدرّب يتعرّف على أسلوب فهمك ('+analysis.profile.calibration.readinessPercent+'% نحو خطة الـ 14 يومًا).','Calibrating to your comprehension style ('+analysis.profile.calibration.readinessPercent+'% toward 14-day personalization).')}}
+              <learnstep-reexplain-panel [angle]="activeReexplanation()" [total]="practiceReexplanations().length" />
+              @if(analysis.diagnosis.visualDiagram || hints()>=2){
+                <details class="hint-more">
+                  <summary>{{a.text('خريطة وتفاصيل الأسلوب','Visual map & style details')}}</summary>
+                  @if(analysis.diagnosis.visualDiagram;as diagram){
+                    <p class="hint-visual" dir="auto">{{a.text(diagram[0],diagram[1])}}</p>
                   }
-                </small>
+                  @if(hints()>=2){
+                    <small class="hint-profile-meta">
+                      @if(analysis.profile.phase==='personalized'){
+                        {{a.text('مخصّص وفق أسلوبك المثبت خلال 14 يومًا من الدراسة الفعلية.','Tailored to your proven style from 14 days of real study.')}}
+                      } @else {
+                        {{a.text('المدرّب يتعرّف على أسلوب فهمك ('+analysis.profile.calibration.readinessPercent+'% نحو خطة الـ 14 يومًا).','Calibrating to your comprehension style ('+analysis.profile.calibration.readinessPercent+'% toward 14-day personalization).')}}
+                      }
+                    </small>
+                  }
+                </details>
               }
             </div>
           } @else {
-            <p class="hint-text" aria-live="polite">{{guidance}}</p>
+            <p class="hint-text" aria-live="polite">{{guidance()}}</p>
           }
         }
         <div class="hint-actions">
           @if(hints()<2){
-            <button class="hint" (click)="hint()">{{hints()?a.text('تلميح أوضح','More detail'):coachAnalysis()?a.text('تلميح ذكي لمحاولتي','Smart hint for my attempt'):a.text('تلميح','Hint')}}</button>
+            <button class="hint" (click)="hint()">{{hints()?a.text('تلميح أوضح','More detail'):a.text('تلميح','Hint')}}</button>
           }
           @if(hints()>0 && coachAnalysis()){
             <button type="button" class="reexplain-btn" data-reexplain-btn (click)="reexplainPractice()">
-              {{reexplainIndex()<0?a.text('اشرح بطريقة تانية','Explain another way'):a.text('طريقة تانية ('+((reexplainIndex()+1)%3+1)+'/3)','Another angle ('+((reexplainIndex()+1)%3+1)+'/3)')}}
+              {{altBtnLabel()}}
             </button>
           }
         </div>

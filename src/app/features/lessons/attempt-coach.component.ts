@@ -6,6 +6,7 @@ import { AppearancePreferencesService } from "../../core/services/appearance-pre
 import { CurriculumLocaleService } from "../../core/services/curriculum-locale.service";
 import { diagnoseCodeAttempt, type CoachingStyle, type DiagnosticAttemptInput } from "../../core/services/native-code-diagnostics";
 import { buildReexplanations } from "../../core/services/reexplain";
+import { ReexplainPanelComponent, coachingStyleLabel, reexplainButtonText } from "./reexplain-panel.component";
 
 export interface Attempt extends DiagnosticAttemptInput {}
 
@@ -47,11 +48,11 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
 
 @Component({
   selector: "learnstep-attempt-coach",
-  imports: [AdaptiveComponent],
+  imports: [AdaptiveComponent, ReexplainPanelComponent],
   template: `
     @if (builtIn()) {
       @if (stage() > 0) {
-        <div class="native-hint-box" role="status" dir="auto" data-source="learnstep-native">
+        <div class="native-hint-box" role="region" [attr.aria-label]="a.text('تلميح المحاولة', 'Attempt hint')" dir="auto" data-source="learnstep-native">
           <div class="hint-head">
             <span class="hint-badge">{{ stage() === 1 ? a.text("تلميح موجّه", "Targeted hint") : a.text("تلميح ذكي مخصّص", "Smart personalized hint") }}</span>
             @if (analysis().diagnosis.lineNumber; as ln) {
@@ -61,27 +62,27 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
               <span class="hint-style-chip">{{ styleLabel(analysis().style) }}</span>
             }
           </div>
-          <p class="attempt-hint">{{ a.text(activePair()[0], activePair()[1]) }}</p>
+          <p class="attempt-hint" aria-live="polite">{{ a.text(activePair()[0], activePair()[1]) }}</p>
           @if (stage() >= 2 && tutor.status().enabled) {
             <p class="hint-style-tip" dir="auto">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
           }
-          @if (analysis().diagnosis.visualDiagram; as diagram) {
-            <p class="hint-visual" dir="auto">{{ a.text(diagram[0], diagram[1]) }}</p>
-          }
-          @if (activeReexplanation(); as alt) {
-            <div class="reexplain-panel" data-reexplain-text dir="auto">
-              <span class="reexplain-label">{{ a.text(alt.label[0], alt.label[1]) }} ({{ alt.index + 1 }}/3)</span>
-              <p>{{ a.text(alt.text[0], alt.text[1]) }}</p>
-            </div>
-          }
-          @if (stage() >= 2 && tutor.status().enabled) {
-            <small class="hint-profile-meta">
-              @if (analysis().profile.phase === 'personalized') {
-                {{ a.text("مخصّص وفق أسلوبك المثبت خلال 14 يومًا من الدراسة الفعلية.", "Tailored to your proven style from 14 days of real study.") }}
-              } @else {
-                {{ a.text("المدرّب يتعرّف على أسلوب فهمك (" + analysis().profile.calibration.readinessPercent + "% نحو خطة الـ 14 يومًا).", "Calibrating to your comprehension style (" + analysis().profile.calibration.readinessPercent + "% toward 14-day personalization).") }}
+          <learnstep-reexplain-panel [angle]="activeReexplanation()" [total]="reexplanations().length" />
+          @if (analysis().diagnosis.visualDiagram || (stage() >= 2 && tutor.status().enabled)) {
+            <details class="hint-more">
+              <summary>{{ a.text("خريطة وتفاصيل الأسلوب", "Visual map & style details") }}</summary>
+              @if (analysis().diagnosis.visualDiagram; as diagram) {
+                <p class="hint-visual" dir="auto">{{ a.text(diagram[0], diagram[1]) }}</p>
               }
-            </small>
+              @if (stage() >= 2 && tutor.status().enabled) {
+                <small class="hint-profile-meta">
+                  @if (analysis().profile.phase === 'personalized') {
+                    {{ a.text("مخصّص وفق أسلوبك المثبت خلال 14 يومًا من الدراسة الفعلية.", "Tailored to your proven style from 14 days of real study.") }}
+                  } @else {
+                    {{ a.text("المدرّب يتعرّف على أسلوب فهمك (" + analysis().profile.calibration.readinessPercent + "% نحو خطة الـ 14 يومًا).", "Calibrating to your comprehension style (" + analysis().profile.calibration.readinessPercent + "% toward 14-day personalization).") }}
+                  }
+                </small>
+              }
+            </details>
           }
         </div>
       }
@@ -91,11 +92,9 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
             {{ stage() ? a.text("تلميح أوضح", "More detail") : a.text("تلميح لمحاولتي", "Hint for my attempt") }}
           </button>
         }
-        @if (stage() > 0 && tutor.status().enabled) {
+        @if (stage() > 0) {
           <button type="button" class="reexplain-btn" data-reexplain-btn (click)="nextReexplanation()">
-            {{ reexplainIndex() < 0
-              ? a.text("اشرح بطريقة تانية", "Explain another way")
-              : a.text("طريقة تانية (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)", "Another angle (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)") }}
+            {{ altBtnLabel() }}
           </button>
         }
       </div>
@@ -104,7 +103,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
         {{ smartOpen() ? a.text("إخفاء التلميح الذكي", "Hide smart hint") : a.text("تلميح ذكي لمحاولتي", "Smart hint for this attempt") }}
       </button>
       @if (smartOpen()) {
-        <div role="status" class="model-hint-result native-hint-box" data-source="learnstep-native" dir="auto">
+        <div role="region" [attr.aria-label]="a.text('التلميح الذكي', 'Smart hint')" class="model-hint-result native-hint-box" data-source="learnstep-native" dir="auto">
           <div class="hint-head">
             <span class="hint-badge">{{ a.text(tutor.status().nameAr, tutor.status().nameEn) }}</span>
             @if (analysis().diagnosis.lineNumber; as ln) {
@@ -112,18 +111,11 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
             }
             <span class="hint-style-chip">{{ styleLabel(analysis().style) }}</span>
           </div>
-          <p>{{ a.text(analysis().diagnosis.tier1[0], analysis().diagnosis.tier1[1]) }}</p>
+          <p aria-live="polite">{{ a.text(analysis().diagnosis.tier1[0], analysis().diagnosis.tier1[1]) }}</p>
           <p class="hint-style-tip">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
-          @if (activeReexplanation(); as alt) {
-            <div class="reexplain-panel" data-reexplain-text dir="auto">
-              <span class="reexplain-label">{{ a.text(alt.label[0], alt.label[1]) }} ({{ alt.index + 1 }}/3)</span>
-              <p>{{ a.text(alt.text[0], alt.text[1]) }}</p>
-            </div>
-          }
+          <learnstep-reexplain-panel [angle]="activeReexplanation()" [total]="reexplanations().length" />
           <button type="button" class="reexplain-btn" data-reexplain-btn (click)="nextReexplanation()">
-            {{ reexplainIndex() < 0
-              ? a.text("اشرح بطريقة تانية", "Explain another way")
-              : a.text("طريقة تانية (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)", "Another angle (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)") }}
+            {{ altBtnLabel() }}
           </button>
         </div>
       }
@@ -161,14 +153,15 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
     .hint-actions:empty { display:none }
     .native-hint-box { padding:.75rem .9rem; border-radius:.85rem; border:1px solid var(--app-line); background:var(--app-raised); display:grid; gap:.45rem }
     .hint-head { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:0 }
-    .hint-badge,.hint-line,.hint-style-chip,.reexplain-label { font-size:.76rem; font-weight:700; padding:.15rem .55rem; border-radius:999px; background:var(--app-soft); color:var(--app-accent); width:fit-content }
+    .hint-badge,.hint-line,.hint-style-chip { font-size:.76rem; font-weight:700; padding:.15rem .55rem; border-radius:999px; background:var(--app-soft); color:var(--app-accent); width:fit-content }
     .hint-line { background:var(--app-surface); border:1px solid var(--app-line); color:var(--app-ink) }
     .attempt-hint,.hint-style-tip { margin:0 }
     .hint-style-tip { padding:.5rem .7rem; border-radius:.65rem; background:var(--app-surface); border-inline-start:3px solid var(--app-green) }
-    .reexplain-panel { margin:0; padding:.6rem .75rem; border-radius:.7rem; background:var(--app-surface); border:1px dashed var(--app-accent); display:grid; gap:.35rem }
-    .reexplain-panel p { margin:0; white-space:pre-wrap; line-height:1.75 }
+    .hint-more { margin:0; padding-block-start:.15rem }
+    .hint-more summary { font-size:.84rem; font-weight:650; color:var(--app-muted) }
+    .hint-more[open] { display:grid; gap:.4rem }
     .reexplain-btn { border-style:dashed }
-    .hint-profile-meta { font-size:.76rem; color:var(--app-muted) }
+    .hint-profile-meta { font-size:.76rem; color:var(--app-muted); display:block }
     .intelligence { margin-block:.8rem; padding:.75rem; border-radius:.8rem; background:var(--app-surface); border:1px solid var(--app-line); overflow-wrap:anywhere }
     summary { cursor:pointer; color:var(--app-accent); font-weight:700 }
     input { display:block; box-sizing:border-box; margin-block:.6rem; width:100%; background:transparent; color:inherit; border:1px solid currentColor; border-radius:.6rem; padding:.7rem; font:inherit }
@@ -200,6 +193,7 @@ export class AttemptCoachComponent {
   readonly smartOpen = computed(() => this.smartState() === this.attempt());
 
   private readonly reexplainState = signal<{ attempt: Attempt; index: number } | null>(null);
+  private readonly qaReexplainState = signal<{ attempt: Attempt; index: number } | null>(null);
   readonly reexplainIndex = computed(() => {
     const state = this.reexplainState();
     return state?.attempt === this.attempt() ? state.index : -1;
@@ -209,6 +203,7 @@ export class AttemptCoachComponent {
     const idx = this.reexplainIndex();
     return idx >= 0 ? this.reexplanations()[idx] ?? null : null;
   });
+  readonly altBtnLabel = computed(() => reexplainButtonText(this.reexplainIndex() >= 0, this.a));
 
   readonly activePair = computed<readonly [string, string]>(() => {
     const diag = this.analysis().diagnosis;
@@ -228,12 +223,7 @@ export class AttemptCoachComponent {
   });
 
   styleLabel(style: CoachingStyle): string {
-    const map: Record<CoachingStyle, [string, string]> = {
-      visual: ["أسلوب بصري", "Visual map"],
-      steps: ["خطوة بخطوة", "Step-by-step"],
-      example: ["مقارنة سريعة", "Quick comparison"]
-    };
-    return this.a.text(...map[style]);
+    return coachingStyleLabel(style, this.a);
   }
 
   showHint(): void {
@@ -241,21 +231,30 @@ export class AttemptCoachComponent {
     const next = this.stage() + 1;
     const currentAttempt = this.attempt();
     this.hintState.set({ attempt: currentAttempt, stage: next });
-    if (this.tutor.status().enabled) {
+    if (next === 1 && this.tutor.status().enabled) {
       this.tutor.noteHintShown(currentAttempt.profile, currentAttempt.track, currentAttempt.task, this.analysis().style, currentAttempt.attemptKey);
     }
     this.hintShown.emit(next);
   }
 
-  nextReexplanation(): string {
+  nextReexplanation(): void {
     const currentAttempt = this.attempt();
     const angles = this.reexplanations();
     const nextIdx = (this.reexplainIndex() + 1) % angles.length;
     this.reexplainState.set({ attempt: currentAttempt, index: nextIdx });
+  }
+
+  private nextQaReexplanation(): string {
+    const currentAttempt = this.attempt();
+    const angles = this.reexplanations();
+    const prev = this.qaReexplainState();
+    const prevIdx = prev?.attempt === currentAttempt ? prev.index : -1;
+    const nextIdx = (prevIdx + 1) % angles.length;
+    this.qaReexplainState.set({ attempt: currentAttempt, index: nextIdx });
     const chosen = angles[nextIdx];
     const label = this.a.text(chosen.label[0], chosen.label[1]);
     const body = this.a.text(chosen.text[0], chosen.text[1]);
-    return `${label} (${nextIdx + 1}/${angles.length}):\n${body}`;
+    return `${label} · ${nextIdx + 1}/${angles.length}\n${body}`;
   }
 
   toggleSmartHint(): void {
@@ -290,7 +289,7 @@ export class AttemptCoachComponent {
         evidence,
         lang,
         lang === "en" ? (track, text) => this.locale.translate(track as never, text) : undefined,
-        () => this.nextReexplanation()
+        () => this.nextQaReexplanation()
       );
       this.response.set({ attempt, message });
       if (this.builtIn() && this.stage() === 0) this.showHint();

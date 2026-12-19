@@ -12,13 +12,14 @@ import { AppearancePreferencesService } from "../../core/services/appearance-pre
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";
 import { AttemptCoachComponent, Attempt } from "../lessons/attempt-coach.component";
+import { ReexplainPanelComponent, coachingStyleLabel, reexplainButtonText } from "../lessons/reexplain-panel.component";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import type { CoachingStyle } from "../../core/services/native-code-diagnostics";
 import { buildReexplanations } from "../../core/services/reexplain";
 import { Checkpoint, Pair, Result, Step, checkPreview, contextCode, readLab, snippets } from "./lab-model";
 
 @Component({
-  selector:"learnstep-lab",imports:[RouterLink,NgTemplateOutlet,AttemptCoachComponent],
+  selector:"learnstep-lab",imports:[RouterLink,NgTemplateOutlet,AttemptCoachComponent,ReexplainPanelComponent],
   templateUrl:"./lab.component.html",styleUrl:"./workspace.css",
   host:{"(window:message)":"receive($event)"}
 })
@@ -91,32 +92,32 @@ export class LabComponent {
     const source=step?.options?.[step.correct??0]??step?.example??step?.canonical;
     return typeof source==="string"?source:this.label(source);
   }
-  get guidance(){
-    const step=this.step;
-    if(!step) return "";
+  readonly guidance=computed(()=>{
+    this.a.locale();
+    const state=this.state();
+    const step=this.lab().steps[state.cursor];
     const stage=this.hints();
+    if(!step || stage<=0) return "";
     const pair=step.kind==="csharp" ? buildCsharpHintOptions({
-      lab:this.lab(),step,userCode:this.code,snippets:snippets(this.state()),attempt:this.attempt(),stage
+      lab:this.lab(),step,userCode:this.code,snippets:snippets(state),attempt:this.attempt(),stage
     }).fallback : practiceGuidance(this.lab(),step,this.attempt())[stage-1];
     return this.label(pair);
-  }
-  get nativeDiagnosisText():string{
+  });
+  readonly nativeDiagnosisText=computed(()=>{
+    this.a.locale();
     const analysis=this.coachAnalysis();
-    if(!analysis || this.hints()<=0) return "";
+    const stage=this.hints();
+    if(!analysis || stage<=0) return "";
     const diag=analysis.diagnosis;
-    const pair=this.hints()>=2 ? diag.tier2 : diag.tier1;
+    const pair=stage>=2 ? diag.tier2 : diag.tier1;
     const text=this.a.text(pair[0], pair[1]).trim();
-    const base=this.guidance.trim();
+    const base=this.guidance().trim();
     if(!text || base===text || base.includes(text) || text.includes(base)) return "";
     return text;
-  }
+  });
+  readonly altBtnLabel=computed(()=>reexplainButtonText(this.reexplainIndex()>=0,this.a));
   styleLabel(style:CoachingStyle):string{
-    const map:Record<CoachingStyle,[string,string]>={
-      visual:["أسلوب بصري","Visual map"],
-      steps:["خطوة بخطوة","Step-by-step"],
-      example:["مقارنة سريعة","Quick comparison"]
-    };
-    return this.a.text(...map[style]);
+    return coachingStyleLabel(style,this.a);
   }
   reexplainPractice():void{
     const angles=this.practiceReexplanations();
@@ -186,7 +187,7 @@ export class LabComponent {
     this.hints.update(n=>n+1);
     const failed=this.coach();
     const analysis=this.coachAnalysis();
-    if(failed && analysis){
+    if(this.hints()===1 && failed && analysis){
       this.tutor.noteHintShown(this.profile,failed.track,failed.task,analysis.style,failed.attemptKey);
     }
     this.record(this.step,false,undefined,this.hints());
