@@ -48,7 +48,8 @@ function extractTemplateIdentifiers(template:string|undefined, snippets:Record<s
   const declared = new Set<string>();
   const ids = new Set<string>();
   const declPatterns = [
-    /\b(?:int|string\??|bool|double|float|decimal|char|var|long)\s+([A-Za-z_]\w*)/g,
+    /\b(?:int|string|bool|double|float|decimal|char|var|long)(?:\?|(?:\[\s*,*\s*\])+\??)?\s+([A-Za-z_]\w*)/g,
+    /\b(?:List|Dictionary|HashSet|Queue|Stack|IEnumerable|IReadOnlyList|IReadOnlyCollection)\s*<[^<>]+>\??\s+([A-Za-z_]\w*)/g,
     /\b(?:class|record|struct|interface|enum)\s+([A-Za-z_]\w*)/g,
     /\bforeach\s*\(\s*[\w<>?\[\]]+\s+([A-Za-z_]\w*)\s+in\b/g,
     /\b(?:public|private|static|abstract|override)\s+[\w<>?\[\](),\s]+\s+([A-Za-z_]\w*)\s*\(([^)]*)\)/g
@@ -71,7 +72,7 @@ function extractTemplateIdentifiers(template:string|undefined, snippets:Record<s
   const ignored = new Set(["Console", "WriteLine", "Write", "string", "Join", "int", "bool", "double", "decimal", "return", "new", "var", "null", "true", "false", "record", "class", "struct", "public", "private", "static", "void", "override", "abstract", "if", "else"]);
   const expected = new Set<string>();
   for (const match of afterEdit.matchAll(/\bConsole\.Write(?:Line)?\s*\(([^;)]+)\)/g)) {
-    for (const token of match[1].matchAll(/\b([A-Za-z_]\w*)\b/g)) {
+    for (const token of match[1].matchAll(/(?<![.\w])([A-Za-z_]\w*)\b/g)) {
       const name = token[1];
       if (!ignored.has(name) && !declared.has(name)) expected.add(name);
     }

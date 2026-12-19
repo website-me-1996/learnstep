@@ -77,6 +77,18 @@ it("enforces high-value regression checks on rewritten exercise hints",()=>{
   expect(totalHint[0]).toMatch(/المتغيّر المطلوب تعريفه[^.]*total/);
   expect(totalHint[1]).not.toMatch(/Available variables[^.]*total/i);
   expect(totalHint[1]).toMatch(/total/i);
+
+  const swap=practiceLabs.find(l=>l.id==="cs-swap-array-ends")!;
+  const swapHint=buildCsharpHintOptions({lab:swap,step:swap.steps[1],userCode:"",snippets:{},attempt:null,stage:2}).fallback;
+  expect(swapHint[0]).not.toMatch(/المتغيّر المطلوب تعريفه[^.]*values/);
+  expect(swapHint[0]).toMatch(/المتغيّرات الجاهزة[^.]*values/);
+  expect(swapHint[1]).not.toMatch(/define before the code after yours[^.]*values/i);
+
+  const append=practiceLabs.find(l=>l.id==="cs-append-list-item")!;
+  const appendHint=buildCsharpHintOptions({lab:append,step:append.steps[1],userCode:"",snippets:{},attempt:null,stage:2}).fallback;
+  expect(appendHint[0]).not.toMatch(/المتغيّر المطلوب تعريفه[^.]*values/);
+  expect(appendHint[0]).toMatch(/المتغيّرات الجاهزة[^.]*values/);
+  expect(appendHint[1]).not.toMatch(/define before the code after yours[^.]*values/i);
 });
 
 it("rejects mismatched saved steps and limits snippets to accepted prior code",()=>{
