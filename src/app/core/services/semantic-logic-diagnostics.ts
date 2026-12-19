@@ -357,14 +357,42 @@ function diagnoseJsLogic(userCode: string, targetCode: string): SemanticLogicDia
   return null;
 }
 
+function stripSqlSubqueries(sql: string): string {
+  let out = "";
+  let i = 0;
+  while (i < sql.length) {
+    if (sql[i] === "(") {
+      let depth = 1;
+      let j = i + 1;
+      while (j < sql.length && depth > 0) {
+        if (sql[j] === "(") depth++;
+        else if (sql[j] === ")") depth--;
+        j++;
+      }
+      const inner = sql.slice(i + 1, j - 1);
+      if (/^\s*SELECT\b/i.test(inner)) {
+        out += sql.slice(i, j).replace(/[^\n]/g, " ");
+      } else {
+        out += "(" + stripSqlSubqueries(inner) + (depth === 0 ? ")" : "");
+      }
+      i = j;
+    } else {
+      out += sql[i];
+      i++;
+    }
+  }
+  return out;
+}
+
 function diagnoseSqlLogic(userCode: string, targetCode: string): SemanticLogicDiagnosis | null {
   const clean = stripStringsAndComments(userCode, true);
   const cleanTarget = stripStringsAndComments(targetCode, true);
 
-  // 1. Aggregate function inside WHERE clause
-  const whereAgg = /\bWHERE\b([\s\S]*?)(?:\bGROUP\s+BY\b|\bORDER\s+BY\b|\bLIMIT\b|;|$)/i.exec(clean);
+  // 1. Aggregate function inside WHERE clause (at the same query level, ignoring subqueries)
+  const topLevelClean = stripSqlSubqueries(clean);
+  const whereAgg = /\bWHERE\b([\s\S]*?)(?:\bGROUP\s+BY\b|\bORDER\s+BY\b|\bLIMIT\b|;|$)/i.exec(topLevelClean);
   if (whereAgg && /\b(COUNT|SUM|AVG|MIN|MAX)\s*\(/i.test(whereAgg[1])) {
-    const ln = lineOfOffset(clean, whereAgg.index);
+    const ln = lineOfOffset(topLevelClean, whereAgg.index);
     return {
       ruleId: "sql-agg-in-where",
       lineNumber: ln,
@@ -632,10 +660,15 @@ function diagnoseCsharpLogic(userCode: string, targetCode: string): SemanticLogi
   const cleanTarget = stripStringsAndComments(targetCode, false);
 
   // 1. Single quotes used for multi-character string literal in C#: 'hello'
-  const rawNoComments = userCode.replace(/\/\/[^\n]*/g, "").replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "));
-  const badCharStr = /'[^'\\\r\n]{2,}'/.exec(rawNoComments);
+  // Mask comments and double-quoted/verbatim string contents first so valid quotes inside strings are ignored.
+  const rawNoStrings = userCode
+    .replace(/\/\/[^\n]*/g, "")
+    .replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "))
+    .replace(/@"(?:""|[^"])*"/g, m => m.replace(/[^\n]/g, " "))
+    .replace(/"(?:\\.|[^"\\])*"/g, m => m.replace(/[^\n]/g, " "));
+  const badCharStr = /'[^'\\\r\n]{2,}'/.exec(rawNoStrings);
   if (badCharStr) {
-    const ln = lineOfOffset(rawNoComments, badCharStr.index);
+    const ln = lineOfOffset(rawNoStrings, badCharStr.index);
     return {
       ruleId: "cs-single-quote-string",
       lineNumber: ln,

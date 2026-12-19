@@ -29,6 +29,7 @@ const DICTIONARIES = {
     "const", "let", "var", "function", "return", "if", "else", "for", "while",
     "switch", "case", "break", "continue", "try", "catch", "finally", "throw",
     "async", "await", "import", "export", "default", "class", "constructor",
+    "true", "false", "null", "undefined", "typeof", "instanceof", "new", "this",
     "console", "document", "window", "Math", "Array", "Object", "String",
     "Number", "Boolean", "JSON", "Promise", "fetch", "Map", "Set",
     "querySelector", "querySelectorAll", "getElementById", "addEventListener",
@@ -60,7 +61,10 @@ const DICTIONARIES = {
     "FormGroup", "FormControl", "Validators", "HttpClient", "provideHttpClient",
     "withFetch", "toSignal", "asReadonly", "standalone", "template", "templateUrl",
     "imports", "selector", "styleUrl", "track", "required", "nonNullable",
-    "CanActivateFn", "Routes", "Router", "HttpInterceptorFn"
+    "CanActivateFn", "Routes", "Router", "HttpInterceptorFn",
+    "string", "number", "boolean", "void", "any", "unknown", "never",
+    "interface", "type", "readonly", "enum", "implements", "extends",
+    "private", "public", "protected", "override", "abstract", "keyof"
   ]
 } as const;
 

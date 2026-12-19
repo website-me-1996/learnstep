@@ -182,6 +182,17 @@ describe("Deep semantic logic diagnostics (JS / SQL / C#)", () => {
       targetCode: "SELECT Name FROM Students WHERE Note = 'OK';"
     });
     expect(quotedSql.ruleId).not.toBe("sql-agg-in-where");
+
+    // Aggregate inside a scalar/correlated subquery in WHERE is valid SQL and must NOT trigger sql-agg-in-where
+    const subqueryAgg = diagnoseCodeAttempt({
+      profile: "default",
+      track: "database",
+      kind: "output",
+      task: "Filter using subquery count",
+      userCode: "SELECT Name FROM Students WHERE (SELECT COUNT(*) FROM Orders) > 0;",
+      targetCode: "SELECT Name FROM Students WHERE (SELECT COUNT(*) FROM Orders) > 1;"
+    });
+    expect(subqueryAgg.ruleId).not.toBe("sql-agg-in-where");
   });
 
   it("diagnoses common C# semantic logic mistakes accurately", () => {
@@ -234,6 +245,29 @@ describe("Deep semantic logic diagnostics (JS / SQL / C#)", () => {
       targetCode: "int Add(int a, int b) {\n  return a + b;\n}"
     });
     expect(missingReturn.ruleId).toBe("cs-missing-return");
+
+    // Valid double-quoted C# string containing single-quoted phrases must NOT trigger cs-single-quote-string
+    const quotesInsideString = diagnoseCodeAttempt({
+      profile: "default",
+      track: "csharp",
+      kind: "output",
+      task: "Print note",
+      userCode: `string note = "Don't say 'hello'";\nConsole.WriteLine(note);`,
+      targetCode: `string note = "OK";\nConsole.WriteLine(note);`
+    });
+    expect(quotesInsideString.ruleId).not.toBe("cs-single-quote-string");
+
+    // Valid TypeScript lowercase primitive `number` in Angular must NOT be flagged as a typo for `Number`
+    const tsNumber = diagnoseCodeAttempt({
+      profile: "default",
+      track: "angular",
+      kind: "incomplete",
+      task: "Add price: number",
+      userCode: "export interface Movie {\n  id: number;\n  title: string;\n}",
+      targetCode: "export interface Movie {\n  id: number;\n  title: string;\n  price: number;\n}"
+    });
+    expect(tsNumber.kind).not.toBe("typo");
+    expect(tsNumber.tier1[0]).not.toContain("`Number`");
   });
 });
 

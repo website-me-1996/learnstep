@@ -69,11 +69,12 @@ with preview() as base, sync_playwright() as pw:
         reexplain_btn = coach.locator("[data-reexplain-btn]")
         expect(reexplain_btn).to_be_visible()
         reexplain_btn.click()
+        expect(coach.locator("[data-reexplain-text]")).to_contain_text("(1/3)")
         angle1 = coach.locator("[data-reexplain-text]").inner_text()
-        assert "(1/3)" in angle1, angle1
         reexplain_btn.click()
+        expect(coach.locator("[data-reexplain-text]")).to_contain_text("(2/3)")
         angle2 = coach.locator("[data-reexplain-text]").inner_text()
-        assert "(2/3)" in angle2 and angle2 != angle1, (angle1, angle2)
+        assert angle2 != angle1, (angle1, angle2)
 
         qa = coach.locator("details.intelligence")
         qa.locator("summary").click()
