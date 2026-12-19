@@ -65,11 +65,57 @@ with preview() as base, sync_playwright() as pw:
         more_btn.click()
         expect(coach.locator(".hint-style-tip")).to_be_visible()
 
+        # Verify multi-angle zero-hallucination re-explanation cycling in lesson coach
+        reexplain_btn = coach.locator("[data-reexplain-btn]")
+        expect(reexplain_btn).to_be_visible()
+        reexplain_btn.click()
+        expect(coach.locator("[data-reexplain-text]")).to_contain_text("(1/3)")
+        angle1 = coach.locator("[data-reexplain-text]").inner_text()
+        reexplain_btn.click()
+        expect(coach.locator("[data-reexplain-text]")).to_contain_text("(2/3)")
+        angle2 = coach.locator("[data-reexplain-text]").inner_text()
+        assert angle2 != angle1, (angle1, angle2)
+
         qa = coach.locator("details.intelligence")
         qa.locator("summary").click()
         qa.locator("input").fill("فين المشكلة؟" if lang == "ar" else "where is my error?")
         qa.get_by_role("button", name="اشرح لي" if lang == "ar" else "Explain").click()
         expect(qa.locator("p[role=status]")).to_contain_text("price")
+
+        # Verify Egyptian Arabic / English re-explanation inside Ask about your attempt
+        qa.locator("input").fill("بسطها" if lang == "ar" else "explain another way")
+        qa.get_by_role("button", name="اشرح لي" if lang == "ar" else "Explain").click()
+        expect(qa.locator("p[role=status]")).to_contain_text("(3/3)")
+
+        # 2b. Practice: ONE unified hint button (no duplicate smart-hint button) + re-explain
+        page.goto(base + "/practice/web/reading-card")
+        lab = page.locator("learnstep-lab")
+        expect(lab.locator("button.option").first).to_be_visible()
+        # Submit wrong choice on step 1
+        lab.locator("button.option").nth(0).click()
+        # Exactly ONE hint button (unified) — zero legacy duplicate smart-hint button
+        assert lab.locator("button.hint").count() == 1, lab.locator("button.hint").count()
+        assert lab.locator("learnstep-attempt-coach button", has_text="تلميح ذكي" if lang == "ar" else "Smart hint").count() == 0
+        lab.locator("button.hint").click()
+        expect(lab.locator(".native-hint-box")).to_be_visible()
+        expect(lab.locator(".hint-text")).to_be_visible()
+        expect(lab.locator("[data-reexplain-btn]")).to_be_visible()
+        lab.locator("[data-reexplain-btn]").click()
+        expect(lab.locator("[data-reexplain-text]")).to_contain_text("(1/3)")
+        lab.locator("button.hint").click()
+        expect(lab.locator(".hint-style-tip")).to_be_visible()
+        # Advance to step 2 (code editor) and verify unified hint works for code attempts too
+        lab.locator("button.option").nth(1).click()
+        lab.locator("button.next").click()
+        expect(lab.locator("textarea")).to_be_visible()
+        lab.locator("textarea").fill("<p>wrong tag")
+        lab.locator("button.check").click()
+        expect(lab.locator("learnstep-attempt-coach")).to_be_visible()
+        assert lab.locator("button.hint").count() == 1, lab.locator("button.hint").count()
+        assert lab.locator("learnstep-attempt-coach button", has_text="تلميح ذكي" if lang == "ar" else "Smart hint").count() == 0
+        lab.locator("button.hint").click()
+        expect(lab.locator(".native-hint-box")).to_be_visible()
+        expect(lab.locator("[data-reexplain-btn]")).to_be_visible()
 
         # 3. Seed 14 days of real study evidence -> flips calibration to personalized.
         page.evaluate("""() => {

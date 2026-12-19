@@ -1,4 +1,5 @@
 import { analyzeLineDiff, diagnoseLanguageMistake, evaluateCode } from "./smart-code-engine";
+import { diagnoseSemanticLogic } from "./semantic-logic-diagnostics";
 import { retrievedHint } from "../../features/lessons/hint-knowledge";
 import { identify, type Topic } from "../../features/adaptive/adaptive";
 
@@ -23,6 +24,7 @@ export interface DiagnosticAttemptInput {
 export interface NativeCodeDiagnosis {
   detected: boolean;
   kind: string;
+  ruleId: string | null;
   lineNumber: number | null;
   snippet: string;
   skill: Topic | null;
@@ -30,6 +32,7 @@ export interface NativeCodeDiagnosis {
   tier2: readonly [string, string];
   styles: Record<CoachingStyle, readonly [string, string]>;
   visualDiagram: readonly [string, string] | null;
+  analogy: readonly [string, string] | null;
 }
 
 function normalizeLanguage(track: string): string {
@@ -216,6 +219,7 @@ export function diagnoseCodeAttempt(attempt: DiagnosticAttemptInput): NativeCode
 
   let detected = false;
   let diagKind = attempt.kind || "output";
+  let ruleId: string | null = null;
   let lineNumber: number | null = attempt.line ?? null;
   let snippet = clip(attempt.excerpt || "", 60);
   let nextToken = "";
@@ -224,6 +228,9 @@ export function diagnoseCodeAttempt(attempt: DiagnosticAttemptInput): NativeCode
   let codeTier2Ar = "";
   let codeTier1En = "";
   let codeTier2En = "";
+  let semanticVisual: readonly [string, string] | null = null;
+  let semanticSteps: readonly [string, string] | null = null;
+  let semanticAnalogy: readonly [string, string] | null = null;
 
   if (userCode) {
     try {
@@ -231,6 +238,7 @@ export function diagnoseCodeAttempt(attempt: DiagnosticAttemptInput): NativeCode
         ? analyzeLineDiff(userCode, beforeCode, targetCode)
         : null;
       const langDiag = diagnoseLanguageMistake(userCode, lang);
+      const semanticDiag = !langDiag ? diagnoseSemanticLogic(attempt.track, userCode, targetCode) : null;
 
       if (langDiag) {
         detected = true;
@@ -244,6 +252,19 @@ export function diagnoseCodeAttempt(attempt: DiagnosticAttemptInput): NativeCode
         const en = buildEnglishDiagnosis(lang, diagKind, lineNumber || 1, offendingLine, diff?.expectedLine || "", attempt.stepFrom, attempt.stepTo);
         codeTier1En = en.tier1;
         codeTier2En = en.tier2;
+      } else if (semanticDiag) {
+        detected = true;
+        diagKind = "logic";
+        ruleId = semanticDiag.ruleId;
+        lineNumber = semanticDiag.lineNumber || lineNumber;
+        snippet = semanticDiag.snippet || snippet;
+        codeTier1Ar = semanticDiag.tier1[0];
+        codeTier2Ar = semanticDiag.tier2[0];
+        codeTier1En = semanticDiag.tier1[1];
+        codeTier2En = semanticDiag.tier2[1];
+        semanticVisual = semanticDiag.visual;
+        semanticSteps = semanticDiag.steps;
+        semanticAnalogy = semanticDiag.analogy;
       } else if (diff && (diff.isUnchangedFromBefore || (diff.expectedLine && diff.userLine !== diff.expectedLine))) {
         const evalT1 = evaluateCode({
           language: lang,
@@ -313,19 +334,24 @@ export function diagnoseCodeAttempt(attempt: DiagnosticAttemptInput): NativeCode
     lineNumber,
     snippet,
     nextToken,
-    knowledge ? knowledge.visual : null,
-    fallback.trace
+    semanticVisual ?? (knowledge ? knowledge.visual : null),
+    semanticSteps ?? fallback.trace
   );
+  if (semanticSteps) {
+    styles.steps = semanticSteps;
+  }
 
   return {
     detected: detected || hasObserved,
     kind: diagKind,
+    ruleId,
     lineNumber,
     snippet,
     skill,
     tier1: [tier1Ar, tier1En],
     tier2: [tier2Ar, tier2En],
     styles,
-    visualDiagram: knowledge ? knowledge.visual : null
+    visualDiagram: semanticVisual ?? (knowledge ? knowledge.visual : null),
+    analogy: semanticAnalogy
   };
 }

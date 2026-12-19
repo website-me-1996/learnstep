@@ -78,3 +78,18 @@ button[aria-pressed=true] {border-color:var(--app-accent)}
 .practice-list .lab,.practice-exercise .workspace article,.practice-exercise .workspace aside{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
 .practice-card-status{border-block-start:1px solid var(--app-line);padding-block-start:.5rem;margin-block-start:auto}
 textarea,pre{direction:ltr;background:var(--ui-code-bg);color:var(--ui-code-ink)}
+
+/* Unified Native Tutor hint panel in /practice */
+.hint-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.hint-actions:empty{display:none}
+.native-hint-box{padding:.75rem .9rem;border-radius:.85rem;border:1px solid var(--app-line);background:var(--app-raised);display:grid;gap:.45rem}
+.hint-head{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
+.hint-badge,.hint-line,.hint-style-chip,.reexplain-label{font-size:.76rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:var(--app-soft);color:var(--app-accent);width:fit-content}
+.hint-line{background:var(--app-surface);border:1px solid var(--app-line);color:var(--app-ink)}
+.native-hint-box .hint-text,.native-diag-text,.hint-style-tip,.hint-visual{margin:0}
+.hint-style-tip{padding:.5rem .7rem;border-radius:.65rem;background:var(--app-surface);border-inline-start:3px solid var(--app-green)}
+.hint-visual{border:1px solid var(--app-accent);padding:.55rem .7rem;border-radius:.7rem;line-height:1.7;background:var(--app-surface)}
+.reexplain-panel{padding:.6rem .75rem;border-radius:.7rem;background:var(--app-surface);border:1px dashed var(--app-accent);display:grid;gap:.35rem}
+.reexplain-panel p{margin:0;white-space:pre-wrap;line-height:1.75}
+.reexplain-btn{border-style:dashed;color:var(--app-accent)}
+.hint-profile-meta{font-size:.76rem;color:var(--app-muted)}

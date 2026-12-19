@@ -5,6 +5,7 @@ import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumLocaleService } from "../../core/services/curriculum-locale.service";
 import { diagnoseCodeAttempt, type CoachingStyle, type DiagnosticAttemptInput } from "../../core/services/native-code-diagnostics";
+import { buildReexplanations } from "../../core/services/reexplain";
 
 export interface Attempt extends DiagnosticAttemptInput {}
 
@@ -67,6 +68,12 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
           @if (analysis().diagnosis.visualDiagram; as diagram) {
             <p class="hint-visual" dir="auto">{{ a.text(diagram[0], diagram[1]) }}</p>
           }
+          @if (activeReexplanation(); as alt) {
+            <div class="reexplain-panel" data-reexplain-text dir="auto">
+              <span class="reexplain-label">{{ a.text(alt.label[0], alt.label[1]) }} ({{ alt.index + 1 }}/3)</span>
+              <p>{{ a.text(alt.text[0], alt.text[1]) }}</p>
+            </div>
+          }
           @if (stage() >= 2 && tutor.status().enabled) {
             <small class="hint-profile-meta">
               @if (analysis().profile.phase === 'personalized') {
@@ -78,12 +85,21 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
           }
         </div>
       }
-      @if (stage() < 2) {
-        <button type="button" (click)="showHint()">
-          {{ stage() ? a.text("تلميح أوضح", "More detail") : a.text("تلميح لمحاولتي", "Hint for my attempt") }}
-        </button>
-      }
-    } @else if (tutor.status().enabled) {
+      <div class="hint-actions">
+        @if (stage() < 2) {
+          <button type="button" (click)="showHint()">
+            {{ stage() ? a.text("تلميح أوضح", "More detail") : a.text("تلميح لمحاولتي", "Hint for my attempt") }}
+          </button>
+        }
+        @if (stage() > 0 && tutor.status().enabled) {
+          <button type="button" class="reexplain-btn" data-reexplain-btn (click)="nextReexplanation()">
+            {{ reexplainIndex() < 0
+              ? a.text("اشرح بطريقة تانية", "Explain another way")
+              : a.text("طريقة تانية (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)", "Another angle (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)") }}
+          </button>
+        }
+      </div>
+    } @else if (showSmartButton() && tutor.status().enabled) {
       <button type="button" (click)="toggleSmartHint()">
         {{ smartOpen() ? a.text("إخفاء التلميح الذكي", "Hide smart hint") : a.text("تلميح ذكي لمحاولتي", "Smart hint for this attempt") }}
       </button>
@@ -98,6 +114,17 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
           </div>
           <p>{{ a.text(analysis().diagnosis.tier1[0], analysis().diagnosis.tier1[1]) }}</p>
           <p class="hint-style-tip">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
+          @if (activeReexplanation(); as alt) {
+            <div class="reexplain-panel" data-reexplain-text dir="auto">
+              <span class="reexplain-label">{{ a.text(alt.label[0], alt.label[1]) }} ({{ alt.index + 1 }}/3)</span>
+              <p>{{ a.text(alt.text[0], alt.text[1]) }}</p>
+            </div>
+          }
+          <button type="button" class="reexplain-btn" data-reexplain-btn (click)="nextReexplanation()">
+            {{ reexplainIndex() < 0
+              ? a.text("اشرح بطريقة تانية", "Explain another way")
+              : a.text("طريقة تانية (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)", "Another angle (" + ((reexplainIndex() + 1) % 3 + 1) + "/3)") }}
+          </button>
         </div>
       }
     }
@@ -116,7 +143,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
       <input
         #question
         maxlength="180"
-        [placeholder]="a.text('مثال: فين المشكلة؟ أو إيه الفرق بين WHERE و HAVING؟', 'Example: Where is my mistake? or Difference between WHERE and HAVING?')"
+        [placeholder]="a.text('مثال: فين المشكلة؟ أو بسطها؟ أو إيه الفرق بين WHERE و HAVING؟', 'Example: Where is my mistake? Explain another way, or WHERE vs HAVING?')"
         [attr.aria-label]="a.text('سؤال عن المحاولة', 'Question about your attempt')"
         (input)="resetReply()"
         (keydown.enter)="$event.preventDefault(); explain(question.value)" />
@@ -130,12 +157,17 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
     button { font:inherit; color:var(--app-accent); background:var(--app-surface);
       cursor:pointer; border:1px solid currentColor; border-radius:.7rem; min-height:44px; padding:.45rem .85rem }
     div { margin-block:.5rem; line-height:1.7; overflow-wrap:anywhere }
+    .hint-actions { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-block:.4rem }
+    .hint-actions:empty { display:none }
     .native-hint-box { padding:.75rem .9rem; border-radius:.85rem; border:1px solid var(--app-line); background:var(--app-raised); display:grid; gap:.45rem }
     .hint-head { display:flex; flex-wrap:wrap; align-items:center; gap:.45rem; margin:0 }
-    .hint-badge,.hint-line,.hint-style-chip { font-size:.76rem; font-weight:700; padding:.15rem .55rem; border-radius:999px; background:var(--app-soft); color:var(--app-accent) }
+    .hint-badge,.hint-line,.hint-style-chip,.reexplain-label { font-size:.76rem; font-weight:700; padding:.15rem .55rem; border-radius:999px; background:var(--app-soft); color:var(--app-accent); width:fit-content }
     .hint-line { background:var(--app-surface); border:1px solid var(--app-line); color:var(--app-ink) }
     .attempt-hint,.hint-style-tip { margin:0 }
     .hint-style-tip { padding:.5rem .7rem; border-radius:.65rem; background:var(--app-surface); border-inline-start:3px solid var(--app-green) }
+    .reexplain-panel { margin:0; padding:.6rem .75rem; border-radius:.7rem; background:var(--app-surface); border:1px dashed var(--app-accent); display:grid; gap:.35rem }
+    .reexplain-panel p { margin:0; white-space:pre-wrap; line-height:1.75 }
+    .reexplain-btn { border-style:dashed }
     .hint-profile-meta { font-size:.76rem; color:var(--app-muted) }
     .intelligence { margin-block:.8rem; padding:.75rem; border-radius:.8rem; background:var(--app-surface); border:1px solid var(--app-line); overflow-wrap:anywhere }
     summary { cursor:pointer; color:var(--app-accent); font-weight:700 }
@@ -147,6 +179,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
 export class AttemptCoachComponent {
   readonly attempt = input.required<Attempt>();
   readonly builtIn = input(true);
+  readonly showSmartButton = input(true);
   readonly hintShown = output<number>();
 
   readonly tutor = inject(LocalTutorService);
@@ -165,6 +198,17 @@ export class AttemptCoachComponent {
 
   private readonly smartState = signal<Attempt | null>(null);
   readonly smartOpen = computed(() => this.smartState() === this.attempt());
+
+  private readonly reexplainState = signal<{ attempt: Attempt; index: number } | null>(null);
+  readonly reexplainIndex = computed(() => {
+    const state = this.reexplainState();
+    return state?.attempt === this.attempt() ? state.index : -1;
+  });
+  readonly reexplanations = computed(() => buildReexplanations(this.attempt(), this.analysis().diagnosis));
+  readonly activeReexplanation = computed(() => {
+    const idx = this.reexplainIndex();
+    return idx >= 0 ? this.reexplanations()[idx] ?? null : null;
+  });
 
   readonly activePair = computed<readonly [string, string]>(() => {
     const diag = this.analysis().diagnosis;
@@ -203,6 +247,17 @@ export class AttemptCoachComponent {
     this.hintShown.emit(next);
   }
 
+  nextReexplanation(): string {
+    const currentAttempt = this.attempt();
+    const angles = this.reexplanations();
+    const nextIdx = (this.reexplainIndex() + 1) % angles.length;
+    this.reexplainState.set({ attempt: currentAttempt, index: nextIdx });
+    const chosen = angles[nextIdx];
+    const label = this.a.text(chosen.label[0], chosen.label[1]);
+    const body = this.a.text(chosen.text[0], chosen.text[1]);
+    return `${label} (${nextIdx + 1}/${angles.length}):\n${body}`;
+  }
+
   toggleSmartHint(): void {
     const currentAttempt = this.attempt();
     if (this.smartOpen()) {
@@ -234,7 +289,8 @@ export class AttemptCoachComponent {
         attempt.track,
         evidence,
         lang,
-        lang === "en" ? (track, text) => this.locale.translate(track as never, text) : undefined
+        lang === "en" ? (track, text) => this.locale.translate(track as never, text) : undefined,
+        () => this.nextReexplanation()
       );
       this.response.set({ attempt, message });
       if (this.builtIn() && this.stage() === 0) this.showHint();
