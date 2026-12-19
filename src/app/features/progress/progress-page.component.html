@@ -28,15 +28,11 @@
                 <button class="ask-local" [disabled]="thinking()" (click)="askTutor()">
                   {{ appearance.text('مراجعة التدريب بالمدرّب المحلي', 'Ask the local tutor to review the workout') }}
                 </button>
-                @if(thinking()){
-                  <button class="ask-local" (click)="tutor.toggle(false)">{{appearance.text('إيقاف وتعطيل النموذج','Stop and disable model')}}</button>
-                }
               } @else {
                 <a routerLink="/settings">{{appearance.text('تفعيل المدرّب المحلي من الإعدادات','Enable the on-device tutor in settings')}}</a>
               }
               <div role="status">
-                @if(thinking()){ {{appearance.text('جارٍ الاختيار على الجهاز…','Choosing on your device…')}} }
-                @else if(fallback()){ {{appearance.text('لم يؤكد المدرّب المحلي التوصية. التدريب المبني على محاولاتك ما زال متاحًا.','Local tutor did not confirm the recommendation. Your evidence-based workout remains available.')}} }
+                @if(fallback()){ {{appearance.text('التدريب المبني على محاولاتك جاهز للاستخدام مباشرة.','Your evidence-based workout is ready to use directly.')}} }
               </div>
               </details>
             }

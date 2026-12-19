@@ -26,8 +26,8 @@ jobs:
       - name: Install isolated browser test runner
         id: browser_setup
         run: bash scripts/install-playwright-chromium.sh
-      - name: Verify advanced coming-soon lock in real Chromium
-        run: python scripts/check-advanced-paused.py
+      - name: Verify Learn Step Native Local Tutor (zero ONNX, bilingual diagnostics, 14-day personalization)
+        run: python scripts/check-native-tutor.py
       - name: Account restore in two isolated browsers
         run: python scripts/check-angular-account-cloud.py
       - name: Angular answer and hint regression
@@ -99,34 +99,6 @@ jobs:
           ONNXRUNTIME_NODE_INSTALL_CUDA: skip
       - name: Actual .NET compiler and SQLite Practice verification
         run: node scripts/check-practice-dotnet.mjs
-  local-models:
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [light, balanced]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24.15.0'
-          cache: npm
-      - run: npm ci --no-audit
-        env:
-          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
-      - run: npm run build:angular
-      - run: bash scripts/install-playwright-chromium.sh
-      - name: Real on-device model inference (not a mocked response)
-        run: python scripts/check-local-tutor-real.py ${{ matrix.profile }}
-      - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
-        with:
-          name: final-model-evidence-${{ matrix.profile }}
-          path: build/final-model-evidence/
-          if-no-files-found: ignore
   practice-browser:
     strategy:
       fail-fast: false
@@ -212,27 +184,3 @@ jobs:
           else
             python scripts/check-angular-practice.py "$TRACK"
           fi
-  staging-model-package:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24.15.0'
-          cache: npm
-      - run: npm ci --no-audit
-        env:
-          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
-      - uses: actions/cache@v4
-        with:
-          path: build/model-weight-cache
-          key: learnstep-model-weights-v1-${{ hashFiles('scripts/model-weight-lock.mjs', 'model-asset-paths.js', 'tutor-models.js') }}
-      - run: node --test tests/model-package-lock.test.mjs
-      - name: Build and validate both pinned staging model packages (no deployment)
-        run: |
-          npm run build:cloudflare:angular
-          node scripts/check-staging-target.mjs
-          node scripts/check-production-target.mjs

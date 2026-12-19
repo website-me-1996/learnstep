@@ -17,6 +17,7 @@ export const ADAPTIVE_TOPICS = new Set([
   "signal", "component"
 ]);
 const ADAPTIVE_METHODS = new Set(["visual", "steps", "recall", "solo"]);
+const COACH_STYLES = new Set(["visual", "steps", "example"]);
 const object = value => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 const positive = (value, maximum = 1_000_000) => Number.isInteger(value) && value > 0 ? Math.min(value, maximum) : 0;
 const array = value => Array.isArray(value) ? value : [];
@@ -77,6 +78,29 @@ function cleanAdaptiveTrials(raw, now = Date.now()) {
   return deduped.slice(-300);
 }
 
+function cleanCoachOutcomes(raw, now = Date.now()) {
+  const valid = [];
+  for (const item of array(raw).slice(-240)) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    if (typeof item.track !== "string" || !item.track.length || item.track.length > 32) continue;
+    if (item.skill !== null && (typeof item.skill !== "string" || !ADAPTIVE_TOPICS.has(item.skill))) continue;
+    if (typeof item.style !== "string" || !COACH_STYLES.has(item.style)) continue;
+    if (typeof item.recovered !== "boolean") continue;
+    if (!Number.isSafeInteger(item.at) || item.at > now || item.at <= now - 28 * ADAPTIVE_DAY) continue;
+    valid.push({ track: item.track, skill: item.skill, style: item.style, recovered: item.recovered, at: item.at });
+  }
+  valid.sort((a, b) => a.at - b.at || (a.track < b.track ? -1 : a.track > b.track ? 1 : 0) || (a.style < b.style ? -1 : a.style > b.style ? 1 : 0));
+  const seen = new Set();
+  const deduped = [];
+  for (const item of valid) {
+    const id = `${item.at}:${item.track}:${item.skill ?? ""}:${item.style}:${item.recovered}`;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    deduped.push(item);
+  }
+  return deduped.slice(-120);
+}
+
 export function normalizeProgress(raw = {}, now = Date.now()) {
   raw = object(raw);
   const state = object(raw.state);
@@ -98,6 +122,7 @@ export function normalizeProgress(raw = {}, now = Date.now()) {
     stars: distinctStars(raw.stars).sort().slice(0, 16_000),
     assessments: cleanWeeklyEvents(raw.assessments, now),
     adaptive: cleanAdaptiveTrials(raw.adaptive, now),
+    coachOutcomes: cleanCoachOutcomes(raw.coachOutcomes, now),
     csharp: { lessons: map(raw.csharp?.lessons, identifier, cleanCsharp) },
     angular: {
       completed: ids(raw.angular?.completed, identifier, 500),
@@ -135,6 +160,7 @@ export function mergeProgress(left, right, now = Date.now()) {
     stars: [...first.stars, ...second.stars],
     assessments: events.map(event => JSON.parse(event)),
     adaptive: [...first.adaptive, ...second.adaptive],
+    coachOutcomes: [...first.coachOutcomes, ...second.coachOutcomes],
     csharp: { lessons: mergeMap(first.csharp.lessons, second.csharp.lessons, (x, y) => {
       if (x.revision !== y.revision) return x.revision > y.revision ? x : y;
       return { revision: x.revision, step: Math.max(x.step, y.step), furthest: Math.max(x.furthest, y.furthest),
@@ -150,6 +176,7 @@ export function createProgressStore({ storage, keys, profileId, angular }) {
   const starKey = "learnstep-stars-v1:" + profileId;
   const weekKey = "learnstep-weekly-v1:" + profileId;
   const adaptiveKey = "learnstep-adaptive-v1:" + profileId;
+  const coachKey = "learnstep-coach-profile-v1:" + profileId;
   const csKey = csharpKey(profileId);
   function read(key) {
     try { return JSON.parse(storage.getItem(key) || "null"); } catch { return null; }
@@ -164,7 +191,7 @@ export function createProgressStore({ storage, keys, profileId, angular }) {
       }
     }
     return normalizeProgress({ state, growth: read(keys.growth), stars: read(starKey), assessments: read(weekKey),
-      adaptive: read(adaptiveKey), csharp: read(csKey), angular: angularState });
+      adaptive: read(adaptiveKey), coachOutcomes: read(coachKey), csharp: read(csKey), angular: angularState });
   }
   return {
     snapshot,
@@ -187,6 +214,7 @@ export function createProgressStore({ storage, keys, profileId, angular }) {
       write(starKey, progress.stars);
       write(weekKey, progress.assessments);
       if (!sameProgress(current.adaptive, progress.adaptive)) write(adaptiveKey, progress.adaptive);
+      if (!sameProgress(current.coachOutcomes, progress.coachOutcomes)) write(coachKey, progress.coachOutcomes);
       localApplied();
       if (angular && (progress.angular.completed.length || progress.angular.lessonIndex)) {
         if (!await angular.write(profileId, progress.angular)) throw new Error("device_storage");
