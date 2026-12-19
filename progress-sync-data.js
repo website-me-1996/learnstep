@@ -7,6 +7,16 @@ const answerId = /^(bug|quiz):(html|css|js|database):\d{1,3}$/;
 const identifier = /^[a-zA-Z0-9][a-zA-Z0-9:_.-]{0,179}$/;
 const counters = ["lessons", "examples", "fixes", "minutes", "progress", "project", "htmlLesson", "cssLesson", "jsLesson", "databaseLesson"];
 const tracks = ["html", "css", "js", "database", "angular", "csharp"];
+const ADAPTIVE_DAY = 86_400_000;
+export const ADAPTIVE_TOPICS = new Set([
+  "loop", "index", "assign", "join", "filter", "html", "css", "binding",
+  "branch", "func", "object", "collection", "algo",
+  "aggregate", "order", "schema",
+  "structure", "forms", "media",
+  "selector", "flexgrid", "box",
+  "signal", "component"
+]);
+const ADAPTIVE_METHODS = new Set(["visual", "steps", "recall", "solo"]);
 const object = value => value && typeof value === "object" && !Array.isArray(value) ? value : {};
 const positive = (value, maximum = 1_000_000) => Number.isInteger(value) && value > 0 ? Math.min(value, maximum) : 0;
 const array = value => Array.isArray(value) ? value : [];
@@ -44,6 +54,29 @@ function cleanCsharp(saved) {
   return { revision: saved.revision, step: Math.min(positive(saved.step, 200), furthest), furthest, verified, completed: saved.completed === true };
 }
 
+function cleanAdaptiveTrials(raw, now = Date.now()) {
+  const valid = [];
+  for (const item of array(raw).slice(-600)) {
+    if (!item || typeof item !== "object" || Array.isArray(item)) continue;
+    if (typeof item.topic !== "string" || !ADAPTIVE_TOPICS.has(item.topic)) continue;
+    if (typeof item.method !== "string" || !ADAPTIVE_METHODS.has(item.method)) continue;
+    if (typeof item.ok !== "boolean") continue;
+    if (!Number.isSafeInteger(item.at) || item.at > now || item.at <= now - 28 * ADAPTIVE_DAY) continue;
+    if (!Number.isSafeInteger(item.seed) || item.seed < 0 || item.seed >= 306) continue;
+    valid.push({ topic: item.topic, method: item.method, ok: item.ok, at: item.at, seed: item.seed });
+  }
+  valid.sort((a, b) => a.at - b.at || (a.topic < b.topic ? -1 : a.topic > b.topic ? 1 : 0) || a.seed - b.seed || (a.method < b.method ? -1 : a.method > b.method ? 1 : 0));
+  const seen = new Set();
+  const deduped = [];
+  for (const trial of valid) {
+    const id = trial.topic + ":" + trial.seed;
+    if (seen.has(id)) continue;
+    seen.add(id);
+    deduped.push(trial);
+  }
+  return deduped.slice(-300);
+}
+
 export function normalizeProgress(raw = {}, now = Date.now()) {
   raw = object(raw);
   const state = object(raw.state);
@@ -64,6 +97,7 @@ export function normalizeProgress(raw = {}, now = Date.now()) {
     },
     stars: distinctStars(raw.stars).sort().slice(0, 16_000),
     assessments: cleanWeeklyEvents(raw.assessments, now),
+    adaptive: cleanAdaptiveTrials(raw.adaptive, now),
     csharp: { lessons: map(raw.csharp?.lessons, identifier, cleanCsharp) },
     angular: {
       completed: ids(raw.angular?.completed, identifier, 500),
@@ -100,6 +134,7 @@ export function mergeProgress(left, right, now = Date.now()) {
     },
     stars: [...first.stars, ...second.stars],
     assessments: events.map(event => JSON.parse(event)),
+    adaptive: [...first.adaptive, ...second.adaptive],
     csharp: { lessons: mergeMap(first.csharp.lessons, second.csharp.lessons, (x, y) => {
       if (x.revision !== y.revision) return x.revision > y.revision ? x : y;
       return { revision: x.revision, step: Math.max(x.step, y.step), furthest: Math.max(x.furthest, y.furthest),
@@ -114,6 +149,7 @@ export const sameProgress = (left, right) => JSON.stringify(left) === JSON.strin
 export function createProgressStore({ storage, keys, profileId, angular }) {
   const starKey = "learnstep-stars-v1:" + profileId;
   const weekKey = "learnstep-weekly-v1:" + profileId;
+  const adaptiveKey = "learnstep-adaptive-v1:" + profileId;
   const csKey = csharpKey(profileId);
   function read(key) {
     try { return JSON.parse(storage.getItem(key) || "null"); } catch { return null; }
@@ -128,7 +164,7 @@ export function createProgressStore({ storage, keys, profileId, angular }) {
       }
     }
     return normalizeProgress({ state, growth: read(keys.growth), stars: read(starKey), assessments: read(weekKey),
-      csharp: read(csKey), angular: angularState });
+      adaptive: read(adaptiveKey), csharp: read(csKey), angular: angularState });
   }
   return {
     snapshot,
@@ -150,6 +186,7 @@ export function createProgressStore({ storage, keys, profileId, angular }) {
       if (!sameProgress(previous.csharp, progress.csharp)) write(csKey, { ...cs, version: 1, lessons });
       write(starKey, progress.stars);
       write(weekKey, progress.assessments);
+      if (!sameProgress(current.adaptive, progress.adaptive)) write(adaptiveKey, progress.adaptive);
       localApplied();
       if (angular && (progress.angular.completed.length || progress.angular.lessonIndex)) {
         if (!await angular.write(profileId, progress.angular)) throw new Error("device_storage");

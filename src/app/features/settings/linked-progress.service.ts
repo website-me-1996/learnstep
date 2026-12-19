@@ -11,7 +11,7 @@ function dictionary(value:unknown):value is Record<string,unknown> {
   return !!value && typeof value==="object" && !Array.isArray(value);
 }
 
-function readRecords(storage:Storage, keys:LearnerStorageKeys) {
+function readRecords(storage:Storage, keys:LearnerStorageKeys, profileId:string) {
   const records=new Map<string,string|null>();
   for(const field of ["state","growth","csharp","weekly","stars"] as const) {
     const key=keys[field];
@@ -24,6 +24,10 @@ function readRecords(storage:Storage, keys:LearnerStorageKeys) {
     } else if(!dictionary(value) || (field==="csharp" &&
       (value["version"]!==1 || !dictionary(value["lessons"])))) throw new Error("device_storage");
   }
+  const adaptiveKey="learnstep-adaptive-v1:"+profileId;
+  const adaptiveRaw=storage.getItem(adaptiveKey);
+  records.set(adaptiveKey,adaptiveRaw);
+  if(adaptiveRaw!==null && !Array.isArray(JSON.parse(adaptiveRaw))) throw new Error("device_storage");
   return records;
 }
 
@@ -127,7 +131,7 @@ export class LinkedProgressService {
     };
     const snapshot=async()=>{
       const workspace=await this.workspace(id);
-      const before=readRecords(storage,keys);
+      const before=readRecords(storage,keys,id);
       const writes=new Map<string,string>();
       const store=createProgressStore({
         profileId:id,keys,

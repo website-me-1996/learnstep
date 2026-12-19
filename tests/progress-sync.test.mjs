@@ -166,3 +166,42 @@ test("the English pack is requested once and includes plain and inline-code vers
   assert.equal(locale.translate("مسودة المتعلّم"), null);
   assert.equal(requests, 1);
 });
+
+test("encrypted sync merges adaptive trials across devices, deduplicates by topic/seed, and stays profile-scoped", async () => {
+  const objects = new Map();
+  const bindings = {
+    LEARNER_PROGRESS: {
+      idFromName: token => token,
+      get(token) {
+        if (!objects.has(token)) objects.set(token, new LearnerProgress({ storage: memory() }));
+        return objects.get(token);
+      }
+    }
+  };
+  const fetcher = (path, options) => worker.fetch(new Request("https://learn-step.dev" + path, options), bindings);
+  const now = Date.now();
+  const t1 = { topic: "signal", method: "visual", ok: true, at: now - 120_000, seed: 17 };
+  const t1Dup = { topic: "signal", method: "steps", ok: false, at: now - 60_000, seed: 17 };
+  const t2 = { topic: "flexgrid", method: "steps", ok: true, at: now - 30_000, seed: 42 };
+  const expired = { topic: "loop", method: "visual", ok: true, at: now - 29 * 86_400_000, seed: 5 };
+  const invalid = { topic: "not-a-topic", method: "visual", ok: true, at: now - 10_000, seed: 1 };
+
+  const code = makeLinkCode();
+  const deviceA = await createSyncClient(code, fetcher);
+  const deviceB = await createSyncClient(code, fetcher);
+  await deviceA.sync({ adaptive: [t1, expired, invalid] });
+  await deviceB.sync({ adaptive: [t1Dup, t2] }, { join: true });
+  const merged = await deviceA.sync({});
+  assert.deepEqual(merged.progress.adaptive, [t1, t2]);
+
+  const values = new Map([
+    ["learnstep-adaptive-v1:learner-a", JSON.stringify([t1])],
+    ["learnstep-adaptive-v1:learner-b", JSON.stringify([{ topic: "box", method: "visual", ok: false, at: now - 5_000, seed: 7 }])]
+  ]);
+  const storage = { getItem: k => values.get(k) ?? null, setItem: (k, v) => values.set(k, v) };
+  const storeA = createProgressStore({ storage, keys: { state: "khotwa-learner:learner-a:state", growth: "khotwa-learner:learner-a:growth" }, profileId: "learner-a" });
+  assert.deepEqual((await storeA.snapshot()).adaptive, [t1]);
+  assert.equal(await storeA.apply(merged.progress, () => true), true);
+  assert.deepEqual(JSON.parse(values.get("learnstep-adaptive-v1:learner-a")), [t1, t2]);
+  assert.deepEqual(JSON.parse(values.get("learnstep-adaptive-v1:learner-b")), [{ topic: "box", method: "visual", ok: false, at: now - 5_000, seed: 7 }]);
+});

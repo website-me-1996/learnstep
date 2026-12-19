@@ -15,6 +15,7 @@ const emptyProgress: ProgressSyncPayload = {
   },
   stars: [],
   assessments: [],
+  adaptive: [],
   csharp: { lessons: {} },
   angular: { completed: [], lessonIndex: 0 }
 };

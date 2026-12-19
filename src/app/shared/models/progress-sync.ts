@@ -57,12 +57,21 @@ export interface CsharpLessonSyncRecord {
   completed: boolean;
 }
 
+export interface ProgressAdaptiveTrial {
+  topic: string;
+  method: "visual" | "steps" | "recall" | "solo";
+  ok: boolean;
+  at: number;
+  seed: number;
+}
+
 export interface ProgressSyncPayload {
   version: 1;
   state: Readonly<Partial<Record<ProgressStateKey, number>>>;
   growth: ProgressSyncGrowth;
   stars: readonly string[];
   assessments: readonly ProgressAssessmentEvent[];
+  adaptive?: readonly ProgressAdaptiveTrial[];
   csharp: {
     lessons: Readonly<Record<string, CsharpLessonSyncRecord>>;
   };

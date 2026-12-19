@@ -7,7 +7,11 @@
  @case('plan'){
   @if(!focus()){
    <select aria-label="المفهوم" [value]="topic()" (change)="select(menu.value)" #menu>
-    @for(k of keys;track k){<option [selected]="topic()===k" [value]="k">{{topics[k]}}</option>}
+    @for(group of groups;track group.label){
+     <optgroup [label]="group.label">
+      @for(k of group.keys;track k){<option [selected]="topic()===k" [value]="k">{{topics[k]}}</option>}
+     </optgroup>
+    }
    </select>
   }
   @if(row().total){
@@ -22,7 +26,7 @@
   <button class="primary begin" (click)="start()">ابدأ · {{methodNames[plan().next]}}</button>
   <details><summary>كيف اتحددت الخطوة؟</summary>
   <p>نقدّم المراجعة المستحقة، ثم الأسئلة التي تحتاج إعادة المحاولة. يمكنك تغيير المفهوم من لوحة المتعلم.</p>
-  <p>نجاحات الأسئلة الجديدة بعد الشرح خلال ٢٨ يومًا، حتى آخر ١٢ محاولة لكل طريقة على هذا الجهاز.</p>
+  <p>نجاحات الأسئلة الجديدة بعد الشرح خلال ٢٨ يومًا، حتى آخر ١٢ محاولة لكل طريقة، وتُحفظ وتُزامن مع حسابك عند تفعيل المزامنة.</p>
   <p>جدول بصري · {{plan().visual.wins}} / {{plan().visual.n}}<br>يا كمبيوتر · {{plan().steps.wins}} / {{plan().steps.n}}<br>مراجعة دون شرح · {{plan().recall.wins}} / {{plan().recall.n}}</p>
   <p>نحتاج ٣ أسئلة على الأقل في يومين مختلفين لكل طريقة، ونسبة نجاح ٦٥٪ على الأقل للأفضل، وفارق ٢٥ نقطة مئوية. النتيجة مؤشر مؤقت يخص هذا المفهوم.</p>
   @if(!focus()){@for(r of rows();track r.topic){@if(r.total){<p>{{topics[r.topic]}} · {{r.help}} خطوات بتلميح من {{r.total}} <button (click)="select(r.topic)">راجع</button></p>}}}
