@@ -16,6 +16,12 @@ export function cleanGeneratedHint(raw:unknown,language:"ar"|"en",anchor:string,
  if(text.length<16||text.length>350||/[<>\x60{}]|https?:|www\.|\b(?:javascript|data):|(?:^|\s)(?:SELECT|INSERT|UPDATE|DELETE|CREATE)\s+.+\b(?:FROM|INTO|SET|TABLE)\b/i.test(text))return null;
  if(/(?:^|\s)(?:const|let|var|return|function|class)\s+[\w$]+\s*(?:=|\(|\{)|[;]\s*$/.test(text))return null;
  if(/\b(?:int|double|string|bool|var|let|const)\s+[\w$]+\s*=|\b[\w$]+\s*:\s*(?:string|number|boolean|int|double|float|decimal|char|bool|unknown|any)\b|\b(?:background|color|font-size|margin|padding)\s*:\s*[\w#-]+|\bON\s+\w+\.\w+\s*=\s*\w+\.\w+/i.test(text))return null;
+ // A matching identifier can still accompany invented context or a cut-off sentence.
+ if(text.length>160&&!/[.!?؟]["'”»)]?$/u.test(text))return null;
+ if(/\b(?:teaching angle|this instruction|a hint that|the given code snippet)\b/i.test(text))return null;
+ const technologies=/\b(?:python|java|javascript|typescript|angular|react|html|css|sql|sqlite|mysql|postgresql)\b/gi;
+ const known=new Set((anchor.match(technologies)??[]).map(name=>name.toLowerCase()));
+ if((text.match(technologies)??[]).some(name=>!known.has(name.toLowerCase())))return null;
  if(language==="ar"){
   const arabic=(text.match(/\p{Script=Arabic}/gu)||[]).length;
   const latin=(text.replace(/[A-Za-z_$][\w$]*/g,word=>verifiedSymbols.includes(word)?"":word).match(/[A-Za-z]/g)||[]).length;

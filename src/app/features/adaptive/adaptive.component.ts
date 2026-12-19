@@ -1,7 +1,7 @@
 import {Component,computed,inject,input,signal,HostListener} from '@angular/core';
 import {LearnerStorageService,LEARNER_STORAGE} from '../../core/services/learner-storage.service';
 import type {LearnerWeeklyEvent} from '../../shared/models/learner-progress';
-import {topics,preferred,recommend,readTrials,day,type Topic,type Trial,type Method} from './adaptive';
+import {topics,topicGroups,preferred,recommend,readTrials,day,type Topic,type Trial,type Method} from './adaptive';
 import {drill} from './drills';
 
 @Component({
@@ -14,6 +14,7 @@ export class AdaptiveComponent{
  readonly events=input<readonly LearnerWeeklyEvent[]>([]);
  readonly focus=input<Topic|null>(null);
  readonly topics=topics;
+ readonly groups=topicGroups;
  readonly keys=Object.keys(topics) as Topic[];
  readonly methodNames={solo:'اختبار مستقل',visual:'جدول بصري',steps:'يا كمبيوتر',recall:'مراجعة مؤجّلة'};
  private reader=inject(LearnerStorageService);
@@ -43,6 +44,7 @@ export class AdaptiveComponent{
  ngOnInit(){this.reload()}
  @HostListener('window:storage')
  @HostListener('window:focus')
+ @HostListener('window:steplearn:progress-imported')
  reload(){
    if(!this.valid()){this.owner.set('');this.log.set([]);this.phase.set('plan');return}
    this.now.set(Date.now());this.owner.set(this.profile());
@@ -81,6 +83,7 @@ export class AdaptiveComponent{
    const next=[...old,trial].slice(-300)
    if(!('setItem' in this.storage)||typeof this.storage.setItem!=='function')throw Error()
    this.storage.setItem(this.key(),JSON.stringify(next));this.log.set(next)
+   if(typeof window!=='undefined')window.dispatchEvent(new Event('steplearn:progress-saved'))
   }catch{this.warning.set('تعذّر الحفظ. لن تدخل النتيجة في التوصية.')}
  }
 }

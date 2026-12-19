@@ -163,3 +163,18 @@ test("internal consent and quota paths refuse public origin and query variants",
  assert.equal(await s.get("cloud-tutor-consent-v1"),undefined);
  assert.equal(await s.get("ai-probe-budget"),undefined);
 });
+
+test("weekly review reads only final assistant output and rejects unfinished nested responses",async()=>{
+ for(const [response,expected] of [
+  [{status:"completed",output:[{type:"reasoning",content:[{type:"text",text:"private"}]},{type:"message",role:"assistant",content:[{type:"output_text",text:"scope-boxes"}]}]},"agreed"],
+  [{status:"incomplete",output_text:"scope-boxes"},"not_confirmed"],
+  [{status:"completed",output:[{type:"message",role:"user",content:[{type:"text",text:"scope-boxes"}]}]},"not_confirmed"],
+  [{status:"completed",output:[{type:"message",status:"incomplete",content:[{type:"output_text",text:"scope-boxes"}]}]},"not_confirmed"]
+ ]){
+  const {env,req,consent}=await fixture();
+  await consent();
+  env.AI.run=async()=>({response});
+  const result=await cloudTutor(req("weekly",evidence),env);
+  assert.equal((await result.json()).review,expected);
+ }
+});

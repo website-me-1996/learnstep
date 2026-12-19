@@ -1,6 +1,8 @@
 import {it,expect} from 'vitest'
-import {day,identify,preferred,readTrials,recommend,topics,type Trial,type Topic} from './adaptive'
+import {day,identify,preferred,readTrials,recommend,topicGroups,topics,type Trial,type Topic} from './adaptive'
 import {drill} from './drills'
+import {catalog} from '../lessons/intelligence-catalog'
+import {ADAPTIVE_TOPICS} from '../../../../progress-sync-data.js'
 const now=Date.now()
 const sample=(seed:number,ok=true,method:Trial['method']='visual',at=now):Trial=>({method,topic:'loop',at,seed,ok})
 const attempts=[0,1,2,3,4,5].map(i=>sample(i,i%2===0,i%2?'steps':'visual',i<3?now-day:now))
@@ -30,7 +32,26 @@ it('ignores invalid and duplicate trials',()=>{
 })
 it('keeps the transfer task different from the demonstration',()=>{
  for(const topic of Object.keys(topics) as Topic[])for(let n=0;n<306;n++){
-  expect(drill(topic,n).code).not.toBe(drill(topic,(n+53)%306).code)
+  const item=drill(topic,n)
+  expect(item.code).not.toBe(drill(topic,(n+53)%306).code)
+  expect(Number.isInteger(item.answer)).toBe(true)
+  expect(item.answer).toBeGreaterThanOrEqual(0)
+  expect(item.answer).toBeLessThanOrEqual(9999)
+  expect(item.steps.length).toBeGreaterThan(0)
+  expect(item.pairs.length).toBeGreaterThan(0)
  }
  expect(drill('loop',17).answer).toBe(3)
+})
+it('generalizes curriculum identification across all six tracks and matches sync topics',()=>{
+ const allKeys=Object.keys(topics) as Topic[]
+ expect(allKeys.length).toBe(24)
+ expect(allKeys[0]).toBe('loop')
+ const grouped=topicGroups.flatMap(g=>g.keys)
+ expect(grouped).toHaveLength(allKeys.length)
+ expect(new Set(grouped)).toEqual(new Set(allKeys))
+ expect(new Set(ADAPTIVE_TOPICS)).toEqual(new Set(allKeys))
+ const covered=catalog.filter(l=>identify(l.track,[l.id,l.title,l.skill||''].join(' '))!==null)
+ expect(covered.length).toBe(catalog.length)
+ expect(identify('js','unknown')).toBeNull()
+ expect(identify('unknown-track','for loop')).toBeNull()
 })

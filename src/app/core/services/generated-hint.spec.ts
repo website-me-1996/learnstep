@@ -19,3 +19,10 @@ it("rejects the observed Qwen false positive and mixed-language irrelevant outpu
  expect(cleanGeneratedHint('The question is: What does the word "مُطلَّق" mean in Arabic?', "ar", "المعرف 'question' المطلوب غير موجود.")).toBeNull();
  expect(cleanGeneratedHint("The price of the land is not available for inspection. راجع هذه الجملة", "ar", "الحقل 'price' غير موجود.")).toBeNull();
 });
+
+it("rejects unrelated technology and prompt commentary even with the right symbol",()=>{
+ const anchor="The 'background' property is missing.";
+ expect(cleanGeneratedHint("Check the background property in a Python dictionary.","en",anchor)).toBeNull();
+ expect(cleanGeneratedHint("The teaching angle is to check the background property.","en",anchor)).toBeNull();
+ expect(cleanGeneratedHint("Check the CSS background property.","en","The CSS 'background' property is missing.")).not.toBeNull();
+});

@@ -103,3 +103,12 @@ test("light model uses revision-bound static chunks and rejects invalid manifest
  const offline=createModelDownloader({cacheStorage,usePublishedWeights:true,fetcher:async()=>{throw Error("offline");}});
  assert.deepEqual(new Uint8Array(await (await offline(info,"GET",stagingModelOrigin)).arrayBuffer()),data);
 });
+
+test("unreadable CacheStorage entries do not block tokenizer or weight downloads",async()=>{
+ const cacheStorage={open:async()=>({match:async()=>{throw Error("cache_read");},put:async()=>{}})};
+ const download=createModelDownloader({cacheStorage,fetcher:async url=>url.endsWith(".json")
+  ?Response.json({ready:true})
+  :new Response(Uint8Array.of(42),{status:206,headers:{"Content-Range":"bytes 0-0/1"}})});
+ assert.deepEqual(await (await download(assetInfo("light","tokenizer.json"),"GET",stagingModelOrigin)).json(),{ready:true});
+ assert.deepEqual(new Uint8Array(await (await download(assetInfo("light","onnx/model_quantized.onnx"),"GET",stagingModelOrigin)).arrayBuffer()),Uint8Array.of(42));
+});

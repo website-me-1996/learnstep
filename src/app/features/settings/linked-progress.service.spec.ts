@@ -110,3 +110,37 @@ it("prevents concurrent automatic and manual transfers and respects the cooldown
   expect(await service.background(()=>true)).toBe(false);
   expect(sync).toHaveBeenCalledTimes(2);
 });
+
+it("syncs adaptive trials across devices, rejects malformed adaptive JSON, and rolls back on failure",async()=>{
+  const {service,records,sync,storage}=setup();
+  const now=Date.now();
+  const localTrial={topic:"signal",method:"visual" as const,ok:true,at:now-60_000,seed:17};
+  const remoteTrial={topic:"flexgrid",method:"steps" as const,ok:true,at:now-30_000,seed:42};
+  records.set("learnstep-adaptive-v1:default",JSON.stringify([localTrial]));
+  sync.mockImplementationOnce(async local=>({
+    savedAt:123456789,
+    progress:{...local,state:{lessons:11},angular:{completed:[],lessonIndex:0},adaptive:[...(local.adaptive??[]),remoteTrial]}
+  }));
+  await service.sync("create","",()=>true);
+  expect(sync.mock.calls[0][0].adaptive).toEqual([localTrial]);
+  expect(JSON.parse(records.get("learnstep-adaptive-v1:default")!)).toEqual([localTrial,remoteTrial]);
+
+  records.set("learnstep-adaptive-v1:default","{bad");
+  const code=service.link().code!;
+  await expect(service.sync("now",code,()=>true)).rejects.toThrow();
+  expect(sync).toHaveBeenCalledTimes(1);
+
+  records.set("learnstep-adaptive-v1:default",JSON.stringify([localTrial]));
+  const newerTrial={topic:"box",method:"visual" as const,ok:false,at:now-10_000,seed:99};
+  sync.mockImplementationOnce(async local=>({
+    savedAt:123456790,
+    progress:{...local,state:{lessons:11},angular:{completed:[],lessonIndex:0},adaptive:[...(local.adaptive??[]),newerTrial]}
+  }));
+  const write=storage.setItem;
+  storage.setItem=(key,value)=>{
+    if(key==="learnstep-adaptive-v1:default") throw new Error("quota");
+    return write(key,value);
+  };
+  await expect(service.sync("now",code,()=>true)).rejects.toThrow("device_storage");
+  expect(JSON.parse(records.get("learnstep-adaptive-v1:default")!)).toEqual([localTrial]);
+});
