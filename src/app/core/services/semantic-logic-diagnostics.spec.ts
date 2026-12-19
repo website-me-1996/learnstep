@@ -337,6 +337,27 @@ describe("Deep semantic logic diagnostics (JS / SQL / C#)", () => {
     });
     expect(jsShadowedParam.ruleId).not.toBe("js-const-reassign");
 
+    // JS const shadowed by object or class method parameter must NOT trigger js-const-reassign
+    const jsObjectMethod = diagnoseCodeAttempt({
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Format via object method",
+      userCode: "const title = 'x';\nconst formatter = {\n  format(title) {\n    title = title.trim();\n    return title;\n  }\n};",
+      targetCode: "const title = 'x';"
+    });
+    expect(jsObjectMethod.ruleId).not.toBe("js-const-reassign");
+
+    const jsClassMethod = diagnoseCodeAttempt({
+      profile: "default",
+      track: "js",
+      kind: "output",
+      task: "Format via class method",
+      userCode: "const title = 'x';\nclass Formatter {\n  async format(title) {\n    title = title.trim();\n    return title;\n  }\n}",
+      targetCode: "const title = 'x';"
+    });
+    expect(jsClassMethod.ruleId).not.toBe("js-const-reassign");
+
     // JS const shadowed inside block scope must NOT trigger js-const-reassign
     const jsShadowedBlock = diagnoseCodeAttempt({
       profile: "default",

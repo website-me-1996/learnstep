@@ -119,7 +119,10 @@ function headerBindsName(beforeBrace: string, varName: string): boolean {
   const isArrow = /=>\s*$/.test(trimmed);
   const isFuncOrCatch = /\bfunction(?:\s*\*|\s+[a-zA-Z_$][\w$]*)?\s*$/.test(beforeParen) || /\bcatch\s*$/.test(beforeParen);
   const isControl = /\b(?:if|for|while|switch|with)\s*$/.test(beforeParen);
-  if (!isArrow && (!isFuncOrCatch || isControl)) return false;
+  const isMethod =
+    !isControl &&
+    /(?:^|[{,;\n]\s*|\b(?:async|static|get|set|public|private|protected|readonly|override)\s+|\*\s*)(?:[a-zA-Z_$][\w$]*)\s*$/.test(beforeParen);
+  if (!isArrow && ((!isFuncOrCatch && !isMethod) || isControl)) return false;
   const params = stripParamDefaults(trimmed.slice(openIdx + 1, endPos - 1));
   return nameRe.test(params);
 }
