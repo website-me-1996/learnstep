@@ -90,6 +90,9 @@ test("publishes a portable manifest, link map and four-agent graph runnable thro
     "/studio/agent-manifest.json", "/studio/learnstep.network.json"
   ]);
   assert.equal(published("links.json").version, 1);
+  assert.ok(Array.isArray(manifest.actions?.agentTools) && manifest.actions.agentTools.includes("learning_context"));
+  const { learningSiteActions } = await runtimeModule;
+  assert.equal(learningSiteActions.website_learning_context.effect, "read");
   for (const request of requests) {
     assert.equal(request.headers.get("Authorization"), request.url.origin === "https://models.example" ? "Bearer " + testKey : null);
     assert.equal(request.options.credentials, "omit");

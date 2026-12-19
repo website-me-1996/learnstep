@@ -18,6 +18,7 @@ import { LearnerResumeError, LearnerResumeSelection } from "../../shared/models/
 import { LearnerProgressResult, LearnerProgressSnapshot } from "../../shared/models/learner-progress";
 import { learnerProgressErrorText } from "../../shared/utils/learner-progress-error";
 import { SavedProjectDataComponent } from "./components/saved-project-data.component";
+import { ModelPanelComponent } from "../settings/model-panel.component";
 
 interface ResumeCard {
   kind: "lesson" | "track" | "complete";
@@ -27,7 +28,7 @@ interface ResumeCard {
 }
 
 @Component({
-  imports: [HomeActivityComponent, RouterLink, SavedProjectDataComponent],
+  imports: [HomeActivityComponent, ModelPanelComponent, RouterLink, SavedProjectDataComponent],
   selector: "learnstep-home-page",
   styleUrl: "./home-page.component.css",
   templateUrl: "./home-page.component.html"
