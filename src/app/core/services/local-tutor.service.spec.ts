@@ -87,6 +87,18 @@ describe("Learn Step Native Local Tutor", () => {
     expect(sqlDiff.detected).toBe(true);
     expect(sqlDiff.tier1[0]).toContain("SELECT");
     expect(sqlDiff.tier1[1]).toContain("Line 1");
+
+    // Valid table identifier `Orders` (1 edit from SQL keyword `ORDER`) must NOT be flagged as a typo.
+    const validOrders = diagnoseCodeAttempt({
+      profile: "default",
+      track: "database",
+      kind: "output",
+      task: "Filter orders above 100",
+      userCode: "SELECT * FROM Orders WHERE Total > 50;",
+      targetCode: "SELECT * FROM Orders WHERE Total > 100;"
+    });
+    expect(validOrders.kind).not.toBe("typo");
+    expect(validOrders.tier1[0]).not.toContain("`ORDER`");
   });
 
   it("tracks 14-day study calibration and unlocks proven style personalization after two weeks", () => {
@@ -156,17 +168,17 @@ describe("Learn Step Native Local Tutor", () => {
     expect(personalized.styleStats.steps.rate).toBe(25);
   });
 
-  it("records hint-to-recovery outcomes only for the exact hinted task in the active profile", () => {
+  it("records hint-to-recovery outcomes only for the exact hinted lesson-step identity", () => {
     const tutor = TestBed.inject(LocalTutorService);
-    tutor.noteHintShown("default", "js", "for loop boundaries", "steps");
-    // Unrelated task in the same track must NOT consume or skew the hinted task's outcome.
-    tutor.noteAttemptResult("default", "js", "different task in same track", false);
+    tutor.noteHintShown("default", "csharp", "Trace the execution", "steps", "csharp-01:trace");
+    // Same generic prompt text on a different lesson must NOT consume the hinted step's outcome.
+    tutor.noteAttemptResult("default", "csharp", "Trace the execution", false, "csharp-02:trace");
     expect(localStorage.getItem("learnstep-coach-profile-v1:default")).toBeNull();
-    // Matching task records the real recovery.
-    tutor.noteAttemptResult("default", "js", "for loop boundaries", true);
+    // Matching lesson:step key records the real recovery.
+    tutor.noteAttemptResult("default", "csharp", "Trace the execution", true, "csharp-01:trace");
     const saved = JSON.parse(localStorage.getItem("learnstep-coach-profile-v1:default") || "[]");
     expect(saved).toHaveLength(1);
-    expect(saved[0]).toMatchObject({ track: "js", skill: "loop", style: "steps", recovered: true });
+    expect(saved[0]).toMatchObject({ track: "csharp", style: "steps", recovered: true });
   });
 
   it("keeps weekly plan recommendations bounded and independent of option order", () => {

@@ -166,7 +166,7 @@ export class LabComponent {
     this.clear();
     this.status.set(this.a.text("إجابة صحيحة","Correct"));
     this.record(s,true);
-    this.tutor.noteAttemptResult(this.profile,practiceJournalContext(this.lab(),s,this.a.locale(),practiceTracks[this.lab().track].reward).track,this.label(s.task),true);
+    this.tutor.noteAttemptResult(this.profile,practiceJournalContext(this.lab(),s,this.a.locale(),practiceTracks[this.lab().track].reward).track,this.label(s.task),true,`${this.lab().id}:${s.id}`);
     if(s.kind!=="interact") this.renderPreview();
   }
   private reject(result:Result){
@@ -181,8 +181,9 @@ export class LabComponent {
     this.before.set(false);
     this.status.set([this.label(diag?.pinpointLabel),this.label(this.attempt()?.error)].filter(Boolean).join(" · "));
     const track=practiceJournalContext(this.lab(),s,this.a.locale(),practiceTracks[this.lab().track].reward).track;
-    this.coach.set({profile:this.profile,track,task:this.label(s.task),kind,excerpt:this.code,userCode:this.code,targetCode:this.example,observed:this.attempt()?.error,...(diag?{line:diag.learnerLine}:{})});
-    this.tutor.noteAttemptResult(this.profile,track,this.label(s.task),false);
+    const attemptKey=`${this.lab().id}:${s.id}`;
+    this.coach.set({profile:this.profile,track,task:this.label(s.task),attemptKey,kind,excerpt:this.code,userCode:this.code,targetCode:this.example,observed:this.attempt()?.error,...(diag?{line:diag.learnerLine}:{})});
+    this.tutor.noteAttemptResult(this.profile,track,this.label(s.task),false,attemptKey);
     this.record(s,false,kind);
   }
   async check(){

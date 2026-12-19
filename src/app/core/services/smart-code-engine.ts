@@ -664,10 +664,22 @@ function diagnoseSql(userCode: string): LanguageDiagnosis | null {
         tier3: `أضف \`'\` لإغلاق النص في السطر ${arNum(lineNum)}.`
       };
     }
-    for (const wd of line.match(/\b[a-zA-Z_]+\b/g) || []) {
-      if (wd.length >= 4 && !(DICTIONARIES.sqlKeywords as readonly string[]).includes(wd.toUpperCase())) {
+    // Check SQL keyword typos only in clause-leading positions (never after FROM/JOIN/INTO/TABLE/AS/dot/comma
+    // where table/column identifiers like `Orders` or `Users` legitimately appear).
+    const tokens = line.match(/[A-Za-z_][A-Za-z0-9_]*|[.,()]/g) || [];
+    const identifierIntroducers = new Set(["FROM", "JOIN", "INTO", "UPDATE", "TABLE", "AS", "ON", "SELECT", ".", ","]);
+    for (let idx = 0; idx < tokens.length; idx++) {
+      const wd = tokens[idx];
+      if (!/^[A-Za-z_]{4,}$/.test(wd)) continue;
+      const prev = idx > 0 ? tokens[idx - 1].toUpperCase() : "";
+      if (identifierIntroducers.has(prev)) continue;
+      // Only flag typos for tokens at clause start (idx === 0) or written in ALL CAPS (explicit SQL keyword intent).
+      const isClauseStart = idx === 0;
+      const isAllCaps = wd === wd.toUpperCase();
+      if (!isClauseStart && !isAllCaps) continue;
+      if (!(DICTIONARIES.sqlKeywords as readonly string[]).includes(wd.toUpperCase())) {
         const closeSql = findClosestMatch(wd.toUpperCase(), DICTIONARIES.sqlKeywords, 1, false);
-        if (closeSql && !/^(name|note|item|user|date|time|role|type|code|price|total|count|stock|order)$/i.test(wd)) {
+        if (closeSql && !/^(name|note|item|items|user|users|date|time|role|type|code|price|total|count|stock|order|orders|score|scores|value|values|table|tables|group|groups|limit|limits)$/i.test(wd)) {
           return {
             kind: "typo",
             lineNumber: lineNum,

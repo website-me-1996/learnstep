@@ -9,6 +9,7 @@ export interface DiagnosticAttemptInput {
   track: string;
   kind: string;
   task: string;
+  attemptKey?: string;
   line?: number;
   excerpt?: string;
   observed?: readonly [string, string];

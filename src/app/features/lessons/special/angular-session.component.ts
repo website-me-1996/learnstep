@@ -203,13 +203,14 @@ export class AngularSessionComponent implements OnInit {
       await this.save(this.index+1);
       return;
     }
+    const attemptKey = `${lesson.id}:${step.id}`;
     const log=(pass:boolean,line?:number,kind?:string,observed?:[string,string])=>{
       if(!pass) this.failedAttempt.set({
         profile:this.store.profile,track:"angular",line,kind:kind??(quiz?"concept":"snippet"),
-        task:step.instruction,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code,
+        task:step.instruction,attemptKey,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code,
         userCode:quiz?"":code,targetCode:quiz?"":(lesson.code??"")
       });
-      this.tutor.noteAttemptResult(this.store.profile,"angular",step.instruction,pass);
+      this.tutor.noteAttemptResult(this.store.profile,"angular",step.instruction,pass,attemptKey);
       const result=this.rewards.record(this.store.profile,"angular",{
         lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id,line
       },pass,kind??(quiz?"concept":"output"));

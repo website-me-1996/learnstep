@@ -198,7 +198,7 @@ export class AttemptCoachComponent {
     const currentAttempt = this.attempt();
     this.hintState.set({ attempt: currentAttempt, stage: next });
     if (this.tutor.status().enabled) {
-      this.tutor.noteHintShown(currentAttempt.profile, currentAttempt.track, currentAttempt.task, this.analysis().style);
+      this.tutor.noteHintShown(currentAttempt.profile, currentAttempt.track, currentAttempt.task, this.analysis().style, currentAttempt.attemptKey);
     }
     this.hintShown.emit(next);
   }
@@ -210,7 +210,7 @@ export class AttemptCoachComponent {
       return;
     }
     this.smartState.set(currentAttempt);
-    this.tutor.noteHintShown(currentAttempt.profile, currentAttempt.track, currentAttempt.task, this.analysis().style);
+    this.tutor.noteHintShown(currentAttempt.profile, currentAttempt.track, currentAttempt.task, this.analysis().style, currentAttempt.attemptKey);
   }
 
   resetReply(): void {

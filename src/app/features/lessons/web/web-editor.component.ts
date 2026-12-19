@@ -146,9 +146,10 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
       this.pane.set("code");
       const line=this.error()?.line;
       const taskLabel = phase === "edit" ? task!.step.instruction : phase === "experiment" ? lesson.title : repair.question;
+      const attemptKey = `${lesson.id}:${phase}:${phase === "edit" ? index : 0}`;
       if(failure!=="empty" && failure!=="limit") this.failedAttempt.set({
         profile:this.learner,track:this.track(),kind:failure,line,
-        task:taskLabel,
+        task:taskLabel,attemptKey,
         observed:this.observed(),
         excerpt:line ? this.editor.state.doc.line(Math.min(line,this.editor.state.doc.lines)).text : "",
         userCode:code,
@@ -157,7 +158,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         stepFrom:phase==="edit" ? task?.step.from : undefined,
         stepTo:phase==="edit" ? task?.step.to : undefined
       });
-      this.tutor.noteAttemptResult(this.learner,this.track(),taskLabel,false);
+      this.tutor.noteAttemptResult(this.learner,this.track(),taskLabel,false,attemptKey);
       if (this.record(false,failure)==="failed") this.feedback.update(v=>v+this.a.text(" تعذّر تسجيل المحاولة."," Attempt could not be recorded."));
       return;
     }
@@ -175,7 +176,8 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     this.visible.set(false);
     const reward=phase==="project" ? null : this.record(true);
     const passedTaskLabel = phase === "edit" ? task!.step.instruction : phase === "experiment" ? lesson.title : repair.question;
-    this.tutor.noteAttemptResult(this.learner,this.track(),passedTaskLabel,true);
+    const passedAttemptKey = `${lesson.id}:${phase}:${phase === "edit" ? index : 0}`;
+    this.tutor.noteAttemptResult(this.learner,this.track(),passedTaskLabel,true,passedAttemptKey);
     this.attempts=0;
     this.detail.set(0);
     this.showSolution.set(false);

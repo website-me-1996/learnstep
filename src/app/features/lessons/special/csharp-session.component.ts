@@ -107,13 +107,14 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     this.save();
   }
   grade(pass:boolean,kind="output",stage?:number,line?:number){
+    const attemptKey = `${this.lesson().id}:${this.step.id}`;
     if(!stage) this.failedAttempt.set(pass ? null : {
-      profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,
+      profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,attemptKey,
       observed:[this.message(),this.message()],
       excerpt:line ? this.code.split("\n")[line-1] : this.code,
       userCode:this.code
     });
-    if(!stage) this.tutor.noteAttemptResult(this.store.profile,"csharp",this.step.instruction,pass);
+    if(!stage) this.tutor.noteAttemptResult(this.store.profile,"csharp",this.step.instruction,pass,attemptKey);
     if(!stage) this.r.verified[this.step.id]=pass;
     if(!this.save() || this.step.id==="trace") return;
     const result=this.rewards.record(this.store.profile,"csharp",{

@@ -188,8 +188,9 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       };
       this.feedback.set([this.label(outcome.feedback) || messages[outcome.status] || this.label(this.scene.retry || this.scene.hint) || this.a.text("جرّب تاني","Try again"),outcome.diagnostic].filter(Boolean).join(" · "));
       this.save();
+      const attemptKey = `${this.lesson().id}:${this.scene.id}`;
       if(outcome.status!=="correct") this.failedAttempt.set({
-        profile:this.learner,track:"database",task:this.label(this.scene.prompt),
+        profile:this.learner,track:"database",task:this.label(this.scene.prompt),attemptKey,
         kind:outcome.errorType || outcome.status,excerpt:String(attempt),
         userCode:this.scene.kind==="sql" ? String(attempt) : undefined,
         targetCode:this.scene.kind==="sql" && typeof this.lesson().code==="string" ? this.lesson().code : undefined,
@@ -198,7 +199,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
           outcome.status==="order"?["الصفوف صحيحة لكن ترتيبها مختلف.","The rows are correct but in the wrong order."]:
           outcome.status==="extra"?["راجع الصف الزائد في محاولتك.","Review the extra row in your attempt."]:[this.feedback(),this.feedback()]
       });
-      this.tutor.noteAttemptResult(this.learner,"database",this.label(this.scene.prompt),outcome.status==="correct");
+      this.tutor.noteAttemptResult(this.learner,"database",this.label(this.scene.prompt),outcome.status==="correct",attemptKey);
       this.record(outcome);
       if(this.scene.kind==="sql" && (outcome.status==="correct" || (outcome.result && !outcome.diagnostic))){
         const lesson=this.lesson();
