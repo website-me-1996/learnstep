@@ -5,10 +5,10 @@
   </header>
   <nav [attr.aria-label]="a.text('مسارات التطبيق','Practice tracks')">
     @for(name of names;track name){
-      <a [routerLink]="['/practice',name]" [attr.aria-current]="track()===name?'page':null">{{label(tracks[name].name)}}</a>
+      <a [routerLink]="['/practice',name]" [attr.aria-current]="track()===name?'page':null"><learnstep-bidi [text]="label(tracks[name].name)" /></a>
     }
   </nav>
-  <h2 class="practice-track-heading">{{label(tracks[track()].name)}} <span>{{completed()}} / {{rows().length}} {{a.text('مكتمل','completed')}}</span></h2>
+  <h2 class="practice-track-heading"><learnstep-bidi [text]="label(tracks[track()].name)" /> <span>{{completed()}} / {{rows().length}} {{a.text('مكتمل','completed')}}</span></h2>
   <div class="controls">
     <label>{{a.text('المستوى','Level')}}
       <select #levelsMenu (change)="filter(levelsMenu.value,topic())">
@@ -32,8 +32,8 @@
       <li><a class="lab" [class.recommended]="recommended()===item.id" queryParamsHandling="preserve" [routerLink]="item.href?['/build-page']:['/practice',item.track,item.id]">
         <small>{{label(levels[item.level])}} · {{label(topics[item.topic])}}</small>
         @if(recommended()===item.id){<span class="practice-recommendation">{{row.state?.started?a.text('أكمل من هنا','Continue here'):a.text('تمرين مقترح','Suggested exercise')}}</span>}
-        <strong>{{label(item.title)}}</strong>
-        <span class="practice-goal">{{label(item.goal)}}</span>
+        <strong><learnstep-bidi [text]="label(item.title)" /></strong>
+        <span class="practice-goal"><learnstep-bidi [text]="label(item.goal)" /></span>
         @if(row.state; as state){
           <b class="practice-card-status">{{state.done?a.text('مكتمل','Completed'):state.started?a.text('أكمل','Resume'):a.text('ابدأ','Start')}} @if(state.started){<span>· {{state.count}} / {{state.total}}</span>} <span class="practice-arrow" aria-hidden="true">←</span></b>
         } @else {<span>{{a.text('التقدم غير متاح','Progress unavailable')}}</span>}

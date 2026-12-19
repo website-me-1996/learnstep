@@ -17,9 +17,10 @@ import { LocalTutorService } from "../../core/services/local-tutor.service";
 import type { CoachingStyle } from "../../core/services/native-code-diagnostics";
 import { buildReexplanations } from "../../core/services/reexplain";
 import { Checkpoint, Pair, Result, Step, checkPreview, contextCode, readLab, snippets } from "./lab-model";
+import { BidiTextComponent } from "../../shared/components/bidi-text.component";
 
 @Component({
-  selector:"learnstep-lab",imports:[RouterLink,NgTemplateOutlet,AttemptCoachComponent,ReexplainPanelComponent],
+  selector:"learnstep-lab",imports:[RouterLink,NgTemplateOutlet,AttemptCoachComponent,ReexplainPanelComponent,BidiTextComponent],
   templateUrl:"./lab.component.html",styleUrl:"./workspace.css",
   host:{"(window:message)":"receive($event)"}
 })

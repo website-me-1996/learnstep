@@ -7,6 +7,7 @@ import { buildSteps } from "../../../../guided-web-steps.js";
 import { restoreBuildAnswers } from "../../../../guided-web-engine.js";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LEARNER_STORAGE, LearnerStorageService } from "../../core/services/learner-storage.service";
+import { BidiTextComponent } from "../../shared/components/bidi-text.component";
 
 export function checkpoint(lab:Lab,raw:string|null){
   const saved=raw===null ? null : JSON.parse(raw);
@@ -18,7 +19,7 @@ export function checkpoint(lab:Lab,raw:string|null){
 }
 
 @Component({
-  imports:[RouterLink],templateUrl:"./catalog.component.html",styleUrl:"./workspace.css",
+  imports:[RouterLink,BidiTextComponent],templateUrl:"./catalog.component.html",styleUrl:"./workspace.css",
   host:{"(window:storage)":"refresh()"}
 })
 export class CatalogComponent {
