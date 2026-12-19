@@ -33,10 +33,21 @@ function finalText(value){
  if(Array.isArray(value))return value.filter(x=>x?.type==="text"||x?.type==="output_text").map(x=>typeof x.text==="string"?x.text:"").join("\n").trim();
  return "";
 }
+function messageText(message){
+ if(message?.role!=null&&message.role!=="assistant")return "";
+ return finalText(message?.content);
+}
+function outputText(output){
+ if(!Array.isArray(output))return "";
+ return output.filter(item=>item?.type==="message").map(messageText).filter(Boolean).join("\n");
+}
 export function extractProbeText(result){
- const output=Array.isArray(result?.output)?result.output.filter(x=>x?.type==="message").map(x=>finalText(x.content)).filter(Boolean).join("\n"):"";
- const values=[result?.choices?.[0]?.message?.content,result?.response,result?.output_text,output,result?.response?.output_text,result?.response?.choices?.[0]?.message?.content];
- return (values.map(finalText).find(Boolean)??"").slice(0,2500);
+ for(const envelope of [result,result?.response]){
+  const text=messageText(envelope?.choices?.[0]?.message)||finalText(envelope?.response)||
+   finalText(envelope?.output_text)||outputText(envelope?.output);
+  if(text)return text.slice(0,2500);
+ }
+ return "";
 }
 function usageOf(result){
  const u=result?.usage??result?.response?.usage;
@@ -44,9 +55,18 @@ function usageOf(result){
  const count=x=>Number.isFinite(x)&&x>=0?x:null;
  return {input:count(u.prompt_tokens??u.input_tokens),output:count(u.completion_tokens??u.output_tokens),total:count(u.total_tokens)};
 }
-function finishOf(result){
- const finish=result?.choices?.[0]?.finish_reason??result?.response?.choices?.[0]?.finish_reason??result?.status;
- return ["stop","length","content_filter","tool_calls","completed","incomplete","failed"].includes(finish)?finish:null;
+export function finishOf(result){
+ const states=[];
+ for(const envelope of [result,result?.response]){
+  states.push(envelope?.choices?.[0]?.finish_reason,envelope?.status);
+  if(Array.isArray(envelope?.output)){
+   for(const item of envelope.output)if(item?.type==="message")states.push(item.status);
+  }
+ }
+ // A nested truncation takes precedence over an outer success.
+ const failure=states.find(value=>value!=null&&value!=="stop"&&value!=="completed");
+ if(failure!=null)return ["length","content_filter","tool_calls","incomplete","failed"].includes(failure)?failure:"failed";
+ return states.find(Boolean)??null;
 }
 // Some HTTP runtimes represent an empty POST as a zero-byte stream rather
 // than null. Read only until the first nonempty chunk; never buffer a body.
@@ -88,7 +108,7 @@ export async function aiProbe(request,env){
  }
  const candidate=extractProbeText(result);
  const issues=candidateIssues(fixture,candidate),finish=finishOf(result);
- if(finish==="length"||finish==="incomplete"||finish==="content_filter"||finish==="failed")issues.push("incomplete_or_filtered");
+ if(finish&&finish!=="stop"&&finish!=="completed")issues.push("incomplete_or_filtered");
  // Passing heuristic checks is not proof of semantic correctness.
  // The draft remains operator-only; text is always the trusted fixture.
  return response({model:MODELS[role],fixture,text:CASES[fixture].fallback,source:"trusted_fixture",candidate:candidate||null,assessment:{status:!candidate?"empty":issues.length?"rejected":"needs_manual_review",issues},ms:Date.now()-start,usage:usageOf(result),finish});

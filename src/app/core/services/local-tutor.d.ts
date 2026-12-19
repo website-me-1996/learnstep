@@ -11,7 +11,7 @@ declare module "*local-tutor.js" {
     selectModel(value: string): boolean;
     enable(): Promise<boolean>;
     disable(): void;
-    assess(input: object, options: {current: () => boolean}): Promise<number | null>;
+    assess(input: object, options: {current: () => boolean; retryOnFailed?: boolean}): Promise<number | null>;
     compose(input: object, options: {current: () => boolean; retryOnFailed?: boolean; onChoice?: (index:number)=>void}): Promise<{choice:number;text?:unknown;timedOut?:boolean}|null>;
   };
 }

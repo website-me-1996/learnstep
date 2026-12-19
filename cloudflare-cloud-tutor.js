@@ -1,6 +1,6 @@
 // Staging pilot, default off. The checked workout always remains authoritative.
 import {authenticatedTutorAccount} from "./account-cloud-worker.js";
-import {AI_DAILY_REQUEST_LIMIT,MODELS,extractProbeText} from "./cloudflare-ai-probe.js";
+import {AI_DAILY_REQUEST_LIMIT,MODELS,extractProbeText,finishOf} from "./cloudflare-ai-probe.js";
 import {cloudWeeklyEvidence,chooseTrustedWorkout,weeklyWorkoutIds} from "./hybrid-tutor-policy.js";
 export const CLOUD_TUTOR_CONSENT_VERSION="weekly-aggregates-v1";
 const ORIGIN="https://learnstep-staging.ahmed-esssam-ashour.workers.dev";
@@ -77,7 +77,7 @@ async function hasConsent(stub){
  return (await r.json()).consent===true;
 }
 function fullReview(result,expected){
- const finish=result?.choices?.[0]?.finish_reason??result?.response?.choices?.[0]?.finish_reason??result?.status;
+ const finish=finishOf(result);
  if(finish&&!["stop","completed"].includes(finish))return "not_confirmed";
  return extractProbeText(result)===expected?"agreed":"not_confirmed";
 }

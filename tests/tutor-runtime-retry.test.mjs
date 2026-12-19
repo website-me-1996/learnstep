@@ -5,9 +5,9 @@ import vm from "node:vm";
 const source=readFileSync(new URL("../public/tutor-offline-sw.js",import.meta.url),"utf8");
 const url="https://staging.example/assets/ort-wasm-test.wasm";
 const bytes=Uint8Array.of(0,97,115,109,1,0,0,0);
-function setup(fetcher){
+function setup(fetcher,failRead=false){
  const handlers={},stored=new Map();
- const cache={match:async request=>stored.get(request.url)?.clone(),put:async(request,response)=>{stored.set(request.url,new Response(await response.arrayBuffer(),{headers:response.headers}));}};
+ const cache={match:async request=>{if(failRead)throw Error("cache_read");return stored.get(request.url)?.clone();},put:async(request,response)=>{stored.set(request.url,new Response(await response.arrayBuffer(),{headers:response.headers}));}};
  vm.runInNewContext(source,{self:{location:{origin:"https://staging.example"},addEventListener:(type,handler)=>{handlers[type]=handler;}},URL,Response,Headers,DataView,Uint8Array,AbortController,crypto,caches:{open:async()=>cache},fetch:fetcher,setTimeout:(fn,ms)=>ms===30000?1:fn(),clearTimeout:()=>{}});
  function request(path=url){let result;handlers.fetch({request:new Request(path),respondWith:p=>{result=p;}});return result;}
  return {request,stored};
@@ -55,4 +55,10 @@ test("packed WASM bypasses the monolithic transport, validates SHA-256 and cache
  assert.equal((await (await request(path)).arrayBuffer()).byteLength,full.length);
  assert.equal(calls,5);assert.equal(stored.size,1);
  assert.equal((await (await request(path)).arrayBuffer()).byteLength,full.length);assert.equal(calls,5);
+});
+
+test("runtime downloads even if an opened cache fails on match",async()=>{
+ const {request,stored}=setup(async()=>new Response(bytes),true);
+ assert.deepEqual(new Uint8Array(await (await request()).arrayBuffer()),bytes);
+ assert.equal(stored.size,1);
 });
