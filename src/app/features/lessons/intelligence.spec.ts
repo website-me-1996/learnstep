@@ -48,6 +48,8 @@ it('supports English diagnostic and conceptual Q&A without leaking Arabic catalo
   expect(groupCount).not.toMatch(/[\u0600-\u06FF]/);
   const translated=teach('explain CSS','css','Check selector','en',(_t,text)=>text.includes('CSS')?'CSS styles web pages.':'Styled lesson');
   expect(translated).not.toMatch(/[\u0600-\u06FF]/);
+  expect(teach('what is class?','css','','en')).toContain('.class selector');
+  expect(teach('what is class?','csharp','','en')).toContain('blueprint');
 });
 it('keeps all concepts',()=>expect(new Set(catalog.map(x=>x.id)).size).toBe(614));
 it('names a single missing field without guessing aliases',()=>{

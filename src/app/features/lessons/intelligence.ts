@@ -78,19 +78,20 @@ let tracks: Set<string> | undefined;
 
 const HAS_ARABIC = /[\u0600-\u06FF]/;
 
-const EN_CONCEPTS: readonly { pattern: RegExp; text: string }[] = [
-  { pattern: /\bgroup\s*by\b|\bcount\b|\bsum\b|\bavg\b|\baggregat/, text: "GROUP BY collects rows with matching column values into groups so aggregate functions like COUNT(), SUM(), and AVG() compute one summary value per group." },
-  { pattern: /\border\s*by\b|\bdesc\b|\basc\b|\blimit\b/, text: "ORDER BY sorts output rows (ASC for lowest-to-highest, DESC for highest-to-lowest), and LIMIT restricts how many rows are returned." },
-  { pattern: /\bnull\b/, text: "In SQL, NULL means a missing or unknown value. Test for it using IS NULL or IS NOT NULL rather than = NULL." },
-  { pattern: /\bpadding\b|\bmargin\b|\bbox\b/, text: "In the CSS box model, padding is inner space between content and border, while margin is outer space separating the element from neighbors." },
-  { pattern: /\bflex|\bjustify|\balign|\bgrid\b/, text: "Flexbox arranges items along a single main axis (justify-content) and cross axis (align-items), while CSS Grid arranges items across both rows and columns." },
-  { pattern: /\bselector\b|\bspecificity\b/, text: "CSS selectors target elements (by tag, .class, or #id). When rules conflict, the more specific selector wins (ID > class > tag)." },
-  { pattern: /\barray\b|\bindex\b|\blength\b/, text: "Arrays are zero-indexed: the first item is at index 0 and the last item is at array.length - 1." },
-  { pattern: /\bfunction\b|\breturn\b/, text: "A function groups reusable logic. Use return to send a computed value back to the caller (printing to the console does not return a value)." },
-  { pattern: /\bconst\b|\blet\b|\bvariable\b/, text: "Use const when a variable binding should not be reassigned, and let when its value will change over time." },
-  { pattern: /\bcomponent\b|\btemplate\b|\bbinding\b|\binterpolation\b/, text: "An Angular component pairs a TypeScript class with an HTML template. Use {{ property }} for text interpolation, [prop] for property binding, and (event) for event handling." },
-  { pattern: /\bsignal\b|\bcomputed\b/, text: "In Angular, a signal holds reactive state. Read its value with parentheses like count(), update it with set()/update(), and derive values with computed()." },
-  { pattern: /\bclass\b|\bobject\b|\bconstructor\b/, text: "A class defines a blueprint of properties and methods; an object is a concrete instance created from that blueprint." }
+const EN_CONCEPTS: readonly { pattern: RegExp; tracks?: readonly string[]; text: string }[] = [
+  { pattern: /\bgroup\s*by\b|\bcount\b|\bsum\b|\bavg\b|\baggregat/, tracks: ["database"], text: "GROUP BY collects rows with matching column values into groups so aggregate functions like COUNT(), SUM(), and AVG() compute one summary value per group." },
+  { pattern: /\border\s*by\b|\bdesc\b|\basc\b|\blimit\b/, tracks: ["database"], text: "ORDER BY sorts output rows (ASC for lowest-to-highest, DESC for highest-to-lowest), and LIMIT restricts how many rows are returned." },
+  { pattern: /\bnull\b/, tracks: ["database"], text: "In SQL, NULL means a missing or unknown value. Test for it using IS NULL or IS NOT NULL rather than = NULL." },
+  { pattern: /\bpadding\b|\bmargin\b|\bbox\b/, tracks: ["css", "html"], text: "In the CSS box model, padding is inner space between content and border, while margin is outer space separating the element from neighbors." },
+  { pattern: /\bflex|\bjustify|\balign|\bgrid\b/, tracks: ["css", "html"], text: "Flexbox arranges items along a single main axis (justify-content) and cross axis (align-items), while CSS Grid arranges items across both rows and columns." },
+  { pattern: /\bselector\b|\bspecificity\b/, tracks: ["css", "html"], text: "CSS selectors target elements (by tag, .class, or #id). When rules conflict, the more specific selector wins (ID > class > tag)." },
+  { pattern: /\bclass\b/, tracks: ["html", "css"], text: "In HTML and CSS, a class attribute groups one or more elements so you can style them together using a .class selector (unlike id, which identifies one unique element)." },
+  { pattern: /\barray\b|\bindex\b|\blength\b/, tracks: ["js", "csharp", "angular"], text: "Arrays are zero-indexed: the first item is at index 0 and the last item is at array.length - 1." },
+  { pattern: /\bfunction\b|\breturn\b/, tracks: ["js", "csharp", "angular"], text: "A function groups reusable logic. Use return to send a computed value back to the caller (printing to the console does not return a value)." },
+  { pattern: /\bconst\b|\blet\b|\bvariable\b/, tracks: ["js", "angular"], text: "Use const when a variable binding should not be reassigned, and let when its value will change over time." },
+  { pattern: /\bcomponent\b|\btemplate\b|\bbinding\b|\binterpolation\b/, tracks: ["angular"], text: "An Angular component pairs a TypeScript class with an HTML template. Use {{ property }} for text interpolation, [prop] for property binding, and (event) for event handling." },
+  { pattern: /\bsignal\b|\bcomputed\b/, tracks: ["angular"], text: "In Angular, a signal holds reactive state. Read its value with parentheses like count(), update it with set()/update(), and derive values with computed()." },
+  { pattern: /\bclass\b|\bobject\b|\bconstructor\b/, tracks: ["js", "csharp", "angular"], text: "A class defines a blueprint of properties and methods; an object is a concrete instance created from that blueprint." }
 ];
 
 export function teach(
@@ -207,8 +208,11 @@ export function teach(
   }
 
   if (lang === "en") {
+    const activeTrack = track || trackId;
     for (const entry of EN_CONCEPTS) {
-      if (entry.pattern.test(s)) return entry.text;
+      if (entry.pattern.test(s) && (!entry.tracks || !activeTrack || entry.tracks.includes(activeTrack))) {
+        return entry.text;
+      }
     }
   }
 
