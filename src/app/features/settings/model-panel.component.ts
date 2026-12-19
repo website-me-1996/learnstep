@@ -190,11 +190,21 @@ export class ModelPanelComponent {
     }finally{field.value="";}
   }
   private composeLocalMessage(prompt:string){
+    const current=prompt.slice(0,1600);
     const turns=this.history().slice(-3);
-    if(!turns.length)return prompt.slice(0,1600);
-    const context=turns.map(t=>`Q: ${t.prompt.slice(0,140)}\nA: ${t.reply.slice(0,200)}`).join("\n");
-    const combined=`${context}\nCurrent: ${prompt}`;
-    return combined.length<=1600?combined:prompt.slice(0,1600);
+    if(!turns.length)return current;
+    const suffix=`\nCurrent: ${current}`;
+    const budget=1600-suffix.length;
+    if(budget<=24)return current;
+    const kept:string[]=[];
+    let used=0;
+    for(let i=turns.length-1;i>=0;i--){
+      const entry=`Q: ${turns[i].prompt.slice(0,140)}\nA: ${turns[i].reply.slice(0,200)}`;
+      const extra=entry.length+(kept.length?1:0);
+      if(used+extra<=budget){kept.unshift(entry);used+=extra;}
+      else break;
+    }
+    return kept.length?`${kept.join("\n")}${suffix}`:current;
   }
   clear(){
     this.cancel();
