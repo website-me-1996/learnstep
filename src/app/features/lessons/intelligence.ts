@@ -66,13 +66,14 @@ export function norm(s: string) {
 }
 const tokenList=(s:string)=>new Set(norm(s).split(/[^\p{L}\d#+]+/u));
 let index:{x:Lesson; title:Set<string>; body:Set<string>}[]|undefined;
+let tracks:Set<string>|undefined;
 export function teach(q: string, trackId:string, evidence:string) {
 
 
   const s = norm(q.trim());
   const example=/مثال|example/.test(s)
   const diagnostic=/غلط|خطا|مش شغال|فين المشكل|error|wrong|تلميح|hint/.test(s)
-  const track=/\bsql\b|\bjoin\b|جوين|ربط الجد/.test(s)?'database':/\bhtml\b/.test(s)?'html':/\bcss\b/.test(s)?'css':/\b(js|javascript)\b/.test(s)?'js':/c#|سي شارب/.test(s)?'csharp':/angular/.test(s)?'angular':''
+  const track=/\bsql\b|\bjoin\b|جوين|ربط الجد|قواعد البيانات|قاعد[ةه] البيانات/.test(s)?'database':/\bhtml\b/.test(s)?'html':/\bcss\b/.test(s)?'css':/\b(js|javascript)\b|جافا ?سكري?بت/.test(s)?'js':/c#|سي شارب/.test(s)?'csharp':/angular|انجي?ولار/.test(s)?'angular':''
   if(!diagnostic){
     if(/(?:المفتاح الاجنبي|فورين كي|foreign key|\bfk\b)/.test(s)&&/فين|مكان|احط|متعدد|many|students|اقسام|طلاب/.test(s))return 'في علاقة واحد لمتعدد ضع المفتاح الأجنبي في جهة المتعدد. القسم له طلاب كثيرون، لذلك نخزن DepartmentID في Students.'+(example||/join|اربط/.test(s)?'\nSELECT Students.Name, Departments.DepartmentName FROM Students JOIN Departments ON Students.DepartmentID = Departments.DepartmentID;':'')
     if(/where/.test(s)&&/having/.test(s))return 'WHERE يفلتر الصفوف قبل التجميع. HAVING يفلتر المجموعات بعد التجميع.'+(example?'\nSELECT DepartmentID, COUNT(*) FROM Students WHERE Score >= 50 GROUP BY DepartmentID HAVING COUNT(*) >= 2;':'')
@@ -120,8 +121,13 @@ export function teach(q: string, trackId:string, evidence:string) {
         ].includes(w),
     ))];
   index??=catalog.map(x=>({x,title:tokenList(x.title+' '+(x.skill||'')),body:tokenList(x.concept)}));
-  const ranked=index.filter(item=>!track||item.x.track===track)
-    .map(({x,title,body})=>({x,n:words.reduce((sum,w)=>sum+(title.has(w)?3:body.has(w)?1:0),0)}))
+  tracks??=new Set(catalog.map(x=>x.track));
+  const trackWords=new Set(['sql','html','css','js','javascript','c#','angular','انجولار','انجيولار','جافاسكربت','جافاسكريبت','جافا','سكربت','سكريبت','سي','شارب']);
+  const conceptWords=track?words.filter(w=>!trackWords.has(w)):words;
+  const terms=conceptWords.length?conceptWords:words;
+  const scope=track||(tracks.has(trackId)?trackId:'');
+  const ranked=index.filter(item=>!scope||item.x.track===scope)
+    .map(({x,title,body})=>({x,n:terms.reduce((sum,w)=>sum+(title.has(w)?3:body.has(w)?1:0),0)}))
     .sort((a,b)=>b.n-a.n);
   const best=ranked[0];if(best?.n>=3&&best.n===ranked[1]?.n)return "تقصد أي درس؟ "+best.x.title+" أم "+ranked[1].x.title+"؟";
   return best?.n >= 3

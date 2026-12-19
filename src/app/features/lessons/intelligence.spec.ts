@@ -12,6 +12,32 @@ it('matches the correct join and handles mixed requests',()=>{
   expect(teach('الفرق بين where و having','database','')).toContain('التجميع');
   expect(teach('اشرح اسلوب المذاكرة','js','')).not.toContain('حلقة');
 });
+it('defaults concept retrieval to the active attempt track while honoring explicit language overrides',()=>{
+  const jsFunctions=teach('اشرح الدوال','js','');
+  expect(jsFunctions).toContain('الدوال');
+  expect(jsFunctions).not.toContain('CSS');
+
+  const csharpObject=teach('اشرح object','csharp','');
+  expect(csharpObject).not.toContain('object-fit');
+  expect(csharpObject).not.toContain('object-position');
+  expect(csharpObject).toContain('مش متأكد');
+
+  const explicitCss=teach('اشرح الدوال في CSS','js','');
+  expect(explicitCss).toContain('CSS');
+
+  const explicitCssObject=teach('اشرح object في CSS','csharp','');
+  expect(explicitCssObject).toContain('object-fit');
+
+  const explicitArabicJs=teach('اشرح الدوال في جافاسكربت','html','');
+  expect(explicitArabicJs).toContain('Functions');
+  expect(explicitArabicJs).not.toContain('CSS');
+
+  const languageOnly=teach('اشرح CSS','js','');
+  expect(languageOnly).toContain('CSS');
+
+  const globalFallback=teach('اشرح الدوال','','');
+  expect(globalFallback).toContain('الدوال');
+});
 it('keeps all concepts',()=>expect(new Set(catalog.map(x=>x.id)).size).toBe(614));
 it('names a single missing field without guessing aliases',()=>{
   const query='SELECT Name, Score FROM Students';
