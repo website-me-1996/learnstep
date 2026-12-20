@@ -1,4 +1,5 @@
-import { Component, computed, input } from "@angular/core";
+import { Component, computed, inject, input } from "@angular/core";
+import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 
 export interface BidiSegment {
   readonly text: string;
@@ -7,7 +8,7 @@ export interface BidiSegment {
 
 const ARABIC_RE = /[\u0600-\u06FF]/;
 const ARABIC_RUN_SPLIT = /([\u0600-\u06FF\u061B\u061F\u060C\u0640«»“”]+)/;
-const CODE_TRIGGER_RE = /[A-Za-z@#_=<>+*%$`^~]|&&|\|\||\?\?|\?\.|=>|->|\[\]|\{\{|\}\}|!=|==|\+=|-=|\*=|\/=|\+\+|--/;
+const CODE_TRIGGER_RE = /[A-Za-z@#_=<>+*%$`^~]|&&|\|\||\?\?|\?\.|=>|->|\[\]|\{\{|\}\}|!=|==|\+=|-=|\*=|\/=|\+\+|--|-\d|\d,\d|\b\d+\s+[-+]?\d+/;
 
 function hasBalancedWrap(text: string, open: string, close: string): boolean {
   let depth = 0;
@@ -29,45 +30,62 @@ function splitNonArabicChunk(chunk: string): BidiSegment[] {
 
   let start = 0;
   let end = chunk.length;
+  let changed = true;
 
-  // Trim leading whitespace and sentence punctuation (keep leading dot only for .NET / .target / .Trim).
-  while (start < end) {
-    const ch = chunk[start];
-    if (/\s/.test(ch) || ch === "," || ch === ":" || ch === ";" || ch === "!" || ch === "?" || ch === "·") {
+  while (changed && start < end) {
+    changed = false;
+
+    // Trim leading whitespace and sentence punctuation (keep leading dot only for .NET / .target / .Trim).
+    while (start < end) {
+      const ch = chunk[start];
+      if (/\s/.test(ch) || ch === "," || ch === ":" || ch === ";" || ch === "!" || ch === "?" || ch === "·") {
+        start++;
+        changed = true;
+        continue;
+      }
+      if (ch === "." && !(start + 1 < end && /[A-Za-z_]/.test(chunk[start + 1]))) {
+        start++;
+        changed = true;
+        continue;
+      }
+      break;
+    }
+
+    // Trim trailing whitespace and sentence punctuation (keep trailing ; for code declarations, keep # / $ / % / > / ] / }).
+    while (end > start) {
+      const ch = chunk[end - 1];
+      if (/\s/.test(ch) || ch === "." || ch === "," || ch === ":" || ch === "!" || ch === "?" || ch === "·") {
+        end--;
+        changed = true;
+        continue;
+      }
+      break;
+    }
+
+    // Peel matching outer parentheses around a single LTR chunk, e.g. "(C#)".
+    if (end - start >= 2 && chunk[start] === "(" && chunk[end - 1] === ")") {
+      const inner = chunk.slice(start + 1, end - 1);
+      if (hasBalancedWrap(inner, "(", ")")) {
+        start++;
+        end--;
+        changed = true;
+        continue;
+      }
+    }
+
+    // Peel unbalanced leading '(' or ')' (e.g. Arabic paren wrapping an LTR token).
+    if (start < end && (chunk[start] === "(" || chunk[start] === ")") && !hasBalancedWrap(chunk.slice(start, end), "(", ")")) {
       start++;
+      changed = true;
       continue;
     }
-    if (ch === "." && !(start + 1 < end && /[A-Za-z_]/.test(chunk[start + 1]))) {
-      start++;
-      continue;
-    }
-    break;
-  }
 
-  // Trim trailing whitespace and sentence punctuation (keep trailing ; for code declarations, keep # / $ / % / > / ] / }).
-  while (end > start) {
-    const ch = chunk[end - 1];
-    if (/\s/.test(ch) || ch === "." || ch === "," || ch === ":" || ch === "!" || ch === "?" || ch === "·") {
+    // Peel unbalanced trailing ')' or '(' (e.g. "CSS (" before an Arabic parenthetical).
+    if (end > start && (chunk[end - 1] === ")" || chunk[end - 1] === "(") && !hasBalancedWrap(chunk.slice(start, end), "(", ")")) {
       end--;
+      changed = true;
       continue;
     }
-    break;
-  }
-
-  // Peel matching outer parentheses around a single LTR chunk, e.g. "(C#)".
-  while (end - start >= 2 && chunk[start] === "(" && chunk[end - 1] === ")") {
-    const inner = chunk.slice(start + 1, end - 1);
-    if (!hasBalancedWrap(inner, "(", ")")) break;
-    start++;
-    end--;
-  }
-
-  // Peel unbalanced leading '(' or trailing ')' (e.g., Arabic paren wrapping an LTR token).
-  while (start < end && chunk[start] === "(" && !hasBalancedWrap(chunk.slice(start, end), "(", ")")) {
-    start++;
-  }
-  while (end > start && chunk[end - 1] === ")" && !hasBalancedWrap(chunk.slice(start, end), "(", ")")) {
-    end--;
   }
 
   const core = chunk.slice(start, end);
@@ -82,10 +100,13 @@ function splitNonArabicChunk(chunk: string): BidiSegment[] {
   return out;
 }
 
-export function bidiSegments(text: string): BidiSegment[] {
+export function bidiSegments(text: string, rtl = false): BidiSegment[] {
   if (!text) return [];
-  if (!ARABIC_RE.test(text) || !CODE_TRIGGER_RE.test(text)) {
+  if (!CODE_TRIGGER_RE.test(text)) {
     return [{ text, isolate: false }];
+  }
+  if (!ARABIC_RE.test(text)) {
+    return rtl ? [{ text, isolate: true }] : [{ text, isolate: false }];
   }
 
   const rawParts = text.split(ARABIC_RUN_SPLIT);
@@ -112,9 +133,11 @@ export function bidiSegments(text: string): BidiSegment[] {
 
 @Component({
   selector: "learnstep-bidi",
-  template: `@for (seg of segments(); track $index) {@if (seg.isolate) {<bdi dir="ltr">{{ seg.text }}</bdi>} @else {{{ seg.text }}}}`
+  template: `@for (seg of segments(); track $index) {@if (seg.isolate) {<bdi dir="ltr">{{ seg.text }}</bdi>} @else {{{ seg.text }}}}`,
+  styles: ["bdi[dir='ltr'] { unicode-bidi: isolate; padding-inline: 0.08em; }"]
 })
 export class BidiTextComponent {
+  private readonly a = inject(AppearancePreferencesService);
   readonly text = input<string>("");
-  readonly segments = computed(() => bidiSegments(this.text()));
+  readonly segments = computed(() => bidiSegments(this.text(), this.a.locale() === "ar"));
 }

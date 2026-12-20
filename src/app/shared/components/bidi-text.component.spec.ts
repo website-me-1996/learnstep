@@ -88,4 +88,38 @@ describe("bidiSegments", () => {
       { text: "Use LEFT JOIN with e.Id.", isolate: false }
     ]);
   });
+
+  it("peels trailing '(' before Arabic parentheticals, isolates standalone C# in RTL, and isolates numeric sequences", () => {
+    const bookSearch = "كمّل الاستعلام بـ CSS (سيب سطر SELECT Title, Price كما هو).";
+    expect(joinAll(bookSearch)).toBe(bookSearch);
+    expect(isolatedTexts(bookSearch)).toEqual(["CSS", "SELECT Title, Price"]);
+    expect(bidiSegments(bookSearch)).toEqual([
+      { text: "كمّل الاستعلام بـ ", isolate: false },
+      { text: "CSS", isolate: true },
+      { text: " (سيب سطر ", isolate: false },
+      { text: "SELECT Title, Price", isolate: true },
+      { text: " كما هو).", isolate: false }
+    ]);
+
+    const bridge = "اربط جدول LibraryBooks (باسم مستعار e) مع جدول Shelves (باسم مستعار g).";
+    expect(joinAll(bridge)).toBe(bridge);
+    expect(isolatedTexts(bridge)).toEqual(["LibraryBooks", "e", "Shelves", "g"]);
+
+    const cte = "باسم Paid (عبر WITH).";
+    expect(joinAll(cte)).toBe(cte);
+    expect(isolatedTexts(cte)).toEqual(["Paid", "WITH"]);
+
+    expect(bidiSegments("C#", true)).toEqual([{ text: "C#", isolate: true }]);
+    expect(bidiSegments("C#", false)).toEqual([{ text: "C#", isolate: false }]);
+    expect(bidiSegments("Stopped.", true)).toEqual([{ text: "Stopped.", isolate: true }]);
+    expect(bidiSegments("Check unavailable. Retry.", true)).toEqual([{ text: "Check unavailable. Retry.", isolate: true }]);
+
+    const csharpCard = "اعرف عدد نسخ كتاب من برنامج C#";
+    expect(joinAll(csharpCard)).toBe(csharpCard);
+    expect(isolatedTexts(csharpCard)).toEqual(["C#"]);
+
+    const nums = "مع أول مدخل («1 -2 3») المفروض الناتج يكون «1,3».";
+    expect(joinAll(nums)).toBe(nums);
+    expect(isolatedTexts(nums)).toEqual(["1 -2 3", "1,3"]);
+  });
 });
