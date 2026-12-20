@@ -1,9 +1,12 @@
 import {Component, DestroyRef, inject, input, signal} from "@angular/core";
+import {RouterLink} from "@angular/router";
 import {modelConfiguration,publicTopicHint} from "../../../../public/oaw-runtime.js";
 import {AppearancePreferencesService} from "../../core/services/appearance-preferences.service";
+import {LocalTutorService} from "../../core/services/local-tutor.service";
 
 @Component({
   selector:"learnstep-public-hint",
+  imports:[RouterLink],
   template:`
     @if(config){
       <details>
@@ -17,19 +20,42 @@ import {AppearancePreferencesService} from "../../core/services/appearance-prefe
         }
         <p role="status" dir="auto">{{text()}}</p>
       </details>
+    }@else{
+      <details class="local-coach-fallback">
+        <summary>{{a.text("مدرّب Learn Step الذكي يعمل تلقائياً لعدم وجود مفتاح خارجي","Learn Step Coach is active automatically (no external API key configured)")}}</summary>
+        @if(tutor.status().enabled){
+          <button type="button" (click)="requestLocal()">{{a.text("احصل على تلميح فوري من مدرّب Learn Step الذكي","Get an instant tip from Learn Step Coach")}}</button>
+          @if(localHint()){
+            <p role="status" dir="auto">{{localHint()}}</p>
+          }
+        }
+        <p class="byok-link"><a routerLink="/settings">{{a.text("إضافة مزوّد خارجي اختياري (BYOK) من الإعدادات","Add an optional external BYOK provider in Settings")}}</a></p>
+      </details>
     }`,
-  styles:[`details{overflow-wrap:anywhere}button,summary{cursor:pointer;min-height:44px;color:var(--app-accent);font:inherit}button{background:var(--app-raised);border:1px solid var(--app-line);border-radius:.65rem}`]
+  styles:[`details{overflow-wrap:anywhere}.local-coach-fallback{font-size:.95rem}.byok-link{margin:.35rem 0 0;font-size:.875rem}.byok-link a{color:var(--app-accent);text-decoration:underline}button,summary{cursor:pointer;min-height:44px;color:var(--app-accent);font:inherit}button{background:var(--app-raised);border:1px solid var(--app-line);border-radius:.65rem}`]
 })
 export class PublicHintComponent {
   readonly track=input.required<string>();
   readonly title=input.required<string>();
   readonly a=inject(AppearancePreferencesService);
+  readonly tutor=inject(LocalTutorService);
   readonly config=modelConfiguration();
   readonly busy=signal(false);
   readonly text=signal("");
+  readonly localHint=signal("");
   private controller?:AbortController;
   constructor(){inject(DestroyRef).onDestroy(()=>this.cancel());}
   cancel(){this.controller?.abort();}
+  requestLocal(){
+    const res=this.tutor.diagnoseAttempt({
+      profile:this.tutor.learnerProfile().profileId,
+      track:this.track(),
+      kind:"concept",
+      task:this.title()
+    });
+    const pair=res.diagnosis.styles[res.style]??res.diagnosis.tier1;
+    this.localHint.set(this.a.text(pair[0],pair[1]));
+  }
   async request(){
     if(!this.config || this.busy() || this.config.endpoint!==modelConfiguration()?.endpoint) return;
     const controller=this.controller=new AbortController();

@@ -1,5 +1,6 @@
 <main class="settings-main">
   <header class="section-heading">
+    <p class="settings-kicker" aria-hidden="true"><span class="kicker-chevron">›</span> {{ preferences.text('الإعدادات', 'Settings') }}</p>
     <h1>{{ preferences.text('الإعدادات', 'Settings') }}</h1>
     <p>{{ preferences.text('خصّص تجربتك وأدِر حسابك وأدوات التعلّم.', 'Personalize learning and manage your account and tools.') }}</p>
   </header>
@@ -22,20 +23,24 @@
     <fieldset class="settings-panel theme-panel">
       <legend>{{ preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device') }}</legend>
       @if (profiles.ok) {
-        <label class="field-label">{{ preferences.text('اختر ملفًا','Choose a profile') }}
-          <select #profile>
-            @for (item of profiles.value; track item.id) {
-              <option [value]="item.id" [selected]="active.ok && active.value.profile.id === item.id">{{ item.id === 'default' ? preferences.text('المتعلم الأساسي','Default learner') : item.name }}</option>
-            }
-          </select>
-        </label>
-        <button class="secondary-button" type="button" (click)="applyProfile(manager.select(profile.value))">{{ preferences.text('فتح الملف','Open profile') }}</button>
-        <form (submit)="$event.preventDefault(); applyProfile(manager.create(name.value))">
-          <label class="field-label">{{ preferences.text('اسم متعلم جديد','New learner name') }}
-            <input #name dir="auto" required maxlength="32" autocomplete="off">
-          </label>
-          <button class="secondary-button">{{ preferences.text('إنشاء وفتح','Create and open') }}</button>
-        </form>
+        <div class="profile-controls-grid">
+          <div class="profile-control-col">
+            <label class="field-label">{{ preferences.text('اختر ملفًا','Choose a profile') }}
+              <select #profile>
+                @for (item of profiles.value; track item.id) {
+                  <option [value]="item.id" [selected]="active.ok && active.value.profile.id === item.id">{{ item.id === 'default' ? preferences.text('المتعلم الأساسي','Default learner') : item.name }}</option>
+                }
+              </select>
+            </label>
+            <button class="secondary-button" type="button" (click)="applyProfile(manager.select(profile.value))">{{ preferences.text('فتح الملف','Open profile') }}</button>
+          </div>
+          <form class="profile-control-col" (submit)="$event.preventDefault(); applyProfile(manager.create(name.value))">
+            <label class="field-label">{{ preferences.text('اسم متعلم جديد','New learner name') }}
+              <input #name dir="auto" required maxlength="32" autocomplete="off">
+            </label>
+            <button class="secondary-button">{{ preferences.text('إنشاء وفتح','Create and open') }}</button>
+          </form>
+        </div>
         <p role="status">{{ profileNotice() }}</p>
       } @else { <p role="alert">{{ preferences.text('تعذّر قراءة الملفات','Unable to read profiles') }}</p> }
     </fieldset>
@@ -131,7 +136,7 @@
     <section class="settings-group" id="settings-ai" aria-labelledby="ai-title">
       <h2 id="ai-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 2v5M9 16h6M1 12h2m18 0h2"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/></svg></span>{{preferences.text('المدرّب الذكي','AI tutor')}}</h2>
     <fieldset class="settings-panel tutor-panel" data-native-tutor-panel>
-      <legend>{{ preferences.text('المدرّب الذكي المحلي', 'On-device native tutor') }}</legend>
+      <legend>{{ preferences.text('مدرّب Learn Step الذكي', 'Learn Step Coach') }}</legend>
       @let model = tutor.status();
       @let coachProfile = tutor.learnerProfile();
       <div class="native-tutor-header">
@@ -157,7 +162,7 @@
       <label class="field-label">
         <span>{{ preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style') }}</span>
         <select data-native-tutor-style [attr.aria-label]="preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style')" (change)="setTutorStyle($event)">
-          <option value="auto" [selected]="model.styleMode === 'auto'">{{ preferences.text('تلقائي — يتكيّف مع أدائك بعد 14 يومًا', 'Auto — adapts to your study after 14 days') }}</option>
+          <option value="auto" [selected]="model.styleMode === 'auto'">{{ preferences.text('تلقائي — يتكيّف مبكرًا بعد 4 مهام ويكتمل بعد 14 يومًا', 'Auto — adapts early after 4 tasks, full calibration at 14 days') }}</option>
           <option value="visual" [selected]="model.styleMode === 'visual'">{{ preferences.text('بصري — خرائط وجداول تغيّر القيم', 'Visual — diagrams and value maps') }}</option>
           <option value="steps" [selected]="model.styleMode === 'steps'">{{ preferences.text('تدريجي — خطوة بخطوة («يا كمبيوتر»)', 'Step-by-step — mental execution trace') }}</option>
           <option value="example" [selected]="model.styleMode === 'example'">{{ preferences.text('مثال مصغّر — مقارنة سطر بسطر', 'Mini-example — line-by-line comparison') }}</option>
@@ -208,7 +213,7 @@
 
       <details class="settings-disclosure tutor-info">
         <summary>{{ preferences.text('الخصوصية وكيف يعمل المدرّب', 'Privacy and how the tutor works') }}</summary>
-        <p class="settings-note">{{ preferences.text('يعمل مدرّب Learn Step بالكامل على جهازك بدون تنزيل نماذج ضخمة أو إرسال كودك لأي طرف خارجي. يحلّل محاولاتك الحقيقية لكل ملف متعلم على حدة لتحديد مكان الخطأ بدقة واختيار أسلوب الشرح الأنسب لك.', 'Learn Step Native Coach runs 100% locally on your device with zero model downloads and never sends your code externally. It analyzes each learner profile separately to pinpoint code mistakes and adapt explanations to how you learn best.') }}</p>
+        <p class="settings-note">{{ preferences.text('يعمل مدرّب Learn Step الذكي بالكامل على جهازك بدون تنزيل نماذج ضخمة أو إرسال كودك لأي طرف خارجي. يحلّل محاولاتك الحقيقية لكل ملف متعلم على حدة لتحديد مكان الخطأ بدقة واختيار أسلوب الشرح الأنسب لك.', 'Learn Step Coach runs 100% locally on your device with zero model downloads and never sends your code externally. It analyzes each learner profile separately to pinpoint code mistakes and adapt explanations to how you learn best.') }}</p>
       </details>
 
       @if (tutor.unsaved()) {
@@ -216,7 +221,11 @@
       }
     </fieldset>
 
-      <learnstep-model-panel class="settings-panel" />
+      <fieldset class="settings-panel">
+        <legend>{{ preferences.text('مزوّد خارجي اختياري (BYOK) وشبكة الوكلاء', 'Optional BYOK Provider & Agent Network') }}</legend>
+        <p class="settings-note">{{ preferences.text('إعداد اختياري للمستخدمين المتقدمين وللتوافق مع OAW. بدون مفتاح خارجي، يعمل مدرّب Learn Step الذكي تلقائيًا بالكامل دون الحاجة لأي ضبط إضافي.', 'Optional for advanced users and OAW interoperability. Without an external key, Learn Step Coach runs automatically with no extra setup.') }}</p>
+        <learnstep-model-panel />
+      </fieldset>
     </section>
   </section>
 

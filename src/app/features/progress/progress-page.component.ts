@@ -1,5 +1,4 @@
 import { GrowthComponent } from "./growth.component";
-import {CloudTutorPanelComponent} from "./cloud-tutor-panel.component";
 import { LocalTutorService, trustedWeeklyPlan } from "../../core/services/local-tutor.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";
 import { DestroyRef, HostListener } from "@angular/core";
@@ -16,7 +15,7 @@ import {
 import { learnerProgressErrorText } from "../../shared/utils/learner-progress-error";
 
 @Component({
-  imports: [RouterLink,GrowthComponent,CloudTutorPanelComponent],
+  imports: [RouterLink,GrowthComponent],
   selector: "learnstep-progress-page",
   styleUrl: "./progress-page.component.css",
   templateUrl: "./progress-page.component.html"

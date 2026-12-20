@@ -14,19 +14,23 @@
   }
 </ng-template>
 <main class="practice-exercise">
-  <a class="practice-back" [routerLink]="['/practice',lab().track]" queryParamsHandling="preserve">{{a.text('العودة للتمارين','Back to exercises')}}</a>
-  <h1><learnstep-bidi [text]="label(lab().title)" /></h1>
-  <details class="practice-reference"><summary>{{a.text('هدف التمرين','Exercise goal')}}</summary><p><learnstep-bidi [text]="label(lab().goal)" /></p></details>
-  <progress [max]="lab().steps.length" [value]="state().answers.length" [attr.aria-label]="a.text('الخطوات المكتملة','Completed steps')"></progress>
+  <header class="lab-editorial-head">
+    <a class="practice-back" [routerLink]="['/practice',lab().track]" queryParamsHandling="preserve">{{a.text('العودة للتمارين','Back to exercises')}}</a>
+    <h1><learnstep-bidi [text]="label(lab().title)" /></h1>
+    <details class="practice-reference"><summary>{{a.text('هدف التمرين','Exercise goal')}}</summary><p><learnstep-bidi [text]="label(lab().goal)" /></p></details>
+    <div class="lab-stepper">
+      <ol class="lab-step-pills" [attr.aria-label]="a.text('مراحل التمرين','Exercise steps')">
+        @for(s of lab().steps;track s.id;let i=$index){
+          <li [attr.data-step-state]="i<state().answers.length?'done':i===state().cursor?'current':'upcoming'"
+              [attr.aria-current]="i===state().cursor?'step':null">
+            <span>{{i+1}}</span>
+          </li>
+        }
+      </ol>
+      <progress [max]="lab().steps.length" [value]="state().answers.length" [attr.aria-label]="a.text('الخطوات المكتملة','Completed steps')"></progress>
+    </div>
+  </header>
   @if(warning()){<p role="alert">{{warning()}}</p>}
-  @if(lab().fixture;as fixture){
-    <details>
-      <summary>{{a.text('جداول التمرين','Exercise data')}}</summary>
-      @for(table of fixture.tables;track $index){
-        <ng-container *ngTemplateOutlet="visual;context:{$implicit:table}" />
-      }
-    </details>
-  }
   <div class="workspace">
     <article>
       @if(step;as s){
@@ -44,6 +48,13 @@
           } @else if(s.kind!=='interact'){
             @if(context){<details><summary>{{a.text('الكود المحيط','Surrounding code')}}</summary><pre dir="ltr">{{context}}</pre></details>}
             <label>{{a.text('كود الخطوة','Step code')}}
+              @if(!busy()){
+                <div class="token-bar" dir="ltr" role="toolbar" [attr.aria-label]="a.text('إدراج سريع','Quick insert')">
+                  @for(token of quickTokens;track token){
+                    <button type="button" class="token-chip" (click)="insertToken(token,editor)">{{token}}</button>
+                  }
+                </div>
+              }
               <textarea #editor dir="ltr" rows="6" spellcheck="false" [value]="code" [readOnly]="busy()" [maxLength]="limit"
                 (input)="edit(editor.value)" (keydown.control.enter)="$event.preventDefault(); check()" (keydown.meta.enter)="$event.preventDefault(); check()"></textarea>
             </label>
@@ -137,26 +148,49 @@
       }
     </article>
     <aside>
-      <h2>{{preview()?a.text('معاينة تطبيقك','Preview'):a.text('بيانات التمرين والنتيجة','Exercise data and output')}}</h2>
-      @if(comparable){
-        <div class="controls">
-          <button [attr.aria-pressed]="before()" (click)="compare(true)">{{a.text('قبل','Before')}}</button>
-          <button [attr.aria-pressed]="!before()" (click)="compare(false)">{{a.text('بعد','After')}}</button>
-        </div>
-      }
-      <iframe #frame sandbox="allow-scripts" referrerpolicy="no-referrer" [hidden]="!preview()" [title]="a.text('معاينة التمرين','Exercise preview')"></iframe>
-      @if(measurement()){<p>{{label(step?.measure?.label)}} · {{measurement()}}</p>}
-      @if(!preview()){
-        @if(attempt()?.evidence;as evidence){<b>{{a.text('الحالة','Case')}} {{evidence.caseNumber}}</b>}
-        @if(params){<pre dir="ltr">{{params}}</pre>}
-        @if(output;as shown){
-          <ng-container *ngTemplateOutlet="visual;context:{$implicit:shown}" />
-        } @else {
-          @for(part of lab().sketch;track $index){<b><learnstep-bidi [text]="label(part)" /></b>}
+      <div class="aside-head">
+        <h2>{{preview()?a.text('معاينة تطبيقك','Preview'):a.text('النتيجة والبيانات','Output & data')}}</h2>
+        @if(showAsideTabs){
+          <div class="aside-tabs" role="tablist" [attr.aria-label]="a.text('عرض اللوحة','Panel view')">
+            <button type="button" role="tab" [attr.aria-selected]="activeAsideTab==='output'" (click)="asideTab.set('output')">
+              {{preview()?a.text('المعاينة','Preview'):a.text('نتيجتك','Output')}}
+            </button>
+            @if(hasDataTab){
+              <button type="button" role="tab" [attr.aria-selected]="activeAsideTab==='data'" (click)="asideTab.set('data')">
+                {{a.text('جداول التمرين','Data')}}
+              </button>
+            }
+            @if(hasExpectedTab){
+              <button type="button" role="tab" [attr.aria-selected]="activeAsideTab==='expected'" (click)="asideTab.set('expected')">
+                {{a.text('المطلوب','Expected')}}
+              </button>
+            }
+          </div>
         }
-      }
-      @if(!before() && attempt()?.expected;as expected){
-        <strong>{{a.text('النتيجة المطلوبة','Expected result')}}</strong>
+      </div>
+      <iframe #frame sandbox="allow-scripts" referrerpolicy="no-referrer" [hidden]="!preview() || activeAsideTab!=='output'" [title]="a.text('معاينة التمرين','Exercise preview')"></iframe>
+      @if(activeAsideTab==='output'){
+        @if(comparable){
+          <div class="controls">
+            <button [attr.aria-pressed]="before()" (click)="compare(true)">{{a.text('قبل','Before')}}</button>
+            <button [attr.aria-pressed]="!before()" (click)="compare(false)">{{a.text('بعد','After')}}</button>
+          </div>
+        }
+        @if(measurement()){<p>{{label(step?.measure?.label)}} · {{measurement()}}</p>}
+        @if(!preview()){
+          @if(attempt()?.evidence;as evidence){<b>{{a.text('الحالة','Case')}} {{evidence.caseNumber}}</b>}
+          @if(params){<pre dir="ltr">{{params}}</pre>}
+          @if(output;as shown){
+            <ng-container *ngTemplateOutlet="visual;context:{$implicit:shown}" />
+          } @else {
+            @for(part of lab().sketch;track $index){<b><learnstep-bidi [text]="label(part)" /></b>}
+          }
+        }
+      } @else if(activeAsideTab==='data' && lab().fixture;as fixture){
+        @for(table of fixture.tables;track $index){
+          <ng-container *ngTemplateOutlet="visual;context:{$implicit:table}" />
+        }
+      } @else if(activeAsideTab==='expected' && attempt()?.expected;as expected){
         <ng-container *ngTemplateOutlet="visual;context:{$implicit:expected}" />
       }
     </aside>

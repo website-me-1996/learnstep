@@ -1,4 +1,4 @@
-// Deep semantic logic diagnostics for JavaScript, SQL, and C#.
+// Deep semantic logic diagnostics for JavaScript, SQL, C#, Angular, CSS, and HTML.
 // Deterministic, zero-hallucination, bilingual (Arabic/Egyptian + English).
 
 export interface SemanticLogicDiagnosis {
@@ -1116,6 +1116,379 @@ function diagnoseCsharpLogic(userCode: string, targetCode: string): SemanticLogi
   return null;
 }
 
+function diagnoseAngularLogic(userCode: string, targetCode: string): SemanticLogicDiagnosis | null {
+  const clean = stripStringsAndComments(userCode, false);
+  const noHtmlComments = userCode.replace(/<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, " "));
+  const cleanTarget = stripStringsAndComments(targetCode, false);
+
+  // 1. Forgetting () when reading an Angular signal in template or TS
+  const sigDeclRe = /(?:const|let|readonly|private|protected|public)?\s*([a-zA-Z_$][\w$]*)\s*=\s*signal\b/g;
+  let sigMatch: RegExpExecArray | null;
+  while ((sigMatch = sigDeclRe.exec(clean))) {
+    const sigName = sigMatch[1];
+    const esc = escapeRe(sigName);
+    // Check template interpolation: {{ count }} or {{ this.count }} without ()
+    const tplRe = new RegExp(`\\{\\{\\s*(?:this\\.)?${esc}\\s*(?:[+|}\\-*/?:])`);
+    const tplHit = tplRe.exec(noHtmlComments);
+    if (tplHit) {
+      const ln = lineOfOffset(noHtmlComments, tplHit.index);
+      return {
+        ruleId: "angular-signal-missing-call",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} قرأت الإشارة \`${sigName}\` بدون \`()\` — في Angular الـ signal دالة لازم تُستدعى بـ \`${sigName}()\` علشان تطلع قيمتها مش كائن الدالة!`,
+          `On line ${ln}, signal \`${sigName}\` is read without \`()\` — in Angular, call \`${sigName}()\` to read its value instead of rendering the signal function itself.`
+        ],
+        tier2: [
+          `أضف القوسين \`()\` بعد \`${sigName}\` في السطر ${arNum(ln)} لتصبح \`${sigName}()\`.`,
+          `Add parentheses \`()\` after \`${sigName}\` on line ${ln} so it becomes \`${sigName}()\`.`
+        ],
+        visual: [
+          `{{ ${sigName}() }} ✅ (قيمة الإشارة)  |  {{ ${sigName} }} ❌ (الدالة نفسها)`,
+          `{{ ${sigName}() }} ✅ (signal value)  |  {{ ${sigName} }} ❌ (function ref)`
+        ],
+        steps: [
+          `يا كمبيوتر: \`${sigName}\` عبارة عن signal؛ من غير \`()\` بترجّع الدالة نفسها، ومع \`()\` بتقرأ القيمة الحالية وتتبع التحديثات.`,
+          `Step-by-step: \`${sigName}\` is a signal function; omitting \`()\` returns the function reference, while \`${sigName}()\` reads and tracks its current value.`
+        ],
+        analogy: [
+          `الـ signal زي جرس لو بصّيت عليه بس (\`${sigName}\`) ما بيرنّش، لازم تضغط عليه (\`${sigName}()\`) علشان يديك القيمة!`,
+          `A signal is like a getter box — you have to open it with \`()\` to read the value inside.`
+        ]
+      };
+    }
+
+    // Check TS usage after declaration end (bare identifier not followed by (, .set, .update, .asReadonly, =, :)
+    let declEnd = sigMatch.index + sigMatch[0].length;
+    let pDepth = 0;
+    while (declEnd < clean.length) {
+      const ch = clean[declEnd];
+      if (ch === "(") pDepth++;
+      else if (ch === ")") pDepth = Math.max(0, pDepth - 1);
+      else if (pDepth === 0 && (ch === ";" || ch === "\n")) {
+        declEnd++;
+        break;
+      }
+      declEnd++;
+    }
+    const afterDecl = clean.slice(declEnd);
+    const bareRe = new RegExp(`(?<![\\w$]|(?<!\\bthis)\\.)\\b${esc}\\b(?!\\s*(?:\\(|\\.(?:set|update|asReadonly)\\b|=(?!=)|:))`, "g");
+    let bareHit: RegExpExecArray | null;
+    while ((bareHit = bareRe.exec(afterDecl))) {
+      const absIdx = declEnd + bareHit.index;
+      // Skip if this is just inside a comment/string-masked line or preceded by a declaration keyword
+      const beforeWord = clean.slice(Math.max(0, absIdx - 18), absIdx);
+      if (/\b(?:const|let|var|readonly|private|protected|public|function)\s+$/.test(beforeWord)) continue;
+      // Skip if target itself also has the exact bare reference
+      if (cleanTarget && new RegExp(`\\b${esc}\\s*\\(`).test(cleanTarget) === false) continue;
+      const ln = lineOfOffset(clean, absIdx);
+      return {
+        ruleId: "angular-signal-missing-call",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} استخدمت الإشارة \`${sigName}\` بدون \`()\` — لقراءة قيمة signal في TypeScript لازم تستدعيها بـ \`${sigName}()\`.`,
+          `On line ${ln}, signal \`${sigName}\` is read without \`()\` — call \`${sigName}()\` in TypeScript to read its current value.`
+        ],
+        tier2: [
+          `أضف \`()\` بعد \`${sigName}\` في السطر ${arNum(ln)} (أو استخدم \`.set()\` / \`.update()\` لتغيير قيمتها).`,
+          `Add \`()\` after \`${sigName}\` on line ${ln} (or use \`.set()\` / \`.update()\` to modify it).`
+        ],
+        visual: [
+          `${sigName}() ✅ (قراءة القيمة)  |  ${sigName}.set(v) ✅ (تعديل)  |  ${sigName} ❌`,
+          `${sigName}() ✅ (read value)  |  ${sigName}.set(v) ✅ (write)  |  ${sigName} ❌`
+        ],
+        steps: [
+          `يا كمبيوتر: بدون \`()\` بتتعامل مع كائن الـ signal نفسه مش القيمة اللي جواه، فالمقارنة أو الحساب هيطلع نتيجة غلط.`,
+          `Step-by-step: without \`()\`, you operate on the signal function wrapper instead of its stored value.`
+        ],
+        analogy: [
+          `زي ما تحاول تجمع "اسم الحساب البنكي" بدل ما تفتح الرصيد اللي جواه بـ \`()\`.`,
+          `Like doing math on the vault itself instead of reading the number inside it with \`()\`.`
+        ]
+      };
+    }
+  }
+
+  // 2. @for control flow missing required `track` expression
+  const forMatch = /@for\s*\(([^)]*)\)/.exec(noHtmlComments);
+  if (forMatch && !/\btrack\b/.test(forMatch[1])) {
+    const ln = lineOfOffset(noHtmlComments, forMatch.index);
+    return {
+      ruleId: "angular-for-missing-track",
+      lineNumber: ln,
+      snippet: lineText(userCode, ln),
+      tier1: [
+        `في السطر ${arNum(ln)} استخدمت \`@for\` بدون \`track\` — Angular يشترط تعبير \`track\` لتتبع كل عنصر في القائمة بكفاءة.`,
+        `On line ${ln}, \`@for\` is missing the required \`track\` expression — Angular requires \`track\` to identify each list item.`
+      ],
+      tier2: [
+        `أضف \`; track item.id\` (أو \`; track $index\`) داخل أقواس \`@for (...)\` في السطر ${arNum(ln)}.`,
+        `Add \`; track item.id\` (or \`; track $index\`) inside \`@for (...)\` on line ${ln}.`
+      ],
+      visual: [
+        `@for (item of items; track item.id) { ... } ✅`,
+        `@for (item of items; track item.id) { ... } ✅`
+      ],
+      steps: [
+        `يا كمبيوتر: كل ما القائمة تتغيّر، \`track\` بيقولي أي عنصر اتضاف أو اتشال من غير ما أعيد رسم القائمة كلها.`,
+        `Step-by-step: \`track\` lets Angular match old and new DOM nodes without re-rendering the entire list.`
+      ],
+      analogy: [
+        `زي رقم الجلوس لكل طالب؛ \`track\` بيخلّي Angular يعرف كل عنصر بهويته لما الترتيب يتغيّر.`,
+        `Like a student ID badge — \`track\` lets Angular recognize each item even when the list updates.`
+      ]
+    };
+  }
+
+  // 3. Missing () in event binding: (click)="fn"
+  const evtMatch = /\(\s*(?:click|submit|change|input|keyup|keydown)\s*\)\s*=\s*"\s*([a-zA-Z_$][\w$.]*)\s*"/.exec(noHtmlComments);
+  if (evtMatch) {
+    const ln = lineOfOffset(noHtmlComments, evtMatch.index);
+    const handler = evtMatch[1];
+    return {
+      ruleId: "angular-event-missing-call",
+      lineNumber: ln,
+      snippet: lineText(userCode, ln),
+      tier1: [
+        `في السطر ${arNum(ln)} ربطت الحدث بالدالة \`${handler}\` بدون \`()\` — في قوالب Angular لازم تكتب \`${handler}()\` علشان الدالة تتنفّذ لما الحدث يحصل!`,
+        `On line ${ln}, the event binding references \`${handler}\` without \`()\` — Angular templates must call \`${handler}()\` to run the handler.`
+      ],
+      tier2: [
+        `أضف القوسين \`()\` بعد \`${handler}\` داخل علامتي التنصيص في السطر ${arNum(ln)}.`,
+        `Add parentheses \`()\` after \`${handler}\` inside the quotes on line ${ln}.`
+      ],
+      visual: [
+        `(click)="${handler}()" ✅ (تنفيذ)  |  (click)="${handler}" ❌ (مجرد إشارة بدون تنفيذ)`,
+        `(click)="${handler}()" ✅ (invokes)  |  (click)="${handler}" ❌ (does not run)`
+      ],
+      steps: [
+        `يا كمبيوتر: قالب Angular بيقيّم التعبير داخل \`"..."\` عند وقوع الحدث؛ من غير \`()\` بيجيب الدالة بس ما بيشغّلهاش.`,
+        `Step-by-step: Angular evaluates the binding expression when the event fires; without \`()\`, the function is referenced but never invoked.`
+      ],
+      analogy: [
+        `زي ما تكتب رقم تليفون الطوارئ على الزرار من غير ما تضغط اتصال (\`()\`).`,
+        `Like naming the action on a button without actually pressing the call button (\`()\`).`
+      ]
+    };
+  }
+
+  return null;
+}
+
+function diagnoseCssLogic(userCode: string, targetCode: string): SemanticLogicDiagnosis | null {
+  const clean = userCode.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "));
+  const cleanTarget = targetCode.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, " "));
+
+  // 1. justify-content / align-items without display: flex|grid in the same rule block
+  const checkBlock = (body: string, baseOffset: number): SemanticLogicDiagnosis | null => {
+    const alignHit = /\b(justify-content|align-items)\s*:/i.exec(body);
+    if (!alignHit) return null;
+    if (/\bdisplay\s*:\s*(?:inline-)?(?:flex|grid)\b/i.test(body)) return null;
+    // Avoid false positive if the target snippet itself omits display (e.g., partial CSS rule step)
+    if (cleanTarget.trim() && /\b(justify-content|align-items)\s*:/i.test(cleanTarget) && !/\bdisplay\s*:\s*(?:inline-)?(?:flex|grid)\b/i.test(cleanTarget)) {
+      return null;
+    }
+    const ln = lineOfOffset(clean, baseOffset + alignHit.index);
+    const prop = alignHit[1];
+    return {
+      ruleId: "css-flex-align-without-display",
+      lineNumber: ln,
+      snippet: lineText(userCode, ln),
+      tier1: [
+        `في السطر ${arNum(ln)} كتبت \`${prop}\` بدون تفعيل \`display: flex\` أو \`display: grid\` في نفس القاعدة — فالمتصفح هيتجاهل المحاذاة!`,
+        `On line ${ln}, \`${prop}\` is used without \`display: flex\` or \`display: grid\` in the same rule block, so the browser ignores alignment.`
+      ],
+      tier2: [
+        `أضف \`display: flex;\` (أو \`display: grid;\`) قبل \`${prop}\` داخل نفس الأقواس \`{ ... }\`.`,
+        `Add \`display: flex;\` (or \`display: grid;\`) inside the same \`{ ... }\` block as \`${prop}\`.`
+      ],
+      visual: [
+        `display: flex; + ${prop}: ... ✅  |  ${prop}: ... وحدها ❌`,
+        `display: flex; + ${prop}: ... ✅  |  ${prop}: ... alone ❌`
+      ],
+      steps: [
+        `يا كمبيوتر: خاصية \`${prop}\` بتشتغل فقط على حاوية Flex أو Grid؛ من غير \`display\` تبقى غير فعّالة.`,
+        `Step-by-step: \`${prop}\` only takes effect on a flex or grid container; without \`display\`, layout stays normal.`
+      ],
+      analogy: [
+        `زي ما تقول للعناصر "صفّوا في النص" (\`${prop}\`) قبل ما تعلن إن المربع ده طابور مرن (\`display: flex\`).`,
+        `Like asking items to align along a track before turning the container into a flex/grid layout.`
+      ]
+    };
+  };
+
+  if (clean.includes("{")) {
+    let idx = 0;
+    while (idx < clean.length) {
+      const openIdx = clean.indexOf("{", idx);
+      if (openIdx < 0) break;
+      const block = extractBalancedBlock(clean, openIdx);
+      if (!block) break;
+      const hit = checkBlock(block.body, openIdx + 1);
+      if (hit) return hit;
+      idx = block.endIndex + 1;
+    }
+  } else {
+    const hit = checkBlock(clean, 0);
+    if (hit) return hit;
+  }
+
+  // 2. Numeric padding / margin / width missing a CSS unit (0 is allowed unitless)
+  const unitPropRe = /\b((?:padding|margin|width)(?:-(?:top|right|bottom|left|inline|block))?)\s*:\s*([^;{}\n]+)/gi;
+  let propMatch: RegExpExecArray | null;
+  while ((propMatch = unitPropRe.exec(clean))) {
+    const prop = propMatch[1];
+    const value = propMatch[2].trim();
+    if (/calc\(|var\(/i.test(value)) continue;
+    const tokens = value.split(/\s+/);
+    const badToken = tokens.find(tok => /^-?(?:[1-9]\d*(?:\.\d+)?|0\.\d+)$/.test(tok));
+    if (badToken) {
+      const ln = lineOfOffset(clean, propMatch.index);
+      return {
+        ruleId: "css-missing-unit",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} القيمة \`${badToken}\` في خاصية \`${prop}\` بدون وحدة قياس (مثل \`px\` أو \`rem\` أو \`%\`) — المتصفح بيرفض الرقم غير الصفري بدون وحدة!`,
+          `On line ${ln}, \`${badToken}\` in \`${prop}\` is missing a CSS unit (such as \`px\`, \`rem\`, or \`%\`) — browsers ignore non-zero unitless lengths.`
+        ],
+        tier2: [
+          `أضف وحدة القياس المناسبة بعد \`${badToken}\` مثل \`${badToken}px\` في السطر ${arNum(ln)}.`,
+          `Append a unit after \`${badToken}\`, such as \`${badToken}px\`, on line ${ln}.`
+        ],
+        visual: [
+          `${prop}: ${badToken}px; ✅  |  ${prop}: ${badToken}; ❌ (الصفر فقط مسموح بدون وحدة)`,
+          `${prop}: ${badToken}px; ✅  |  ${prop}: ${badToken}; ❌ (only 0 can be unitless)`
+        ],
+        steps: [
+          `يا كمبيوتر: الرقم \`${badToken}\` لوحده مش معروف هو بكسل ولا نسبة مئوية ولا \`rem\`، فالمتصفح يتجاهل السطر كله.`,
+          `Step-by-step: without a unit, the browser cannot tell if \`${badToken}\` means pixels, percent, or \`rem\`, so it drops the declaration.`
+        ],
+        analogy: [
+          `زي ما تقول للخياط "العرض 20" من غير ما تحدّد: 20 سنتيمتر ولا 20 متر!`,
+          `Like saying "make the width 20" without specifying centimeters, inches, or pixels.`
+        ]
+      };
+    }
+  }
+
+  return null;
+}
+
+function diagnoseHtmlLogic(userCode: string, _targetCode: string): SemanticLogicDiagnosis | null {
+  const clean = userCode.replace(/<!--[\s\S]*?-->/g, m => m.replace(/[^\n]/g, " "));
+
+  // 1. <img> missing alt attribute
+  const imgRe = /<img\b([^>]*)>/gi;
+  let imgMatch: RegExpExecArray | null;
+  while ((imgMatch = imgRe.exec(clean))) {
+    if (!/\balt\s*=/i.test(imgMatch[1])) {
+      const ln = lineOfOffset(clean, imgMatch.index);
+      return {
+        ruleId: "html-img-missing-alt",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} وسم \`<img>\` ناقص خاصية \`alt\` — الوصف البديل مهم لإمكانية الوصول (قارئات الشاشة) ولما الصورة ما تتحمّلش.`,
+          `On line ${ln}, the \`<img>\` tag is missing an \`alt\` attribute — alternative text is essential for accessibility and fallback display.`
+        ],
+        tier2: [
+          `أضف \`alt="وصف مختصر للصورة"\` داخل وسم \`<img>\` في السطر ${arNum(ln)}.`,
+          `Add \`alt="short description"\` inside the \`<img>\` tag on line ${ln}.`
+        ],
+        visual: [
+          `<img src="..." alt="وصف الصورة"> ✅  |  <img src="..."> ❌`,
+          `<img src="..." alt="description"> ✅  |  <img src="..."> ❌`
+        ],
+        steps: [
+          `يا كمبيوتر: لو الصورة فشلت في التحميل أو استخدم شخص قارئ شاشة، نص \`alt\` هو اللي بيشرح محتوى الصورة.`,
+          `Step-by-step: screen readers and broken-image states rely on \`alt\` to describe what the image shows.`
+        ],
+        analogy: [
+          `زي تعليق مكتوب تحت صورة في كتاب — لو الصورة اختفت أو ما بتتشافش، التعليق يوصل الفكرة.`,
+          `Like a caption behind a photo — if the image cannot be seen or loaded, \`alt\` explains it.`
+        ]
+      };
+    }
+  }
+
+  // 2. <a> missing href attribute
+  const anchorRe = /<a\b([^>]*)>/gi;
+  let aMatch: RegExpExecArray | null;
+  while ((aMatch = anchorRe.exec(clean))) {
+    if (!/\bhref\s*=/i.test(aMatch[1])) {
+      const ln = lineOfOffset(clean, aMatch.index);
+      return {
+        ruleId: "html-a-missing-href",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} وسم \`<a>\` ناقص خاصية \`href\` — من غير \`href\` الرابط مش هيبقى قابل للنقر أو التنقل!`,
+          `On line ${ln}, the \`<a>\` tag is missing an \`href\` attribute — without \`href\`, it is not a clickable link.`
+        ],
+        tier2: [
+          `أضف \`href="https://..."\` أو \`href="#section"\` داخل وسم \`<a>\` في السطر ${arNum(ln)}.`,
+          `Add \`href="https://..."\` or \`href="#section"\` inside the \`<a>\` tag on line ${ln}.`
+        ],
+        visual: [
+          `<a href="...">نص الرابط</a> ✅  |  <a>نص عادي</a> ❌`,
+          `<a href="...">Link text</a> ✅  |  <a>Plain text</a> ❌`
+        ],
+        steps: [
+          `يا كمبيوتر: وسم \`<a>\` بيحتاج عنوان وجهة في \`href\` علشان المتصفح يفعّله كرابط تشعبي.`,
+          `Step-by-step: an \`<a>\` element needs an \`href\` destination for the browser to treat it as an interactive hyperlink.`
+        ],
+        analogy: [
+          `زي لافتة مكتوب عليها "اضغط هنا" بس من غير عنوان يوصل لأي مكان!`,
+          `Like a signpost with a label but no destination written on it.`
+        ]
+      };
+    }
+  }
+
+  // 3. Unclosed common block tag (<div>, <p>, <section>)
+  for (const tag of ["div", "p", "section"]) {
+    const openRe = new RegExp(`<${tag}\\b(?![^>]*\\/\\s*>)[^>]*>`, "gi");
+    const closeRe = new RegExp(`<\\/${tag}\\s*>`, "gi");
+    const opens: number[] = [];
+    let om: RegExpExecArray | null;
+    while ((om = openRe.exec(clean))) opens.push(om.index);
+    const closes = (clean.match(closeRe) || []).length;
+    if (opens.length > closes) {
+      const ln = lineOfOffset(clean, opens[opens.length - 1]);
+      return {
+        ruleId: "html-unclosed-block-tag",
+        lineNumber: ln,
+        snippet: lineText(userCode, ln),
+        tier1: [
+          `في السطر ${arNum(ln)} فتحت وسم \`<${tag}>\` بدون إغلاقه بـ \`</${tag}>\` — ده ممكن يبوظ ترتيب وتنسيق باقي الصفحة!`,
+          `On line ${ln}, a \`<${tag}>\` tag is opened without a matching closing \`</${tag}>\` tag, which can break surrounding layout.`
+        ],
+        tier2: [
+          `أضف وسم الإغلاق \`</${tag}>\` بعد محتوى العنصر المطابق للسطر ${arNum(ln)}.`,
+          `Add the closing \`</${tag}>\` tag after the content opened on line ${ln}.`
+        ],
+        visual: [
+          `<${tag}> ... </${tag}> ✅  |  <${tag}> ... (مفتوح) ❌`,
+          `<${tag}> ... </${tag}> ✅  |  <${tag}> ... (unclosed) ❌`
+        ],
+        steps: [
+          `يا كمبيوتر: كل وسم \`<${tag}>\` تفتحه لازم تقفله بـ \`</${tag}>\` علشان المتصفح يعرف حدود الصندوق.`,
+          `Step-by-step: every opening \`<${tag}>\` needs a matching \`</${tag}>\` so the browser knows where the container ends.`
+        ],
+        analogy: [
+          `زي صندوق فتحت غطاه وحطّيت جواه حاجات بس نسيت تقفله — فتداخل مع الصناديق اللي بعده.`,
+          `Like opening a container box and never closing its lid, causing the next elements to spill inside.`
+        ]
+      };
+    }
+  }
+
+  return null;
+}
+
 export function diagnoseSemanticLogic(
   track: string,
   userCode: string,
@@ -1123,7 +1496,10 @@ export function diagnoseSemanticLogic(
 ): SemanticLogicDiagnosis | null {
   if (!userCode || !userCode.trim()) return null;
   const t = (track || "").toLowerCase();
-  if (t === "js" || t === "javascript" || t === "angular") {
+  if (t === "angular") {
+    return diagnoseAngularLogic(userCode, targetCode) ?? diagnoseJsLogic(userCode, targetCode);
+  }
+  if (t === "js" || t === "javascript") {
     return diagnoseJsLogic(userCode, targetCode);
   }
   if (t === "database" || t === "sql") {
@@ -1131,6 +1507,12 @@ export function diagnoseSemanticLogic(
   }
   if (t === "csharp" || t === "c#") {
     return diagnoseCsharpLogic(userCode, targetCode);
+  }
+  if (t === "css") {
+    return diagnoseCssLogic(userCode, targetCode);
+  }
+  if (t === "html") {
+    return diagnoseHtmlLogic(userCode, targetCode);
   }
   return null;
 }

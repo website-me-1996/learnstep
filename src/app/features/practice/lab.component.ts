@@ -66,6 +66,7 @@ export class LabComponent {
     return idx >= 0 ? this.practiceReexplanations()[idx] ?? null : null;
   });
   readonly solution=signal(false);
+  readonly asideTab=signal<"output"|"data"|"expected">("output");
   readonly before=signal(false);
   readonly preview=signal(false);
   readonly measurement=signal("");
@@ -73,6 +74,23 @@ export class LabComponent {
   private get key(){return "learnstep-practice-v1:"+this.profile+":"+this.lab().id;}
   get step():Step|undefined{return this.lab().steps[this.state().cursor];}
   get accepted(){return this.state().answers[this.state().cursor];}
+  get hasDataTab(){return !!this.lab().fixture?.tables?.length;}
+  get hasExpectedTab(){return !this.before() && !!this.attempt()?.expected;}
+  get showAsideTabs(){return this.hasDataTab || this.hasExpectedTab;}
+  get activeAsideTab():"output"|"data"|"expected"{
+    const tab=this.asideTab();
+    if(tab==="data" && !this.hasDataTab) return "output";
+    if(tab==="expected" && !this.hasExpectedTab) return "output";
+    return tab;
+  }
+  get quickTokens():readonly string[]{
+    const kind=this.step?.kind;
+    const track=this.lab().track;
+    if(kind==="sql" || (!kind && track==="sql")) return ["SELECT","WHERE","LIKE","'%'","=",";"];
+    if(kind==="html") return ["<",">","/","=",'""'];
+    if(kind==="css") return ["{","}",":",";"];
+    return ["()", "=>", "{}", ";"];
+  }
   get previous(){return [...this.state().answers.slice(0,this.state().cursor)].reverse().find(v=>v.result)?.result;}
   get latest(){return this.attempt()?.result??this.accepted?.result??(!this.step?this.previous:undefined);}
   get comparable(){return this.step?.kind==="css"?!!this.accepted:!!this.latest && ["sql","csharp"].includes(this.step?.kind??"");}
@@ -169,10 +187,21 @@ export class LabComponent {
     this.code=value;
     this.save({...this.state(),draft:{id:this.step.id,value}});
   }
+  insertToken(token:string,editor:HTMLTextAreaElement){
+    if(this.busy() || !this.step || this.accepted) return;
+    const value=editor.value;
+    const start=editor.selectionStart??value.length;
+    const end=editor.selectionEnd??start;
+    editor.value=value.slice(0,start)+token+value.slice(end);
+    this.edit(editor.value);
+    const pos=token==='""'||token==="()"||token==="{}"?start+1:start+token.length;
+    editor.focus();
+    editor.setSelectionRange(pos,pos);
+  }
   move(delta:number){
     const state=this.state(),cursor=state.cursor+delta;
     if(this.busy() || cursor<0 || cursor>state.answers.length || !this.save({...state,cursor})) return;
-    this.clear();this.loadCode();this.renderPreview();
+    this.asideTab.set("output");this.clear();this.loadCode();this.renderPreview();
   }
   private record(s:Step,passed:boolean,error?:string,stage?:number){
     const track=practiceTracks[this.lab().track].reward;
@@ -195,6 +224,7 @@ export class LabComponent {
   }
   choose(index:number){
     if(this.step?.kind!=="choice" || this.accepted) return;
+    this.asideTab.set("output");
     if(this.step.correct===index) this.approve({code:null});
     else {
       const choice=this.step.options?.[index];
@@ -238,7 +268,7 @@ export class LabComponent {
     if(!step || this.busy() || this.accepted || this.blocked() || ["choice","interact"].includes(step.kind)) return;
     if(!this.save({...this.state(),draft:{id:step.id,value:this.code}})) return;
     const run=this.job=new AbortController();
-    this.clear();this.busy.set(true);
+    this.asideTab.set("output");this.clear();this.busy.set(true);
     try {
       const result=await checkPracticeStep(this.lab(),step,this.code,snippets(this.state()),this.runners,run.signal);
       if(this.job!==run) return;
@@ -265,7 +295,7 @@ export class LabComponent {
     this.cancel();this.runners.stop();this.renderPreview();
     this.status.set(this.a.text("تم إيقاف التشغيل.","Stopped."));
   }
-  compare(before:boolean){this.before.set(before);this.renderPreview();}
+  compare(before:boolean){this.asideTab.set("output");this.before.set(before);this.renderPreview();}
   private renderPreview(){
     const id=++this.revision;
     const code=snippets(this.state(),this.state().cursor+(this.before()?0:1));

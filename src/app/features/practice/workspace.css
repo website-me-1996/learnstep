@@ -9,7 +9,7 @@ button,select,summary {cursor:pointer}
 button:hover,a:hover {border-color:var(--app-accent)}
 [aria-current],.primary {background:var(--app-accent);color:var(--app-surface)}
 ul,.workspace {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem;list-style:none;padding:0}
-.lab,article,aside {display:flex;flex-direction:column;gap:.5rem;background:var(--app-surface);border:1px solid var(--app-line);padding:1rem;border-radius:1rem;min-width:0;box-sizing:border-box}
+.lab,article,aside {display:flex;flex-direction:column;gap:.75rem;background:var(--app-surface);border:1px solid var(--app-line);padding:1.15rem;border-radius:22px;min-width:0;box-sizing:border-box}
 .lab {height:100%}
 .lab span,small {color:var(--app-muted)}
 .lab strong {color:var(--app-ink);font-size:1.1rem}
@@ -44,23 +44,50 @@ button[aria-pressed=true] {border-color:var(--app-accent)}
 .practice-card-status .practice-arrow {margin-inline-start:auto;color:var(--app-accent)}
 :host-context([dir="ltr"]) .practice-arrow {transform:rotate(180deg)}
 .practice-back {display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
-.practice-reference {margin-block:.4rem .75rem;color:var(--app-muted)}
-.practice-reference summary {min-height:44px;padding-block:.45rem;cursor:pointer}
-.practice-reference p {margin-block:.4rem}
-.practice-exercise progress {height:.65rem;display:block;margin-block:.6rem 1rem}
-.practice-exercise .workspace {align-items:start;gap:.8rem}
-.practice-exercise .workspace article,.practice-exercise .workspace aside {gap:.5rem}
+.practice-reference {margin-block:.25rem 0;color:var(--app-muted)}
+.practice-reference summary {min-height:40px;padding-block:.3rem;cursor:pointer;font-size:.92rem}
+.practice-reference p {margin-block:.35rem 0;line-height:1.65}
+.lab-editorial-head {display:grid;gap:.35rem;padding:0;border:0;background:transparent;margin-block-end:1.15rem}
+.lab-editorial-head h1 {margin:0;line-height:1.3}
+.lab-stepper {display:grid;gap:.55rem;margin-block-start:.45rem}
+.lab-step-pills {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;list-style:none;margin:0;padding:0}
+.lab-step-pills li {display:inline-flex;align-items:center;justify-content:center;min-width:2rem;height:2rem;padding-inline:.45rem;border-radius:999px;border:1px solid var(--app-line);background:var(--app-raised);color:var(--app-muted);font-size:.84rem;font-weight:700;font-variant-numeric:tabular-nums;box-sizing:border-box}
+.lab-step-pills li[data-step-state="done"] {background:var(--app-soft);border-color:var(--app-accent);color:var(--app-accent)}
+.lab-step-pills li[data-step-state="current"] {background:var(--app-accent);border-color:var(--app-accent);color:var(--app-surface)}
+.practice-exercise progress {height:.45rem;display:block;margin:0;border-radius:999px;overflow:hidden;border:0;background:var(--app-raised)}
+.practice-exercise .workspace {align-items:start;gap:1rem}
+.practice-exercise .workspace article,.practice-exercise .workspace aside {gap:.65rem;padding:1.25rem}
 .practice-exercise .workspace h2 {margin:0;line-height:1.45}
-.practice-exercise .practice-task {margin:0 0 .5rem;line-height:1.8}
-.practice-step-count {font-weight:650;color:var(--app-accent)}
-.practice-exercise .workspace label {display:grid;gap:.35rem}
-.practice-exercise .workspace textarea {box-sizing:border-box}
+.practice-exercise .practice-task {margin:0 0 .35rem;line-height:1.8}
+.practice-step-count {font-weight:700;color:var(--app-accent);font-size:.85rem}
+.practice-exercise .workspace label {display:grid;gap:.45rem;font-weight:600;font-size:.92rem}
+.practice-exercise .workspace textarea {box-sizing:border-box;border-radius:14px;background:var(--app-raised);border:1px solid var(--app-line);color:var(--ui-code-ink);padding:.8rem .95rem}
+.practice-exercise .workspace textarea:focus {outline:2px solid var(--app-accent);outline-offset:1px;border-color:var(--app-accent)}
+.token-bar {display:flex;flex-wrap:wrap;gap:.35rem;direction:ltr;margin-block:.1rem .15rem}
+.token-chip {min-height:36px;padding:.25rem .65rem;border-radius:10px;border:1px solid var(--app-line);background:var(--app-raised);color:var(--app-ink);font:600 .86rem/1.2 monospace;cursor:pointer}
+.token-chip:hover {border-color:var(--app-accent);color:var(--app-accent);background:var(--app-soft)}
+.practice-exercise button.primary.check {width:100%;min-height:44px;border-radius:12px;font-weight:700;padding-block:.65rem}
+.practice-exercise button.solution {align-self:flex-start;width:auto;min-height:36px;padding:.3rem .65rem;background:transparent;border-color:transparent;color:var(--app-muted);font-size:.86rem;font-weight:500;border-radius:10px}
+.practice-exercise button.solution:hover {color:var(--app-ink);background:var(--app-raised);border-color:var(--app-line)}
+.aside-head {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.aside-tabs {display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;border-radius:14px;background:var(--app-raised);border:1px solid var(--app-line)}
+.aside-tabs button[role="tab"] {min-height:36px;padding:.3rem .75rem;border-radius:10px;border:1px solid transparent;background:transparent;color:var(--app-muted);font-size:.86rem;font-weight:600}
+.aside-tabs button[role="tab"]:hover {color:var(--app-ink);border-color:transparent}
+.aside-tabs button[role="tab"][aria-selected="true"] {background:var(--app-surface);border-color:var(--app-line);color:var(--app-accent);box-shadow:var(--ui-shadow)}
+.practice-exercise .grid-scroll {border:1px solid var(--app-line);border-radius:14px;background:var(--app-raised);margin-block:.25rem}
+.practice-exercise table td,.practice-exercise table th {border-color:var(--app-line)}
+.practice-exercise table th {background:var(--app-surface)}
 .practice-exercise .workspace article > p[role=status]:empty {display:none}
 .practice-next-link {display:inline-flex;align-items:center;min-height:44px;font-weight:750}
 @media(max-width:520px){
  .practice-catalog nav {gap:.35rem}
  .practice-catalog nav a {padding:.35rem .55rem;font-size:.9rem}
- .practice-exercise .workspace {grid-template-columns:minmax(0,1fr)}
+ .practice-exercise .workspace {grid-template-columns:minmax(0,1fr);gap:.85rem}
+ .practice-exercise .workspace article,.practice-exercise .workspace aside {padding:1rem;border-radius:20px}
+ .aside-head {align-items:stretch}
+ .aside-tabs {display:flex;width:100%}
+ .aside-tabs button[role="tab"] {flex:1;justify-content:center;padding-inline:.45rem}
+ .token-chip {flex:0 0 auto;min-height:36px;padding:.3rem .6rem}
 }
 
 /* Guided project stage overview is noninteractive; cannot skip verification. */
@@ -75,14 +102,16 @@ button[aria-pressed=true] {border-color:var(--app-accent)}
 
 .practice-heading{padding:var(--ui-panel-padding);border:1px solid var(--app-line);border-radius:var(--ui-radius);background:var(--ui-heading-bg);margin-block-end:14px}
 .practice-heading p{margin-block-end:0}
-.practice-list .lab,.practice-exercise .workspace article,.practice-exercise .workspace aside{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
+.practice-list .lab,.practice-exercise .workspace article,.practice-exercise .workspace aside{border-radius:22px;box-shadow:var(--ui-shadow)}
 .practice-card-status{border-block-start:1px solid var(--app-line);padding-block-start:.5rem;margin-block-start:auto}
 textarea,pre{direction:ltr;background:var(--ui-code-bg);color:var(--ui-code-ink)}
+.practice-exercise pre{border-radius:14px;border:1px solid var(--app-line);padding:.75rem .9rem;box-sizing:border-box}
 
 /* Unified Native Tutor hint panel in /practice */
-.hint-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.hint-actions{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-block-start:.1rem}
 .hint-actions:empty{display:none}
-.native-hint-box{padding:.75rem .9rem;border-radius:.85rem;border:1px solid var(--app-line);background:var(--app-raised);display:grid;gap:.45rem}
+.hint-actions button{border-radius:12px;min-height:40px}
+.native-hint-box{padding:.9rem 1.05rem;border-radius:20px;border:1px solid var(--app-line);background:var(--app-raised);display:grid;gap:.5rem}
 .hint-head{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem}
 .hint-badge,.hint-line,.hint-style-chip{font-size:.76rem;font-weight:700;padding:.15rem .55rem;border-radius:999px;background:var(--app-soft);color:var(--app-accent);width:fit-content}
 .hint-line{background:var(--app-surface);border:1px solid var(--app-line);color:var(--app-ink)}

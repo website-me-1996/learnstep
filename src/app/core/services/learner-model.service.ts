@@ -42,13 +42,15 @@ export interface LearnerCoachProfile {
   weakSkills: readonly { topic: Topic; label: string; pending: number; missed: number }[];
   provenStyle: CoachingStyle | null;
   activeStyle: CoachingStyle;
-  styleReason: "manual" | "proven" | "weakness" | "calibrating";
+  earlyAdapted: boolean;
+  styleReason: "manual" | "proven" | "weakness" | "early" | "calibrating";
   styleStats: Record<CoachingStyle, StyleStats>;
 }
 
 export const CALIBRATION_TARGET_DAYS = 14;
 export const CALIBRATION_TARGET_ACTIVE_DAYS = 5;
 export const CALIBRATION_TARGET_TASKS = 12;
+export const EARLY_ADAPT_TARGET_TASKS = 4;
 const COACH_OUTCOME_WINDOW = 28 * DAY;
 const MAX_COACH_OUTCOMES = 120;
 const VALID_STYLES: readonly CoachingStyle[] = ["visual", "steps", "example"];
@@ -213,6 +215,7 @@ export function evaluateLearnerCoachProfile(input: {
 
   let activeStyle: CoachingStyle;
   let styleReason: LearnerCoachProfile["styleReason"];
+  let earlyAdapted = false;
 
   if (input.styleMode !== "auto") {
     activeStyle = input.styleMode;
@@ -223,6 +226,56 @@ export function evaluateLearnerCoachProfile(input: {
   } else if (calibrated && recurring) {
     activeStyle = weaknessStyleMap[recurring.family];
     styleReason = "weakness";
+  } else if (!calibrated && evaluatedTasks >= EARLY_ADAPT_TARGET_TASKS) {
+    let earlyStyle: CoachingStyle | null = null;
+    if (provenStyle) {
+      earlyStyle = provenStyle;
+    } else {
+      const earlyQualified = VALID_STYLES
+        .filter(style => styleStats[style].samples >= 2 && styleStats[style].rate !== null && styleStats[style].rate! >= 60)
+        .sort((a, b) => (styleStats[b].rate! - styleStats[a].rate!) || (styleStats[b].samples - styleStats[a].samples));
+      if (earlyQualified.length === 1) {
+        earlyStyle = earlyQualified[0];
+      } else if (earlyQualified.length >= 2 && styleStats[earlyQualified[0]].rate! - styleStats[earlyQualified[1]].rate! >= 10) {
+        earlyStyle = earlyQualified[0];
+      }
+    }
+    if (!earlyStyle && recurring) {
+      earlyStyle = weaknessStyleMap[recurring.family];
+    }
+    if (!earlyStyle) {
+      const familyCounts: Record<"syntax" | "names" | "trace" | "concept", number> = {
+        syntax: 0,
+        names: 0,
+        trace: 0,
+        concept: 0
+      };
+      for (const e of input.weeklyEvents) {
+        if (e.at <= now && e.at > now - CALIBRATION_TARGET_DAYS * DAY && e.kind === "attempt" && !e.passed && e.error) {
+          const fam: "syntax" | "names" | "trace" | "concept" =
+            e.error === "syntax" ? "syntax"
+              : e.error === "name" ? "names"
+                : e.error === "concept" ? "concept"
+                  : "trace";
+          familyCounts[fam]++;
+        }
+      }
+      const rankedFamilies = (["syntax", "names", "trace", "concept"] as const)
+        .filter(f => familyCounts[f] >= 2)
+        .sort((a, b) => familyCounts[b] - familyCounts[a]);
+      if (rankedFamilies.length > 0) {
+        earlyStyle = weaknessStyleMap[rankedFamilies[0]];
+      }
+    }
+    if (earlyStyle) {
+      activeStyle = earlyStyle;
+      styleReason = "early";
+      earlyAdapted = true;
+    } else {
+      const leastTested = [...VALID_STYLES].sort((a, b) => styleStats[a].samples - styleStats[b].samples)[0];
+      activeStyle = leastTested;
+      styleReason = "calibrating";
+    }
   } else {
     // During 14-day calibration, rotate cleanly toward the least-tested style so we collect balanced evidence!
     const leastTested = [...VALID_STYLES].sort((a, b) => styleStats[a].samples - styleStats[b].samples)[0];
@@ -246,6 +299,7 @@ export function evaluateLearnerCoachProfile(input: {
     weakSkills,
     provenStyle,
     activeStyle,
+    earlyAdapted,
     styleReason,
     styleStats
   };

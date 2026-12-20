@@ -1,9 +1,12 @@
-<h3>{{a.text('الحفظ السحابي','Cloud backup')}}</h3>
-@if(staging){<p class="test-environment" role="note">{{a.text('بيئة تجريبية: استخدم بيانات اختبار فقط.','Test environment: use test data only.')}}</p>}
-<p>{{a.text('احفظ تعلّمك واستعده على أجهزتك بحساب Google.','Save and restore your learning on your devices with Google.')}}</p>
+<div class="cloud-header">
+  <h3>{{a.text('الحفظ السحابي','Cloud backup')}}</h3>
+  @if(staging){<p class="test-environment" role="note">{{a.text('بيئة تجريبية: استخدم بيانات اختبار فقط.','Test environment: use test data only.')}}</p>}
+  <p>{{a.text('احفظ تعلّمك واستعده على أجهزتك بحساب Google.','Save and restore your learning on your devices with Google.')}}</p>
+</div>
 <details class="cloud-privacy"><summary>{{a.text('ما الذي يُحفظ؟ والخصوصية','What is saved? Privacy')}}</summary>
 <p>{{a.text('تشمل النسخة الأكواد والمشروعات والصور والإعدادات. لا تُرفع رموز الربط ومفاتيح النماذج. النسخة ليست مشفرة من طرف إلى طرف.','Backup includes code, projects, photos and settings, not link codes or model keys. It is not end-to-end encrypted.')}}</p></details>
 @if(loginFailed() && !cloud.account()){<p role="alert">{{a.text("لم يكتمل تسجيل الدخول باستخدام Google. حاول مرة أخرى؛ لم يتم استبدال بياناتك.","Google sign-in did not complete. Try again; your data was not replaced.")}}</p>@if(loginReason()){<p>{{a.text("رمز التشخيص:","Diagnostic code:")}} <code dir="ltr">{{loginReason()}}</code></p>@if(reasonMessage()){<p>{{reasonMessage()}}</p>}}}
+<div class="cloud-status-box">
 @switch(cloud.phase()){
  @case('unconfigured'){<p role="status">{{a.text('تسجيل الدخول السحابي غير مهيأ على الخادم بعد.','Cloud sign-in is not configured on the server yet.')}}</p>}
  @case('guest'){<a class="google-signin" href="/api/account/v1/login">{{a.text('تسجيل الدخول باستخدام Google','Sign in with Google')}}</a>}
@@ -19,9 +22,12 @@
  @case('error'){<p role="alert">{{a.text('تعذّرت المزامنة. لم يُؤكّد الحفظ السحابي؛ أعد المحاولة.','Cloud sync could not be confirmed. Retry.')}}</p>}
  @default{<p role="status">{{a.text('جارٍ التحقق من المزامنة…','Checking cloud sync…')}}</p>}
 }
-@if(cloud.savedAt();as saved){<p>{{a.text('آخر حفظ سحابي','Last cloud save')}} · {{format(saved)}}</p>}
+@if(cloud.savedAt();as saved){<p class="cloud-saved-at">{{a.text('آخر حفظ سحابي','Last cloud save')}} · {{format(saved)}}</p>}
+</div>
 @if(cloud.account()){
- <button type="button" (click)="cloud.sync()">{{a.text('زامن الآن','Sync now')}}</button>
- <button type="button" (click)="cloud.logout()">{{a.text('تسجيل الخروج (تبقى نسخة الجهاز)','Sign out (device copy remains)')}}</button>
+ <div class="cloud-actions">
+  <button type="button" (click)="cloud.sync()">{{a.text('زامن الآن','Sync now')}}</button>
+  <button type="button" (click)="cloud.logout()">{{a.text('تسجيل الخروج (تبقى نسخة الجهاز)','Sign out (device copy remains)')}}</button>
+ </div>
 }
 <p role="status">{{notice()}}</p>

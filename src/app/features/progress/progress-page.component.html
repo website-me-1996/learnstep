@@ -20,16 +20,16 @@
             @let selectedPlan = trustedPlan(coach) ?? coach.plan[0];
             <p data-weekly-plan [attr.data-workout-id]="selectedPlan.id ?? null">{{ appearance.text(selectedPlan.instruction, selectedPlan.label) }}</p>
             @if(trustedPlan(coach)){<small>{{appearance.text("توصية من سجل المحاولات وقواعد التدريب","Recommendation from practice evidence and teaching rules")}}</small>}
-            @if (recommendation()) { <small>{{appearance.text('مراجعة المدرّب المحلي وافقت التوصية','Local tutor review agreed')}}</small> }
+            @if (recommendation()) { <small>{{appearance.text('مراجعة مدرّب Learn Step الذكي وافقت التوصية','Learn Step Coach review agreed')}}</small> }
             @if(data.journal){<learnstep-growth [data]="data" [mode]="'focus'" />}
             @if (coach.enough && coach.plan.length === 3) {
-              <details class="weekly-ai-options"><summary>{{appearance.text('مساعدة المدرّب المحلي (اختياري)','Local tutor help (optional)')}}</summary>
+              <details class="weekly-ai-options"><summary>{{appearance.text('مساعدة مدرّب Learn Step الذكي (اختياري)','Learn Step Coach help (optional)')}}</summary>
               @if (tutor.status().enabled) {
                 <button class="ask-local" [disabled]="thinking()" (click)="askTutor()">
-                  {{ appearance.text('مراجعة التدريب بالمدرّب المحلي', 'Ask the local tutor to review the workout') }}
+                  {{ appearance.text('مراجعة التدريب بمدرّب Learn Step الذكي', 'Ask Learn Step Coach to review the workout') }}
                 </button>
               } @else {
-                <a routerLink="/settings">{{appearance.text('تفعيل المدرّب المحلي من الإعدادات','Enable the on-device tutor in settings')}}</a>
+                <a routerLink="/settings">{{appearance.text('تفعيل مدرّب Learn Step الذكي من الإعدادات','Enable Learn Step Coach in settings')}}</a>
               }
               <div role="status">
                 @if(fallback()){ {{appearance.text('التدريب المبني على محاولاتك جاهز للاستخدام مباشرة.','Your evidence-based workout is ready to use directly.')}} }
@@ -82,7 +82,7 @@
             </ul>
           </details>
         }
-        <p class="weekly-source">{{ appearance.text('التقييم والتدريب المقترح محسوبان من محاولات ملفك الحالي. المدرّب المحلي يراجع التوصية اختياريًا باستخدام الأعداد المجمعة، ولا يغيّر سجلاتك أو يستبدل التدريب عند اختلافه معه.', 'The assessment and workout come from your active profile practice evidence. The optional local tutor reviews the recommendation using aggregate counts; it neither changes records nor overrides a disagreement.') }}</p>
+        <p class="weekly-source">{{ appearance.text('التقييم والتدريب المقترح محسوبان من محاولات ملفك الحالي. مدرّب Learn Step الذكي يراجع التوصية اختياريًا باستخدام الأعداد المجمعة، ولا يغيّر سجلاتك أو يستبدل التدريب عند اختلافه معه.', 'The assessment and workout come from your active profile practice evidence. The optional Learn Step Coach reviews the recommendation using aggregate counts; it neither changes records nor overrides a disagreement.') }}</p>
         </details>
       </section>
     } @else {
@@ -148,5 +148,4 @@
     }
     <p class="progress-note">{{ appearance.text('الملف الحالي: ', 'Active profile: ') }}<bdi>{{data.profile.name}}</bdi> · {{appearance.text('بيانات هذا الجهاز','Device records')}}</p>
   }
-  <learnstep-cloud-tutor [summary]="snapshot()?.weeklyCoaching ?? null" [profileId]="snapshot()?.profile?.id ?? null" />
 </main>

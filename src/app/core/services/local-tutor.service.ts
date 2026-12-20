@@ -95,8 +95,8 @@ export class LocalTutorService {
     const p = this.prefs();
     return {
       engine: "learnstep-native",
-      nameAr: "مدرّب Learn Step الذكي المحلي",
-      nameEn: "Learn Step Native Coach",
+      nameAr: "مدرّب Learn Step الذكي",
+      nameEn: "Learn Step Coach",
       enabled: p.enabled,
       state: p.enabled ? "ready" : "off",
       styleMode: p.styleMode,
