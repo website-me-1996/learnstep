@@ -111,6 +111,8 @@ describe("bidiSegments", () => {
 
     expect(bidiSegments("C#", true)).toEqual([{ text: "C#", isolate: true }]);
     expect(bidiSegments("C#", false)).toEqual([{ text: "C#", isolate: false }]);
+    expect(bidiSegments("Stopped.", true)).toEqual([{ text: "Stopped.", isolate: true }]);
+    expect(bidiSegments("Check unavailable. Retry.", true)).toEqual([{ text: "Check unavailable. Retry.", isolate: true }]);
 
     const csharpCard = "اعرف عدد نسخ كتاب من برنامج C#";
     expect(joinAll(csharpCard)).toBe(csharpCard);

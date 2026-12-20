@@ -106,7 +106,7 @@ export function bidiSegments(text: string, rtl = false): BidiSegment[] {
     return [{ text, isolate: false }];
   }
   if (!ARABIC_RE.test(text)) {
-    return rtl ? splitNonArabicChunk(text) : [{ text, isolate: false }];
+    return rtl ? [{ text, isolate: true }] : [{ text, isolate: false }];
   }
 
   const rawParts = text.split(ARABIC_RUN_SPLIT);
