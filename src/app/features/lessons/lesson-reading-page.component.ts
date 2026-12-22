@@ -16,6 +16,7 @@ import { AppearancePreferencesService } from "../../core/services/appearance-pre
 import { CurriculumLocaleService } from "../../core/services/curriculum-locale.service";
 import { CurriculumDataService } from "../../core/services/curriculum-data.service";
 import { CourseDocument, CourseLesson } from "../../shared/models/curriculum";
+import { LessonStatusBannerComponent, LessonStatusStep, LessonStepKind } from "./lesson-status-banner.component";
 
 interface LessonSelection {
   course: CourseDocument;
@@ -23,7 +24,7 @@ interface LessonSelection {
 }
 
 @Component({
-  imports: [RouterLink, PublicHintComponent, FocusToolbarComponent, FloatingCameraPipComponent, AngularSessionComponent, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent],
+  imports: [RouterLink, PublicHintComponent, FocusToolbarComponent, FloatingCameraPipComponent, AngularSessionComponent, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent, LessonStatusBannerComponent],
   selector: "learnstep-lesson-reading-page",
   styleUrl: "./lesson-reading-page.component.css",
   templateUrl: "./lesson-reading-page.component.html"
@@ -64,6 +65,12 @@ export class LessonReadingPageComponent implements OnInit {
   readonly step = computed(() => this.selection()?.lesson.steps[this.index()]);
   readonly allSteps = computed(() => this.params()?.get("view") === "all");
   readonly readingRequested = computed(() => this.allSteps() || this.params()?.has("step") === true);
+  readonly statusSteps = computed<readonly LessonStatusStep[]>(() => (this.selection()?.lesson.steps ?? []).map((item, index) => ({
+    id: item.id,
+    label: item.title || `الخطوة ${index + 1}`,
+    kind: this.stepKind(item.type)
+  })));
+  readonly statusKind = computed<LessonStepKind>(() => this.stepKind(this.step()?.type));
 
   readonly hintCount = linkedSignal({ source:this.step, computation:() => 0 });
   readonly web = computed(() => ["html","css","js"].includes(this.selection()?.course.track ?? ""));
@@ -117,9 +124,16 @@ export class LessonReadingPageComponent implements OnInit {
     return this.locale.direction(track, value);
   }
 
+  stepKind(type: string | undefined): LessonStepKind {
+    if (type === "quiz" || type === "diagnose") return "quiz";
+    if (["practice", "experiment", "repair", "edit", "build", "transfer"].includes(type ?? "")) return "practice";
+    return "reading";
+  }
+
   onReferenceToggle(event: Event): void {
     const details = event.target as HTMLDetailsElement | null;
-    if (details?.open) {
+    const refKind = details?.dataset["lessonReference"];
+    if (details?.open && this.focusAi.curtainActive() && refKind === "example") {
       this.focusAi.consumeShieldOnReferenceOpen();
     }
   }

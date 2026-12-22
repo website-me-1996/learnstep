@@ -141,7 +141,10 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     let failure="";
     if (phase==="edit" || phase==="repair") {
       const language=phase==="repair" ? (/^\s*</.test(repair.fixedCode) ? "html" : this.track()==="html" ? "css" : this.track()) : this.track();
-      const result=compareWeb(language,code,phase==="repair" ? repair.brokenCode : task!.before,this.solution!);
+      const before=phase==="repair" ? repair.brokenCode : task!.before;
+      const preserveComments=["html-11-comments","css-05-comments","js-06-js-comments"].includes(lesson.id) ||
+        /<!--|\/\*|\/\//.test(`${before}\n${this.solution!}`);
+      const result=compareWeb(language,code,before,this.solution!,preserveComments);
       if (!result.ok) {
         this.attempts++;
         this.error.set(result);

@@ -17,7 +17,7 @@ describe("Web lesson checks",()=>{
     expect(error).toMatchObject({ok:false,line:2,found:"id=wrong",expected:"id=question"});
   });
   it("checks authored comments and changed string content",()=>{
-    expect(compareWeb("html","<!-- wrong -->","<!-- before -->","<!-- after -->").ok).toBe(false);
+    expect(compareWeb("html","<!-- wrong -->","<!-- before -->","<!-- after -->",true).ok).toBe(false);
     expect(compareWeb("js","console.log('two words')","","console.log(\"twowords\");").ok).toBe(false);
     expect(compareWeb("js","console.log('two words')","","console.log(\"two words\");").ok).toBe(true);
   });
@@ -47,7 +47,9 @@ describe("Significant tokens",()=>{
   });
   it("requires the content inside escaped strings and authored comments",()=>{
     expect(compareWeb("js",String.raw`const s="{\"id\":1}"`,"",String.raw`const s="{\"id\":2}"`).ok).toBe(false);
-    expect(compareWeb("css","/* old */ h1{}","","/* new */ h1{}").ok).toBe(false);
+    expect(compareWeb("css","/* old */ h1{}","","/* new */ h1{}",true).ok).toBe(false);
+    expect(compareWeb("css","/* learner note */ h1{}","","h1{}").ok).toBe(true);
+    expect(compareWeb("css","/* learner note */ h1{}","","h1{}",true).ok).toBe(false);
   });
   it("requires the requested XHTML closing slash",()=>{
     expect(compareWeb("html","<img alt='a'>","","<img alt='a' />").ok).toBe(false);

@@ -91,16 +91,16 @@ function mismatch(actual:Token|undefined, target:Token|undefined): [string,strin
   return null;
 }
 
-export function compareWeb(language:string, code:string, before:string, target:string): Comparison {
+export function compareWeb(language:string, code:string, before:string, target:string, preserveComments = false): Comparison {
   const response = (ok:boolean,kind:Comparison["kind"],at:number,found="",expected=""):Comparison =>
     ({ok,kind,line:code.slice(0,at).split("\n").length,found:found.slice(0,80),expected:expected.slice(0,80)});
   if (code.length>30000) return response(false,"limit",0);
   if (!code.trim()) return response(false,"empty",0);
   if (code.trim() === before.trim()) return response(false,"unchanged",firstChange(before,target));
   if (code === target) return response(true,"output",0);
-  const actual = tokens(language,code);
+  const actual = tokens(language,code,preserveComments);
   if (actual.error !== undefined) return response(false,"syntax",actual.error,code.slice(actual.error,actual.error+24));
-  const wanted = tokens(language,target);
+  const wanted = tokens(language,target,preserveComments);
   for (let i=0;i<Math.max(actual.result.length,wanted.result.length);i++) {
     const diff = mismatch(actual.result[i],wanted.result[i]);
     if (diff) return response(false,"output",actual.result[i]?.at ?? code.length,...diff);

@@ -8,6 +8,13 @@
     }
     <article class="lesson-content">
       <h1 [attr.dir]="direction(current.course.track, current.lesson.title)">{{ translate(current.course.track, current.lesson.title) }}</h1>
+      @if (statusSteps().length) {
+        <learnstep-lesson-status-banner
+          [steps]="statusSteps()"
+          [current]="index()"
+          [kind]="statusKind()"
+          [message]="appearance.text('راجع الفكرة أو نفّذ المطلوب في الخطوة الحالية.', 'Review the idea or complete the task in the current step.')" />
+      }
       @if (current.lesson.concept || current.lesson.whyUse || current.lesson.skill) {
         <details class="lesson-reference" data-lesson-reference="concept" [class.focus-curtain-blur]="focusAi.isBlurred()" (toggle)="onReferenceToggle($event)">
           <summary>{{ appearance.text('افهم الفكرة', 'Understand the idea') }}</summary>
