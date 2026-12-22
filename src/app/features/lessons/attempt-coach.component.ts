@@ -2,11 +2,14 @@ import { AdaptiveComponent } from "../adaptive/adaptive.component";
 import { identify } from "../adaptive/adaptive";
 import { Component, DestroyRef, computed, inject, input, output, signal } from "@angular/core";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
+import { FocusAiService } from "../../core/services/focus-ai.service";
+import type { FocusLessonMeta } from "../../core/focus-ai";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { CurriculumLocaleService } from "../../core/services/curriculum-locale.service";
 import { diagnoseCodeAttempt, type CoachingStyle, type DiagnosticAttemptInput } from "../../core/services/native-code-diagnostics";
 import { buildReexplanations } from "../../core/services/reexplain";
 import { ReexplainPanelComponent, coachingStyleLabel, reexplainButtonText } from "./reexplain-panel.component";
+import { SyntaxRescuePanelComponent } from "./focus/syntax-rescue-panel.component";
 
 export interface Attempt extends DiagnosticAttemptInput {}
 
@@ -48,7 +51,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
 
 @Component({
   selector: "learnstep-attempt-coach",
-  imports: [AdaptiveComponent, ReexplainPanelComponent],
+  imports: [AdaptiveComponent, ReexplainPanelComponent, SyntaxRescuePanelComponent],
   template: `
     @if (builtIn()) {
       @if (stage() > 0) {
@@ -130,6 +133,15 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
       </details>
     }
 
+    <div class="rescue-toggle-row">
+      <button type="button" class="reexplain-btn" (click)="manualRescueOpen.set(!manualRescueOpen())">
+        {{ (manualRescueOpen() || !!focusAi.activeRescue()) ? a.text("إخفاء أدوات تثبيت السنتكس", "Hide syntax rescue tools") : a.text("أدوات تثبيت السنتكس (كود شبح + 3×)", "Syntax rescue (Ghost-Text + 3×)") }}
+      </button>
+    </div>
+    @if (focusAi.activeRescue() || manualRescueOpen()) {
+      <learnstep-syntax-rescue-panel [lessonMeta]="rescueLessonMeta()" />
+    }
+
     <details class="intelligence">
       <summary>{{ a.text("اسأل عن محاولتك", "Ask about your attempt") }}</summary>
       <input
@@ -167,6 +179,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
     input { display:block; box-sizing:border-box; margin-block:.6rem; width:100%; background:transparent; color:inherit; border:1px solid currentColor; border-radius:.6rem; padding:.7rem; font:inherit }
     .intelligence p { white-space:pre-wrap; line-height:1.8 }
     .hint-visual { margin:0; border:1px solid var(--app-accent); padding:.55rem .7rem; border-radius:.7rem; line-height:1.7; background:var(--app-surface) }
+    .rescue-toggle-row { margin-block:.4rem }
   `]
 })
 export class AttemptCoachComponent {
@@ -176,9 +189,22 @@ export class AttemptCoachComponent {
   readonly hintShown = output<number>();
 
   readonly tutor = inject(LocalTutorService);
+  readonly focusAi = inject(FocusAiService);
   readonly a = inject(AppearancePreferencesService);
   private readonly locale = inject(CurriculumLocaleService);
   private readonly ref = inject(DestroyRef);
+
+  readonly manualRescueOpen = signal(false);
+  readonly rescueLessonMeta = computed<FocusLessonMeta>(() => {
+    const a = this.attempt();
+    return {
+      id: a.attemptKey ?? `${a.track}:${a.task.slice(0, 24)}`,
+      trackKey: a.track,
+      title: a.task,
+      task: a.task,
+      syntaxBlueprint: a.targetCode ?? ""
+    };
+  });
 
   readonly skill = computed(() => identify(this.attempt().track, this.attempt().task));
   readonly analysis = computed(() => this.tutor.diagnoseAttempt(this.attempt()));

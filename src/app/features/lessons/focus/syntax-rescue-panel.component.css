@@ -1,0 +1,183 @@
+.rescue-panel {
+  display: grid;
+  gap: 10px;
+  margin-block: 8px;
+  padding: 12px;
+  border: 1px solid var(--app-line);
+  border-radius: var(--ui-radius, 12px);
+  background: var(--app-surface);
+}
+
+.rescue-panel.spotlight-pulse {
+  border-color: var(--app-accent);
+  animation: calm-spotlight 2.8s ease-in-out infinite;
+}
+
+@keyframes calm-spotlight {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(43, 176, 127, 0.14); }
+  50% { box-shadow: 0 0 0 5px rgba(43, 176, 127, 0.24); }
+}
+
+.rescue-banner {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--app-soft);
+  border-inline-start: 3px solid var(--app-accent);
+}
+
+.rescue-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.rescue-copy p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.dismiss-btn {
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px solid var(--app-line);
+  border-radius: 6px;
+  background: var(--app-surface);
+  color: var(--app-ink);
+  cursor: pointer;
+}
+
+.rescue-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+}
+
+.rescue-card {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--app-line);
+  border-radius: 10px;
+  background: var(--app-raised);
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-head h3 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.match-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--app-soft);
+  color: var(--app-accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.ghost-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.opacity-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--app-muted);
+}
+
+.rescue-btn {
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--app-line);
+  border-radius: 8px;
+  background: var(--app-surface);
+  color: var(--app-ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.rescue-btn.active {
+  border-color: var(--app-accent);
+  background: var(--app-soft);
+  color: var(--app-accent);
+}
+
+.drill-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--app-line);
+}
+
+.dot.active {
+  background: var(--app-accent);
+}
+
+.dot.done {
+  background: #2bb07f;
+}
+
+.drill-prompt {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.drill-shape {
+  display: block;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--app-surface);
+  color: var(--app-accent);
+  font-size: 0.82rem;
+  text-align: left;
+  overflow-x: auto;
+}
+
+.drill-row {
+  display: flex;
+  gap: 6px;
+}
+
+.drill-row input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 4px 8px;
+  border: 1px solid var(--app-line);
+  border-radius: 8px;
+  background: var(--app-surface);
+  color: var(--app-ink);
+  font: 0.86rem monospace;
+  text-align: left;
+}
+
+.drill-feedback {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--app-accent);
+}

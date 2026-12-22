@@ -1,0 +1,50 @@
+<div class="focus-toolbar" role="toolbar" [attr.aria-label]="a.text('أدوات التركيز المحلية', 'Local focus tools')">
+  <button
+    type="button"
+    class="ft-btn"
+    [class.active]="focusAi.cameraEnabled()"
+    [attr.aria-pressed]="focusAi.cameraEnabled()"
+    (click)="focusAi.toggleCamera()">
+    <span aria-hidden="true">{{ focusAi.cameraEnabled() ? '📹' : '📷' }}</span>
+    <span>{{ focusAi.cameraEnabled() ? a.text('إيقاف الكاميرا المحلية', 'Stop local camera') : a.text('كاميرا التركيز (محلية)', 'Focus camera (local)') }}</span>
+  </button>
+
+  <div class="ft-shields" [attr.aria-label]="a.text('دروع الاسترجاع المتبقية', 'Remaining regression shields')">
+    @for (slot of shieldSlots; track slot) {
+      <span class="shield" [class.used]="slot >= focusAi.shieldsRemaining()" aria-hidden="true">🛡️</span>
+    }
+    <strong class="shield-count">{{ focusAi.shieldsRemaining() }}/3</strong>
+  </div>
+
+  <button
+    type="button"
+    class="ft-btn"
+    [class.active]="focusAi.curtainActive()"
+    [attr.aria-pressed]="focusAi.curtainActive()"
+    (click)="focusAi.toggleCurtain()">
+    <span aria-hidden="true">🫧</span>
+    <span>{{ focusAi.curtainActive() ? a.text('رفع ستارة التركيز', 'Disable focus curtain') : a.text('ستارة التركيز', 'Focus curtain') }}</span>
+  </button>
+
+  @if (focusAi.curtainActive()) {
+    <button
+      type="button"
+      class="ft-btn ft-peek"
+      [disabled]="focusAi.peeking()"
+      (click)="focusAi.triggerPeek(2500)">
+      <span aria-hidden="true">👁</span>
+      <span>{{ focusAi.peeking() ? a.text('جارٍ الكشف…', 'Peeking…') : a.text('نظرة خاطفة 2.5s', 'Peek 2.5s') }}</span>
+    </button>
+  }
+
+  <button
+    type="button"
+    class="ft-btn ft-sensory"
+    [class.active]="focusAi.sensoryEnabled()"
+    [attr.aria-pressed]="focusAi.sensoryEnabled()"
+    [attr.aria-label]="a.text('الصوت الحسي الهادئ', 'Calm sensory audio')"
+    (click)="focusAi.toggleSensory()">
+    <span aria-hidden="true">{{ focusAi.sensoryEnabled() ? '🔔' : '🔕' }}</span>
+    <span>{{ focusAi.sensoryEnabled() ? a.text('صوت هادئ', 'Calm audio') : a.text('مكتوم', 'Muted') }}</span>
+  </button>
+</div>

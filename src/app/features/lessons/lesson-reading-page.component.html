@@ -9,7 +9,7 @@
     <article class="lesson-content">
       <h1 [attr.dir]="direction(current.course.track, current.lesson.title)">{{ translate(current.course.track, current.lesson.title) }}</h1>
       @if (current.lesson.concept || current.lesson.whyUse || current.lesson.skill) {
-        <details class="lesson-reference" data-lesson-reference="concept">
+        <details class="lesson-reference" data-lesson-reference="concept" [class.focus-curtain-blur]="focusAi.isBlurred()" (toggle)="onReferenceToggle($event)">
           <summary>{{ appearance.text('افهم الفكرة', 'Understand the idea') }}</summary>
           @if (current.lesson.skill) {
             <p class="reference-skill" dir="auto">{{ translate(current.course.track,current.lesson.skill) }}</p>
@@ -28,6 +28,7 @@
       }
         </details>
       }
+      <learnstep-focus-toolbar />
       <div class="lesson-workspace" data-lesson-workspace>
       @if (current.course.track === 'csharp') {
         @defer (on immediate) {
@@ -66,13 +67,13 @@
       }
       </div>
       @if (current.lesson.code) {
-        <details class="lesson-reference" data-lesson-reference="example">
+        <details class="lesson-reference" data-lesson-reference="example" [class.focus-curtain-blur]="focusAi.isBlurred()" (toggle)="onReferenceToggle($event)">
           <summary>{{ appearance.text('مثال من المنهج', 'Curriculum example') }}</summary>
           <pre dir="ltr" tabindex="0" role="region" [attr.aria-label]="appearance.text('مثال من المنهج','Curriculum example')"><code>{{ current.lesson.code }}</code></pre>
         </details>
       }
       @if (current.lesson.steps.length) {
-        <details class="lesson-reference" data-lesson-reference="steps" [open]="readingRequested()">
+        <details class="lesson-reference" data-lesson-reference="steps" [open]="readingRequested()" [class.focus-curtain-blur]="focusAi.isBlurred()" (toggle)="onReferenceToggle($event)">
           <summary>{{ appearance.text('خطوات الشرح', 'Reading steps') }}</summary>
           <p class="reference-caption">{{ appearance.text('مرجع للشرح؛ لا يغيّر تقدم التدريب.', 'Reading reference; does not change exercise progress.') }}</p>
           <a class="back-link" [routerLink]="[]" queryParamsHandling="merge" [queryParams]="{view: allSteps() ? null : 'all'}">
@@ -136,4 +137,5 @@
       <a class="back-link" routerLink="/learning-paths">{{ appearance.text('العودة إلى مسارات التعلّم', 'Back to learning paths') }}</a>
     </div>
   }
+  <learnstep-floating-camera-pip />
 </main>

@@ -8,6 +8,7 @@ import {html} from "@codemirror/lang-html";
 import {javascript} from "@codemirror/lang-javascript";
 import {json} from "@codemirror/lang-json";
 import {AppearancePreferencesService} from "../../../core/services/appearance-preferences.service";
+import {FocusAiService} from "../../../core/services/focus-ai.service";
 
 function language(path:string) {
   switch(path.split(".").pop()){
@@ -46,6 +47,7 @@ function language(path:string) {
 })
 export class SourceEditorComponent implements AfterViewInit, OnChanges, OnDestroy {
   readonly a=inject(AppearancePreferencesService);
+  private readonly focusAi=inject(FocusAiService,{optional:true});
   readonly path=input.required<string>();
   readonly source=input.required<string>();
   readonly locked=input.required<boolean>();
@@ -82,7 +84,16 @@ export class SourceEditorComponent implements AfterViewInit, OnChanges, OnDestro
           return !this.locked() && !this.tooLong();
         }),
         EditorView.updateListener.of(update=>{
-          if(update.docChanged && !this.locked()) this.edited.emit(update.state.doc.toString());
+          if(update.docChanged && !this.locked()){
+            let inserted=0;
+            let deleted=0;
+            update.changes.iterChanges((fromA,toA,_fromB,_toB,insertedText)=>{
+              deleted+=toA-fromA;
+              inserted+=insertedText.length;
+            });
+            this.focusAi?.recordEditorDelta(inserted,deleted);
+            this.edited.emit(update.state.doc.toString());
+          }
         })
       ]
     });

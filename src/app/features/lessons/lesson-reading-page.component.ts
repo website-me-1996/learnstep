@@ -1,4 +1,7 @@
-import {PublicHintComponent} from "./public-hint.component";
+import { PublicHintComponent } from "./public-hint.component";
+import { FocusToolbarComponent } from "./focus/focus-toolbar.component";
+import { FloatingCameraPipComponent } from "./focus/floating-camera-pip.component";
+import { FocusAiService } from "../../core/services/focus-ai.service";
 import { ConfirmationService } from "../../core/services/confirmation.service";
 import { AngularSessionComponent } from "./special/angular-session.component";
 import { CsharpSessionComponent } from "./special/csharp-session.component";
@@ -20,7 +23,7 @@ interface LessonSelection {
 }
 
 @Component({
-  imports: [RouterLink, PublicHintComponent, AngularSessionComponent, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent],
+  imports: [RouterLink, PublicHintComponent, FocusToolbarComponent, FloatingCameraPipComponent, AngularSessionComponent, CsharpSessionComponent, DatabaseSessionComponent, WebEditorComponent],
   selector: "learnstep-lesson-reading-page",
   styleUrl: "./lesson-reading-page.component.css",
   templateUrl: "./lesson-reading-page.component.html"
@@ -49,6 +52,7 @@ export class LessonReadingPageComponent implements OnInit {
   private readonly curriculum = inject(CurriculumDataService);
   private readonly locale = inject(CurriculumLocaleService);
   readonly appearance = inject(AppearancePreferencesService);
+  readonly focusAi = inject(FocusAiService);
 
   readonly selection = signal<LessonSelection | null>(null);
   readonly loading = signal(true);
@@ -99,6 +103,7 @@ export class LessonReadingPageComponent implements OnInit {
       takeUntilDestroyed(this.destroyRef)
     ).subscribe(({ course, lesson, localeAvailable }) => {
       this.selection.set({ course, lesson });
+      this.focusAi.resetForLesson(lesson.id);
       this.localeUnavailable.set(!localeAvailable);
       this.loading.set(false);
     });
@@ -110,5 +115,12 @@ export class LessonReadingPageComponent implements OnInit {
 
   direction(track: string, value: string): "ltr" | "rtl" {
     return this.locale.direction(track, value);
+  }
+
+  onReferenceToggle(event: Event): void {
+    const details = event.target as HTMLDetailsElement | null;
+    if (details?.open) {
+      this.focusAi.consumeShieldOnReferenceOpen();
+    }
   }
 }

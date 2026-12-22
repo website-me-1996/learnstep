@@ -100,6 +100,36 @@ p, small {
 }
 
 /* Shared surface panels */
+.mastery-panel {
+  display: grid;
+  gap: 12px;
+}
+
+.mastery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mastery-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mastery-reason {
+  color: var(--app-ink);
+  font-size: 0.92rem;
+}
+
+.mastery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .panel {
   min-width: 0;
   border: 1px solid var(--app-line);

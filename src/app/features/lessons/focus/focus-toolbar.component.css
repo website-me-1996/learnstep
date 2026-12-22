@@ -1,0 +1,80 @@
+:host {
+  display: block;
+  margin-block: 10px;
+}
+
+.focus-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--app-line);
+  border-radius: var(--ui-radius, 12px);
+  background: var(--app-surface);
+}
+
+.ft-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border: 1px solid var(--app-line);
+  border-radius: 999px;
+  background: var(--app-raised);
+  color: var(--app-ink);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.ft-btn:hover:not(:disabled) {
+  border-color: var(--app-accent);
+}
+
+.ft-btn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.ft-btn.active {
+  background: var(--app-soft);
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.ft-peek {
+  border-style: dashed;
+  border-color: var(--app-accent);
+  color: var(--app-accent);
+}
+
+.ft-shields {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border: 1px solid var(--app-line);
+  border-radius: 999px;
+  background: var(--app-soft);
+  font-size: 0.82rem;
+}
+
+.shield {
+  line-height: 1;
+  transition: opacity 0.2s ease, filter 0.2s ease;
+}
+
+.shield.used {
+  opacity: 0.22;
+  filter: grayscale(1);
+}
+
+.shield-count {
+  margin-inline-start: 4px;
+  color: var(--app-accent);
+  font-variant-numeric: tabular-nums;
+}

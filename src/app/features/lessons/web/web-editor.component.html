@@ -56,6 +56,15 @@
     }
   }
   <div dir="ltr" #host class="editor" [hidden]="phase==='diagnose'" [attr.inert]="checking() ? '' : null"></div>
+  @if (focusAi.ghostEnabled() && solution && phase !== 'diagnose') {
+    <div class="ghost-layer" dir="ltr" [attr.aria-label]="a.text('طبقة الكود الشبح المرجعية', 'Ghost-text reference layer')">
+      <div class="ghost-meta">
+        <span>{{ a.text('الكود الشبح', 'Ghost-Text') }}</span>
+        <strong>{{ focusAi.ghostMatchPct() }}%</strong>
+      </div>
+      <pre dir="ltr" [style.opacity]="focusAi.ghostOpacity()"><code>{{ solution }}</code></pre>
+    </div>
+  }
     </div>
     <div class="preview-pane" [hidden]="phase==='diagnose'">
       <h3>{{a.text('نتيجة التشغيل','Run output')}}</h3>

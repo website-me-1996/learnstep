@@ -1,0 +1,79 @@
+<section
+  class="rescue-panel"
+  [class.spotlight-pulse]="!!focusAi.activeRescue()"
+  [attr.aria-label]="a.text('أدوات كسر رهبة السنتكس', 'Syntax confidence tools')">
+  @if (focusAi.activeRescue(); as rescue) {
+    <div class="rescue-banner" role="status">
+      <div class="rescue-copy">
+        <strong>{{ rescue.category }}</strong>
+        <p>{{ rescue.message }}</p>
+      </div>
+      <button type="button" class="dismiss-btn" (click)="focusAi.clearRescue()" [attr.aria-label]="a.text('إخفاء التنبيه', 'Dismiss alert')">×</button>
+    </div>
+  }
+
+  <div class="rescue-grid">
+    <div class="rescue-card">
+      <div class="card-head">
+        <h3>{{ a.text('الكود الشبح (Ghost-Text)', 'Ghost-Text') }}</h3>
+        <span class="match-pill">{{ focusAi.ghostMatchPct() }}%</span>
+      </div>
+      <div class="ghost-controls">
+        <button
+          type="button"
+          class="rescue-btn"
+          [class.active]="focusAi.ghostEnabled()"
+          [attr.aria-pressed]="focusAi.ghostEnabled()"
+          (click)="focusAi.toggleGhost()">
+          {{ focusAi.ghostEnabled() ? a.text('إخفاء الكود الشبح', 'Hide ghost text') : a.text('إظهار الكود الشبح', 'Show ghost text') }}
+        </button>
+        <label class="opacity-control">
+          <span>{{ a.text('الشفافية', 'Opacity') }}</span>
+          <input
+            type="range"
+            min="0.15"
+            max="0.65"
+            step="0.05"
+            [value]="focusAi.ghostOpacity()"
+            (input)="onOpacityChange($event)" />
+        </label>
+      </div>
+    </div>
+
+    <div class="rescue-card">
+      <div class="card-head">
+        <h3>{{ a.text('تدريب الذاكرة العضلية 3×', '3× muscle-memory drill') }}</h3>
+        <div class="drill-dots" [attr.aria-label]="a.text('تقدم الجولات', 'Round progress')">
+          @for (dot of dots; track dot) {
+            <span class="dot" [class.done]="drillDone() || dot < roundIndex()" [class.active]="!drillDone() && dot === roundIndex()"></span>
+          }
+        </div>
+      </div>
+
+      @if (!drillDone() && activeDrill(); as drill) {
+        <p class="drill-prompt" dir="auto">{{ drill.prompt }}</p>
+        <code class="drill-shape" dir="ltr">{{ drill.shape }}</code>
+        <div class="drill-row">
+          <input
+            type="text"
+            dir="ltr"
+            [value]="drillInput()"
+            (input)="drillInput.set($any($event.target).value)"
+            (keydown.enter)="$event.preventDefault(); checkDrill()"
+            [placeholder]="a.text('اكتب الصياغة هنا…', 'Type the syntax here…')" />
+          <button type="button" class="rescue-btn active" (click)="checkDrill()">
+            {{ a.text('تحقق', 'Check') }}
+          </button>
+        </div>
+      } @else {
+        <button type="button" class="rescue-btn" (click)="resetDrills()">
+          {{ a.text('إعادة تدريب 3×', 'Restart 3× drill') }}
+        </button>
+      }
+
+      @if (drillFeedback()) {
+        <p class="drill-feedback" role="status">{{ drillFeedback() }}</p>
+      }
+    </div>
+  </div>
+</section>

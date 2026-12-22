@@ -48,3 +48,6 @@ section{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
 .editor-actions button,.pane-controls button{border-radius:var(--ui-control-radius)}
 .editor{direction:ltr;text-align:left}
 pre{direction:ltr}
+.ghost-layer{margin-block-start:.5rem;padding:.55rem .7rem;border:1px dashed var(--app-accent);border-radius:var(--ui-control-radius);background:var(--app-raised)}
+.ghost-meta{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--app-accent);margin-block-end:.35rem}
+.ghost-layer pre{margin:0;padding:.45rem;background:transparent;font-family:monospace;font-size:.9rem;line-height:1.6;transition:opacity 0.15s ease;user-select:none;pointer-events:none}

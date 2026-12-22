@@ -112,6 +112,30 @@
       }
     </div>
 
+    @if(mastery();as recData){
+      <section class="panel mastery-panel" [attr.aria-label]="a.text('توصية المسار الذكي والدروس المهملة','Smart path recommendation and neglected lessons')">
+        <div class="mastery-head">
+          <div>
+            <span class="eyebrow">{{a.text('تحليل الفجوات المحلي','Local gap analysis')}}</span>
+            <h2>{{a.text('توصية المسار الذكي والدروس المهملة','Smart path recommendation & neglected lessons')}}</h2>
+          </div>
+          <div class="mastery-stats">
+            <span class="stat-pill">{{a.text('إتقان','Mastery')}} {{n(recData.masteryPct)}}%</span>
+            <span class="stat-pill">{{a.text('متعثرة','Struggled')}} {{n(recData.stats.struggled)}}</span>
+            <span class="stat-pill">{{a.text('مهملة','Neglected')}} {{n(recData.stats.neglected)}}</span>
+          </div>
+        </div>
+        <p class="mastery-reason">{{recData.reason}}</p>
+        @if(recData.recommendation;as rec){
+          <div class="mastery-actions">
+            <a class="action-pill action-pill-primary" [routerLink]="['/learning-paths', rec.track, rec.lesson.id]">
+              {{a.text('انتقل الآن:','Go now:')}} {{rec.lesson.title}}
+            </a>
+          </div>
+        }
+      </section>
+    }
+
     <div class="bento-secondary">
       <learnstep-skill-review [data]="d" />
 

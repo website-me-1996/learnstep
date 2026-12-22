@@ -136,3 +136,4 @@ pre {
 .lesson-content>h1{padding:clamp(10px,2vw,18px);border:1px solid var(--app-line);border-radius:var(--ui-radius);background:var(--ui-heading-bg)}
 .lesson-reference,.lesson-content>section{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
 .lesson-content pre{direction:ltr;text-align:left}
+.lesson-reference.focus-curtain-blur > :not(summary){filter:blur(7px);transition:filter 0.25s ease;user-select:none}

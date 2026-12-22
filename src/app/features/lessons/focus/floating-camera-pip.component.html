@@ -1,0 +1,82 @@
+@if (focusAi.cameraEnabled()) {
+  <aside
+    class="camera-pip"
+    [class.minimized]="minimized()"
+    [style.left.px]="pos().x"
+    [style.top.px]="pos().y"
+    [attr.aria-label]="a.text('كاميرا التركيز المحلية', 'Local focus camera')">
+    <header
+      class="pip-header"
+      (pointerdown)="onPointerDown($event)"
+      (pointermove)="onPointerMove($event)"
+      (pointerup)="onPointerUp($event)"
+      (pointercancel)="onPointerUp($event)">
+      <span class="pip-title">
+        <span class="pip-dot" [class.live]="status() === 'active'" aria-hidden="true"></span>
+        {{ a.text('تركيز محلي 100%', '100% local focus') }}
+      </span>
+      <div class="pip-actions">
+        <button
+          type="button"
+          class="pip-icon-btn"
+          [attr.aria-label]="minimized() ? a.text('تكبير', 'Expand') : a.text('تصغير', 'Minimize')"
+          (click)="toggleMinimize()">
+          {{ minimized() ? '▢' : '–' }}
+        </button>
+        <button
+          type="button"
+          class="pip-icon-btn pip-close"
+          [attr.aria-label]="a.text('إغلاق الكاميرا فوراً', 'Close camera immediately')"
+          (click)="close()">
+          ×
+        </button>
+      </div>
+    </header>
+
+    <div class="pip-body" [hidden]="minimized()">
+      <div class="pip-stage">
+        <video #videoEl autoplay playsinline muted></video>
+        <canvas #canvasEl></canvas>
+        @if (status() === 'loading') {
+          <span class="pip-overlay">{{ a.text('جارٍ تشغيل التحليل المحلي…', 'Starting local vision…') }}</span>
+        }
+        @if (status() === 'error') {
+          <span class="pip-overlay error" role="alert">{{ errorText() }}</span>
+        }
+      </div>
+
+      @if (focusAi.liveMetrics(); as m) {
+        <div class="pip-metrics">
+          <div class="metric">
+            <span>{{ a.text('رمش/د', 'Blink/m') }}</span>
+            <strong>{{ m.blinkRatePerMin }}</strong>
+          </div>
+          <div class="metric">
+            <span>{{ a.text('تركيز', 'Focus') }}</span>
+            <strong>{{ m.focusPct }}%</strong>
+          </div>
+          <div class="metric">
+            <span>{{ a.text('تقطيب', 'Furrow') }}</span>
+            <strong>{{ m.furrowPct }}%</strong>
+          </div>
+          <div class="metric">
+            <span>{{ a.text('إمالة', 'Pitch') }}</span>
+            <strong>{{ m.pitchDeg }}°</strong>
+          </div>
+        </div>
+      }
+
+      <div class="pip-calibrate">
+        <button type="button" [class.done]="focusAi.questionCalibrated()" (click)="calibrateQuestion()">
+          {{ a.text('معايرة السؤال', 'Calibrate question') }}
+        </button>
+        <button type="button" [class.done]="focusAi.editorCalibrated()" (click)="calibrateEditor()">
+          {{ a.text('معايرة المحرر', 'Calibrate editor') }}
+        </button>
+      </div>
+      @if (calibrationMsg()) {
+        <p class="pip-note" role="status">{{ calibrationMsg() }}</p>
+      }
+    </div>
+  </aside>
+}

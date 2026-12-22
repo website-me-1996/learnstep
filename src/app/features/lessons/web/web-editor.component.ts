@@ -1,12 +1,14 @@
 import {RunBenefitComponent, RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { playHarmonicRewardChime } from "../../../core/focus-ai";
+import { FocusAiService } from "../../../core/services/focus-ai.service";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { WebPhase, webPosition } from "../../../shared/models/web-progress";
 import { Comparison, compareWeb, experimentValid, webTasks } from "./web-check";
-import { computed, AfterViewInit, HostListener, Component, ElementRef, OnDestroy, ViewChild, inject, input, signal } from "@angular/core";
+import { computed, effect, AfterViewInit, HostListener, Component, ElementRef, OnDestroy, ViewChild, inject, input, signal } from "@angular/core";
 import { basicSetup, EditorView } from "codemirror";
 import { html } from "@codemirror/lang-html";
 import { css } from "@codemirror/lang-css";
@@ -28,6 +30,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   @ViewChild("host") host!: ElementRef<HTMLElement>;
   @ViewChild("preview") frame!: ElementRef<HTMLIFrameElement>;
   readonly a = inject(AppearancePreferencesService);
+  readonly focusAi = inject(FocusAiService);
   private readonly reader = inject(LearnerStorageService);
   private readonly activities = inject(LearnerActivityService);
   readonly lesson = input.required<CourseLesson>();
@@ -69,6 +72,16 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   readonly available=computed(()=>!!this.lesson().bugRepair && this.tasks().length===3 && this.tasks().every(Boolean));
   private experiment="";
   private attempts=0;
+
+  constructor() {
+    effect(() => {
+      const enabled = this.focusAi.ghostEnabled();
+      this.position();
+      if (enabled && this.editor) {
+        this.focusAi.updateGhostMatch(this.editor.state.doc.toString(), this.solution ?? "");
+      }
+    });
+  }
 
   translate(text:string) { return this.locale.translate(this.track(),text); }
 
@@ -158,6 +171,13 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         stepFrom:phase==="edit" ? task?.step.from : undefined,
         stepTo:phase==="edit" ? task?.step.to : undefined
       });
+      this.focusAi.onFailedAttempt(code, {
+        id: lesson.id,
+        trackKey: this.track(),
+        title: lesson.title,
+        task: taskLabel,
+        syntaxBlueprint: this.solution ?? ""
+      });
       this.tutor.noteAttemptResult(this.learner,this.track(),taskLabel,false,attemptKey);
       if (this.record(false,failure)==="failed") this.feedback.update(v=>v+this.a.text(" تعذّر تسجيل المحاولة."," Attempt could not be recorded."));
       return;
@@ -175,6 +195,7 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
     this.pane.set("code");
     this.visible.set(false);
     const reward=phase==="project" ? null : this.record(true);
+    playHarmonicRewardChime(phase === "project", this.focusAi.sensoryEnabled());
     const passedTaskLabel = phase === "edit" ? task!.step.instruction : phase === "experiment" ? lesson.title : repair.question;
     const passedAttemptKey = `${lesson.id}:${phase}:${phase === "edit" ? index : 0}`;
     this.tutor.noteAttemptResult(this.learner,this.track(),passedTaskLabel,true,passedAttemptKey);
@@ -227,6 +248,16 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
           ".cm-content": {fontSize:"max(16px, 1rem)", lineHeight:"1.65"}
         }),
         EditorView.updateListener.of(update => { if (update.docChanged) {
+          let inserted = 0;
+          let deleted = 0;
+          update.changes.iterChanges((fromA, toA, _fromB, _toB, insertedText) => {
+            deleted += toA - fromA;
+            inserted += insertedText.length;
+          });
+          this.focusAi.recordEditorDelta(inserted, deleted);
+          if (this.focusAi.ghostEnabled()) {
+            this.focusAi.updateGhostMatch(update.state.doc.toString(), this.solution ?? "");
+          }
           this.runBenefit.set(null);
           if(this.live()){
             clearTimeout(this.previewTimer);
