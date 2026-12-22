@@ -32,6 +32,15 @@
         <ng-container [ngTemplateOutlet]="fallback" />
       }
     }
+    @if (focusAi.ghostEnabled() && ghostTarget && step.id !== 'diagnose' && step.id !== 'idea') {
+      <div class="ghost-layer" dir="ltr" [attr.aria-label]="a.text('طبقة الكود الشبح المرجعية', 'Ghost-text reference layer')">
+        <div class="ghost-meta">
+          <span>{{ a.text('الكود الشبح', 'Ghost-Text') }} · Program.cs</span>
+          <strong>{{ focusAi.ghostMatchPct() }}%</strong>
+        </div>
+        <pre dir="ltr" [style.opacity]="focusAi.ghostOpacity()"><code>{{ ghostTarget }}</code></pre>
+      </div>
+    }
     <label>{{a.text('المدخلات، قيمة في كل سطر','Input, one value per line')}}
       <textarea #inputText maxlength="16000" dir="ltr" rows="2" [readOnly]="busy()" [value]="stdin" (input)="edit(inputText.value,true)"></textarea>
     </label>

@@ -17,3 +17,27 @@ section{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
 textarea,pre{direction:ltr;text-align:left;background:var(--ui-code-bg);color:var(--ui-code-ink)}
 button,select,textarea{border-radius:var(--ui-control-radius)}
 .trace{background:var(--app-soft);border-radius:var(--ui-control-radius);padding-block:.5rem}
+
+.ghost-layer {
+  margin-block: 0.6rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px dashed var(--app-accent, #2bb07f);
+  border-radius: 0.7rem;
+  background: var(--app-soft, rgba(43, 176, 127, 0.08));
+}
+.ghost-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+  margin-bottom: 0.35rem;
+  color: var(--app-muted);
+}
+.ghost-layer pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92rem;
+  user-select: none;
+}

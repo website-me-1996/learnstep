@@ -3,8 +3,10 @@ import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { FocusAiService } from "../../../core/services/focus-ai.service";
+import { playHarmonicRewardChime } from "../../../core/focus-ai";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
-import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
+import { Component, OnDestroy, OnInit, effect, inject, input, signal } from "@angular/core";
 import { JsonPipe, KeyValuePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
@@ -32,6 +34,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
   private readonly store=inject(SpecialStorage);
   private readonly rewards=inject(LearningFeedbackService);
   private readonly tutor=inject(LocalTutorService);
+  readonly focusAi=inject(FocusAiService);
   private previous:string|null=null;
   private data!:ReturnType<typeof openCsharp>;
   private runner?:DotnetRunner;
@@ -51,6 +54,16 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
   get step(){return this.lesson().steps[this.r.step];}
   get nextLesson(){return this.course().lessons[this.course().lessons.indexOf(this.lesson())+1];}
   get canAdvance(){return this.step.id==="idea" || this.r.verified[this.step.id]===true;}
+  get ghostTarget(): string {
+    return (this.step?.solution || this.lesson().code || "").trim();
+  }
+  constructor() {
+    effect(() => {
+      if (this.focusAi.ghostEnabled() && this.data) {
+        this.focusAi.updateGhostMatch(this.code, this.ghostTarget);
+      }
+    });
+  }
   tr(text:string){return this.locale.translate("csharp",text);}
 
   ngOnInit(){
@@ -105,15 +118,31 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     this.clear();
     this.hints.set(0);
     this.save();
+    if (!input && this.focusAi.ghostEnabled()) {
+      this.focusAi.updateGhostMatch(value, this.ghostTarget);
+    }
   }
   grade(pass:boolean,kind="output",stage?:number,line?:number){
     const attemptKey = `${this.lesson().id}:${this.step.id}`;
-    if(!stage) this.failedAttempt.set(pass ? null : {
-      profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,attemptKey,
-      observed:[this.message(),this.message()],
-      excerpt:line ? this.code.split("\n")[line-1] : this.code,
-      userCode:this.code
-    });
+    if(!stage) {
+      this.failedAttempt.set(pass ? null : {
+        profile:this.store.profile,track:"csharp",kind,line,task:this.step.instruction,attemptKey,
+        observed:[this.message(),this.message()],
+        excerpt:line ? this.code.split("\n")[line-1] : this.code,
+        userCode:this.code
+      });
+      if(!pass) {
+        this.focusAi.onFailedAttempt(this.code, {
+          id: this.lesson().id,
+          trackKey: "csharp",
+          title: this.lesson().title,
+          task: this.step.instruction,
+          syntaxBlueprint: this.ghostTarget
+        });
+      } else {
+        playHarmonicRewardChime(this.step.id === "transfer", this.focusAi.sensoryEnabled());
+      }
+    }
     if(!stage) this.tutor.noteAttemptResult(this.store.profile,"csharp",this.step.instruction,pass,attemptKey);
     if(!stage) this.r.verified[this.step.id]=pass;
     if(!this.save() || this.step.id==="trace") return;

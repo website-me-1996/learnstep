@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «فلسفة محرك Signals والتخلي الجذري عن Zone.js»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «الفكرة المعمارية: تفاعلية دقيقة والتخلي عن Zone.js».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: signal()",
-          "كشف الحل لملف src/app/app.ts: signal()"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: signal()",
+          "الحل الكامل لملف src/app/app.ts: signal()"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «فلسفة محرك Signals والتخلي الجذري عن Zone.js»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تشريح إشارة Signal ومقارنتها بالمتغيرات العادية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: signal()",
-          "كشف الحل لملف src/app/app.ts: signal()"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: signal()",
+          "الحل الكامل لملف src/app/app.ts: signal()"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «فلسفة محرك Signals والتخلي الجذري عن Zone.js»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: signal()",
-          "كشف الحل لملف src/app/app.ts: signal()"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: signal()",
+          "الحل الكامل لملف src/app/app.ts: signal()"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «فلسفة محرك Signals والتخلي الجذري عن Zone.js»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: signal()",
-          "كشف الحل لملف src/app/app.ts: signal()"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: signal()",
+          "الحل الكامل لملف src/app/app.ts: signal()"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «فلسفة محرك Signals والتخلي الجذري عن Zone.js»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: signal()",
-          "كشف الحل لملف src/app/app.ts: signal()"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: signal()",
+          "الحل الكامل لملف src/app/app.ts: signal()"
         ]
       }
     ],
@@ -220,7 +220,7 @@
       "المرحلة 4: التخلي التام عن Zone.js وتحقيق أداء استثنائي"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في فلسفة محرك Signals والتخلي الجذري عن Zone.js\nsignal()",
       "fixedCode": "signal()",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -280,10 +280,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الإشارات القابلة للكتابة Writable Signals وقراءة القيمة بالأقواس ()»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «الفكرة المعمارية: الإشارات القابلة للكتابة WritableSignal».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalTickets = signal(10)",
-          "كشف الحل لملف src/app/app.ts: totalTickets = signal(10)"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalTickets = signal(10)",
+          "الحل الكامل لملف src/app/app.ts: totalTickets = signal(10)"
         ]
       },
       {
@@ -317,10 +317,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الإشارات القابلة للكتابة Writable Signals وقراءة القيمة بالأقواس ()»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تشريح صياغة القراءة بالأقواس () في TypeScript و HTML».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalTickets = signal(10)",
-          "كشف الحل لملف src/app/app.ts: totalTickets = signal(10)"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalTickets = signal(10)",
+          "الحل الكامل لملف src/app/app.ts: totalTickets = signal(10)"
         ]
       },
       {
@@ -356,10 +356,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الإشارات القابلة للكتابة Writable Signals وقراءة القيمة بالأقواس ()»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalTickets = signal(10)",
-          "كشف الحل لملف src/app/app.ts: totalTickets = signal(10)"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalTickets = signal(10)",
+          "الحل الكامل لملف src/app/app.ts: totalTickets = signal(10)"
         ]
       },
       {
@@ -392,10 +392,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الإشارات القابلة للكتابة Writable Signals وقراءة القيمة بالأقواس ()»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalTickets = signal(10)",
-          "كشف الحل لملف src/app/app.ts: totalTickets = signal(10)"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalTickets = signal(10)",
+          "الحل الكامل لملف src/app/app.ts: totalTickets = signal(10)"
         ]
       },
       {
@@ -434,10 +434,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الإشارات القابلة للكتابة Writable Signals وقراءة القيمة بالأقواس ()»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalTickets = signal(10)",
-          "كشف الحل لملف src/app/app.ts: totalTickets = signal(10)"
+          "في src/app/app.ts، استخدم دالة signal() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت signal() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalTickets = signal(10)",
+          "الحل الكامل لملف src/app/app.ts: totalTickets = signal(10)"
         ]
       }
     ],
@@ -454,7 +454,7 @@
       "المرحلة 4: عرض 10 في واجهة حجز السينما فورياً"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في الإشارات القابلة للكتابة Writable Signals وقراءة القيمة بالأقواس ()\ntotalTickets = signal(10)",
       "fixedCode": "totalTickets = signal(10)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -514,10 +514,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تعديل حالة الإشارة: الفرق الجوهري بين set() و update()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: متى نستخدم set() ومتى نستخدم update()؟».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: .update(count => count + 1)",
-          "كشف الحل لملف src/app/app.ts: .update(count => count + 1)"
+          "في src/app/app.ts لخطوة «الفكرة المعمارية: متى نستخدم set() ومتى نستخدم update()؟»، أضف أو حدّث المقطع المطلوب (يبدأ بـ .update(count => count) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: .update(count => count + 1)",
+          "الحل الكامل لملف src/app/app.ts: .update(count => count + 1)"
         ]
       },
       {
@@ -551,10 +551,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تعديل حالة الإشارة: الفرق الجوهري بين set() و update()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح دالة .update() ومبدأ الثبات (Immutability)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: .update(count => count + 1)",
-          "كشف الحل لملف src/app/app.ts: .update(count => count + 1)"
+          "في src/app/app.ts لخطوة «تشريح دالة .update() ومبدأ الثبات (Immutability)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ .update(count => count) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: .update(count => count + 1)",
+          "الحل الكامل لملف src/app/app.ts: .update(count => count + 1)"
         ]
       },
       {
@@ -590,10 +590,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تعديل حالة الإشارة: الفرق الجوهري بين set() و update()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: .update(count => count + 1)",
-          "كشف الحل لملف src/app/app.ts: .update(count => count + 1)"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ .update(count => count) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: .update(count => count + 1)",
+          "الحل الكامل لملف src/app/app.ts: .update(count => count + 1)"
         ]
       },
       {
@@ -626,10 +626,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تعديل حالة الإشارة: الفرق الجوهري بين set() و update()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: .update(count => count + 1)",
-          "كشف الحل لملف src/app/app.ts: .update(count => count + 1)"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ .update(count => count) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: .update(count => count + 1)",
+          "الحل الكامل لملف src/app/app.ts: .update(count => count + 1)"
         ]
       },
       {
@@ -668,10 +668,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تعديل حالة الإشارة: الفرق الجوهري بين set() و update()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: .update(count => count + 1)",
-          "كشف الحل لملف src/app/app.ts: .update(count => count + 1)"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ .update(count => count) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: .update(count => count + 1)",
+          "الحل الكامل لملف src/app/app.ts: .update(count => count + 1)"
         ]
       }
     ],
@@ -688,7 +688,7 @@
       "المرحلة 4: تحديث ذري للإشارة وواجهة المستخدم"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في تعديل حالة الإشارة: الفرق الجوهري بين set() و update()\n.update(count => count + 1)",
       "fixedCode": ".update(count => count + 1)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -748,10 +748,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «البيانات المشتقة المحسوبة: كتل computed() وشجرة الاعتمادات»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «الفكرة المعمارية: وداعاً لإعادة الحساب العشوائي مع Memoization».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalPrice = computed(() =>",
-          "كشف الحل لملف src/app/app.ts: totalPrice = computed(() =>"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalPrice = computed(() =>",
+          "الحل الكامل لملف src/app/app.ts: totalPrice = computed(() =>"
         ]
       },
       {
@@ -785,10 +785,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «البيانات المشتقة المحسوبة: كتل computed() وشجرة الاعتمادات»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تشريح دالة computed() وخصائصها الحتمية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalPrice = computed(() =>",
-          "كشف الحل لملف src/app/app.ts: totalPrice = computed(() =>"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalPrice = computed(() =>",
+          "الحل الكامل لملف src/app/app.ts: totalPrice = computed(() =>"
         ]
       },
       {
@@ -824,10 +824,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «البيانات المشتقة المحسوبة: كتل computed() وشجرة الاعتمادات»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalPrice = computed(() =>",
-          "كشف الحل لملف src/app/app.ts: totalPrice = computed(() =>"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalPrice = computed(() =>",
+          "الحل الكامل لملف src/app/app.ts: totalPrice = computed(() =>"
         ]
       },
       {
@@ -860,10 +860,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «البيانات المشتقة المحسوبة: كتل computed() وشجرة الاعتمادات»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalPrice = computed(() =>",
-          "كشف الحل لملف src/app/app.ts: totalPrice = computed(() =>"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalPrice = computed(() =>",
+          "الحل الكامل لملف src/app/app.ts: totalPrice = computed(() =>"
         ]
       },
       {
@@ -902,10 +902,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «البيانات المشتقة المحسوبة: كتل computed() وشجرة الاعتمادات»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: totalPrice = computed(() =>",
-          "كشف الحل لملف src/app/app.ts: totalPrice = computed(() =>"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: totalPrice = computed(() =>",
+          "الحل الكامل لملف src/app/app.ts: totalPrice = computed(() =>"
         ]
       }
     ],
@@ -922,7 +922,7 @@
       "المرحلة 4: تحديث ذري لعنصر إجمالي السعر"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في البيانات المشتقة المحسوبة: كتل computed() وشجرة الاعتمادات\ntotalPrice = computed(() =>",
       "fixedCode": "totalPrice = computed(() =>",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -982,10 +982,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الآثار الجانبية التفاعلية: effect() وسياق الحقن Injection Context»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية لدالة effect() وسياق الحقن».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
-          "كشف الحل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
+          "في src/app/app.ts لخطوة «الفكرة المعمارية لدالة effect() وسياق الحقن»، أضف أو حدّث المقطع المطلوب (يبدأ بـ localStorage.setItem('cinema_tickets', String(this.ticketCount()));) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
+          "الحل الكامل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
         ]
       },
       {
@@ -1019,10 +1019,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الآثار الجانبية التفاعلية: effect() وسياق الحقن Injection Context»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لـ effect() داخل المنشئ constructor()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
-          "كشف الحل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
+          "في src/app/app.ts لخطوة «تشريح البنية النحوية لـ effect() داخل المنشئ constructor()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ localStorage.setItem('cinema_tickets', String(this.ticketCount()));) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
+          "الحل الكامل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
         ]
       },
       {
@@ -1058,10 +1058,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الآثار الجانبية التفاعلية: effect() وسياق الحقن Injection Context»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
-          "كشف الحل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ localStorage.setItem('cinema_tickets', String(this.ticketCount()));) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
+          "الحل الكامل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
         ]
       },
       {
@@ -1094,10 +1094,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الآثار الجانبية التفاعلية: effect() وسياق الحقن Injection Context»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
-          "كشف الحل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ localStorage.setItem('cinema_tickets', String(this.ticketCount()));) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
+          "الحل الكامل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
         ]
       },
       {
@@ -1136,10 +1136,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الآثار الجانبية التفاعلية: effect() وسياق الحقن Injection Context»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
-          "كشف الحل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ localStorage.setItem('cinema_tickets', String(this.ticketCount()));) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
+          "الحل الكامل لملف src/app/app.ts: localStorage.setItem('cinema_tickets', String(this.ticketCount()));"
         ]
       }
     ],
@@ -1156,7 +1156,7 @@
       "المرحلة 4: حفظ الحالة للمستخدم"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "localStorage.setItem(cinema_tickets, String(this.ticketCount()));",
       "fixedCode": "localStorage.setItem('cinema_tickets', String(this.ticketCount()));",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1216,10 +1216,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/movie-card.component.ts لدرس «مداخل المكونات الحديثة: input() و input.required() بدون Decorators»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية لمدخلات الإشارات input() و input.required()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/movie-card.component.ts؟",
-          "توجيه محدد في src/app/components/movie-card.component.ts: ركّز على كتابة الصيغة المطلوبة: title = input.required<string>();",
-          "كشف الحل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
+          "في src/app/components/movie-card.component.ts لخطوة «الفكرة المعمارية لمدخلات الإشارات input() و input.required()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ title = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/movie-card.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/movie-card.component.ts: title = input.required<string>();",
+          "الحل الكامل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
         ]
       },
       {
@@ -1253,10 +1253,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/movie-card.component.ts لدرس «مداخل المكونات الحديثة: input() و input.required() بدون Decorators»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لـ input.required() وكيفية قراءتها».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/movie-card.component.ts؟",
-          "توجيه محدد في src/app/components/movie-card.component.ts: ركّز على كتابة الصيغة المطلوبة: title = input.required<string>();",
-          "كشف الحل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
+          "في src/app/components/movie-card.component.ts لخطوة «تشريح البنية النحوية لـ input.required() وكيفية قراءتها»، أضف أو حدّث المقطع المطلوب (يبدأ بـ title = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/movie-card.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/movie-card.component.ts: title = input.required<string>();",
+          "الحل الكامل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
         ]
       },
       {
@@ -1292,10 +1292,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/movie-card.component.ts لدرس «مداخل المكونات الحديثة: input() و input.required() بدون Decorators»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/movie-card.component.ts؟",
-          "توجيه محدد في src/app/components/movie-card.component.ts: ركّز على كتابة الصيغة المطلوبة: title = input.required<string>();",
-          "كشف الحل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
+          "في src/app/components/movie-card.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ title = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/movie-card.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/movie-card.component.ts: title = input.required<string>();",
+          "الحل الكامل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
         ]
       },
       {
@@ -1328,10 +1328,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/movie-card.component.ts لدرس «مداخل المكونات الحديثة: input() و input.required() بدون Decorators»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/movie-card.component.ts؟",
-          "توجيه محدد في src/app/components/movie-card.component.ts: ركّز على كتابة الصيغة المطلوبة: title = input.required<string>();",
-          "كشف الحل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
+          "في src/app/components/movie-card.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ title = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/movie-card.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/movie-card.component.ts: title = input.required<string>();",
+          "الحل الكامل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
         ]
       },
       {
@@ -1370,10 +1370,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/movie-card.component.ts لدرس «مداخل المكونات الحديثة: input() و input.required() بدون Decorators»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/movie-card.component.ts؟",
-          "توجيه محدد في src/app/components/movie-card.component.ts: ركّز على كتابة الصيغة المطلوبة: title = input.required<string>();",
-          "كشف الحل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
+          "في src/app/components/movie-card.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ title = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/movie-card.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/movie-card.component.ts: title = input.required<string>();",
+          "الحل الكامل لملف src/app/components/movie-card.component.ts: title = input.required<string>();"
         ]
       }
     ],
@@ -1390,7 +1390,7 @@
       "المرحلة 4: أمان تام وتحديث فوري"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في مداخل المكونات الحديثة: input() و input.required() بدون Decorators\ntitle = input.required<string>()",
       "fixedCode": "title = input.required<string>();",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1450,10 +1450,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/seat-picker.component.ts لدرس «مخارج المكونات الحديثة: دالة output() والتخلص من EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية لمخارج الأحداث الحديثة output()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/seat-picker.component.ts؟",
-          "توجيه محدد في src/app/components/seat-picker.component.ts: ركّز على كتابة الصيغة المطلوبة: seatSelected = output<string>();",
-          "كشف الحل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
+          "في src/app/components/seat-picker.component.ts لخطوة «الفكرة المعمارية لمخارج الأحداث الحديثة output()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ seatSelected = output<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/seat-picker.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/seat-picker.component.ts: seatSelected = output<string>();",
+          "الحل الكامل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
         ]
       },
       {
@@ -1487,10 +1487,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/seat-picker.component.ts لدرس «مخارج المكونات الحديثة: دالة output() والتخلص من EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لدالة output() ودالة emit()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/seat-picker.component.ts؟",
-          "توجيه محدد في src/app/components/seat-picker.component.ts: ركّز على كتابة الصيغة المطلوبة: seatSelected = output<string>();",
-          "كشف الحل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
+          "في src/app/components/seat-picker.component.ts لخطوة «تشريح البنية النحوية لدالة output() ودالة emit()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ seatSelected = output<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/seat-picker.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/seat-picker.component.ts: seatSelected = output<string>();",
+          "الحل الكامل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
         ]
       },
       {
@@ -1526,10 +1526,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/seat-picker.component.ts لدرس «مخارج المكونات الحديثة: دالة output() والتخلص من EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/seat-picker.component.ts؟",
-          "توجيه محدد في src/app/components/seat-picker.component.ts: ركّز على كتابة الصيغة المطلوبة: seatSelected = output<string>();",
-          "كشف الحل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
+          "في src/app/components/seat-picker.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ seatSelected = output<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/seat-picker.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/seat-picker.component.ts: seatSelected = output<string>();",
+          "الحل الكامل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
         ]
       },
       {
@@ -1562,10 +1562,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/seat-picker.component.ts لدرس «مخارج المكونات الحديثة: دالة output() والتخلص من EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/seat-picker.component.ts؟",
-          "توجيه محدد في src/app/components/seat-picker.component.ts: ركّز على كتابة الصيغة المطلوبة: seatSelected = output<string>();",
-          "كشف الحل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
+          "في src/app/components/seat-picker.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ seatSelected = output<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/seat-picker.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/seat-picker.component.ts: seatSelected = output<string>();",
+          "الحل الكامل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
         ]
       },
       {
@@ -1604,10 +1604,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/seat-picker.component.ts لدرس «مخارج المكونات الحديثة: دالة output() والتخلص من EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/seat-picker.component.ts؟",
-          "توجيه محدد في src/app/components/seat-picker.component.ts: ركّز على كتابة الصيغة المطلوبة: seatSelected = output<string>();",
-          "كشف الحل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
+          "في src/app/components/seat-picker.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ seatSelected = output<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/seat-picker.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/seat-picker.component.ts: seatSelected = output<string>();",
+          "الحل الكامل لملف src/app/components/seat-picker.component.ts: seatSelected = output<string>();"
         ]
       }
     ],
@@ -1624,7 +1624,7 @@
       "المرحلة 4: تحديث سلة الحجز فوراً"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في مخارج المكونات الحديثة: دالة output() والتخلص من EventEmitter\nseatSelected = output<string>()",
       "fixedCode": "seatSelected = output<string>();",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1684,10 +1684,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/search-box.component.ts لدرس «الربط ثنائي الاتجاه بالـ Signals: نموذج model() المتطور»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية للربط ثنائي الاتجاه مع دالة model()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/search-box.component.ts؟",
-          "توجيه محدد في src/app/components/search-box.component.ts: ركّز على كتابة الصيغة المطلوبة: query = model<string>('');",
-          "كشف الحل لملف src/app/components/search-box.component.ts: query = model<string>('');"
+          "في src/app/components/search-box.component.ts لخطوة «الفكرة المعمارية للربط ثنائي الاتجاه مع دالة model()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ query = model<string>('');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/search-box.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/search-box.component.ts: query = model<string>('');",
+          "الحل الكامل لملف src/app/components/search-box.component.ts: query = model<string>('');"
         ]
       },
       {
@@ -1721,10 +1721,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/search-box.component.ts لدرس «الربط ثنائي الاتجاه بالـ Signals: نموذج model() المتطور»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لـ model() وإشارة ModelSignal».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/search-box.component.ts؟",
-          "توجيه محدد في src/app/components/search-box.component.ts: ركّز على كتابة الصيغة المطلوبة: query = model<string>('');",
-          "كشف الحل لملف src/app/components/search-box.component.ts: query = model<string>('');"
+          "في src/app/components/search-box.component.ts لخطوة «تشريح البنية النحوية لـ model() وإشارة ModelSignal»، أضف أو حدّث المقطع المطلوب (يبدأ بـ query = model<string>('');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/search-box.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/search-box.component.ts: query = model<string>('');",
+          "الحل الكامل لملف src/app/components/search-box.component.ts: query = model<string>('');"
         ]
       },
       {
@@ -1760,10 +1760,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/search-box.component.ts لدرس «الربط ثنائي الاتجاه بالـ Signals: نموذج model() المتطور»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/search-box.component.ts؟",
-          "توجيه محدد في src/app/components/search-box.component.ts: ركّز على كتابة الصيغة المطلوبة: query = model<string>('');",
-          "كشف الحل لملف src/app/components/search-box.component.ts: query = model<string>('');"
+          "في src/app/components/search-box.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ query = model<string>('');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/search-box.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/search-box.component.ts: query = model<string>('');",
+          "الحل الكامل لملف src/app/components/search-box.component.ts: query = model<string>('');"
         ]
       },
       {
@@ -1796,10 +1796,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/search-box.component.ts لدرس «الربط ثنائي الاتجاه بالـ Signals: نموذج model() المتطور»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/search-box.component.ts؟",
-          "توجيه محدد في src/app/components/search-box.component.ts: ركّز على كتابة الصيغة المطلوبة: query = model<string>('');",
-          "كشف الحل لملف src/app/components/search-box.component.ts: query = model<string>('');"
+          "في src/app/components/search-box.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ query = model<string>('');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/search-box.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/search-box.component.ts: query = model<string>('');",
+          "الحل الكامل لملف src/app/components/search-box.component.ts: query = model<string>('');"
         ]
       },
       {
@@ -1838,10 +1838,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/components/search-box.component.ts لدرس «الربط ثنائي الاتجاه بالـ Signals: نموذج model() المتطور»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/components/search-box.component.ts؟",
-          "توجيه محدد في src/app/components/search-box.component.ts: ركّز على كتابة الصيغة المطلوبة: query = model<string>('');",
-          "كشف الحل لملف src/app/components/search-box.component.ts: query = model<string>('');"
+          "في src/app/components/search-box.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ query = model<string>('');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/components/search-box.component.ts؟",
+          "الصيغة المستهدفة في src/app/components/search-box.component.ts: query = model<string>('');",
+          "الحل الكامل لملف src/app/components/search-box.component.ts: query = model<string>('');"
         ]
       }
     ],
@@ -1857,7 +1857,7 @@
       "المرحلة 3: تحديث متبادل وتلقائي بين الأب والابن دون تكرار"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "query = model<string>('');",
       "fixedCode": "query = model<string>('');",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

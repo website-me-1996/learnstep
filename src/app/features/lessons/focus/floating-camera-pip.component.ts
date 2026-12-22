@@ -67,6 +67,9 @@ export class FloatingCameraPipComponent {
   private rafId: number | null = null;
   private vfcId: number | null = null;
   private activeRun = 0;
+  private lastVideoTs = -1;
+  private lastDetectAt = 0;
+  private cleanupTrackListeners: (() => void) | null = null;
 
   private dragging = false;
   private dragOffsetX = 0;
@@ -89,6 +92,8 @@ export class FloatingCameraPipComponent {
   private async startCamera(): Promise<void> {
     const runId = ++this.activeRun;
     this.stopCameraTracksOnly();
+    this.lastVideoTs = -1;
+    this.lastDetectAt = 0;
     this.errorText.set("");
     this.calibrationMsg.set("");
     this.status.set("loading");
@@ -102,7 +107,12 @@ export class FloatingCameraPipComponent {
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 320 }, height: { ideal: 240 } },
+        video: {
+          facingMode: "user",
+          width: { ideal: 640 },
+          height: { ideal: 480 },
+          frameRate: { ideal: 15, max: 24 }
+        },
         audio: false
       });
 
@@ -112,10 +122,30 @@ export class FloatingCameraPipComponent {
       }
 
       this.stream = stream;
+      const videoTrack = stream.getVideoTracks()[0];
+      if (videoTrack) {
+        const onTrackInterrupted = (): void => {
+          if (runId !== this.activeRun || this.destroyRef.destroyed || !this.focusAi.cameraEnabled()) return;
+          this.stopCameraTracksOnly();
+          this.status.set("error");
+          this.errorText.set(
+            this.a.text(
+              "انقطع بث الكاميرا من تعريف الجهاز.",
+              "Camera stream was interrupted by the device driver."
+            )
+          );
+        };
+        videoTrack.addEventListener("ended", onTrackInterrupted);
+        videoTrack.addEventListener("mute", onTrackInterrupted);
+        this.cleanupTrackListeners = () => {
+          videoTrack.removeEventListener("ended", onTrackInterrupted);
+          videoTrack.removeEventListener("mute", onTrackInterrupted);
+        };
+      }
+
       const video = this.videoRef?.nativeElement;
       if (!video) {
-        stopMediaStreamSafely(stream);
-        this.stream = null;
+        this.stopCameraTracksOnly();
         return;
       }
 
@@ -124,24 +154,33 @@ export class FloatingCameraPipComponent {
 
       const mp = (await import(/* @vite-ignore */ MEDIAPIPE_CONFIG.esmUrl)) as MediaPipeVisionModule;
       if (runId !== this.activeRun || !this.focusAi.cameraEnabled() || this.destroyRef.destroyed) {
-        stopMediaStreamSafely(stream);
-        this.stream = null;
+        this.stopCameraTracksOnly();
         return;
       }
 
       const fileset = await mp.FilesetResolver.forVisionTasks(MEDIAPIPE_CONFIG.wasmRoot);
-      const landmarker = await mp.FaceLandmarker.createFromOptions(fileset, {
-        baseOptions: { modelAssetPath: MEDIAPIPE_CONFIG.modelAssetPath },
+      const commonOptions = {
         runningMode: "VIDEO",
         outputFaceBlendshapes: true,
         outputFacialTransformationMatrixes: true,
         numFaces: 1
-      });
+      };
+      let landmarker: FaceLandmarkerLike;
+      try {
+        landmarker = await mp.FaceLandmarker.createFromOptions(fileset, {
+          baseOptions: { modelAssetPath: MEDIAPIPE_CONFIG.modelAssetPath, delegate: "GPU" },
+          ...commonOptions
+        });
+      } catch {
+        landmarker = await mp.FaceLandmarker.createFromOptions(fileset, {
+          baseOptions: { modelAssetPath: MEDIAPIPE_CONFIG.modelAssetPath, delegate: "CPU" },
+          ...commonOptions
+        });
+      }
 
       if (runId !== this.activeRun || !this.focusAi.cameraEnabled() || this.destroyRef.destroyed) {
         landmarker.close();
-        stopMediaStreamSafely(stream);
-        this.stream = null;
+        this.stopCameraTracksOnly();
         return;
       }
 
@@ -178,7 +217,18 @@ export class FloatingCameraPipComponent {
     const canvas = this.canvasRef?.nativeElement;
     const landmarker = this.landmarker;
 
+    if ((typeof document !== "undefined" && document.hidden) || !video || video.videoWidth === 0) {
+      this.scheduleNextFrame(runId);
+      return;
+    }
+
+    if (nowMs - this.lastDetectAt < 85) {
+      this.scheduleNextFrame(runId);
+      return;
+    }
+
     if (video && canvas && landmarker && video.readyState >= 2) {
+      this.lastDetectAt = nowMs;
       const cw = canvas.clientWidth || 260;
       const ch = canvas.clientHeight || 180;
       if (canvas.width !== cw || canvas.height !== ch) {
@@ -188,19 +238,25 @@ export class FloatingCameraPipComponent {
       const ctx = canvas.getContext("2d");
       if (ctx) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-        const result = landmarker.detectForVideo(video, nowMs);
-        const lm = result.faceLandmarks?.[0];
-        if (lm) {
-          const rect = computeVideoRect(video.videoWidth, video.videoHeight, canvas.width, canvas.height);
-          drawDenseFaceMesh(ctx, lm, rect);
+        const ts = Math.max(nowMs, this.lastVideoTs + 1);
+        this.lastVideoTs = ts;
+        try {
+          const result = landmarker.detectForVideo(video, ts);
+          const lm = result.faceLandmarks?.[0];
+          if (lm) {
+            const rect = computeVideoRect(video.videoWidth, video.videoHeight, canvas.width, canvas.height);
+            drawDenseFaceMesh(ctx, lm, rect);
 
-          const blendshapes: Record<string, number> = {};
-          for (const cat of result.faceBlendshapes?.[0]?.categories ?? []) {
-            blendshapes[cat.categoryName] = cat.score;
+            const blendshapes: Record<string, number> = {};
+            for (const cat of result.faceBlendshapes?.[0]?.categories ?? []) {
+              blendshapes[cat.categoryName] = cat.score;
+            }
+            const matrix = result.facialTransformationMatrixes?.[0]?.data ?? null;
+            const out = evaluateLiveCameraSignals(this.camState, blendshapes, matrix, Date.now(), lm);
+            this.focusAi.updateLiveMetrics(out, Date.now());
           }
-          const matrix = result.facialTransformationMatrixes?.[0]?.data ?? null;
-          const out = evaluateLiveCameraSignals(this.camState, blendshapes, matrix, Date.now(), lm);
-          this.focusAi.updateLiveMetrics(out, Date.now());
+        } catch {
+          // Skip corrupted frame so the camera loop stays alive
         }
       }
     }
@@ -222,6 +278,10 @@ export class FloatingCameraPipComponent {
 
   private stopCameraTracksOnly(): void {
     this.cancelLoop();
+    if (this.cleanupTrackListeners) {
+      this.cleanupTrackListeners();
+      this.cleanupTrackListeners = null;
+    }
     if (this.landmarker) {
       try {
         this.landmarker.close();
@@ -240,8 +300,18 @@ export class FloatingCameraPipComponent {
 
   stopCamera(): void {
     this.activeRun += 1;
+    this.lastVideoTs = -1;
+    this.lastDetectAt = 0;
     this.stopCameraTracksOnly();
     this.status.set("idle");
+  }
+
+  restartCamera(): void {
+    if (!this.focusAi.cameraEnabled()) {
+      this.focusAi.setCameraEnabled(true);
+    } else {
+      void this.startCamera();
+    }
   }
 
   close(): void {

@@ -42,10 +42,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد مسارات الصفحات (`Routes`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
         ]
       },
       {
@@ -79,10 +79,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد مسارات الصفحات (`Routes`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح مصفوفة Routes».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
         ]
       },
       {
@@ -118,10 +118,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد مسارات الصفحات (`Routes`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
         ]
       },
       {
@@ -154,10 +154,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد مسارات الصفحات (`Routes`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
         ]
       },
       {
@@ -196,10 +196,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد مسارات الصفحات (`Routes`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
         ]
       }
     ],
@@ -216,7 +216,7 @@
       "المرحلة 3: صفحة تذاكري"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في إعداد مسارات الصفحات (`Routes`)\nexport const routes: Routes",
       "fixedCode": "export const routes: Routes",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -272,10 +272,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الصفحة الحالية بـ `<router-outlet>`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <main class=\"router-viewport\"><router-outlet /></main>",
-          "كشف الحل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
+          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
         ]
       },
       {
@@ -309,10 +309,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الصفحة الحالية بـ `<router-outlet>`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح وسم <router-outlet />».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <main class=\"router-viewport\"><router-outlet /></main>",
-          "كشف الحل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html لخطوة «تشريح وسم <router-outlet />»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
+          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
         ]
       },
       {
@@ -348,10 +348,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الصفحة الحالية بـ `<router-outlet>`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <main class=\"router-viewport\"><router-outlet /></main>",
-          "كشف الحل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
+          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
         ]
       },
       {
@@ -384,10 +384,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الصفحة الحالية بـ `<router-outlet>`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <main class=\"router-viewport\"><router-outlet /></main>",
-          "كشف الحل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
+          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
         ]
       },
       {
@@ -426,10 +426,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الصفحة الحالية بـ `<router-outlet>`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <main class=\"router-viewport\"><router-outlet /></main>",
-          "كشف الحل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
+          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
         ]
       }
     ],
@@ -446,7 +446,7 @@
       "المرحلة 3: يعرض المكون المطلوب فورًا"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "<main class=router-viewport><router-outlet /></main>",
       "fixedCode": "<main class=\"router-viewport\"><router-outlet /></main>",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -502,10 +502,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "كشف الحل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
+          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
         ]
       },
       {
@@ -539,10 +539,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح توجيه routerLink و routerLinkActive».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "كشف الحل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
+          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
         ]
       },
       {
@@ -578,10 +578,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "كشف الحل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
+          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
         ]
       },
       {
@@ -614,10 +614,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "كشف الحل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
+          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
         ]
       },
       {
@@ -656,10 +656,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "كشف الحل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
+          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
         ]
       }
     ],
@@ -676,7 +676,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "<nav class=cinema-nav><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
       "fixedCode": "<nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

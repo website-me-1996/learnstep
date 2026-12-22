@@ -29,7 +29,7 @@
         </details>
       }
       <learnstep-focus-toolbar />
-      <div class="lesson-workspace" data-lesson-workspace>
+      <div class="lesson-workspace" data-lesson-workspace [class.focus-calm-nudge]="focusAi.cognitiveState()?.code === 'external' || focusAi.liveMetrics()?.intervention === 'mind_wander'">
       @if (current.course.track === 'csharp') {
         @defer (on immediate) {
           @for (selected of [current.lesson]; track selected.id) {

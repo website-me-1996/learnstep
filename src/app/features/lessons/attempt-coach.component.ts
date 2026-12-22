@@ -66,7 +66,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
             }
           </div>
           <p class="attempt-hint" aria-live="polite">{{ a.text(activePair()[0], activePair()[1]) }}</p>
-          @if (stage() >= 2 && tutor.status().enabled) {
+          @if (stage() >= 2 && tutor.status().enabled && reexplainIndex() < 0) {
             <p class="hint-style-tip" dir="auto">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
           }
           <learnstep-reexplain-panel [angle]="activeReexplanation()" [total]="reexplanations().length" />
@@ -115,7 +115,9 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
             <span class="hint-style-chip">{{ styleLabel(analysis().style) }}</span>
           </div>
           <p aria-live="polite">{{ a.text(analysis().diagnosis.tier1[0], analysis().diagnosis.tier1[1]) }}</p>
-          <p class="hint-style-tip">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
+          @if (reexplainIndex() < 0) {
+            <p class="hint-style-tip">{{ a.text(styleTip()[0], styleTip()[1]) }}</p>
+          }
           <learnstep-reexplain-panel [angle]="activeReexplanation()" [total]="reexplanations().length" />
           <button type="button" class="reexplain-btn" data-reexplain-btn (click)="nextReexplanation()">
             {{ altBtnLabel() }}
@@ -134,7 +136,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
     }
 
     <div class="rescue-toggle-row">
-      <button type="button" class="reexplain-btn" (click)="manualRescueOpen.set(!manualRescueOpen())">
+      <button type="button" class="reexplain-btn" (click)="toggleRescue()">
         {{ (manualRescueOpen() || !!focusAi.activeRescue()) ? a.text("إخفاء أدوات تثبيت السنتكس", "Hide syntax rescue tools") : a.text("أدوات تثبيت السنتكس (كود شبح + 3×)", "Syntax rescue (Ghost-Text + 3×)") }}
       </button>
     </div>
@@ -195,6 +197,14 @@ export class AttemptCoachComponent {
   private readonly ref = inject(DestroyRef);
 
   readonly manualRescueOpen = signal(false);
+  toggleRescue(): void {
+    if (this.manualRescueOpen() || !!this.focusAi.activeRescue()) {
+      this.focusAi.clearRescue();
+      this.manualRescueOpen.set(false);
+    } else {
+      this.manualRescueOpen.set(true);
+    }
+  }
   readonly rescueLessonMeta = computed<FocusLessonMeta>(() => {
     const a = this.attempt();
     return {

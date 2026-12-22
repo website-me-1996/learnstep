@@ -111,6 +111,24 @@
 
 .pip-overlay.error {
   color: #fca5a5;
+  align-content: center;
+  gap: 8px;
+}
+
+.pip-retry-btn {
+  padding: 5px 10px;
+  border: 1px solid rgba(252, 165, 165, 0.55);
+  border-radius: 7px;
+  background: rgba(15, 23, 20, 0.9);
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pip-retry-btn:hover {
+  border-color: #fca5a5;
 }
 
 .pip-metrics {

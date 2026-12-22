@@ -102,7 +102,11 @@ function buildBugRepairForLesson(lesson, order) {
   const targetIdx = order % 4;
   const targetCode = lesson.expected || lesson.code || "export const value = true;";
 
-  let brokenCode = `export const defaultCity = الرياض;`;
+  let brokenCode = targetCode.includes("'")
+    ? targetCode.replace(/'([^']+)'/, "$1")
+    : targetCode.includes('"')
+      ? targetCode.replace(/"([^"]+)"/, "$1")
+      : `// خطأ مقصود في ${lesson.title || "الدرس"}\n${targetCode.replace(/;$/, "")}`;
   let fixedCode = targetCode;
   let question = `ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟`;
   let explanation = `في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.`;
@@ -154,27 +158,107 @@ function transformToCanonicalLesson(rawLesson, index) {
   const targetSolution = (rawLesson.expected || rawLesson.code || "").trim();
   const lessonTitle = rawLesson.title || "هذا الدرس";
 
-  // Enhance all steps with canonical required fields and curiosity-driven 4-tier hints
+  function buildSpecificAngularHintPair(stepTarget, fileName, stepTitle) {
+    const s = String(stepTarget || "").trim();
+    const constMatch = s.match(/export\s+const\s+([a-zA-Z_$][\w$]*)\s*(?::\s*([^=]+))?=/);
+    if (constMatch) {
+      const varName = constMatch[1];
+      const varType = constMatch[2] ? constMatch[2].trim() : "";
+      return [
+        `أضف تصدير ثابت جديد باسم ${varName}${varType ? " بنوع " + varType : ""} داخل ${fileName} دون حذف الكود الموجود.`,
+        `هل كتبت الكلمة المفتاحية export const ثم الاسم ${varName}${varType ? " والنوع " + varType : ""} قبل علامة = في ${fileName}؟`
+      ];
+    }
+    const ifaceMatch = s.match(/(?:export\s+)?(?:interface|type)\s+([a-zA-Z_$][\w$]*)/);
+    if (ifaceMatch) {
+      return [
+        `تحقق من تعريف النوع أو الواجهة ${ifaceMatch[1]} وحقولها داخل ${fileName} في خطوة «${stepTitle}».`,
+        `هل طابقت أسماء الحقول وأنواعها داخل ${ifaceMatch[1]} بالضبط مع المطلوب في ${fileName}؟`
+      ];
+    }
+    if (/signal\(|computed\(|effect\(/.test(s)) {
+      const fnName = (s.match(/(signal|computed|effect)\(/) || ["", "signal"])[1];
+      return [
+        `في ${fileName}، استخدم دالة ${fnName}() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().`,
+        `هل استدعيت ${fnName}() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في ${fileName}؟`
+      ];
+    }
+    if (/@for\b/.test(s)) {
+      return [
+        `في قالب ${fileName}، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.`,
+        `هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في ${fileName}؟`
+      ];
+    }
+    if (/@if\b/.test(s)) {
+      return [
+        `في قالب ${fileName}، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.`,
+        `هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في ${fileName}؟`
+      ];
+    }
+    if (/@defer\b/.test(s)) {
+      return [
+        `في ${fileName}، استخدم كتلة @defer لتحميل الجزء الثقيل عند الطلب مع @placeholder عند الحاجة.`,
+        `هل وضعت المكون المستهدف داخل جسم @defer { ... } بشكل صحيح في ${fileName}؟`
+      ];
+    }
+    if (/inject\(|HttpClient|provideHttpClient/.test(s)) {
+      return [
+        `في ${fileName}، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.`,
+        `هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في ${fileName}؟`
+      ];
+    }
+    if (/input\(|output\(|model\(/.test(s)) {
+      return [
+        `في ${fileName}، عرّف المدخل أو المخرج بواجهات Signals الحديثة (input / output / model) بدل المزخرفات القديمة.`,
+        `هل حددت اسم الخاصية ونوعها بدقة داخل input()/output() في ${fileName}؟`
+      ];
+    }
+    if (/FormGroup|FormControl|Validators/.test(s)) {
+      return [
+        `في ${fileName}، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.`,
+        `هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟`
+      ];
+    }
+    if (/\{\{.*\}\}/.test(s)) {
+      return [
+        `في قالب ${fileName}، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.`,
+        `هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟`
+      ];
+    }
+    if (/routes|loadComponent|routerLink/i.test(s)) {
+      return [
+        `في ${fileName}، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.`,
+        `هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في ${fileName}؟`
+      ];
+    }
+    const firstToken = s.split(/\s+/).slice(0, 3).join(" ");
+    return [
+      `في ${fileName} لخطوة «${stepTitle}»، أضف أو حدّث المقطع المطلوب (يبدأ بـ ${firstToken || "الصياغة المحددة"}) دون إتلاف بقية الملف.`,
+      `هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في ${fileName}؟`
+    ];
+  }
+
+  // Enhance all steps with canonical required fields and context-specific 4-tier hints
   const steps = (rawLesson.steps || []).map((step, sIdx) => {
     const stepTarget = (step.expected || step.code || targetSolution || step.title || "").trim();
     const fileName = step.file || rawLesson.file || "المشروع";
-    const shapeCue = summarizeAngularTarget(stepTarget);
+    const [specificT1, specificT2] = buildSpecificAngularHintPair(stepTarget, fileName, step.title || "هذه الخطوة");
 
-    // Tier 1: Curiosity-oriented attention prompt without leaking stepTarget
-    let tier1 = `في ملف ${fileName} لدرس «${lessonTitle}»، تأمل كيف تتأثر الصياغة حول ${shapeCue} عند تنفيذ «${step.title || "هذه الخطوة"}».`;
+    // Tier 1: Specific attention cue without leaking the full answer
+    let tier1 = specificT1;
 
-    // Tier 2: Conceptual rule + Guiding question ending with ؟ (>= 25 chars)
-    let tier2 = `تعتمد موثوقية ${shapeCue} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في ${fileName}؟`;
+    // Tier 2: Specific guiding question ending with ؟ (>= 25 chars)
+    let tier2 = specificT2;
 
     // Tier 3: Actionable guidance containing stepTarget
     let tier3 = stepTarget
-      ? `توجيه محدد في ${fileName}: ركّز على كتابة الصيغة المطلوبة: ${stepTarget}`
-      : `توجيه محدد: راجع المطلوب في بطاقة الخطوة ونفّذه في ${fileName}.`;
+      ? `الصيغة المستهدفة في ${fileName}: ${stepTarget}`
+      : `راجع المطلوب في بطاقة الخطوة ونفّذه في ${fileName}.`;
 
     // Tier 4: Exact solution reveal containing stepTarget
     let tier4 = stepTarget
-      ? `كشف الحل لملف ${fileName}: ${stepTarget}`
-      : `كشف الحل: راجع الشرح واعتمد الصياغة الكاملة للخطوة.`;
+      ? `الحل الكامل لملف ${fileName}: ${stepTarget}`
+      : `راجع الشرح واعتمد الصياغة الكاملة للخطوة.`;
 
     return {
       ...step,

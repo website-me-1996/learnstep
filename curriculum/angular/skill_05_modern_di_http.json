@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «حقن التبعيات الوظيفي الحديث عبر دالة inject()»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «الفكرة المعمارية: وداعاً لحشو المنشئات مع الحقن الوظيفي inject()».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: private cinemaService = inject(CinemaService);",
-          "كشف الحل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
+          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: private cinemaService = inject(CinemaService);",
+          "الحل الكامل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «حقن التبعيات الوظيفي الحديث عبر دالة inject()»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «تشريح صياغة inject() وسياق الحقن (Injection Context)».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: private cinemaService = inject(CinemaService);",
-          "كشف الحل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
+          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: private cinemaService = inject(CinemaService);",
+          "الحل الكامل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «حقن التبعيات الوظيفي الحديث عبر دالة inject()»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: private cinemaService = inject(CinemaService);",
-          "كشف الحل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
+          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: private cinemaService = inject(CinemaService);",
+          "الحل الكامل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «حقن التبعيات الوظيفي الحديث عبر دالة inject()»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: private cinemaService = inject(CinemaService);",
-          "كشف الحل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
+          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: private cinemaService = inject(CinemaService);",
+          "الحل الكامل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «حقن التبعيات الوظيفي الحديث عبر دالة inject()»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: private cinemaService = inject(CinemaService);",
-          "كشف الحل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
+          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: private cinemaService = inject(CinemaService);",
+          "الحل الكامل لملف src/app/app.ts: private cinemaService = inject(CinemaService);"
         ]
       }
     ],
@@ -220,7 +220,7 @@
       "المرحلة 4: كود أنيق بدون منشئ ولا super()"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في حقن التبعيات الوظيفي الحديث عبر دالة inject()\nprivate cinemaService = inject(CinemaService)",
       "fixedCode": "private cinemaService = inject(CinemaService);",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -280,10 +280,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إدارة الحالة المشتركة (Signals State Management) بالخدمات»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: حماية كبسولة الحالة المشتركة بـ asReadonly».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: readonly selectedMovie = this._selectedMovie.asReadonly();",
-          "كشف الحل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
+          "في src/app/services/cinema.service.ts لخطوة «الفكرة المعمارية: حماية كبسولة الحالة المشتركة بـ asReadonly»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selectedMovie =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
         ]
       },
       {
@@ -317,10 +317,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إدارة الحالة المشتركة (Signals State Management) بالخدمات»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صياغة _signal الخاصة وخاصية asReadonly العامة».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: readonly selectedMovie = this._selectedMovie.asReadonly();",
-          "كشف الحل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
+          "في src/app/services/cinema.service.ts لخطوة «تشريح صياغة _signal الخاصة وخاصية asReadonly العامة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selectedMovie =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
         ]
       },
       {
@@ -356,10 +356,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إدارة الحالة المشتركة (Signals State Management) بالخدمات»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: readonly selectedMovie = this._selectedMovie.asReadonly();",
-          "كشف الحل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
+          "في src/app/services/cinema.service.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selectedMovie =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
         ]
       },
       {
@@ -392,10 +392,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إدارة الحالة المشتركة (Signals State Management) بالخدمات»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: readonly selectedMovie = this._selectedMovie.asReadonly();",
-          "كشف الحل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
+          "في src/app/services/cinema.service.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selectedMovie =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
         ]
       },
       {
@@ -434,10 +434,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إدارة الحالة المشتركة (Signals State Management) بالخدمات»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: readonly selectedMovie = this._selectedMovie.asReadonly();",
-          "كشف الحل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
+          "في src/app/services/cinema.service.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selectedMovie =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: readonly selectedMovie = this._selectedMovie.asReadonly();"
         ]
       }
     ],
@@ -453,7 +453,7 @@
       "المرحلة 3: تعديل بدوال نقية"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في إدارة الحالة المشتركة (Signals State Management) بالخدمات\nreadonly selectedMovie = this._selectedMovie.asReadonly()",
       "fixedCode": "readonly selectedMovie = this._selectedMovie.asReadonly();",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -513,10 +513,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.config.ts لدرس «تفعيل عميل الويب الحديث: provideHttpClient(withFetch())»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «الفكرة المعمارية: الانتقال إلى Fetch API الأصلية عبر withFetch()».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.config.ts؟",
-          "توجيه محدد في src/app/app.config.ts: ركّز على كتابة الصيغة المطلوبة: provideHttpClient(withFetch())",
-          "كشف الحل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
+          "في src/app/app.config.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.config.ts؟",
+          "الصيغة المستهدفة في src/app/app.config.ts: provideHttpClient(withFetch())",
+          "الحل الكامل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
         ]
       },
       {
@@ -550,10 +550,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.config.ts لدرس «تفعيل عميل الويب الحديث: provideHttpClient(withFetch())»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «تشريح ملف app.config.ts ومصفوفة المزودات providers».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.config.ts؟",
-          "توجيه محدد في src/app/app.config.ts: ركّز على كتابة الصيغة المطلوبة: provideHttpClient(withFetch())",
-          "كشف الحل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
+          "في src/app/app.config.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.config.ts؟",
+          "الصيغة المستهدفة في src/app/app.config.ts: provideHttpClient(withFetch())",
+          "الحل الكامل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
         ]
       },
       {
@@ -589,10 +589,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.config.ts لدرس «تفعيل عميل الويب الحديث: provideHttpClient(withFetch())»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.config.ts؟",
-          "توجيه محدد في src/app/app.config.ts: ركّز على كتابة الصيغة المطلوبة: provideHttpClient(withFetch())",
-          "كشف الحل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
+          "في src/app/app.config.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.config.ts؟",
+          "الصيغة المستهدفة في src/app/app.config.ts: provideHttpClient(withFetch())",
+          "الحل الكامل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
         ]
       },
       {
@@ -625,10 +625,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.config.ts لدرس «تفعيل عميل الويب الحديث: provideHttpClient(withFetch())»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.config.ts؟",
-          "توجيه محدد في src/app/app.config.ts: ركّز على كتابة الصيغة المطلوبة: provideHttpClient(withFetch())",
-          "كشف الحل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
+          "في src/app/app.config.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.config.ts؟",
+          "الصيغة المستهدفة في src/app/app.config.ts: provideHttpClient(withFetch())",
+          "الحل الكامل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
         ]
       },
       {
@@ -667,10 +667,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.config.ts لدرس «تفعيل عميل الويب الحديث: provideHttpClient(withFetch())»، تأمل كيف تتأثر الصياغة حول دالة الحقن أو عميل الشبكة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الحقن أو عميل الشبكة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.config.ts؟",
-          "توجيه محدد في src/app/app.config.ts: ركّز على كتابة الصيغة المطلوبة: provideHttpClient(withFetch())",
-          "كشف الحل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
+          "في src/app/app.config.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
+          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.config.ts؟",
+          "الصيغة المستهدفة في src/app/app.config.ts: provideHttpClient(withFetch())",
+          "الحل الكامل لملف src/app/app.config.ts: provideHttpClient(withFetch())"
         ]
       }
     ],
@@ -686,7 +686,7 @@
       "المرحلة 3: جهوزية الشبكة عالية الكفاءة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في تفعيل عميل الويب الحديث: provideHttpClient(withFetch())\nprovideHttpClient(withFetch())",
       "fixedCode": "provideHttpClient(withFetch())",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -746,10 +746,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «طلب البيانات بنوع صارم: http.get<Movie[]>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: الأمان النوعي للشبكة عبر TypeScript Generics».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.get<Movie[]>('/api/movies');",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
+          "في src/app/services/cinema.service.ts لخطوة «الفكرة المعمارية: الأمان النوعي للشبكة عبر TypeScript Generics»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.get<Movie[]>('/api/movies');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
         ]
       },
       {
@@ -783,10 +783,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «طلب البيانات بنوع صارم: http.get<Movie[]>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح دالة http.get وتمرير النوع العام <T> والمسار».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.get<Movie[]>('/api/movies');",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
+          "في src/app/services/cinema.service.ts لخطوة «تشريح دالة http.get وتمرير النوع العام <T> والمسار»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.get<Movie[]>('/api/movies');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
         ]
       },
       {
@@ -822,10 +822,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «طلب البيانات بنوع صارم: http.get<Movie[]>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.get<Movie[]>('/api/movies');",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
+          "في src/app/services/cinema.service.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.get<Movie[]>('/api/movies');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
         ]
       },
       {
@@ -858,10 +858,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «طلب البيانات بنوع صارم: http.get<Movie[]>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.get<Movie[]>('/api/movies');",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
+          "في src/app/services/cinema.service.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.get<Movie[]>('/api/movies');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
         ]
       },
       {
@@ -900,10 +900,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «طلب البيانات بنوع صارم: http.get<Movie[]>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.get<Movie[]>('/api/movies');",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
+          "في src/app/services/cinema.service.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.get<Movie[]>('/api/movies');) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.get<Movie[]>('/api/movies');"
         ]
       }
     ],
@@ -919,7 +919,7 @@
       "المرحلة 3: تحويله لكائنات Movie[] مضمونة الخصائص"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "return this.http.get<Movie[]>(/api/movies);",
       "fixedCode": "return this.http.get<Movie[]>('/api/movies');",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -979,10 +979,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إرسال وتعديل البيانات: http.post<BookingResponse>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية لإرسال البيانات بالنوع الصارم عبر http.post».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
+          "في src/app/services/cinema.service.ts لخطوة «الفكرة المعمارية لإرسال البيانات بالنوع الصارم عبر http.post»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.post<{ bookingId:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
         ]
       },
       {
@@ -1016,10 +1016,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إرسال وتعديل البيانات: http.post<BookingResponse>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لمعاملات دالة http.post».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
+          "في src/app/services/cinema.service.ts لخطوة «تشريح البنية النحوية لمعاملات دالة http.post»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.post<{ bookingId:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
         ]
       },
       {
@@ -1055,10 +1055,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إرسال وتعديل البيانات: http.post<BookingResponse>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
+          "في src/app/services/cinema.service.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.post<{ bookingId:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
         ]
       },
       {
@@ -1091,10 +1091,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إرسال وتعديل البيانات: http.post<BookingResponse>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
+          "في src/app/services/cinema.service.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.post<{ bookingId:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
         ]
       },
       {
@@ -1133,10 +1133,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/services/cinema.service.ts لدرس «إرسال وتعديل البيانات: http.post<BookingResponse>()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/services/cinema.service.ts؟",
-          "توجيه محدد في src/app/services/cinema.service.ts: ركّز على كتابة الصيغة المطلوبة: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
-          "كشف الحل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
+          "في src/app/services/cinema.service.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ return this.http.post<{ bookingId:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/services/cinema.service.ts؟",
+          "الصيغة المستهدفة في src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
+          "الحل الكامل لملف src/app/services/cinema.service.ts: return this.http.post<{ bookingId: string }>('/api/bookings', payload);"
         ]
       }
     ],
@@ -1152,7 +1152,7 @@
       "المرحلة 3: استلام معرف التذكرة وتحديث الواجهة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "return this.http.post<{ bookingId: string }>(/api/bookings, payload);",
       "fixedCode": "return this.http.post<{ bookingId: string }>('/api/bookings', payload);",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1212,10 +1212,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/interceptors/auth.interceptor.ts لدرس «المعترضات الوظيفية الحديثة (Functional Interceptors)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية للمعترضات الوظيفية كطبقة وسيطة موحدة».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/interceptors/auth.interceptor.ts؟",
-          "توجيه محدد في src/app/interceptors/auth.interceptor.ts: ركّز على كتابة الصيغة المطلوبة: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
-          "كشف الحل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
+          "أضف تصدير ثابت جديد باسم authInterceptor بنوع HttpInterceptorFn داخل src/app/interceptors/auth.interceptor.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم authInterceptor والنوع HttpInterceptorFn قبل علامة = في src/app/interceptors/auth.interceptor.ts؟",
+          "الصيغة المستهدفة في src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
+          "الحل الكامل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
         ]
       },
       {
@@ -1249,10 +1249,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/interceptors/auth.interceptor.ts لدرس «المعترضات الوظيفية الحديثة (Functional Interceptors)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لـ HttpInterceptorFn واستنساخ req.clone()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/interceptors/auth.interceptor.ts؟",
-          "توجيه محدد في src/app/interceptors/auth.interceptor.ts: ركّز على كتابة الصيغة المطلوبة: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
-          "كشف الحل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
+          "أضف تصدير ثابت جديد باسم authInterceptor بنوع HttpInterceptorFn داخل src/app/interceptors/auth.interceptor.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم authInterceptor والنوع HttpInterceptorFn قبل علامة = في src/app/interceptors/auth.interceptor.ts؟",
+          "الصيغة المستهدفة في src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
+          "الحل الكامل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
         ]
       },
       {
@@ -1288,10 +1288,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/interceptors/auth.interceptor.ts لدرس «المعترضات الوظيفية الحديثة (Functional Interceptors)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/interceptors/auth.interceptor.ts؟",
-          "توجيه محدد في src/app/interceptors/auth.interceptor.ts: ركّز على كتابة الصيغة المطلوبة: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
-          "كشف الحل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
+          "أضف تصدير ثابت جديد باسم authInterceptor بنوع HttpInterceptorFn داخل src/app/interceptors/auth.interceptor.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم authInterceptor والنوع HttpInterceptorFn قبل علامة = في src/app/interceptors/auth.interceptor.ts؟",
+          "الصيغة المستهدفة في src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
+          "الحل الكامل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
         ]
       },
       {
@@ -1324,10 +1324,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/interceptors/auth.interceptor.ts لدرس «المعترضات الوظيفية الحديثة (Functional Interceptors)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/interceptors/auth.interceptor.ts؟",
-          "توجيه محدد في src/app/interceptors/auth.interceptor.ts: ركّز على كتابة الصيغة المطلوبة: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
-          "كشف الحل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
+          "أضف تصدير ثابت جديد باسم authInterceptor بنوع HttpInterceptorFn داخل src/app/interceptors/auth.interceptor.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم authInterceptor والنوع HttpInterceptorFn قبل علامة = في src/app/interceptors/auth.interceptor.ts؟",
+          "الصيغة المستهدفة في src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
+          "الحل الكامل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
         ]
       },
       {
@@ -1366,10 +1366,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/interceptors/auth.interceptor.ts لدرس «المعترضات الوظيفية الحديثة (Functional Interceptors)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/interceptors/auth.interceptor.ts؟",
-          "توجيه محدد في src/app/interceptors/auth.interceptor.ts: ركّز على كتابة الصيغة المطلوبة: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
-          "كشف الحل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
+          "أضف تصدير ثابت جديد باسم authInterceptor بنوع HttpInterceptorFn داخل src/app/interceptors/auth.interceptor.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم authInterceptor والنوع HttpInterceptorFn قبل علامة = في src/app/interceptors/auth.interceptor.ts؟",
+          "الصيغة المستهدفة في src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {",
+          "الحل الكامل لملف src/app/interceptors/auth.interceptor.ts: export const authInterceptor: HttpInterceptorFn = (req, next) => {"
         ]
       }
     ],
@@ -1386,7 +1386,7 @@
       "المرحلة 4: تمريره للخادم"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في المعترضات الوظيفية الحديثة (Functional Interceptors)\nexport const authInterceptor: HttpInterceptorFn = (req, next) => {",
       "fixedCode": "export const authInterceptor: HttpInterceptorFn = (req, next) => {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1446,10 +1446,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الجسر الاحترافي بين RxJS و Signals عبر toSignal()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية لجسر التحويل بين RxJS و Signals».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: moviesList = toSignal(",
-          "كشف الحل لملف src/app/app.ts: moviesList = toSignal("
+          "في src/app/app.ts لخطوة «الفكرة المعمارية لجسر التحويل بين RxJS و Signals»، أضف أو حدّث المقطع المطلوب (يبدأ بـ moviesList = toSignal() دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: moviesList = toSignal(",
+          "الحل الكامل لملف src/app/app.ts: moviesList = toSignal("
         ]
       },
       {
@@ -1483,10 +1483,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الجسر الاحترافي بين RxJS و Signals عبر toSignal()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لاستدعاء toSignal() وخيار initialValue».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: moviesList = toSignal(",
-          "كشف الحل لملف src/app/app.ts: moviesList = toSignal("
+          "في src/app/app.ts لخطوة «تشريح البنية النحوية لاستدعاء toSignal() وخيار initialValue»، أضف أو حدّث المقطع المطلوب (يبدأ بـ moviesList = toSignal() دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: moviesList = toSignal(",
+          "الحل الكامل لملف src/app/app.ts: moviesList = toSignal("
         ]
       },
       {
@@ -1522,10 +1522,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الجسر الاحترافي بين RxJS و Signals عبر toSignal()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: moviesList = toSignal(",
-          "كشف الحل لملف src/app/app.ts: moviesList = toSignal("
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ moviesList = toSignal() دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: moviesList = toSignal(",
+          "الحل الكامل لملف src/app/app.ts: moviesList = toSignal("
         ]
       },
       {
@@ -1558,10 +1558,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الجسر الاحترافي بين RxJS و Signals عبر toSignal()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: moviesList = toSignal(",
-          "كشف الحل لملف src/app/app.ts: moviesList = toSignal("
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ moviesList = toSignal() دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: moviesList = toSignal(",
+          "الحل الكامل لملف src/app/app.ts: moviesList = toSignal("
         ]
       },
       {
@@ -1600,10 +1600,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الجسر الاحترافي بين RxJS و Signals عبر toSignal()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: moviesList = toSignal(",
-          "كشف الحل لملف src/app/app.ts: moviesList = toSignal("
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ moviesList = toSignal() دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: moviesList = toSignal(",
+          "الحل الكامل لملف src/app/app.ts: moviesList = toSignal("
         ]
       }
     ],
@@ -1619,7 +1619,7 @@
       "المرحلة 3: قراءته كإشارة movies() في القالب"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في الجسر الاحترافي بين RxJS و Signals عبر toSignal()\nmoviesList = toSignal(",
       "fixedCode": "moviesList = toSignal(",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

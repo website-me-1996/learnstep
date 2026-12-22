@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/app-classic.module.ts لدرس «المعمارية الكلاسيكية وتشريح الـ NgModule»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/app-classic.module.ts؟",
-          "توجيه محدد في src/app/classic/app-classic.module.ts: ركّز على كتابة الصيغة المطلوبة: export class AppClassicModule {}",
-          "كشف الحل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
+          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
+          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/app-classic.module.ts لدرس «المعمارية الكلاسيكية وتشريح الـ NgModule»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح الأركان الأربعة للـ NgModule».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/app-classic.module.ts؟",
-          "توجيه محدد في src/app/classic/app-classic.module.ts: ركّز على كتابة الصيغة المطلوبة: export class AppClassicModule {}",
-          "كشف الحل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts لخطوة «تشريح الأركان الأربعة للـ NgModule»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
+          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
+          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/app-classic.module.ts لدرس «المعمارية الكلاسيكية وتشريح الـ NgModule»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/app-classic.module.ts؟",
-          "توجيه محدد في src/app/classic/app-classic.module.ts: ركّز على كتابة الصيغة المطلوبة: export class AppClassicModule {}",
-          "كشف الحل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
+          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
+          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/app-classic.module.ts لدرس «المعمارية الكلاسيكية وتشريح الـ NgModule»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/app-classic.module.ts؟",
-          "توجيه محدد في src/app/classic/app-classic.module.ts: ركّز على كتابة الصيغة المطلوبة: export class AppClassicModule {}",
-          "كشف الحل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
+          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
+          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/app-classic.module.ts لدرس «المعمارية الكلاسيكية وتشريح الـ NgModule»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/app-classic.module.ts؟",
-          "توجيه محدد في src/app/classic/app-classic.module.ts: ركّز على كتابة الصيغة المطلوبة: export class AppClassicModule {}",
-          "كشف الحل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
+          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
+          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
         ]
       }
     ],
@@ -221,7 +221,7 @@
       "المرحلة 5: إقلاع نظام السينما"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في المعمارية الكلاسيكية وتشريح الـ NgModule\nexport class AppClassicModule {}",
       "fixedCode": "export class AppClassicModule {}",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -281,10 +281,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-card-classic.component.ts لدرس «تشريح المكون الكلاسيكي وتوصيله بالوحدة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-card-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-card-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCardClassicComponent {",
-          "كشف الحل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
+          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
         ]
       },
       {
@@ -318,10 +318,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-card-classic.component.ts لدرس «تشريح المكون الكلاسيكي وتوصيله بالوحدة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح المكون الكلاسيكي والمحدد (Selector)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-card-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-card-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCardClassicComponent {",
-          "كشف الحل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts لخطوة «تشريح المكون الكلاسيكي والمحدد (Selector)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
+          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
         ]
       },
       {
@@ -357,10 +357,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-card-classic.component.ts لدرس «تشريح المكون الكلاسيكي وتوصيله بالوحدة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-card-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-card-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCardClassicComponent {",
-          "كشف الحل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
+          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
         ]
       },
       {
@@ -393,10 +393,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-card-classic.component.ts لدرس «تشريح المكون الكلاسيكي وتوصيله بالوحدة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-card-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-card-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCardClassicComponent {",
-          "كشف الحل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
+          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
         ]
       },
       {
@@ -435,10 +435,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-card-classic.component.ts لدرس «تشريح المكون الكلاسيكي وتوصيله بالوحدة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-card-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-card-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCardClassicComponent {",
-          "كشف الحل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
+          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
         ]
       }
     ],
@@ -455,7 +455,7 @@
       "المرحلة 4: يظهر كرت الفيلم في الصفحة بنجاح"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في تشريح المكون الكلاسيكي وتوصيله بالوحدة\nexport class MovieCardClassicComponent {",
       "fixedCode": "export class MovieCardClassicComponent {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -515,10 +515,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «العرض والربط الكلاسيكي (Interpolation & Property Binding)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "كشف الحل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
+          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
         ]
       },
       {
@@ -552,10 +552,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «العرض والربط الكلاسيكي (Interpolation & Property Binding)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صيغة الأقواس المربعة [ ] والتضمين النصي {{ }}».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "كشف الحل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html لخطوة «تشريح صيغة الأقواس المربعة [ ] والتضمين النصي {{ }}»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
+          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
         ]
       },
       {
@@ -591,10 +591,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «العرض والربط الكلاسيكي (Interpolation & Property Binding)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "كشف الحل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
+          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
         ]
       },
       {
@@ -627,10 +627,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «العرض والربط الكلاسيكي (Interpolation & Property Binding)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "كشف الحل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
+          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
         ]
       },
       {
@@ -669,10 +669,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «العرض والربط الكلاسيكي (Interpolation & Property Binding)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "كشف الحل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
+          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
         ]
       }
     ],
@@ -689,7 +689,7 @@
       "المرحلة 4: زر الحجز يتعطل في المتصفح تلقائياً"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "<button class=btn-book [disabled]=\"isSoldOut\">حجز التذكرة</button>",
       "fixedCode": "<button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -749,10 +749,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستماع للأحداث (Event Binding (click))»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: (click)=\"onBookTicket()\"",
-          "كشف الحل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
+          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
         ]
       },
       {
@@ -786,10 +786,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستماع للأحداث (Event Binding (click))»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صيغة الأقواس الدائرية ( ) واستدعاء الدوال».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: (click)=\"onBookTicket()\"",
-          "كشف الحل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html لخطوة «تشريح صيغة الأقواس الدائرية ( ) واستدعاء الدوال»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
+          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
         ]
       },
       {
@@ -825,10 +825,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستماع للأحداث (Event Binding (click))»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: (click)=\"onBookTicket()\"",
-          "كشف الحل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
+          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
         ]
       },
       {
@@ -861,10 +861,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستماع للأحداث (Event Binding (click))»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: (click)=\"onBookTicket()\"",
-          "كشف الحل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
+          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
         ]
       },
       {
@@ -903,10 +903,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستماع للأحداث (Event Binding (click))»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: (click)=\"onBookTicket()\"",
-          "كشف الحل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
+          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
         ]
       }
     ],
@@ -923,7 +923,7 @@
       "المرحلة 4: تحديث حالة الحجز وعدد المقاعد"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "(click)=onBookTicket()",
       "fixedCode": "(click)=\"onBookTicket()\"",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -983,10 +983,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية ومخطط تدفق *ngIf و ng-template».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "كشف الحل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق *ngIf و ng-template»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
+          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
         ]
       },
       {
@@ -1020,10 +1020,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية للشرط الكلاسيكي والقوالب البديلة».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "كشف الحل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html لخطوة «تشريح البنية النحوية للشرط الكلاسيكي والقوالب البديلة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
+          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
         ]
       },
       {
@@ -1059,10 +1059,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "كشف الحل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
+          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
         ]
       },
       {
@@ -1095,10 +1095,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "كشف الحل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
+          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
         ]
       },
       {
@@ -1137,10 +1137,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "كشف الحل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
+          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
         ]
       }
     ],
@@ -1156,7 +1156,7 @@
       "المرحلة 3: إذا كان غير متاح (false) يتم استدعاء قالب البديل ng-template #soldOutTpl وعرض رسالة النفاذ"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "*ngIf=isAvailable; else soldOutTpl",
       "fixedCode": "*ngIf=\"isAvailable; else soldOutTpl\"",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1216,10 +1216,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية ومخطط تدفق التكرار الكلاسيكي *ngFor».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "كشف الحل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق التكرار الكلاسيكي *ngFor»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
+          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
         ]
       },
       {
@@ -1253,10 +1253,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح الصيغة النحوية للمتغيرات المساعدة في *ngFor».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "كشف الحل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html لخطوة «تشريح الصيغة النحوية للمتغيرات المساعدة في *ngFor»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
+          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
         ]
       },
       {
@@ -1292,10 +1292,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "كشف الحل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
+          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
         ]
       },
       {
@@ -1328,10 +1328,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "كشف الحل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
+          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
         ]
       },
       {
@@ -1370,10 +1370,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "كشف الحل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
+          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
         ]
       }
     ],
@@ -1390,7 +1390,7 @@
       "المرحلة 4: عرض رقم الفيلم وعنوانه {{ i + 1 }}. {{ movie }} في شارة مستقلة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "*ngFor=let movie of classicMovies; let i = index",
       "fixedCode": "*ngFor=\"let movie of classicMovies; let i = index\"",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1450,10 +1450,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية ومخطط تدفق [ngClass] و [ngStyle]».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "كشف الحل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق [ngClass] و [ngStyle]»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
+          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
         ]
       },
       {
@@ -1487,10 +1487,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لتوجيه الربط الشرطي [ngClass]».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "كشف الحل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html لخطوة «تشريح البنية النحوية لتوجيه الربط الشرطي [ngClass]»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
+          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
         ]
       },
       {
@@ -1526,10 +1526,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "كشف الحل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
+          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
         ]
       },
       {
@@ -1562,10 +1562,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "كشف الحل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
+          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
         ]
       },
       {
@@ -1604,10 +1604,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "كشف الحل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
+          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
         ]
       }
     ],
@@ -1624,7 +1624,7 @@
       "المرحلة 4: تحديث مظهر التذكرة فوراً"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "[ngClass]=\"{ badge discount: hasDiscount, 'badge normal': !hasDiscount }\"",
       "fixedCode": "[ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1684,10 +1684,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-detail-classic.component.ts لدرس «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية ومخطط تدفق البيانات عبر @Input()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-detail-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-detail-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Input() title: string = '';",
-          "كشف الحل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts لخطوة «الفكرة الهندسية ومخطط تدفق البيانات عبر @Input()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
+          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
         ]
       },
       {
@@ -1721,10 +1721,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-detail-classic.component.ts لدرس «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح المزخرف @Input() وتحديد النوع وقيمة البداية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-detail-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-detail-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Input() title: string = '';",
-          "كشف الحل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts لخطوة «تشريح المزخرف @Input() وتحديد النوع وقيمة البداية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
+          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
         ]
       },
       {
@@ -1760,10 +1760,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-detail-classic.component.ts لدرس «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-detail-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-detail-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Input() title: string = '';",
-          "كشف الحل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
+          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
         ]
       },
       {
@@ -1796,10 +1796,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-detail-classic.component.ts لدرس «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-detail-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-detail-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Input() title: string = '';",
-          "كشف الحل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
+          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
         ]
       },
       {
@@ -1838,10 +1838,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/movie-detail-classic.component.ts لدرس «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/movie-detail-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/movie-detail-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Input() title: string = '';",
-          "كشف الحل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
+          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
         ]
       }
     ],
@@ -1858,7 +1858,7 @@
       "المرحلة 4: عرض العنوان في قالب المكون الابن"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "@Input() title: string = '';",
       "fixedCode": "@Input() title: string = '';",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1918,10 +1918,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/seat-item-classic.component.ts لدرس «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية وتدفق الأحداث للأعلى».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/seat-item-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/seat-item-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Output() seatSelected = new EventEmitter<string>();",
-          "كشف الحل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts لخطوة «الفكرة الأساسية وتدفق الأحداث للأعلى»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
+          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
         ]
       },
       {
@@ -1955,10 +1955,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/seat-item-classic.component.ts لدرس «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح الزخرف @Output() ومطلق الأحداث EventEmitter».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/seat-item-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/seat-item-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Output() seatSelected = new EventEmitter<string>();",
-          "كشف الحل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts لخطوة «تشريح الزخرف @Output() ومطلق الأحداث EventEmitter»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
+          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
         ]
       },
       {
@@ -1994,10 +1994,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/seat-item-classic.component.ts لدرس «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/seat-item-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/seat-item-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Output() seatSelected = new EventEmitter<string>();",
-          "كشف الحل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
+          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
         ]
       },
       {
@@ -2030,10 +2030,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/seat-item-classic.component.ts لدرس «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/seat-item-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/seat-item-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Output() seatSelected = new EventEmitter<string>();",
-          "كشف الحل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
+          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
         ]
       },
       {
@@ -2072,10 +2072,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/seat-item-classic.component.ts لدرس «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/seat-item-classic.component.ts؟",
-          "توجيه محدد في src/app/classic/seat-item-classic.component.ts: ركّز على كتابة الصيغة المطلوبة: @Output() seatSelected = new EventEmitter<string>();",
-          "كشف الحل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
+          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
+          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
         ]
       }
     ],
@@ -2093,7 +2093,7 @@
       "المرحلة 5: تحديث سلة التذاكر"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter\n@Output() seatSelected = new EventEmitter<string>()",
       "fixedCode": "@Output() seatSelected = new EventEmitter<string>();",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -2153,10 +2153,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «منقيات البيانات الكلاسيكية (Built-in Pipes)»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «الفكرة الأساسية وفلسفة أنابيب التحويل (Pipes)».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "كشف الحل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
+          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
         ]
       },
       {
@@ -2190,10 +2190,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «منقيات البيانات الكلاسيكية (Built-in Pipes)»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تشريح بنية واستدعاء الأنابيب (Pipe Syntax & Arguments)».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "كشف الحل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
+          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
         ]
       },
       {
@@ -2229,10 +2229,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «منقيات البيانات الكلاسيكية (Built-in Pipes)»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "كشف الحل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
+          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
         ]
       },
       {
@@ -2265,10 +2265,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «منقيات البيانات الكلاسيكية (Built-in Pipes)»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "كشف الحل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
+          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
         ]
       },
       {
@@ -2307,10 +2307,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «منقيات البيانات الكلاسيكية (Built-in Pipes)»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "كشف الحل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
+          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
         ]
       }
     ],
@@ -2327,7 +2327,7 @@
       "المرحلة 4: عرض النص المنسق والجاهز للجمهور ($85.00)"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "{{ 85 | currency:USD:'symbol':'1.2-2' }}",
       "fixedCode": "{{ 85 | currency:'USD':'symbol':'1.2-2' }}",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -2387,10 +2387,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/cinema-classic.service.ts لدرس «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومبدأ حقن التبعيات (DI)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/cinema-classic.service.ts؟",
-          "توجيه محدد في src/app/classic/cinema-classic.service.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaClassicService {",
-          "كشف الحل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts لخطوة «الفكرة الأساسية ومبدأ حقن التبعيات (DI)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
+          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
+          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
         ]
       },
       {
@@ -2424,10 +2424,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/cinema-classic.service.ts لدرس «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح الزخرف @Injectable وحقن المنشئ الكلاسيكي».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/cinema-classic.service.ts؟",
-          "توجيه محدد في src/app/classic/cinema-classic.service.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaClassicService {",
-          "كشف الحل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts لخطوة «تشريح الزخرف @Injectable وحقن المنشئ الكلاسيكي»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
+          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
+          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
         ]
       },
       {
@@ -2463,10 +2463,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/cinema-classic.service.ts لدرس «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/cinema-classic.service.ts؟",
-          "توجيه محدد في src/app/classic/cinema-classic.service.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaClassicService {",
-          "كشف الحل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
+          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
+          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
         ]
       },
       {
@@ -2499,10 +2499,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/cinema-classic.service.ts لدرس «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/cinema-classic.service.ts؟",
-          "توجيه محدد في src/app/classic/cinema-classic.service.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaClassicService {",
-          "كشف الحل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
+          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
+          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
         ]
       },
       {
@@ -2541,10 +2541,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/cinema-classic.service.ts لدرس «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/cinema-classic.service.ts؟",
-          "توجيه محدد في src/app/classic/cinema-classic.service.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaClassicService {",
-          "كشف الحل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
+          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
+          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
         ]
       }
     ],
@@ -2561,7 +2561,7 @@
       "المرحلة 4: وصول المكون لطرق وبيانات الخدمة بسلاسة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)\nexport class CinemaClassicService {",
       "fixedCode": "export class CinemaClassicService {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -2621,10 +2621,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/rx-demo.ts لدرس «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية وتدفقات البيانات المستمرة (Observables)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/rx-demo.ts؟",
-          "توجيه محدد في src/app/classic/rx-demo.ts: ركّز على كتابة الصيغة المطلوبة: export class RxDemo {",
-          "كشف الحل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts لخطوة «الفكرة الأساسية وتدفقات البيانات المستمرة (Observables)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
+          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
+          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
         ]
       },
       {
@@ -2658,10 +2658,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/rx-demo.ts لدرس «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صياغة الاشتراك والإلغاء (Subscribe & Unsubscribe Pattern)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/rx-demo.ts؟",
-          "توجيه محدد في src/app/classic/rx-demo.ts: ركّز على كتابة الصيغة المطلوبة: export class RxDemo {",
-          "كشف الحل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts لخطوة «تشريح صياغة الاشتراك والإلغاء (Subscribe & Unsubscribe Pattern)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
+          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
+          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
         ]
       },
       {
@@ -2697,10 +2697,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/rx-demo.ts لدرس «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/rx-demo.ts؟",
-          "توجيه محدد في src/app/classic/rx-demo.ts: ركّز على كتابة الصيغة المطلوبة: export class RxDemo {",
-          "كشف الحل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
+          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
+          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
         ]
       },
       {
@@ -2733,10 +2733,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/rx-demo.ts لدرس «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/rx-demo.ts؟",
-          "توجيه محدد في src/app/classic/rx-demo.ts: ركّز على كتابة الصيغة المطلوبة: export class RxDemo {",
-          "كشف الحل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
+          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
+          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
         ]
       },
       {
@@ -2775,10 +2775,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/classic/rx-demo.ts لدرس «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/classic/rx-demo.ts؟",
-          "توجيه محدد في src/app/classic/rx-demo.ts: ركّز على كتابة الصيغة المطلوبة: export class RxDemo {",
-          "كشف الحل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
+          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
+          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
         ]
       }
     ],
@@ -2795,7 +2795,7 @@
       "المرحلة 4: إلغاء الاشتراك الحتمي بـ .unsubscribe() لمنع تسريب الذاكرة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك\nexport class RxDemo {",
       "fixedCode": "export class RxDemo {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -2855,10 +2855,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «الفكرة الأساسية وعبقرية الأنبوب التلقائي async».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ currentMovie$ | async }}",
-          "كشف الحل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
+          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
         ]
       },
       {
@@ -2892,10 +2892,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تشريح استهلاك التدفقات بأنبوب async».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ currentMovie$ | async }}",
-          "كشف الحل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
+          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
         ]
       },
       {
@@ -2931,10 +2931,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ currentMovie$ | async }}",
-          "كشف الحل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
+          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
         ]
       },
       {
@@ -2967,10 +2967,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ currentMovie$ | async }}",
-          "كشف الحل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
+          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
         ]
       },
       {
@@ -3009,10 +3009,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: {{ currentMovie$ | async }}",
-          "كشف الحل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
+          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
         ]
       }
     ],
@@ -3030,7 +3030,7 @@
       "المرحلة 5: إلغاء اشتراك تلقائي عند تدمير القالب"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي\n{{ currentMovie$ | async }}",
       "fixedCode": "{{ currentMovie$ | async }}",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

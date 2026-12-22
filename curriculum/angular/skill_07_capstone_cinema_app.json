@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/models/cinema-state.model.ts لدرس «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «الفكرة المعمارية: تقسيم التطبيقات المؤسسية وعقود الحالة».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/models/cinema-state.model.ts؟",
-          "توجيه محدد في src/app/core/models/cinema-state.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface CinemaAppState {",
-          "كشف الحل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «الفكرة المعمارية: تقسيم التطبيقات المؤسسية وعقود الحالة».",
+          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
+          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
+          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/models/cinema-state.model.ts لدرس «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تشريح واجهة حالة التطبيق CinemaAppState».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/models/cinema-state.model.ts؟",
-          "توجيه محدد في src/app/core/models/cinema-state.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface CinemaAppState {",
-          "كشف الحل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «تشريح واجهة حالة التطبيق CinemaAppState».",
+          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
+          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
+          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/models/cinema-state.model.ts لدرس «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/models/cinema-state.model.ts؟",
-          "توجيه محدد في src/app/core/models/cinema-state.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface CinemaAppState {",
-          "كشف الحل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «اكتب وطبّق في المحرر».",
+          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
+          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
+          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/models/cinema-state.model.ts لدرس «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/models/cinema-state.model.ts؟",
-          "توجيه محدد في src/app/core/models/cinema-state.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface CinemaAppState {",
-          "كشف الحل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
+          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
+          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
+          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/models/cinema-state.model.ts لدرس «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/models/cinema-state.model.ts؟",
-          "توجيه محدد في src/app/core/models/cinema-state.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface CinemaAppState {",
-          "كشف الحل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
+          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
+          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
+          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
         ]
       }
     ],
@@ -219,7 +219,7 @@
       "المرحلة 3: قابلية للتوسع واختبارات الوحدة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)\nexport interface CinemaAppState {",
       "fixedCode": "export interface CinemaAppState {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -279,10 +279,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.ts لدرس «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: مستودع الحالة المركزي بالإشارات (Signals Store)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaStore {",
-          "كشف الحل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts لخطوة «الفكرة المعمارية: مستودع الحالة المركزي بالإشارات (Signals Store)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
         ]
       },
       {
@@ -316,10 +316,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.ts لدرس «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح إشارة المقاعد selectedSeats ودالة toggleSeat».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaStore {",
-          "كشف الحل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts لخطوة «تشريح إشارة المقاعد selectedSeats ودالة toggleSeat»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
         ]
       },
       {
@@ -355,10 +355,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.ts لدرس «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaStore {",
-          "كشف الحل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
         ]
       },
       {
@@ -391,10 +391,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.ts لدرس «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaStore {",
-          "كشف الحل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
         ]
       },
       {
@@ -433,10 +433,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.ts لدرس «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaStore {",
-          "كشف الحل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
         ]
       }
     ],
@@ -452,7 +452,7 @@
       "المرحلة 3: مزامنة كل شاشات السينما فورياً"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)\nexport class CinemaStore {",
       "fixedCode": "export class CinemaStore {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -512,10 +512,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/movies/movie-catalog.component.ts لدرس «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «الفكرة المعمارية: الفلترة الحية عبر الإشارات المشتقة (Live Reactive Filtering)».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/movies/movie-catalog.component.ts؟",
-          "توجيه محدد في src/app/features/movies/movie-catalog.component.ts: ركّز على كتابة الصيغة المطلوبة: filteredMovies = computed(() => this.movies().filter(",
-          "كشف الحل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
+          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
         ]
       },
       {
@@ -549,10 +549,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/movies/movie-catalog.component.ts لدرس «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تشريح تركيبة computed() ودالة التصفية filter()».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/movies/movie-catalog.component.ts؟",
-          "توجيه محدد في src/app/features/movies/movie-catalog.component.ts: ركّز على كتابة الصيغة المطلوبة: filteredMovies = computed(() => this.movies().filter(",
-          "كشف الحل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
+          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
         ]
       },
       {
@@ -588,10 +588,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/movies/movie-catalog.component.ts لدرس «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/movies/movie-catalog.component.ts؟",
-          "توجيه محدد في src/app/features/movies/movie-catalog.component.ts: ركّز على كتابة الصيغة المطلوبة: filteredMovies = computed(() => this.movies().filter(",
-          "كشف الحل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
+          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
         ]
       },
       {
@@ -624,10 +624,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/movies/movie-catalog.component.ts لدرس «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/movies/movie-catalog.component.ts؟",
-          "توجيه محدد في src/app/features/movies/movie-catalog.component.ts: ركّز على كتابة الصيغة المطلوبة: filteredMovies = computed(() => this.movies().filter(",
-          "كشف الحل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
+          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
         ]
       },
       {
@@ -666,10 +666,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/movies/movie-catalog.component.ts لدرس «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/movies/movie-catalog.component.ts؟",
-          "توجيه محدد في src/app/features/movies/movie-catalog.component.ts: ركّز على كتابة الصيغة المطلوبة: filteredMovies = computed(() => this.movies().filter(",
-          "كشف الحل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
+          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
         ]
       }
     ],
@@ -685,7 +685,7 @@
       "المرحلة 3: فرز فوري للأفلام بدون وميض"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)\nfilteredMovies = computed(() => this.movies().filter(",
       "fixedCode": "filteredMovies = computed(() => this.movies().filter(",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -745,10 +745,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/seat-matrix.component.ts لدرس «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: مصفوفة المقاعد وفصل العرض عن منطق الحالة».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/seat-matrix.component.ts؟",
-          "توجيه محدد في src/app/features/booking/seat-matrix.component.ts: ركّز على كتابة الصيغة المطلوبة: export class SeatMatrixComponent {",
-          "كشف الحل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts لخطوة «الفكرة المعمارية: مصفوفة المقاعد وفصل العرض عن منطق الحالة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
+          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
         ]
       },
       {
@@ -782,10 +782,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/seat-matrix.component.ts لدرس «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح حقن CinemaStore ودالة onSeatClick».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/seat-matrix.component.ts؟",
-          "توجيه محدد في src/app/features/booking/seat-matrix.component.ts: ركّز على كتابة الصيغة المطلوبة: export class SeatMatrixComponent {",
-          "كشف الحل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts لخطوة «تشريح حقن CinemaStore ودالة onSeatClick»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
+          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
         ]
       },
       {
@@ -821,10 +821,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/seat-matrix.component.ts لدرس «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/seat-matrix.component.ts؟",
-          "توجيه محدد في src/app/features/booking/seat-matrix.component.ts: ركّز على كتابة الصيغة المطلوبة: export class SeatMatrixComponent {",
-          "كشف الحل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
+          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
         ]
       },
       {
@@ -857,10 +857,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/seat-matrix.component.ts لدرس «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/seat-matrix.component.ts؟",
-          "توجيه محدد في src/app/features/booking/seat-matrix.component.ts: ركّز على كتابة الصيغة المطلوبة: export class SeatMatrixComponent {",
-          "كشف الحل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
+          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
         ]
       },
       {
@@ -899,10 +899,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/seat-matrix.component.ts لدرس «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/seat-matrix.component.ts؟",
-          "توجيه محدد في src/app/features/booking/seat-matrix.component.ts: ركّز على كتابة الصيغة المطلوبة: export class SeatMatrixComponent {",
-          "كشف الحل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
+          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
         ]
       }
     ],
@@ -918,7 +918,7 @@
       "المرحلة 3: تحديث السلة والمجموع فورياً"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)\nexport class SeatMatrixComponent {",
       "fixedCode": "export class SeatMatrixComponent {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -978,10 +978,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/checkout/checkout.component.ts لدرس «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «الفكرة الهندسية: الحسابات المالية التفاعلية بدقة عبر computed()».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/checkout/checkout.component.ts؟",
-          "توجيه محدد في src/app/features/checkout/checkout.component.ts: ركّز على كتابة الصيغة المطلوبة: finalTotal = computed(() => {",
-          "كشف الحل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
+          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
         ]
       },
       {
@@ -1015,10 +1015,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/checkout/checkout.component.ts لدرس «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تشريح صياغة computed() وتطبيق معادلة الضريبة والخصم».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/checkout/checkout.component.ts؟",
-          "توجيه محدد في src/app/features/checkout/checkout.component.ts: ركّز على كتابة الصيغة المطلوبة: finalTotal = computed(() => {",
-          "كشف الحل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
+          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
         ]
       },
       {
@@ -1054,10 +1054,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/checkout/checkout.component.ts لدرس «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/checkout/checkout.component.ts؟",
-          "توجيه محدد في src/app/features/checkout/checkout.component.ts: ركّز على كتابة الصيغة المطلوبة: finalTotal = computed(() => {",
-          "كشف الحل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
+          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
         ]
       },
       {
@@ -1090,10 +1090,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/checkout/checkout.component.ts لدرس «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/checkout/checkout.component.ts؟",
-          "توجيه محدد في src/app/features/checkout/checkout.component.ts: ركّز على كتابة الصيغة المطلوبة: finalTotal = computed(() => {",
-          "كشف الحل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
+          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
         ]
       },
       {
@@ -1132,10 +1132,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/checkout/checkout.component.ts لدرس «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/checkout/checkout.component.ts؟",
-          "توجيه محدد في src/app/features/checkout/checkout.component.ts: ركّز على كتابة الصيغة المطلوبة: finalTotal = computed(() => {",
-          "كشف الحل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
+          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
         ]
       }
     ],
@@ -1152,7 +1152,7 @@
       "المرحلة 4: تأكيد الدفع"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع\nfinalTotal = computed(() => {",
       "fixedCode": "finalTotal = computed(() => {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1212,10 +1212,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/tickets/ticket-pass.component.ts لدرس «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية: تذكرة الصعود الرقمية وتكامل واجهات المتصفح الأصلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/tickets/ticket-pass.component.ts؟",
-          "توجيه محدد في src/app/features/tickets/ticket-pass.component.ts: ركّز على كتابة الصيغة المطلوبة: export class TicketPassComponent {",
-          "كشف الحل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «الفكرة الهندسية: تذكرة الصعود الرقمية وتكامل واجهات المتصفح الأصلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
+          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
         ]
       },
       {
@@ -1249,10 +1249,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/tickets/ticket-pass.component.ts لدرس «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صياغة input.required ودالة printTicket()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/tickets/ticket-pass.component.ts؟",
-          "توجيه محدد في src/app/features/tickets/ticket-pass.component.ts: ركّز على كتابة الصيغة المطلوبة: export class TicketPassComponent {",
-          "كشف الحل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «تشريح صياغة input.required ودالة printTicket()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
+          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
         ]
       },
       {
@@ -1288,10 +1288,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/tickets/ticket-pass.component.ts لدرس «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/tickets/ticket-pass.component.ts؟",
-          "توجيه محدد في src/app/features/tickets/ticket-pass.component.ts: ركّز على كتابة الصيغة المطلوبة: export class TicketPassComponent {",
-          "كشف الحل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
+          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
         ]
       },
       {
@@ -1324,10 +1324,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/tickets/ticket-pass.component.ts لدرس «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/tickets/ticket-pass.component.ts؟",
-          "توجيه محدد في src/app/features/tickets/ticket-pass.component.ts: ركّز على كتابة الصيغة المطلوبة: export class TicketPassComponent {",
-          "كشف الحل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
+          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
         ]
       },
       {
@@ -1366,10 +1366,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/tickets/ticket-pass.component.ts لدرس «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/tickets/ticket-pass.component.ts؟",
-          "توجيه محدد في src/app/features/tickets/ticket-pass.component.ts: ركّز على كتابة الصيغة المطلوبة: export class TicketPassComponent {",
-          "كشف الحل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
+          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
         ]
       }
     ],
@@ -1385,7 +1385,7 @@
       "المرحلة 3: استدعاء window.print()"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)\nexport class TicketPassComponent {",
       "fixedCode": "export class TicketPassComponent {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1445,10 +1445,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.spec.ts لدرس «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية: اختبارات الوحدة السريعة لمخازن الحالة بـ Vitest».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.spec.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.spec.ts: ركّز على كتابة الصيغة المطلوبة: describe('CinemaStore', () => {",
-          "كشف الحل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في src/app/core/store/cinema.store.spec.ts لخطوة «الفكرة الهندسية: اختبارات الوحدة السريعة لمخازن الحالة بـ Vitest»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
         ]
       },
       {
@@ -1482,10 +1482,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.spec.ts لدرس «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صياغة describe و it و expect(actual).toEqual(expected)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.spec.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.spec.ts: ركّز على كتابة الصيغة المطلوبة: describe('CinemaStore', () => {",
-          "كشف الحل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في src/app/core/store/cinema.store.spec.ts لخطوة «تشريح صياغة describe و it و expect(actual).toEqual(expected)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
         ]
       },
       {
@@ -1521,10 +1521,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.spec.ts لدرس «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.spec.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.spec.ts: ركّز على كتابة الصيغة المطلوبة: describe('CinemaStore', () => {",
-          "كشف الحل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في src/app/core/store/cinema.store.spec.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
         ]
       },
       {
@@ -1557,10 +1557,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.spec.ts لدرس «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.spec.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.spec.ts: ركّز على كتابة الصيغة المطلوبة: describe('CinemaStore', () => {",
-          "كشف الحل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في src/app/core/store/cinema.store.spec.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
         ]
       },
       {
@@ -1599,10 +1599,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/core/store/cinema.store.spec.ts لدرس «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/core/store/cinema.store.spec.ts؟",
-          "توجيه محدد في src/app/core/store/cinema.store.spec.ts: ركّز على كتابة الصيغة المطلوبة: describe('CinemaStore', () => {",
-          "كشف الحل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في src/app/core/store/cinema.store.spec.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
+          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
+          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
         ]
       }
     ],
@@ -1618,7 +1618,7 @@
       "المرحلة 3: فحص النتيجة بـ expect()"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "describe(CinemaStore, () => {",
       "fixedCode": "describe('CinemaStore', () => {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1678,10 +1678,10 @@
           }
         ],
         "hints": [
-          "في ملف angular.json لدرس «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية: بناء الإنتاج الأمثل وتقنية Tree-shaking».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في angular.json؟",
-          "توجيه محدد في angular.json: ركّز على كتابة الصيغة المطلوبة: \"optimization\": true",
-          "كشف الحل لملف angular.json: \"optimization\": true"
+          "في angular.json لخطوة «الفكرة الهندسية: بناء الإنتاج الأمثل وتقنية Tree-shaking»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
+          "الصيغة المستهدفة في angular.json: \"optimization\": true",
+          "الحل الكامل لملف angular.json: \"optimization\": true"
         ]
       },
       {
@@ -1715,10 +1715,10 @@
           }
         ],
         "hints": [
-          "في ملف angular.json لدرس «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح إعدادات production داخل ملف angular.json».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في angular.json؟",
-          "توجيه محدد في angular.json: ركّز على كتابة الصيغة المطلوبة: \"optimization\": true",
-          "كشف الحل لملف angular.json: \"optimization\": true"
+          "في angular.json لخطوة «تشريح إعدادات production داخل ملف angular.json»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
+          "الصيغة المستهدفة في angular.json: \"optimization\": true",
+          "الحل الكامل لملف angular.json: \"optimization\": true"
         ]
       },
       {
@@ -1754,10 +1754,10 @@
           }
         ],
         "hints": [
-          "في ملف angular.json لدرس «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في angular.json؟",
-          "توجيه محدد في angular.json: ركّز على كتابة الصيغة المطلوبة: \"optimization\": true",
-          "كشف الحل لملف angular.json: \"optimization\": true"
+          "في angular.json لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
+          "الصيغة المستهدفة في angular.json: \"optimization\": true",
+          "الحل الكامل لملف angular.json: \"optimization\": true"
         ]
       },
       {
@@ -1790,10 +1790,10 @@
           }
         ],
         "hints": [
-          "في ملف angular.json لدرس «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في angular.json؟",
-          "توجيه محدد في angular.json: ركّز على كتابة الصيغة المطلوبة: \"optimization\": true",
-          "كشف الحل لملف angular.json: \"optimization\": true"
+          "في angular.json لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
+          "الصيغة المستهدفة في angular.json: \"optimization\": true",
+          "الحل الكامل لملف angular.json: \"optimization\": true"
         ]
       },
       {
@@ -1832,10 +1832,10 @@
           }
         ],
         "hints": [
-          "في ملف angular.json لدرس «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في angular.json؟",
-          "توجيه محدد في angular.json: ركّز على كتابة الصيغة المطلوبة: \"optimization\": true",
-          "كشف الحل لملف angular.json: \"optimization\": true"
+          "في angular.json لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
+          "الصيغة المستهدفة في angular.json: \"optimization\": true",
+          "الحل الكامل لملف angular.json: \"optimization\": true"
         ]
       }
     ],
@@ -1851,7 +1851,7 @@
       "المرحلة 3: التأكد من خفة الحزمة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "optimization: true",
       "fixedCode": "\"optimization\": true",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1911,10 +1911,10 @@
           }
         ],
         "hints": [
-          "في ملف README.md لدرس «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية: التوثيق المعماري وتأهيل المشاريع لسوق العمل».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في README.md؟",
-          "توجيه محدد في README.md: ركّز على كتابة الصيغة المطلوبة: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "كشف الحل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md لخطوة «الفكرة الهندسية: التوثيق المعماري وتأهيل المشاريع لسوق العمل»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
+          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
+          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
         ]
       },
       {
@@ -1948,10 +1948,10 @@
           }
         ],
         "hints": [
-          "في ملف README.md لدرس «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح هيكل التوثيق المؤسسي وقرارات المعمارية الحديثة».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في README.md؟",
-          "توجيه محدد في README.md: ركّز على كتابة الصيغة المطلوبة: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "كشف الحل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md لخطوة «تشريح هيكل التوثيق المؤسسي وقرارات المعمارية الحديثة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
+          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
+          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
         ]
       },
       {
@@ -1987,10 +1987,10 @@
           }
         ],
         "hints": [
-          "في ملف README.md لدرس «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في README.md؟",
-          "توجيه محدد في README.md: ركّز على كتابة الصيغة المطلوبة: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "كشف الحل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
+          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
+          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
         ]
       },
       {
@@ -2023,10 +2023,10 @@
           }
         ],
         "hints": [
-          "في ملف README.md لدرس «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في README.md؟",
-          "توجيه محدد في README.md: ركّز على كتابة الصيغة المطلوبة: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "كشف الحل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
+          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
+          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
         ]
       },
       {
@@ -2065,10 +2065,10 @@
           }
         ],
         "hints": [
-          "في ملف README.md لدرس «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في README.md؟",
-          "توجيه محدد في README.md: ركّز على كتابة الصيغة المطلوبة: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "كشف الحل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
+          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
+          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
         ]
       }
     ],
@@ -2085,7 +2085,7 @@
       "المرحلة 4: التوظيف"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل\n# منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
       "fixedCode": "# منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

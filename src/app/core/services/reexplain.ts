@@ -122,14 +122,32 @@ export function buildReexplanations(
   const simpleAr = `ببساطة (${lineAr}): ${diagnosis.tier1[0]}\nالمطلوب تعديله الآن: ${diagnosis.tier2[0]}`;
   const simpleEn = `In simple terms (${lineEn}): ${diagnosis.tier1[1]}\nNext single edit: ${diagnosis.tier2[1]}`;
 
-  // Angle 1: Concrete analogy + visual map
-  const analogy = diagnosis.analogy ?? (diagnosis.skill ? SKILL_ANALOGIES[diagnosis.skill] : null);
+  // Angle 1: Concrete analogy + visual map (never repeat tier2/styleTip verbatim!)
+  const trackFallbackAnalogy: Record<string, readonly [string, string]> = {
+    angular: [
+      "ملف النموذج في TypeScript زي بطاقة تعريف جاهزة؛ `export const` بيسمح لبقية المكونات تقرأ القيمة الثابتة بأمان.",
+      "A TypeScript model file is a shared contract; `export const` exposes a typed constant so other components can import it safely."
+    ],
+    database: [
+      "الاستعلام زي تصفية جدول إكسل بالترتيب: تختار الجدول (FROM)، ثم تصفّي الصفوف (WHERE)، ثم تعرض الأعمدة (SELECT).",
+      "A SQL query works like filtering a spreadsheet in order: pick the table (FROM), filter rows (WHERE), then choose columns (SELECT)."
+    ],
+    csharp: [
+      "في C# كل متغير له نوع صارم مكتوب قبله؛ المترجم يراجع النوع والفاصلة المنقوطة قبل التشغيل.",
+      "In C#, every variable has a strict compile-time type; the compiler verifies types and semicolons before running."
+    ]
+  };
+  const analogy =
+    diagnosis.analogy ??
+    (diagnosis.skill ? SKILL_ANALOGIES[diagnosis.skill] : null) ??
+    trackFallbackAnalogy[attempt.track] ??
+    null;
   const visualAr = analogy
-    ? `تشبيه يقرّب الفكرة: ${analogy[0]}\n${diagnosis.styles.visual[0]}`
-    : `${diagnosis.styles.visual[0]}\nالتركيز المطلوب: ${diagnosis.tier2[0]}`;
+    ? `تشبيه يقرّب الفكرة: ${analogy[0]}`
+    : `خريطة سريعة (${lineAr}): قارن بين ما هو مطلوب إضافته وبين ما هو مكتوب فعليًا في المحرر خطوة بخطوة.`;
   const visualEn = analogy
-    ? `Analogy to make it click: ${analogy[1]}\n${diagnosis.styles.visual[1]}`
-    : `${diagnosis.styles.visual[1]}\nFocus on: ${diagnosis.tier2[1]}`;
+    ? `Analogy to make it click: ${analogy[1]}`
+    : `Quick map (${lineEn}): compare what the step asks to add against what is currently in the editor.`;
 
   // Angle 2: Step-by-step mental execution ("يا كمبيوتر") + parallel mini-example
   const parallel = PARALLEL_EXAMPLES[attempt.track] ?? PARALLEL_EXAMPLES["js"];

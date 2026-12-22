@@ -41,7 +41,12 @@
           <span class="pip-overlay">{{ a.text('جارٍ تشغيل التحليل المحلي…', 'Starting local vision…') }}</span>
         }
         @if (status() === 'error') {
-          <span class="pip-overlay error" role="alert">{{ errorText() }}</span>
+          <div class="pip-overlay error" role="alert">
+            <span>{{ errorText() }}</span>
+            <button type="button" class="pip-retry-btn" (click)="restartCamera()">
+              {{ a.text('إعادة تشغيل الكاميرا', 'Restart camera') }}
+            </button>
+          </div>
         }
       </div>
 

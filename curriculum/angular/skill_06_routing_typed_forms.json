@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية لمصفوفة Routes المستقلة ومخرج التوجيه».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes = [",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لـ Routes وخاصية pathMatch: 'full'».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes = [",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes = [",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes = [",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: export const routes: Routes = [",
-          "كشف الحل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
+          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
         ]
       }
     ],
@@ -219,7 +219,7 @@
       "المرحلة 3: عرض المكون في <router-outlet />"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في إعداد المسارات الحديثة ومصفوفة Routes المستقلة\nexport const routes: Routes = [",
       "fixedCode": "export const routes: Routes = [",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -279,10 +279,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «التحميل الكسول للمكونات عبر loadComponent»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية للتحميل الكسول (Lazy Loading) وتقسيم الحزم».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: loadComponent: () => import('./features/booking/booking.component')",
-          "كشف الحل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
+          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
         ]
       },
       {
@@ -316,10 +316,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «التحميل الكسول للمكونات عبر loadComponent»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لخاصية loadComponent والاستيراد الديناميكي».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: loadComponent: () => import('./features/booking/booking.component')",
-          "كشف الحل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
+          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
         ]
       },
       {
@@ -355,10 +355,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «التحميل الكسول للمكونات عبر loadComponent»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: loadComponent: () => import('./features/booking/booking.component')",
-          "كشف الحل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
+          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
         ]
       },
       {
@@ -391,10 +391,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «التحميل الكسول للمكونات عبر loadComponent»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: loadComponent: () => import('./features/booking/booking.component')",
-          "كشف الحل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
+          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
         ]
       },
       {
@@ -433,10 +433,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.routes.ts لدرس «التحميل الكسول للمكونات عبر loadComponent»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.routes.ts؟",
-          "توجيه محدد في src/app/app.routes.ts: ركّز على كتابة الصيغة المطلوبة: loadComponent: () => import('./features/booking/booking.component')",
-          "كشف الحل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
+          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
+          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
+          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
         ]
       }
     ],
@@ -452,7 +452,7 @@
       "المرحلة 3: تنزيلها عند نقر رابط الفيلم فقط"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "loadComponent: () => import(./features/booking/booking.component)",
       "fixedCode": "loadComponent: () => import('./features/booking/booking.component')",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -512,10 +512,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking.component.ts لدرس «قراءة معاملات الرابط الذكية كـ Signal Inputs»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية لربط معاملات الرابط كمدخلات إشارات».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking.component.ts: ركّز على كتابة الصيغة المطلوبة: id = input.required<string>();",
-          "كشف الحل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts لخطوة «الفكرة المعمارية لربط معاملات الرابط كمدخلات إشارات»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
+          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
         ]
       },
       {
@@ -549,10 +549,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking.component.ts لدرس «قراءة معاملات الرابط الذكية كـ Signal Inputs»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لدالة input.required<string>() وربط المسار».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking.component.ts: ركّز على كتابة الصيغة المطلوبة: id = input.required<string>();",
-          "كشف الحل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts لخطوة «تشريح البنية النحوية لدالة input.required<string>() وربط المسار»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
+          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
         ]
       },
       {
@@ -588,10 +588,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking.component.ts لدرس «قراءة معاملات الرابط الذكية كـ Signal Inputs»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking.component.ts: ركّز على كتابة الصيغة المطلوبة: id = input.required<string>();",
-          "كشف الحل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
+          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
         ]
       },
       {
@@ -624,10 +624,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking.component.ts لدرس «قراءة معاملات الرابط الذكية كـ Signal Inputs»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking.component.ts: ركّز على كتابة الصيغة المطلوبة: id = input.required<string>();",
-          "كشف الحل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
+          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
         ]
       },
       {
@@ -666,10 +666,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking.component.ts لدرس «قراءة معاملات الرابط الذكية كـ Signal Inputs»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking.component.ts: ركّز على كتابة الصيغة المطلوبة: id = input.required<string>();",
-          "كشف الحل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
+          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
         ]
       }
     ],
@@ -685,7 +685,7 @@
       "المرحلة 3: سهولة مرتفع"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في قراءة معاملات الرابط الذكية كـ Signal Inputs\nid = input.required<string>()",
       "fixedCode": "id = input.required<string>();",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -745,10 +745,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/guards/booking.guard.ts لدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: حراسة المسارات بدوال وظيفية خفيفة CanActivateFn».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/guards/booking.guard.ts؟",
-          "توجيه محدد في src/app/guards/booking.guard.ts: ركّز على كتابة الصيغة المطلوبة: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "كشف الحل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
+          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
+          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
         ]
       },
       {
@@ -782,10 +782,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/guards/booking.guard.ts لدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صياغة CanActivateFn واستخدام دالة inject(Router)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/guards/booking.guard.ts؟",
-          "توجيه محدد في src/app/guards/booking.guard.ts: ركّز على كتابة الصيغة المطلوبة: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "كشف الحل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
+          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
+          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
         ]
       },
       {
@@ -821,10 +821,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/guards/booking.guard.ts لدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/guards/booking.guard.ts؟",
-          "توجيه محدد في src/app/guards/booking.guard.ts: ركّز على كتابة الصيغة المطلوبة: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "كشف الحل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
+          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
+          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
         ]
       },
       {
@@ -857,10 +857,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/guards/booking.guard.ts لدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/guards/booking.guard.ts؟",
-          "توجيه محدد في src/app/guards/booking.guard.ts: ركّز على كتابة الصيغة المطلوبة: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "كشف الحل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
+          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
+          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
         ]
       },
       {
@@ -899,10 +899,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/guards/booking.guard.ts لدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/guards/booking.guard.ts؟",
-          "توجيه محدد في src/app/guards/booking.guard.ts: ركّز على كتابة الصيغة المطلوبة: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "كشف الحل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
+          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
+          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
         ]
       }
     ],
@@ -919,7 +919,7 @@
       "المرحلة 4: السماح بـ true أو التحويل بـ router.createUrlTree(['/movies'])"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)\nexport const bookingGuard: CanActivateFn = (route, state) => {",
       "fixedCode": "export const bookingGuard: CanActivateFn = (route, state) => {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -979,10 +979,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking-form.component.ts لدرس «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، تأمل كيف تتأثر الصياغة حول حقول وضوابط النموذج عند تنفيذ «الفكرة المعمارية: النماذج الارتكاسية الصارمة والأمان النوعي الكامل».",
-          "تعتمد موثوقية حقول وضوابط النموذج في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking-form.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking-form.component.ts: ركّز على كتابة الصيغة المطلوبة: bookingForm = new FormGroup({",
-          "كشف الحل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
+          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
+          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
         ]
       },
       {
@@ -1016,10 +1016,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking-form.component.ts لدرس «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، تأمل كيف تتأثر الصياغة حول حقول وضوابط النموذج عند تنفيذ «تشريح صياغة FormGroup وخيار { nonNullable: true }».",
-          "تعتمد موثوقية حقول وضوابط النموذج في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking-form.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking-form.component.ts: ركّز على كتابة الصيغة المطلوبة: bookingForm = new FormGroup({",
-          "كشف الحل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
+          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
+          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
         ]
       },
       {
@@ -1055,10 +1055,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking-form.component.ts لدرس «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، تأمل كيف تتأثر الصياغة حول حقول وضوابط النموذج عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية حقول وضوابط النموذج في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking-form.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking-form.component.ts: ركّز على كتابة الصيغة المطلوبة: bookingForm = new FormGroup({",
-          "كشف الحل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
+          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
+          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
         ]
       },
       {
@@ -1091,10 +1091,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking-form.component.ts لدرس «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، تأمل كيف تتأثر الصياغة حول حقول وضوابط النموذج عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية حقول وضوابط النموذج في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking-form.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking-form.component.ts: ركّز على كتابة الصيغة المطلوبة: bookingForm = new FormGroup({",
-          "كشف الحل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
+          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
+          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
         ]
       },
       {
@@ -1133,10 +1133,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/features/booking/booking-form.component.ts لدرس «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، تأمل كيف تتأثر الصياغة حول حقول وضوابط النموذج عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية حقول وضوابط النموذج في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/features/booking/booking-form.component.ts؟",
-          "توجيه محدد في src/app/features/booking/booking-form.component.ts: ركّز على كتابة الصيغة المطلوبة: bookingForm = new FormGroup({",
-          "كشف الحل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
+          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
+          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
         ]
       }
     ],
@@ -1153,7 +1153,7 @@
       "المرحلة 4: نموذج آمن تماماً ضد أخطاء وقت التشغيل"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable\nbookingForm = new FormGroup({",
       "fixedCode": "bookingForm = new FormGroup({",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1213,10 +1213,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/validators/cinema.validators.ts لدرس «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: مدققات الأعمال المخصصة وعقد ValidationErrors».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/validators/cinema.validators.ts؟",
-          "توجيه محدد في src/app/validators/cinema.validators.ts: ركّز على كتابة الصيغة المطلوبة: export function saudiPhoneValidator(): ValidatorFn {",
-          "كشف الحل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts لخطوة «الفكرة المعمارية: مدققات الأعمال المخصصة وعقد ValidationErrors»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
+          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
+          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
         ]
       },
       {
@@ -1250,10 +1250,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/validators/cinema.validators.ts لدرس «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صياغة ValidatorFn واستخدام التعبير النمطي Regex».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/validators/cinema.validators.ts؟",
-          "توجيه محدد في src/app/validators/cinema.validators.ts: ركّز على كتابة الصيغة المطلوبة: export function saudiPhoneValidator(): ValidatorFn {",
-          "كشف الحل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts لخطوة «تشريح صياغة ValidatorFn واستخدام التعبير النمطي Regex»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
+          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
+          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
         ]
       },
       {
@@ -1289,10 +1289,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/validators/cinema.validators.ts لدرس «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/validators/cinema.validators.ts؟",
-          "توجيه محدد في src/app/validators/cinema.validators.ts: ركّز على كتابة الصيغة المطلوبة: export function saudiPhoneValidator(): ValidatorFn {",
-          "كشف الحل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
+          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
+          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
         ]
       },
       {
@@ -1325,10 +1325,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/validators/cinema.validators.ts لدرس «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/validators/cinema.validators.ts؟",
-          "توجيه محدد في src/app/validators/cinema.validators.ts: ركّز على كتابة الصيغة المطلوبة: export function saudiPhoneValidator(): ValidatorFn {",
-          "كشف الحل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
+          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
+          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
         ]
       },
       {
@@ -1367,10 +1367,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/validators/cinema.validators.ts لدرس «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/validators/cinema.validators.ts؟",
-          "توجيه محدد في src/app/validators/cinema.validators.ts: ركّز على كتابة الصيغة المطلوبة: export function saudiPhoneValidator(): ValidatorFn {",
-          "كشف الحل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
+          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
+          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
         ]
       }
     ],
@@ -1387,7 +1387,7 @@
       "المرحلة 4: إرجاع null للصحيح أو { invalidSaudiPhone: true } للخطأ"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)\nexport function saudiPhoneValidator(): ValidatorFn {",
       "fixedCode": "export function saudiPhoneValidator(): ValidatorFn {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

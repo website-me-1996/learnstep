@@ -42,10 +42,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إنشاء مكوّن فرعي لبطاقة الفيلم»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCard",
-          "كشف الحل لملف src/app/movie-card.ts: export class MovieCard"
+          "في src/app/movie-card.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: export class MovieCard",
+          "الحل الكامل لملف src/app/movie-card.ts: export class MovieCard"
         ]
       },
       {
@@ -79,10 +79,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إنشاء مكوّن فرعي لبطاقة الفيلم»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح مكوّن MovieCard الفرعي».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCard",
-          "كشف الحل لملف src/app/movie-card.ts: export class MovieCard"
+          "في src/app/movie-card.ts لخطوة «تشريح مكوّن MovieCard الفرعي»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: export class MovieCard",
+          "الحل الكامل لملف src/app/movie-card.ts: export class MovieCard"
         ]
       },
       {
@@ -118,10 +118,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إنشاء مكوّن فرعي لبطاقة الفيلم»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCard",
-          "كشف الحل لملف src/app/movie-card.ts: export class MovieCard"
+          "في src/app/movie-card.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: export class MovieCard",
+          "الحل الكامل لملف src/app/movie-card.ts: export class MovieCard"
         ]
       },
       {
@@ -154,10 +154,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إنشاء مكوّن فرعي لبطاقة الفيلم»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCard",
-          "كشف الحل لملف src/app/movie-card.ts: export class MovieCard"
+          "في src/app/movie-card.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: export class MovieCard",
+          "الحل الكامل لملف src/app/movie-card.ts: export class MovieCard"
         ]
       },
       {
@@ -196,10 +196,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إنشاء مكوّن فرعي لبطاقة الفيلم»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: export class MovieCard",
-          "كشف الحل لملف src/app/movie-card.ts: export class MovieCard"
+          "في src/app/movie-card.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: export class MovieCard",
+          "الحل الكامل لملف src/app/movie-card.ts: export class MovieCard"
         ]
       }
     ],
@@ -216,7 +216,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في إنشاء مكوّن فرعي لبطاقة الفيلم\nexport class MovieCard",
       "fixedCode": "export class MovieCard",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -272,10 +272,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «تمرير البيانات للمكوّن الابن بـ `input()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly rating = input<number>(4.8);",
-          "كشف الحل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
+          "في src/app/movie-card.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly rating =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly rating = input<number>(4.8);",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
         ]
       },
       {
@@ -309,10 +309,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «تمرير البيانات للمكوّن الابن بـ `input()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح Signal Input الجديد».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly rating = input<number>(4.8);",
-          "كشف الحل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
+          "في src/app/movie-card.ts لخطوة «تشريح Signal Input الجديد»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly rating =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly rating = input<number>(4.8);",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
         ]
       },
       {
@@ -348,10 +348,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «تمرير البيانات للمكوّن الابن بـ `input()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly rating = input<number>(4.8);",
-          "كشف الحل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
+          "في src/app/movie-card.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly rating =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly rating = input<number>(4.8);",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
         ]
       },
       {
@@ -384,10 +384,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «تمرير البيانات للمكوّن الابن بـ `input()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly rating = input<number>(4.8);",
-          "كشف الحل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
+          "في src/app/movie-card.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly rating =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly rating = input<number>(4.8);",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
         ]
       },
       {
@@ -426,10 +426,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «تمرير البيانات للمكوّن الابن بـ `input()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly rating = input<number>(4.8);",
-          "كشف الحل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
+          "في src/app/movie-card.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly rating =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly rating = input<number>(4.8);",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly rating = input<number>(4.8);"
         ]
       }
     ],
@@ -446,7 +446,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في تمرير البيانات للمكوّن الابن بـ `input()`\nreadonly rating = input<number>(4.8)",
       "fixedCode": "readonly rating = input<number>(4.8);",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -502,10 +502,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إرسال الأحداث للمكون الأب بـ `output()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly selected = output<number>();",
-          "كشف الحل لملف src/app/movie-card.ts: readonly selected = output<number>();"
+          "في src/app/movie-card.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly selected = output<number>();",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly selected = output<number>();"
         ]
       },
       {
@@ -539,10 +539,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إرسال الأحداث للمكون الأب بـ `output()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح دالة output() الجديدة».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly selected = output<number>();",
-          "كشف الحل لملف src/app/movie-card.ts: readonly selected = output<number>();"
+          "في src/app/movie-card.ts لخطوة «تشريح دالة output() الجديدة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly selected = output<number>();",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly selected = output<number>();"
         ]
       },
       {
@@ -578,10 +578,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إرسال الأحداث للمكون الأب بـ `output()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly selected = output<number>();",
-          "كشف الحل لملف src/app/movie-card.ts: readonly selected = output<number>();"
+          "في src/app/movie-card.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly selected = output<number>();",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly selected = output<number>();"
         ]
       },
       {
@@ -614,10 +614,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إرسال الأحداث للمكون الأب بـ `output()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly selected = output<number>();",
-          "كشف الحل لملف src/app/movie-card.ts: readonly selected = output<number>();"
+          "في src/app/movie-card.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly selected = output<number>();",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly selected = output<number>();"
         ]
       },
       {
@@ -656,10 +656,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/movie-card.ts لدرس «إرسال الأحداث للمكون الأب بـ `output()`»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/movie-card.ts؟",
-          "توجيه محدد في src/app/movie-card.ts: ركّز على كتابة الصيغة المطلوبة: readonly selected = output<number>();",
-          "كشف الحل لملف src/app/movie-card.ts: readonly selected = output<number>();"
+          "في src/app/movie-card.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly selected =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/movie-card.ts؟",
+          "الصيغة المستهدفة في src/app/movie-card.ts: readonly selected = output<number>();",
+          "الحل الكامل لملف src/app/movie-card.ts: readonly selected = output<number>();"
         ]
       }
     ],
@@ -676,7 +676,7 @@
       "المرحلة 3: يلتقطها الأب (selected)=\"onSelect($event)\""
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في إرسال الأحداث للمكون الأب بـ `output()`\nreadonly selected = output<number>()",
       "fixedCode": "readonly selected = output<number>();",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -732,10 +732,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «استخدام المكوّن الفرعي داخل المكوّن الرئيسي»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: import { MovieCard } from './movie-card';",
-          "كشف الحل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
+          "في src/app/app.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ import { MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: import { MovieCard } from './movie-card';",
+          "الحل الكامل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
         ]
       },
       {
@@ -769,10 +769,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «استخدام المكوّن الفرعي داخل المكوّن الرئيسي»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح عبارة الاستيراد».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: import { MovieCard } from './movie-card';",
-          "كشف الحل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
+          "في src/app/app.ts لخطوة «تشريح عبارة الاستيراد»، أضف أو حدّث المقطع المطلوب (يبدأ بـ import { MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: import { MovieCard } from './movie-card';",
+          "الحل الكامل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
         ]
       },
       {
@@ -808,10 +808,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «استخدام المكوّن الفرعي داخل المكوّن الرئيسي»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: import { MovieCard } from './movie-card';",
-          "كشف الحل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ import { MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: import { MovieCard } from './movie-card';",
+          "الحل الكامل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
         ]
       },
       {
@@ -844,10 +844,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «استخدام المكوّن الفرعي داخل المكوّن الرئيسي»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: import { MovieCard } from './movie-card';",
-          "كشف الحل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ import { MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: import { MovieCard } from './movie-card';",
+          "الحل الكامل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
         ]
       },
       {
@@ -886,10 +886,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «استخدام المكوّن الفرعي داخل المكوّن الرئيسي»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: import { MovieCard } from './movie-card';",
-          "كشف الحل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ import { MovieCard) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: import { MovieCard } from './movie-card';",
+          "الحل الكامل لملف src/app/app.ts: import { MovieCard } from './movie-card';"
         ]
       }
     ],
@@ -906,7 +906,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "import { MovieCard } from ./movie-card;",
       "fixedCode": "import { MovieCard } from './movie-card';",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

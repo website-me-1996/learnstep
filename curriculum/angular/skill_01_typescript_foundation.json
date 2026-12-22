@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const defaultCinemaCity: string = 'الرياض';",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح الأنواع البدائية (Primitive Types) والتصريح الصريح».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const defaultCinemaCity: string = 'الرياض';",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const defaultCinemaCity: string = 'الرياض';",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const defaultCinemaCity: string = 'الرياض';",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const defaultCinemaCity: string = 'الرياض';",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
         ]
       }
     ],
@@ -219,7 +219,7 @@
       "المرحلة 3: تحويل (Transpilation) إلى JavaScript نظيف يعمل في المتصفح"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "export const defaultCinemaCity: string = الرياض;",
       "fixedCode": "export const defaultCinemaCity: string = 'الرياض';",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -279,10 +279,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «مصفوفات البيانات والـ Tuples في TypeScript»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
         ]
       },
       {
@@ -316,10 +316,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «مصفوفات البيانات والـ Tuples في TypeScript»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح مصفوفات الأنواع والـ Tuples والـ readonly».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
         ]
       },
       {
@@ -355,10 +355,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «مصفوفات البيانات والـ Tuples في TypeScript»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
         ]
       },
       {
@@ -391,10 +391,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «مصفوفات البيانات والـ Tuples في TypeScript»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
         ]
       },
       {
@@ -433,10 +433,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «مصفوفات البيانات والـ Tuples في TypeScript»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "كشف الحل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
+          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
         ]
       }
     ],
@@ -453,7 +453,7 @@
       "المرحلة 4: حماية تصنيفات الأفلام من التلاعب"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "export const cinemaGenres: readonly string[] = [أكشن, 'دراما', 'كوميديا', 'خيال علمي'];",
       "fixedCode": "export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -513,10 +513,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «واجهات البيانات (Interfaces) وهيكلة كائنات السينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface Movie {",
-          "كشف الحل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «الفكرة الأساسية ومخطط التدفق».",
+          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
         ]
       },
       {
@@ -550,10 +550,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «واجهات البيانات (Interfaces) وهيكلة كائنات السينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تشريح واجهة البيانات (Interface Anatomy)».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface Movie {",
-          "كشف الحل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «تشريح واجهة البيانات (Interface Anatomy)».",
+          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
         ]
       },
       {
@@ -589,10 +589,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «واجهات البيانات (Interfaces) وهيكلة كائنات السينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface Movie {",
-          "كشف الحل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «اكتب وطبّق في المحرر».",
+          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
         ]
       },
       {
@@ -625,10 +625,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «واجهات البيانات (Interfaces) وهيكلة كائنات السينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface Movie {",
-          "كشف الحل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
+          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
         ]
       },
       {
@@ -667,10 +667,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/movie.model.ts لدرس «واجهات البيانات (Interfaces) وهيكلة كائنات السينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/movie.model.ts؟",
-          "توجيه محدد في src/app/models/movie.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface Movie {",
-          "كشف الحل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
+          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
+          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
         ]
       }
     ],
@@ -687,7 +687,7 @@
       "المرحلة 4: منع الأخطاء الإملائية وتفكك البيانات"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في واجهات البيانات (Interfaces) وهيكلة كائنات السينما\nexport interface Movie {",
       "fixedCode": "export interface Movie {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -747,10 +747,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/seat.model.ts لدرس «الأنواع المركبة (Type Aliases) والـ Union Types»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/seat.model.ts؟",
-          "توجيه محدد في src/app/models/seat.model.ts: ركّز على كتابة الصيغة المطلوبة: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "كشف الحل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «الفكرة الأساسية ومخطط التدفق».",
+          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
+          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
         ]
       },
       {
@@ -784,10 +784,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/seat.model.ts لدرس «الأنواع المركبة (Type Aliases) والـ Union Types»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تشريح الأسماء المستعارة والاتحاد (Type Aliases & Unions)».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/seat.model.ts؟",
-          "توجيه محدد في src/app/models/seat.model.ts: ركّز على كتابة الصيغة المطلوبة: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "كشف الحل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «تشريح الأسماء المستعارة والاتحاد (Type Aliases & Unions)».",
+          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
+          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
         ]
       },
       {
@@ -823,10 +823,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/seat.model.ts لدرس «الأنواع المركبة (Type Aliases) والـ Union Types»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/seat.model.ts؟",
-          "توجيه محدد في src/app/models/seat.model.ts: ركّز على كتابة الصيغة المطلوبة: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "كشف الحل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «اكتب وطبّق في المحرر».",
+          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
+          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
         ]
       },
       {
@@ -859,10 +859,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/seat.model.ts لدرس «الأنواع المركبة (Type Aliases) والـ Union Types»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/seat.model.ts؟",
-          "توجيه محدد في src/app/models/seat.model.ts: ركّز على كتابة الصيغة المطلوبة: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "كشف الحل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
+          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
+          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
         ]
       },
       {
@@ -901,10 +901,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/seat.model.ts لدرس «الأنواع المركبة (Type Aliases) والـ Union Types»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/seat.model.ts؟",
-          "توجيه محدد في src/app/models/seat.model.ts: ركّز على كتابة الصيغة المطلوبة: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "كشف الحل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
+          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
+          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
         ]
       }
     ],
@@ -921,7 +921,7 @@
       "المرحلة 4: منع النصوص العشوائية وحماية تسعير المقاعد"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "export type SeatTier = standard | 'vip' | 'suite';",
       "fixedCode": "export type SeatTier = 'standard' | 'vip' | 'suite';",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -981,10 +981,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/pricing.utils.ts لدرس «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/pricing.utils.ts؟",
-          "توجيه محدد في src/app/models/pricing.utils.ts: ركّز على كتابة الصيغة المطلوبة: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "كشف الحل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
+          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
+          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
         ]
       },
       {
@@ -1018,10 +1018,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/pricing.utils.ts لدرس «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح توقيع الدالة وأنواع الإرجاع (Function Signature)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/pricing.utils.ts؟",
-          "توجيه محدد في src/app/models/pricing.utils.ts: ركّز على كتابة الصيغة المطلوبة: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "كشف الحل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts لخطوة «تشريح توقيع الدالة وأنواع الإرجاع (Function Signature)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
+          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
+          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
         ]
       },
       {
@@ -1057,10 +1057,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/pricing.utils.ts لدرس «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/pricing.utils.ts؟",
-          "توجيه محدد في src/app/models/pricing.utils.ts: ركّز على كتابة الصيغة المطلوبة: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "كشف الحل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
+          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
+          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
         ]
       },
       {
@@ -1093,10 +1093,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/pricing.utils.ts لدرس «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/pricing.utils.ts؟",
-          "توجيه محدد في src/app/models/pricing.utils.ts: ركّز على كتابة الصيغة المطلوبة: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "كشف الحل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
+          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
+          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
         ]
       },
       {
@@ -1135,10 +1135,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/pricing.utils.ts لدرس «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/pricing.utils.ts؟",
-          "توجيه محدد في src/app/models/pricing.utils.ts: ركّز على كتابة الصيغة المطلوبة: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "كشف الحل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
+          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
+          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
         ]
       }
     ],
@@ -1154,7 +1154,7 @@
       "المرحلة 3: ناتج رقمي مضمون (: number)"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في كتابة الدوال بدقة بالغة (Typed Functions & Return Types)\nexport function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
       "fixedCode": "export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1214,10 +1214,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/hall.model.ts لدرس «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/hall.model.ts؟",
-          "توجيه محدد في src/app/models/hall.model.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaHall {",
-          "كشف الحل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
+          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
         ]
       },
       {
@@ -1251,10 +1251,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/hall.model.ts لدرس «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح الأصناف ومحددات الوصول ومعلمات المنشئ (Parameter Properties)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/hall.model.ts؟",
-          "توجيه محدد في src/app/models/hall.model.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaHall {",
-          "كشف الحل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts لخطوة «تشريح الأصناف ومحددات الوصول ومعلمات المنشئ (Parameter Properties)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
+          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
         ]
       },
       {
@@ -1290,10 +1290,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/hall.model.ts لدرس «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/hall.model.ts؟",
-          "توجيه محدد في src/app/models/hall.model.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaHall {",
-          "كشف الحل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
+          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
         ]
       },
       {
@@ -1326,10 +1326,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/hall.model.ts لدرس «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/hall.model.ts؟",
-          "توجيه محدد في src/app/models/hall.model.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaHall {",
-          "كشف الحل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
+          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
         ]
       },
       {
@@ -1368,10 +1368,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/hall.model.ts لدرس «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/hall.model.ts؟",
-          "توجيه محدد في src/app/models/hall.model.ts: ركّز على كتابة الصيغة المطلوبة: export class CinemaHall {",
-          "كشف الحل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
+          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
         ]
       }
     ],
@@ -1388,7 +1388,7 @@
       "المرحلة 4: إتاحة دوال الاستعلام الآمنة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول\nexport class CinemaHall {",
       "fixedCode": "export class CinemaHall {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1448,10 +1448,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/api-response.model.ts لدرس «القوالب العامة المتقدمة (Generics <T>)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/api-response.model.ts؟",
-          "توجيه محدد في src/app/models/api-response.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface ApiResponse<T> {",
-          "كشف الحل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «الفكرة الأساسية ومخطط التدفق».",
+          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
+          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
         ]
       },
       {
@@ -1485,10 +1485,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/api-response.model.ts لدرس «القوالب العامة المتقدمة (Generics <T>)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تشريح معامل النوع العام (Type Parameter <T>)».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/api-response.model.ts؟",
-          "توجيه محدد في src/app/models/api-response.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface ApiResponse<T> {",
-          "كشف الحل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «تشريح معامل النوع العام (Type Parameter <T>)».",
+          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
+          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
         ]
       },
       {
@@ -1524,10 +1524,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/api-response.model.ts لدرس «القوالب العامة المتقدمة (Generics <T>)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/api-response.model.ts؟",
-          "توجيه محدد في src/app/models/api-response.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface ApiResponse<T> {",
-          "كشف الحل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «اكتب وطبّق في المحرر».",
+          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
+          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
         ]
       },
       {
@@ -1560,10 +1560,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/api-response.model.ts لدرس «القوالب العامة المتقدمة (Generics <T>)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/api-response.model.ts؟",
-          "توجيه محدد في src/app/models/api-response.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface ApiResponse<T> {",
-          "كشف الحل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
+          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
+          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
         ]
       },
       {
@@ -1602,10 +1602,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/api-response.model.ts لدرس «القوالب العامة المتقدمة (Generics <T>)»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/api-response.model.ts؟",
-          "توجيه محدد في src/app/models/api-response.model.ts: ركّز على كتابة الصيغة المطلوبة: export interface ApiResponse<T> {",
-          "كشف الحل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
+          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
+          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
         ]
       }
     ],
@@ -1621,7 +1621,7 @@
       "المرحلة 3: كائن استجابة يضمن أن data مصفوفة أفلام نقية دون any"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في القوالب العامة المتقدمة (Generics <T>)\nexport interface ApiResponse<T> {",
       "fixedCode": "export interface ApiResponse<T> {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1681,10 +1681,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «التعدادات (Enums) وإدارة الحالات الثابتة للسينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export enum BookingStatus {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
         ]
       },
       {
@@ -1718,10 +1718,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «التعدادات (Enums) وإدارة الحالات الثابتة للسينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تشريح صياغة التعداد (Enum Syntax)».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export enum BookingStatus {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts لخطوة «تشريح صياغة التعداد (Enum Syntax)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
         ]
       },
       {
@@ -1757,10 +1757,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «التعدادات (Enums) وإدارة الحالات الثابتة للسينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export enum BookingStatus {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
         ]
       },
       {
@@ -1793,10 +1793,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «التعدادات (Enums) وإدارة الحالات الثابتة للسينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export enum BookingStatus {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
         ]
       },
       {
@@ -1835,10 +1835,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «التعدادات (Enums) وإدارة الحالات الثابتة للسينما»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export enum BookingStatus {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
         ]
       }
     ],
@@ -1855,7 +1855,7 @@
       "المرحلة 4: تتبع تدفق الحجز بدقة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في التعدادات (Enums) وإدارة الحالات الثابتة للسينما\nexport enum BookingStatus {",
       "fixedCode": "export enum BookingStatus {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1915,10 +1915,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/metadata.demo.ts لدرس «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/metadata.demo.ts؟",
-          "توجيه محدد في src/app/models/metadata.demo.ts: ركّز على كتابة الصيغة المطلوبة: export function LogComponent(target: Function) {",
-          "كشف الحل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
+          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
+          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
         ]
       },
       {
@@ -1952,10 +1952,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/metadata.demo.ts لدرس «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح دالة الزخرف (Decorator Anatomy)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/metadata.demo.ts؟",
-          "توجيه محدد في src/app/models/metadata.demo.ts: ركّز على كتابة الصيغة المطلوبة: export function LogComponent(target: Function) {",
-          "كشف الحل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts لخطوة «تشريح دالة الزخرف (Decorator Anatomy)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
+          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
+          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
         ]
       },
       {
@@ -1991,10 +1991,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/metadata.demo.ts لدرس «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/metadata.demo.ts؟",
-          "توجيه محدد في src/app/models/metadata.demo.ts: ركّز على كتابة الصيغة المطلوبة: export function LogComponent(target: Function) {",
-          "كشف الحل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
+          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
+          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
         ]
       },
       {
@@ -2027,10 +2027,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/metadata.demo.ts لدرس «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/metadata.demo.ts؟",
-          "توجيه محدد في src/app/models/metadata.demo.ts: ركّز على كتابة الصيغة المطلوبة: export function LogComponent(target: Function) {",
-          "كشف الحل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
+          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
+          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
         ]
       },
       {
@@ -2069,10 +2069,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/metadata.demo.ts لدرس «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/metadata.demo.ts؟",
-          "توجيه محدد في src/app/models/metadata.demo.ts: ركّز على كتابة الصيغة المطلوبة: export function LogComponent(target: Function) {",
-          "كشف الحل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
+          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
+          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
         ]
       }
     ],
@@ -2089,7 +2089,7 @@
       "المرحلة 4: تعرف النظام على طبيعة ودور الصنف"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular\nexport function LogComponent(target: Function) {",
       "fixedCode": "export function LogComponent(target: Function) {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -2149,10 +2149,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
         ]
       },
       {
@@ -2186,10 +2186,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح عاملي الأمان (?.) و (??)».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts لخطوة «تشريح عاملي الأمان (?.) و (??)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
         ]
       },
       {
@@ -2225,10 +2225,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
         ]
       },
       {
@@ -2261,10 +2261,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
         ]
       },
       {
@@ -2303,10 +2303,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/models/booking.model.ts لدرس «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/models/booking.model.ts؟",
-          "توجيه محدد في src/app/models/booking.model.ts: ركّز على كتابة الصيغة المطلوبة: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "كشف الحل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
+          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
+          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
         ]
       }
     ],
@@ -2323,7 +2323,7 @@
       "المرحلة 4: واجهة مستقرة تماماً دون انهيار"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في الأمان التام ضد القيم المعدومة (Null Safety & Operators)\nexport function getCustomerPhone(customer?: { phone?: string }): string {",
       "fixedCode": "export function getCustomerPhone(customer?: { phone?: string }): string {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

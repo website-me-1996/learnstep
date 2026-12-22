@@ -5,7 +5,9 @@ import { SourceEditorComponent } from "./source-editor.component";
 import { answerIssue } from "./angular-answer";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
-import { Component, DestroyRef, OnInit, inject, input, signal } from "@angular/core";
+import { FocusAiService } from "../../../core/services/focus-ai.service";
+import { playHarmonicRewardChime } from "../../../core/focus-ai";
+import { Component, DestroyRef, OnInit, effect, inject, input, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { AngularWorkspaceStorageService } from "../../../core/services/angular-workspace-storage.service";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
@@ -27,6 +29,7 @@ export class AngularSessionComponent implements OnInit {
   readonly lesson=input.required<CourseLesson>();
   readonly course=input.required<CourseDocument>();
   readonly a=inject(AppearancePreferencesService);
+  readonly focusAi=inject(FocusAiService);
   private readonly locale=inject(CurriculumLocaleService);
   private readonly store=inject(SpecialStorage);
   private readonly db=inject(AngularWorkspaceStorageService);
@@ -46,7 +49,17 @@ export class AngularSessionComponent implements OnInit {
   readonly terminal=signal("");
   private buildController?:AbortController;
   private verifiedBuild="";
-  constructor(){ this.ref.onDestroy(()=>this.cancelBuild()); }
+  constructor(){
+    this.ref.onDestroy(()=>this.cancelBuild());
+    effect(() => {
+      if (this.focusAi.ghostEnabled() && this.ready()) {
+        this.focusAi.updateGhostMatch(this.files[this.path] ?? "", this.ghostTarget);
+      }
+    });
+  }
+  get ghostTarget(): string {
+    return (this.lesson().expected || this.lesson().code || "").trim();
+  }
   cancelBuild(){this.buildController?.abort();}
 
   async runBuild(){
@@ -129,6 +142,9 @@ export class AngularSessionComponent implements OnInit {
     this.files[this.path]=code;
     this.message.set(""); this.failedAttempt.set(null); this.hints.set(0);
     this.dirty.set(true);
+    if (this.focusAi.ghostEnabled()) {
+      this.focusAi.updateGhostMatch(code, this.ghostTarget);
+    }
   }
 
   async save(index=this.index,mode=this.mode,finish=false,practice=false){
@@ -208,8 +224,19 @@ export class AngularSessionComponent implements OnInit {
       if(!pass) this.failedAttempt.set({
         profile:this.store.profile,track:"angular",line,kind:kind??(quiz?"concept":"snippet"),
         task:step.instruction,attemptKey,observed:observed??[this.message(),this.message()],excerpt:quiz?"":line?code.split("\n")[line-1]:code,
-        userCode:quiz?"":code,targetCode:quiz?"":(lesson.code??"")
+        userCode:quiz?"":code,targetCode:quiz?"":(lesson.expected??lesson.code??"")
       });
+      if (!pass && !quiz) {
+        this.focusAi.onFailedAttempt(code, {
+          id: lesson.id,
+          trackKey: "angular",
+          title: lesson.title,
+          task: step.instruction,
+          syntaxBlueprint: lesson.expected ?? lesson.code ?? ""
+        });
+      } else if (pass) {
+        playHarmonicRewardChime(quiz, this.focusAi.sensoryEnabled());
+      }
       this.tutor.noteAttemptResult(this.store.profile,"angular",step.instruction,pass,attemptKey);
       const result=this.rewards.record(this.store.profile,"angular",{
         lessonId:lesson.id,lessonIndex:this.order,publicConcept:lesson.title,stepId:step.id,activity:step.type??step.id,line

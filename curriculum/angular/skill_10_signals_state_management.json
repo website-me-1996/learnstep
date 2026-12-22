@@ -42,10 +42,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «إنشاء إشارة تفاعلية (`signal()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly ticketCount = signal<number>(1);",
-          "كشف الحل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
+          "في src/app/app.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly ticketCount =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly ticketCount = signal<number>(1);",
+          "الحل الكامل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
         ]
       },
       {
@@ -79,10 +79,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «إنشاء إشارة تفاعلية (`signal()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح دالة signal()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly ticketCount = signal<number>(1);",
-          "كشف الحل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
+          "في src/app/app.ts لخطوة «تشريح دالة signal()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly ticketCount =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly ticketCount = signal<number>(1);",
+          "الحل الكامل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
         ]
       },
       {
@@ -118,10 +118,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «إنشاء إشارة تفاعلية (`signal()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly ticketCount = signal<number>(1);",
-          "كشف الحل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly ticketCount =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly ticketCount = signal<number>(1);",
+          "الحل الكامل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
         ]
       },
       {
@@ -154,10 +154,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «إنشاء إشارة تفاعلية (`signal()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly ticketCount = signal<number>(1);",
-          "كشف الحل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly ticketCount =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly ticketCount = signal<number>(1);",
+          "الحل الكامل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
         ]
       },
       {
@@ -196,10 +196,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «إنشاء إشارة تفاعلية (`signal()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly ticketCount = signal<number>(1);",
-          "كشف الحل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly ticketCount =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly ticketCount = signal<number>(1);",
+          "الحل الكامل لملف src/app/app.ts: readonly ticketCount = signal<number>(1);"
         ]
       }
     ],
@@ -216,7 +216,7 @@
       "المرحلة 3: قراءة القيمة ticketCount() في القالب"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في إنشاء إشارة تفاعلية (`signal()`)\nreadonly ticketCount = signal<number>(1)",
       "fixedCode": "readonly ticketCount = signal<number>(1);",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -272,10 +272,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تحديث الإشارة بالدوال (`update()` و `set()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
-          "كشف الحل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
+          "في src/app/app.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ increaseTickets(): void {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
+          "الحل الكامل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
         ]
       },
       {
@@ -309,10 +309,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تحديث الإشارة بالدوال (`update()` و `set()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح دالة update()».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
-          "كشف الحل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
+          "في src/app/app.ts لخطوة «تشريح دالة update()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ increaseTickets(): void {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
+          "الحل الكامل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
         ]
       },
       {
@@ -348,10 +348,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تحديث الإشارة بالدوال (`update()` و `set()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
-          "كشف الحل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ increaseTickets(): void {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
+          "الحل الكامل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
         ]
       },
       {
@@ -384,10 +384,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تحديث الإشارة بالدوال (`update()` و `set()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
-          "كشف الحل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ increaseTickets(): void {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
+          "الحل الكامل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
         ]
       },
       {
@@ -426,10 +426,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تحديث الإشارة بالدوال (`update()` و `set()`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
-          "كشف الحل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ increaseTickets(): void {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
+          "الحل الكامل لملف src/app/app.ts: increaseTickets(): void { this.ticketCount.update((count) => count + 1); }"
         ]
       }
     ],
@@ -446,7 +446,7 @@
       "المرحلة 3: تتغير الإشارة والواجهة فوريًا"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في تحديث الإشارة بالدوال (`update()` و `set()`)\nincreaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
       "fixedCode": "increaseTickets(): void { this.ticketCount.update((count) => count + 1); }",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -502,10 +502,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الحسابات التلقائية الذكية (`computed()`)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly totalPrice = computed(() => this.ticketCount() * 85);",
-          "كشف الحل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);",
+          "الحل الكامل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
         ]
       },
       {
@@ -539,10 +539,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الحسابات التلقائية الذكية (`computed()`)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تشريح دالة computed()».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly totalPrice = computed(() => this.ticketCount() * 85);",
-          "كشف الحل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);",
+          "الحل الكامل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
         ]
       },
       {
@@ -578,10 +578,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الحسابات التلقائية الذكية (`computed()`)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly totalPrice = computed(() => this.ticketCount() * 85);",
-          "كشف الحل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);",
+          "الحل الكامل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
         ]
       },
       {
@@ -614,10 +614,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الحسابات التلقائية الذكية (`computed()`)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly totalPrice = computed(() => this.ticketCount() * 85);",
-          "كشف الحل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);",
+          "الحل الكامل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
         ]
       },
       {
@@ -656,10 +656,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الحسابات التلقائية الذكية (`computed()`)»، تأمل كيف تتأثر الصياغة حول دالة الإشارة التفاعلية (Signals) عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية دالة الإشارة التفاعلية (Signals) في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly totalPrice = computed(() => this.ticketCount() * 85);",
-          "كشف الحل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
+          "في src/app/app.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
+          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);",
+          "الحل الكامل لملف src/app/app.ts: readonly totalPrice = computed(() => this.ticketCount() * 85);"
         ]
       }
     ],
@@ -676,7 +676,7 @@
       "المرحلة 3: يتحدث الإجمالي تلقائيًا دون كتابة أي كود إضافي"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في الحسابات التلقائية الذكية (`computed()`)\nreadonly totalPrice = computed(() => this.ticketCount() * 85)",
       "fixedCode": "readonly totalPrice = computed(() => this.ticketCount() * 85);",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -732,10 +732,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الإشارات في واجهة التطبيق»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
-          "كشف الحل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
+          "الحل الكامل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
         ]
       },
       {
@@ -769,10 +769,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الإشارات في واجهة التطبيق»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تشريح استدعاء الإشارة في القالب».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
-          "كشف الحل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
+          "الحل الكامل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
         ]
       },
       {
@@ -808,10 +808,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الإشارات في واجهة التطبيق»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
-          "كشف الحل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
+          "الحل الكامل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
         ]
       },
       {
@@ -844,10 +844,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الإشارات في واجهة التطبيق»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
-          "كشف الحل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
+          "الحل الكامل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
         ]
       },
       {
@@ -886,10 +886,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض الإشارات في واجهة التطبيق»، تأمل كيف تتأثر الصياغة حول ربط القيمة داخل القالب {{ ... }} عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية ربط القيمة داخل القالب {{ ... }} في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
-          "كشف الحل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
+          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
+          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
+          "الصيغة المستهدفة في src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
+          "الحل الكامل لملف src/app/app.html: <div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>"
         ]
       }
     ],
@@ -906,7 +906,7 @@
       "المرحلة 3: شاشة أسعار حية متجاوبة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "<div class=ticket-summary><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
       "fixedCode": "<div class=\"ticket-summary\"><span>التذاكر: {{ ticketCount() }}</span><span>الإجمالي: {{ totalPrice() }} ج.م</span></div>",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

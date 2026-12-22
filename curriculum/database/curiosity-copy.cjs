@@ -114,48 +114,69 @@ function findTopicHook(title, phaseFrame) {
   return phaseFrame.lead;
 }
 
+function extractSqlClauses(code) {
+  const found = [];
+  const candidates = [
+    "SELECT", "DISTINCT", "FROM", "WHERE", "GROUP BY", "HAVING", "ORDER BY",
+    "LIMIT", "OFFSET", "INNER JOIN", "LEFT JOIN", "RIGHT JOIN", "FULL JOIN",
+    "CREATE TABLE", "PRIMARY KEY", "FOREIGN KEY", "UNIQUE", "CHECK",
+    "INSERT INTO", "UPDATE", "DELETE", "WITH", "OVER", "CREATE INDEX",
+    "BEGIN", "COMMIT", "ROLLBACK", "CASE", "COALESCE", "EXPLAIN"
+  ];
+  const upper = String(code || "").toUpperCase();
+  for (const c of candidates) {
+    if (upper.includes(c) && !found.includes(c)) found.push(c);
+  }
+  return found.slice(0, 3);
+}
+
 function makeDatabaseCopy({ module, title, order, code, changes, project, analysis }) {
   const frame = PHASE_FRAMES[module.id] || PHASE_FRAMES["phase-0-foundations"];
   const topicHook = findTopicHook(title, frame);
+  const clauses = extractSqlClauses(code);
+  const clauseText = clauses.length ? `عبر ${clauses.join(" و")}` : "بتمثيل منظم للبيانات";
+  const firstChange = (changes && changes[0]) ? changes[0] : null;
+  const targetDetail = firstChange && firstChange.to && !/^(decision|tested|accepted)_context$/.test(firstChange.to)
+    ? ` (${firstChange.to})`
+    : "";
 
-  const summary = topicHook + " في هذا الدرس نختبر أثر «" + title + "» عمليًا داخل مثال " + project + ".";
-  const concept = topicHook + " حول موضوع «" + title + "»، لا نحاول حسم كل التفاصيل دفعة واحدة؛ نحدد الحقيقة الأساسية أمامنا ثم نختبر كيف ينعكس القرار داخل المثال.";
-  const whyUse = frame.why + " في سياق «" + title + "»، تجاهل هذا الفهم يظهر لاحقًا كبيانات متناقضة أو تقارير تحتاج مراجعة يدوية.";
+  const summary = `في درس «${title}» نطبّق الحل عمليًا ${clauseText} داخل مثال ${project}.`;
+  const concept = `${topicHook} في «${title}» نركّز على تحديد القاعدة المطلوبة ${clauseText}${targetDetail} ومراقبة أثرها المباشر على الصفوف الناتجة.`;
+  const whyUse = `${frame.why} تطبيق «${title}» بدقة داخل ${project} يحفظ اتساق البيانات ويمنع أخطاء التقارير الصامتة.`;
   const browserMechanics = frame.mechanics + (analysis
-    ? " وبما أننا في مرحلة التحليل، يوثق المحرر القرار في تعليق واضح بجانب استعلام مختصر لنربط التفكير بالنتيجة."
-    : " عند التشغيل ترى كيف يتأثر سلوك الاستعلام أو المخطط مباشرة بالقرار الذي اتخذته.");
+    ? ` في مثال «${title}»، ندوّن قرار التحليل بوضوح بجانب الاستعلام لنربط القاعدة بالنتيجة.`
+    : ` عند تشغيل مثال «${title}» (${clauses.join(" / ") || "SQL"}) ترى أثر التعديل مباشرة على الجدول الناتج.`);
 
   const breakdown = [
-    "السؤال المحرك: " + topicHook,
-    "نطاق القرار في «" + title + "» ضمن سياق " + project + " مع إبقاء المجهول واضحًا.",
-    "الأثر المتوقع: " + frame.stepCue
+    `الهدف في «${title}»: ${topicHook}`,
+    `الأدوات المستخدمة في المثال: ${clauses.length ? clauses.join(" + ") : "تحديد الكيانات وقواعد العمل"} داخل ${project}.`,
+    `نقطة الفحص: ${frame.stepCue}`
   ];
 
   const steps = changes.map(function (change, stepIndex) {
     const stepNo = stepIndex + 1;
     const isFinalStep = stepIndex === changes.length - 1;
+    const isGenericCtx = /^(lesson|decision|tested|accepted)_context$/.test(change.from || "");
     const objective = stepNo === 1
-      ? "تمييز المدخل الأساسي لقرار «" + title + "» قبل إضافة تفاصيل أخرى."
+      ? `تطبيق الخطوة الأولى في «${title}»: ${change.title}.`
       : isFinalStep
-        ? "تثبيت الصيغة النهائية القابلة للاختبار والتأكد من تطابقها مع قاعدة العمل."
-        : "نقل الملاحظة إلى صياغة أوضح تبرز أثر القرار عند التنفيذ.";
+        ? `إتمام الصياغة النهائية لـ «${title}» (${change.title}) والتأكد من النتيجة.`
+        : `تطوير الاستعلام في «${title}» لتنفيذ «${change.title}».`;
 
-    const instruction = analysis
-      ? "لاحظ موضع `" + change.from + "` ثم حدّثه في السطر المعني ليعكس قرار «" + change.title + "»، وشغّل للمقارنة."
-      : "عدّل الجزء `" + change.from + "` إلى الصيغة المطلوبة لخطوة «" + change.title + "»، ثم راقب تغيّر النتيجة.";
+    const instruction = isGenericCtx
+      ? `في «${title}»، طبّق خطوة «${change.title}» بتحديث الموضع \`${change.from}\` في المحرر ثم اضغط تشغيل.`
+      : analysis
+        ? `حدّث \`${change.from}\` لتوثيق «${change.title}» داخل «${title}»، ثم شغّل للمقارنة.`
+        : `استبدل \`${change.from}\` بصياغة «${change.title}» في «${title}»، ثم راقب الصفوف الناتجة.`;
 
-    const benefit = stepNo === 1
-      ? "أثر الخطوة: صار السؤال في «" + title + "» محددًا في سطر واضح بدل بقائه افتراضًا غير مفحوص."
-      : isFinalStep
-        ? "أثر الخطوة: اكتمل الدليل العملي للدرس بحيث يسهل اختباره وشرحه ضمن " + project + "."
-        : "أثر الخطوة: تقلص غموض المثال وأصبح من السهل رؤية ما يتغير عند الاختبار.";
+    const benefit = isFinalStep
+      ? `بهذا يكتمل تطبيق «${title}» عمليًا داخل ${project}.`
+      : `توضح هذه الخطوة أثر «${change.title}» مباشرة على نتيجة «${title}».`;
 
-    const tier1 = stepNo === 1
-      ? "تأمل الكود الحالي حول `" + change.from + "`: ما الكلمة أو الرمز الذي يحول المشهد العام لـ «" + title + "» إلى خطوة محددة؟"
-      : "انظر إلى السطر الذي عدلته للتو؛ " + frame.stepCue;
-    const tier2 = frame.stepCue + " هل حددت البديل الأدق لموضع `" + change.from + "`؟";
-    const tier3 = "قرّب التعديل نحو هذه الصياغة: " + change.to;
-    const tier4 = "الحل الدقيق للخطوة هو: " + change.to;
+    const tier1 = `في «${title}»، انظر إلى الموضع \`${change.from}\` وفكّر ما الصياغة المطلوبة لإنجاز «${change.title}».`;
+    const tier2 = `${frame.stepCue} هل راجعت استبدال \`${change.from}\` بما يحقق «${change.title}»؟`;
+    const tier3 = `قرّب صياغة «${change.title}» نحو: ${change.to}`;
+    const tier4 = `الحل الدقيق لخطوة «${change.title}» هو: ${change.to}`;
 
     return {
       objective,
@@ -166,8 +187,8 @@ function makeDatabaseCopy({ module, title, order, code, changes, project, analys
   });
 
   const bugRepair = {
-    question: "قبل اعتماد مثال «" + title + "»، أي خلل صامت قد يفسد النتيجة رغم عدم ظهور خطأ شكلي؟",
-    explanation: "الأهم في «" + title + "» هو ربط الصياغة بقاعدة العمل وحدودها؛ " + frame.why
+    question: `في «${title}»، ما الخطأ الصامت الذي يغيّر نتيجة الاستعلام دون أن يوقف التنفيذ؟`,
+    explanation: `في «${title}»، راجع ربط الصياغة (${clauses.join("، ") || "قواعد البيانات"}) بالشرط المطلوب؛ ${frame.why}`
   };
 
   return {

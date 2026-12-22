@@ -47,6 +47,15 @@
         <form (submit)="$event.preventDefault(); check(answer.draft)">
           <label for="db-entry">{{ label(scene.field) || a.text('محاولتك','Your attempt') }}</label>
           <textarea id="db-entry" #entry [dir]="scene.kind === 'sql' ? 'ltr':'auto'" required maxlength="1600" [readOnly]="busy()" [rows]="scene.kind === 'sql' ? 5:2" [value]="answer.draft" (input)="edit(entry.value)"></textarea>
+          @if (focusAi.ghostEnabled() && ghostTarget && scene.kind === 'sql') {
+            <div class="ghost-layer" dir="ltr" [attr.aria-label]="a.text('طبقة الكود الشبح المرجعية', 'Ghost-text reference layer')">
+              <div class="ghost-meta">
+                <span>{{ a.text('الكود الشبح', 'Ghost-Text') }} · SQL</span>
+                <strong>{{ focusAi.ghostMatchPct() }}%</strong>
+              </div>
+              <pre dir="ltr" [style.opacity]="focusAi.ghostOpacity()"><code>{{ ghostTarget }}</code></pre>
+            </div>
+          }
           <button class="submit" [disabled]="busy()">{{ scene.kind === 'sql' ? a.text('شغّل في SQLite','Run in SQLite') : a.text('تحقق','Check') }}</button>
           @if (busy()) { <button type="button" (click)="stop()">{{ a.text('إيقاف','Stop') }}</button> }
           @if (scene.starter && !answer.draft) {

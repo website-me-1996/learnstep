@@ -42,10 +42,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الربط ثنائي الاتجاه بالنماذج (`[(ngModel)]`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: customerName: string = 'ضيف السينما';",
-          "كشف الحل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
+          "في src/app/app.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ customerName: string =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: customerName: string = 'ضيف السينما';",
+          "الحل الكامل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
         ]
       },
       {
@@ -79,10 +79,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الربط ثنائي الاتجاه بالنماذج (`[(ngModel)]`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح صيغة الموزة في الصندوق [()]».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: customerName: string = 'ضيف السينما';",
-          "كشف الحل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
+          "في src/app/app.ts لخطوة «تشريح صيغة الموزة في الصندوق [()]»، أضف أو حدّث المقطع المطلوب (يبدأ بـ customerName: string =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: customerName: string = 'ضيف السينما';",
+          "الحل الكامل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
         ]
       },
       {
@@ -118,10 +118,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الربط ثنائي الاتجاه بالنماذج (`[(ngModel)]`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: customerName: string = 'ضيف السينما';",
-          "كشف الحل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ customerName: string =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: customerName: string = 'ضيف السينما';",
+          "الحل الكامل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
         ]
       },
       {
@@ -154,10 +154,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الربط ثنائي الاتجاه بالنماذج (`[(ngModel)]`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: customerName: string = 'ضيف السينما';",
-          "كشف الحل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ customerName: string =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: customerName: string = 'ضيف السينما';",
+          "الحل الكامل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
         ]
       },
       {
@@ -196,10 +196,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «الربط ثنائي الاتجاه بالنماذج (`[(ngModel)]`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: customerName: string = 'ضيف السينما';",
-          "كشف الحل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ customerName: string =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: customerName: string = 'ضيف السينما';",
+          "الحل الكامل لملف src/app/app.ts: customerName: string = 'ضيف السينما';"
         ]
       }
     ],
@@ -216,7 +216,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "customerName: string = ضيف السينما;",
       "fixedCode": "customerName: string = 'ضيف السينما';",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -272,10 +272,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «ربط حقل اسم العميل بالقالب»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
-          "كشف الحل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
+          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <input [(ngModel)]=\"customerName\" placeholder=\"أدخل) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
+          "الحل الكامل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
         ]
       },
       {
@@ -309,10 +309,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «ربط حقل اسم العميل بالقالب»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح توجيه [(ngModel)]».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
-          "كشف الحل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
+          "في src/app/app.html لخطوة «تشريح توجيه [(ngModel)]»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <input [(ngModel)]=\"customerName\" placeholder=\"أدخل) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
+          "الحل الكامل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
         ]
       },
       {
@@ -348,10 +348,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «ربط حقل اسم العميل بالقالب»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
-          "كشف الحل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <input [(ngModel)]=\"customerName\" placeholder=\"أدخل) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
+          "الحل الكامل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
         ]
       },
       {
@@ -384,10 +384,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «ربط حقل اسم العميل بالقالب»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
-          "كشف الحل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <input [(ngModel)]=\"customerName\" placeholder=\"أدخل) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
+          "الحل الكامل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
         ]
       },
       {
@@ -426,10 +426,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «ربط حقل اسم العميل بالقالب»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
-          "كشف الحل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <input [(ngModel)]=\"customerName\" placeholder=\"أدخل) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
+          "الحل الكامل لملف src/app/app.html: <input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">"
         ]
       }
     ],
@@ -446,7 +446,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "<input [(ngModel)]=customerName placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
       "fixedCode": "<input [(ngModel)]=\"customerName\" placeholder=\"أدخل اسمك للحجز\" class=\"customer-input\">",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -502,10 +502,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحقق من صحة المدخلات في النموذج»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
-          "كشف الحل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
+          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button type=\"button\" class=\"btn-confirm\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
+          "الحل الكامل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
         ]
       },
       {
@@ -539,10 +539,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحقق من صحة المدخلات في النموذج»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تشريح خاصية التعطيل [disabled]».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
-          "كشف الحل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
+          "في src/app/app.html لخطوة «تشريح خاصية التعطيل [disabled]»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button type=\"button\" class=\"btn-confirm\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
+          "الحل الكامل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
         ]
       },
       {
@@ -578,10 +578,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحقق من صحة المدخلات في النموذج»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
-          "كشف الحل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button type=\"button\" class=\"btn-confirm\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
+          "الحل الكامل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
         ]
       },
       {
@@ -614,10 +614,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحقق من صحة المدخلات في النموذج»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
-          "كشف الحل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button type=\"button\" class=\"btn-confirm\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
+          "الحل الكامل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
         ]
       },
       {
@@ -656,10 +656,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحقق من صحة المدخلات في النموذج»، تأمل كيف تتأثر الصياغة حول تعريف النوع في TypeScript عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية تعريف النوع في TypeScript في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
-          "كشف الحل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button type=\"button\" class=\"btn-confirm\") دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
+          "الحل الكامل لملف src/app/app.html: <button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>"
         ]
       }
     ],
@@ -677,7 +677,7 @@
       "المرحلة 4: تفعيل الزر فورًا"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "<button type=button class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
       "fixedCode": "<button type=\"button\" class=\"btn-confirm\" [disabled]=\"!customerName.trim()\">تأكيد الحجز</button>",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -733,10 +733,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «رسائل التوجيه والتنبيه للمستخدم»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
-          "كشف الحل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
+          "الحل الكامل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
         ]
       },
       {
@@ -770,10 +770,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «رسائل التوجيه والتنبيه للمستخدم»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تشريح رسالة الخطأ الشرطية».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
-          "كشف الحل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
+          "الحل الكامل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
         ]
       },
       {
@@ -809,10 +809,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «رسائل التوجيه والتنبيه للمستخدم»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
-          "كشف الحل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
+          "الحل الكامل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
         ]
       },
       {
@@ -845,10 +845,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «رسائل التوجيه والتنبيه للمستخدم»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
-          "كشف الحل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
+          "الحل الكامل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
         ]
       },
       {
@@ -887,10 +887,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «رسائل التوجيه والتنبيه للمستخدم»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
-          "كشف الحل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
+          "الحل الكامل لملف src/app/app.html: @if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }"
         ]
       }
     ],
@@ -907,7 +907,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "@if (!customerName.trim()) { <small class=field-error>يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
       "fixedCode": "@if (!customerName.trim()) { <small class=\"field-error\">يُرجى كتابة اسمك لإصدار التذكرة باسمك.</small> }",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

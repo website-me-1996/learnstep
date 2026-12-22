@@ -232,7 +232,40 @@ export function diagnoseCodeAttempt(attempt: DiagnosticAttemptInput): NativeCode
   let semanticSteps: readonly [string, string] | null = null;
   let semanticAnalogy: readonly [string, string] | null = null;
 
-  if (userCode) {
+  // Detect "missing snippet to add" (e.g., Angular/TS step asking to add `export const ...` to an existing file)
+  // so we never falsely blame Line 1 (`export interface Movie {`) as a typo!
+  const targetTrimmed = targetCode.trim();
+  const targetLines = targetTrimmed ? targetTrimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean) : [];
+  const userNorm = userCode.replace(/\s+/g, " ");
+  const isMissingAdditiveSnippet =
+    targetLines.length > 0 &&
+    targetLines.length <= 4 &&
+    (attempt.kind === "snippet" || attempt.track === "angular") &&
+    !beforeCode.trim() &&
+    !userNorm.includes(targetLines[0].replace(/\s+/g, " "));
+
+  if (isMissingAdditiveSnippet) {
+    detected = true;
+    diagKind = "snippet";
+    lineNumber = 1;
+    const headTokens = targetLines[0].split(/\s+/).slice(0, 3).join(" ");
+    snippet = clip(targetLines[0], 56);
+    nextToken = headTokens;
+    const declMatch = targetLines[0].match(/(?:export\s+)?(?:const|let|interface|type|class|function)\s+([a-zA-Z_$][\w$]*)/);
+    const symName = declMatch ? declMatch[1] : "";
+    codeTier1Ar = symName
+      ? `السطر المطلوب إضافته لتعريف «${symName}» غير موجود بعد في الملف — الكود الحالي سليم، أضف السطر الجديد في الموضع المطلوب.`
+      : `المقطع المطلوب إضافته لم يُكتب بعد في الملف — أبقِ الكود الحالي كما هو وأضف السطر الجديد المطلوب.`;
+    codeTier2Ar = symName
+      ? `أضف سطرًا جديدًا يبدأ بـ «${clip(headTokens, 28)}» لتعريف «${symName}» بنفس الاسم والنوع والقيمة المطلوبة في نص الخطوة، ثم اضغط فحص.`
+      : `أضف المقطع الجديد الذي يبدأ بـ «${clip(headTokens, 28)}» داخل الملف المستهدف دون تعديل الأسطر القائمة، ثم اضغط فحص.`;
+    codeTier1En = symName
+      ? `The new line declaring “${symName}” has not been added yet — your existing lines are fine; add the new declaration in the target file.`
+      : `The required snippet has not been added yet — keep the existing code intact and insert the new statement.`;
+    codeTier2En = symName
+      ? `Add a new line starting with “${clip(headTokens, 28)}” to declare “${symName}” with the exact type and value requested, then re-check.`
+      : `Insert the new snippet starting with “${clip(headTokens, 28)}” in the target file without altering existing declarations, then re-check.`;
+  } else if (userCode) {
     try {
       const diff = targetCode || beforeCode
         ? analyzeLineDiff(userCode, beforeCode, targetCode)

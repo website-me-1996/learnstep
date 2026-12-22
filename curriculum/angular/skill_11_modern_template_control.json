@@ -42,10 +42,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الشروط الذكية الحديثة (`@if` / `@else`)»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
         ]
       },
       {
@@ -79,10 +79,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الشروط الذكية الحديثة (`@if` / `@else`)»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تشريح صيغة @if الحديثة».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
         ]
       },
       {
@@ -118,10 +118,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الشروط الذكية الحديثة (`@if` / `@else`)»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
         ]
       },
       {
@@ -154,10 +154,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الشروط الذكية الحديثة (`@if` / `@else`)»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
         ]
       },
       {
@@ -196,10 +196,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «الشروط الذكية الحديثة (`@if` / `@else`)»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }"
         ]
       }
     ],
@@ -216,7 +216,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "@if (totalPrice() >= 200) { <span class=badge discount>خصم المجموعات مفعّل! 🎉</span> }",
       "fixedCode": "@if (totalPrice() >= 200) { <span class=\"badge discount\">خصم المجموعات مفعّل! 🎉</span> }",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -272,10 +272,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «البديل الشرطي (`@else`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
-          "كشف الحل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
+          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @else { <span) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
+          "الحل الكامل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
         ]
       },
       {
@@ -309,10 +309,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «البديل الشرطي (`@else`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح ربط @if مع @else».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
-          "كشف الحل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
+          "في src/app/app.html لخطوة «تشريح ربط @if مع @else»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @else { <span) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
+          "الحل الكامل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
         ]
       },
       {
@@ -348,10 +348,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «البديل الشرطي (`@else`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
-          "كشف الحل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @else { <span) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
+          "الحل الكامل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
         ]
       },
       {
@@ -384,10 +384,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «البديل الشرطي (`@else`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
-          "كشف الحل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @else { <span) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
+          "الحل الكامل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
         ]
       },
       {
@@ -426,10 +426,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «البديل الشرطي (`@else`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
-          "كشف الحل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @else { <span) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
+          "الحل الكامل لملف src/app/app.html: @else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }"
         ]
       }
     ],
@@ -446,7 +446,7 @@
       "المرحلة 3: @else السعر العادي"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "@else { <span class=badge normal>سعر التذكرة العادي 85 ج.م</span> }",
       "fixedCode": "@else { <span class=\"badge normal\">سعر التذكرة العادي 85 ج.م</span> }",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -502,10 +502,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تكرار القوائم الحديث (`@for` و `track`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
-          "كشف الحل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
+          "في src/app/app.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly movies =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
+          "الحل الكامل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
         ]
       },
       {
@@ -539,10 +539,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تكرار القوائم الحديث (`@for` و `track`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح كلمة track الإلزامية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
-          "كشف الحل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
+          "في src/app/app.ts لخطوة «تشريح كلمة track الإلزامية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly movies =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
+          "الحل الكامل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
         ]
       },
       {
@@ -578,10 +578,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تكرار القوائم الحديث (`@for` و `track`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
-          "كشف الحل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly movies =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
+          "الحل الكامل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
         ]
       },
       {
@@ -614,10 +614,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تكرار القوائم الحديث (`@for` و `track`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
-          "كشف الحل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly movies =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
+          "الحل الكامل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
         ]
       },
       {
@@ -656,10 +656,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «تكرار القوائم الحديث (`@for` و `track`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
-          "كشف الحل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ readonly movies =) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
+          "الحل الكامل لملف src/app/app.ts: readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];"
         ]
       }
     ],
@@ -676,7 +676,7 @@
       "المرحلة 3: بطاقات أفلام منظمة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "readonly movies = [{ id: 1, title: رحلة النجوم, time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
       "fixedCode": "readonly movies = [{ id: 1, title: 'رحلة النجوم', time: '18:00' }, { id: 2, title: 'واحة الأمل', time: '21:00' }];",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -732,10 +732,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض بطاقات الأفلام في القالب بـ `@for`»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
         ]
       },
       {
@@ -769,10 +769,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض بطاقات الأفلام في القالب بـ `@for`»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «تشريح صيغة @for في القالب».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
         ]
       },
       {
@@ -808,10 +808,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض بطاقات الأفلام في القالب بـ `@for`»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
         ]
       },
       {
@@ -844,10 +844,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض بطاقات الأفلام في القالب بـ `@for`»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
         ]
       },
       {
@@ -886,10 +886,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «عرض بطاقات الأفلام في القالب بـ `@for`»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }"
         ]
       }
     ],
@@ -906,7 +906,7 @@
       "تحديث شجرة DOM والعرض: إخراج النتيجة النهائية في قالب Angular وعكس التغييرات في المتصفح."
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "@for (movie of movies; track movie.id) { <div class=movie-pill><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
       "fixedCode": "@for (movie of movies; track movie.id) { <div class=\"movie-pill\"><b>{{ movie.title }}</b> <small>{{ movie.time }}</small></div> }",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -962,10 +962,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة القوائم الفارغة (`@empty`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الأساسية ومخطط التدفق».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
-          "كشف الحل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
+          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty { <p) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
+          "الحل الكامل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
         ]
       },
       {
@@ -999,10 +999,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة القوائم الفارغة (`@empty`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح ملحق @empty».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
-          "كشف الحل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
+          "في src/app/app.html لخطوة «تشريح ملحق @empty»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty { <p) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
+          "الحل الكامل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
         ]
       },
       {
@@ -1038,10 +1038,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة القوائم الفارغة (`@empty`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
-          "كشف الحل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty { <p) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
+          "الحل الكامل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
         ]
       },
       {
@@ -1074,10 +1074,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة القوائم الفارغة (`@empty`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
-          "كشف الحل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty { <p) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
+          "الحل الكامل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
         ]
       },
       {
@@ -1116,10 +1116,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة القوائم الفارغة (`@empty`)»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
-          "كشف الحل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty { <p) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
+          "الحل الكامل لملف src/app/app.html: @empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }"
         ]
       }
     ],
@@ -1136,7 +1136,7 @@
       "المرحلة 3: رسالة: لا توجد أفلام حاليًا"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "@empty { <p class=empty-notice>لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
       "fixedCode": "@empty { <p class=\"empty-notice\">لا توجد عروض أفلام متاحة في هذا الموعد.</p> }",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",

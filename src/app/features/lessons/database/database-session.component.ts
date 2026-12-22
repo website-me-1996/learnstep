@@ -1,11 +1,13 @@
 import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { FocusAiService } from "../../../core/services/focus-ai.service";
+import { playHarmonicRewardChime } from "../../../core/focus-ai";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { LearnerActivityService } from "../../../core/services/learner-activity.service";
 import { lessonComplete } from "../../../shared/models/web-progress";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
-import { Component, OnDestroy, OnInit, inject, input, signal } from "@angular/core";
+import { Component, OnDestroy, OnInit, effect, inject, input, signal } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../../core/services/learner-storage.service";
@@ -31,6 +33,7 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   private readonly locale=inject(CurriculumLocaleService);
   private readonly rewards = inject(LearningFeedbackService);
   private readonly tutor = inject(LocalTutorService);
+  readonly focusAi = inject(FocusAiService);
   private readonly actions = inject(LearnerActivityService);
   readonly completed = signal(false);
   readonly rewardError = signal(false);
@@ -53,6 +56,18 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   readonly result = signal<Table | null>(null);
   readonly hint = signal(0);
   session!: Session;
+
+  constructor() {
+    effect(() => {
+      if (this.focusAi.ghostEnabled() && this.plan()) {
+        this.focusAi.updateGhostMatch(this.answer?.draft ?? "", this.ghostTarget);
+      }
+    });
+  }
+
+  get ghostTarget(): string {
+    return (this.scene?.kind === "sql" ? (this.plan()?.binding?.sql || this.lesson().code || "") : "").trim();
+  }
 
   async ngOnInit() {
     try {
@@ -135,6 +150,9 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     this.feedback.set(""); this.failedAttempt.set(null); this.hint.set(0);
     this.result.set(null);
     this.save();
+    if (this.focusAi.ghostEnabled() && this.ghostTarget) {
+      this.focusAi.updateGhostMatch(value, this.ghostTarget);
+    }
   }
   move(offset: number) {
     const next = this.session.cursor + offset;
@@ -145,6 +163,9 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     this.hint.set(0);
     this.result.set(null);
     this.save();
+    if (this.focusAi.ghostEnabled() && this.ghostTarget) {
+      this.focusAi.updateGhostMatch(this.answer.draft ?? "", this.ghostTarget);
+    }
   }
   private record(outcome?: Outcome, stage?: number) {
     if (this.storageError()) return;
@@ -189,16 +210,27 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       this.feedback.set([this.label(outcome.feedback) || messages[outcome.status] || this.label(this.scene.retry || this.scene.hint) || this.a.text("جرّب تاني","Try again"),outcome.diagnostic].filter(Boolean).join(" · "));
       this.save();
       const attemptKey = `${this.lesson().id}:${this.scene.id}`;
-      if(outcome.status!=="correct") this.failedAttempt.set({
-        profile:this.learner,track:"database",task:this.label(this.scene.prompt),attemptKey,
-        kind:outcome.errorType || outcome.status,excerpt:String(attempt),
-        userCode:this.scene.kind==="sql" ? String(attempt) : undefined,
-        targetCode:this.scene.kind==="sql" && typeof this.lesson().code==="string" ? this.lesson().code : undefined,
-        observed:Array.isArray(outcome.feedback)?outcome.feedback:
-          outcome.status==="partial"?["كمّل الخانة المظلّلة؛ الخانات السابقة صحيحة.","Complete the highlighted cell; the confirmed cells are correct."]:
-          outcome.status==="order"?["الصفوف صحيحة لكن ترتيبها مختلف.","The rows are correct but in the wrong order."]:
-          outcome.status==="extra"?["راجع الصف الزائد في محاولتك.","Review the extra row in your attempt."]:[this.feedback(),this.feedback()]
-      });
+      if(outcome.status!=="correct") {
+        this.failedAttempt.set({
+          profile:this.learner,track:"database",task:this.label(this.scene.prompt),attemptKey,
+          kind:outcome.errorType || outcome.status,excerpt:String(attempt),
+          userCode:this.scene.kind==="sql" ? String(attempt) : undefined,
+          targetCode:this.scene.kind==="sql" && typeof this.lesson().code==="string" ? this.lesson().code : undefined,
+          observed:Array.isArray(outcome.feedback)?outcome.feedback:
+            outcome.status==="partial"?["كمّل الخانة المظلّلة؛ الخانات السابقة صحيحة.","Complete the highlighted cell; the confirmed cells are correct."]:
+            outcome.status==="order"?["الصفوف صحيحة لكن ترتيبها مختلف.","The rows are correct but in the wrong order."]:
+            outcome.status==="extra"?["راجع الصف الزائد في محاولتك.","Review the extra row in your attempt."]:[this.feedback(),this.feedback()]
+        });
+        this.focusAi.onFailedAttempt(String(attempt), {
+          id: this.lesson().id,
+          trackKey: "database",
+          title: this.lesson().title,
+          task: this.label(this.scene.prompt),
+          syntaxBlueprint: this.ghostTarget
+        });
+      } else {
+        playHarmonicRewardChime(this.session.cursor === this.plan()!.scenes.length - 1, this.focusAi.sensoryEnabled());
+      }
       this.tutor.noteAttemptResult(this.learner,"database",this.label(this.scene.prompt),outcome.status==="correct",attemptKey);
       this.record(outcome);
       if(this.scene.kind==="sql" && (outcome.status==="correct" || (outcome.result && !outcome.diagnostic))){

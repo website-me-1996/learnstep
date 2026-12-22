@@ -137,3 +137,11 @@ pre {
 .lesson-reference,.lesson-content>section{border-radius:var(--ui-radius);box-shadow:var(--ui-shadow)}
 .lesson-content pre{direction:ltr;text-align:left}
 .lesson-reference.focus-curtain-blur > :not(summary){filter:blur(7px);transition:filter 0.25s ease;user-select:none}
+.lesson-workspace.focus-calm-nudge{border-radius:14px;animation:focus-calm-breathe 4.5s ease-in-out infinite}
+@keyframes focus-calm-breathe{
+  0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--app-accent) 0%,transparent)}
+  50%{box-shadow:0 0 0 3px color-mix(in srgb,var(--app-accent) 26%,transparent),0 0 18px color-mix(in srgb,var(--app-accent) 18%,transparent)}
+}
+@media (prefers-reduced-motion: reduce){
+  .lesson-workspace.focus-calm-nudge{animation:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--app-accent) 28%,transparent)}
+}

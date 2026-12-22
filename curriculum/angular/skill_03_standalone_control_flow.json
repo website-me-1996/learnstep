@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «مكونات Standalone والاستغناء عن Modules»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية والتحول الجوهري نحو الاستقلالية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: standalone: true",
-          "كشف الحل لملف src/app/app.ts: standalone: true"
+          "في src/app/app.ts لخطوة «الفكرة المعمارية والتحول الجوهري نحو الاستقلالية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ standalone: true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: standalone: true",
+          "الحل الكامل لملف src/app/app.ts: standalone: true"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «مكونات Standalone والاستغناء عن Modules»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح زخرف المكون المستقل @Component».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: standalone: true",
-          "كشف الحل لملف src/app/app.ts: standalone: true"
+          "في src/app/app.ts لخطوة «تشريح زخرف المكون المستقل @Component»، أضف أو حدّث المقطع المطلوب (يبدأ بـ standalone: true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: standalone: true",
+          "الحل الكامل لملف src/app/app.ts: standalone: true"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «مكونات Standalone والاستغناء عن Modules»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: standalone: true",
-          "كشف الحل لملف src/app/app.ts: standalone: true"
+          "في src/app/app.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ standalone: true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: standalone: true",
+          "الحل الكامل لملف src/app/app.ts: standalone: true"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «مكونات Standalone والاستغناء عن Modules»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: standalone: true",
-          "كشف الحل لملف src/app/app.ts: standalone: true"
+          "في src/app/app.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ standalone: true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: standalone: true",
+          "الحل الكامل لملف src/app/app.ts: standalone: true"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.ts لدرس «مكونات Standalone والاستغناء عن Modules»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.ts؟",
-          "توجيه محدد في src/app/app.ts: ركّز على كتابة الصيغة المطلوبة: standalone: true",
-          "كشف الحل لملف src/app/app.ts: standalone: true"
+          "في src/app/app.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ standalone: true) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.ts؟",
+          "الصيغة المستهدفة في src/app/app.ts: standalone: true",
+          "الحل الكامل لملف src/app/app.ts: standalone: true"
         ]
       }
     ],
@@ -220,7 +220,7 @@
       "المرحلة 4: حزمة بناء خفيفة وأداء متفوق"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في مكونات Standalone والاستغناء عن Modules\nstandalone: true",
       "fixedCode": "standalone: true",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -280,10 +280,10 @@
           }
         ],
         "hints": [
-          "في ملف src/main.ts لدرس «نقطة البداية الحديثة: bootstrapApplication و appConfig»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة المعمارية: إقلاع التطبيق أخف وأسرع في الإقلاع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/main.ts؟",
-          "توجيه محدد في src/main.ts: ركّز على كتابة الصيغة المطلوبة: bootstrapApplication(App, appConfig)",
-          "كشف الحل لملف src/main.ts: bootstrapApplication(App, appConfig)"
+          "في src/main.ts لخطوة «الفكرة المعمارية: إقلاع التطبيق أخف وأسرع في الإقلاع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ bootstrapApplication(App, appConfig)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/main.ts؟",
+          "الصيغة المستهدفة في src/main.ts: bootstrapApplication(App, appConfig)",
+          "الحل الكامل لملف src/main.ts: bootstrapApplication(App, appConfig)"
         ]
       },
       {
@@ -317,10 +317,10 @@
           }
         ],
         "hints": [
-          "في ملف src/main.ts لدرس «نقطة البداية الحديثة: bootstrapApplication و appConfig»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح دالة bootstrapApplication وكائن appConfig».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/main.ts؟",
-          "توجيه محدد في src/main.ts: ركّز على كتابة الصيغة المطلوبة: bootstrapApplication(App, appConfig)",
-          "كشف الحل لملف src/main.ts: bootstrapApplication(App, appConfig)"
+          "في src/main.ts لخطوة «تشريح دالة bootstrapApplication وكائن appConfig»، أضف أو حدّث المقطع المطلوب (يبدأ بـ bootstrapApplication(App, appConfig)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/main.ts؟",
+          "الصيغة المستهدفة في src/main.ts: bootstrapApplication(App, appConfig)",
+          "الحل الكامل لملف src/main.ts: bootstrapApplication(App, appConfig)"
         ]
       },
       {
@@ -356,10 +356,10 @@
           }
         ],
         "hints": [
-          "في ملف src/main.ts لدرس «نقطة البداية الحديثة: bootstrapApplication و appConfig»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/main.ts؟",
-          "توجيه محدد في src/main.ts: ركّز على كتابة الصيغة المطلوبة: bootstrapApplication(App, appConfig)",
-          "كشف الحل لملف src/main.ts: bootstrapApplication(App, appConfig)"
+          "في src/main.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ bootstrapApplication(App, appConfig)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/main.ts؟",
+          "الصيغة المستهدفة في src/main.ts: bootstrapApplication(App, appConfig)",
+          "الحل الكامل لملف src/main.ts: bootstrapApplication(App, appConfig)"
         ]
       },
       {
@@ -392,10 +392,10 @@
           }
         ],
         "hints": [
-          "في ملف src/main.ts لدرس «نقطة البداية الحديثة: bootstrapApplication و appConfig»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/main.ts؟",
-          "توجيه محدد في src/main.ts: ركّز على كتابة الصيغة المطلوبة: bootstrapApplication(App, appConfig)",
-          "كشف الحل لملف src/main.ts: bootstrapApplication(App, appConfig)"
+          "في src/main.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ bootstrapApplication(App, appConfig)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/main.ts؟",
+          "الصيغة المستهدفة في src/main.ts: bootstrapApplication(App, appConfig)",
+          "الحل الكامل لملف src/main.ts: bootstrapApplication(App, appConfig)"
         ]
       },
       {
@@ -434,10 +434,10 @@
           }
         ],
         "hints": [
-          "في ملف src/main.ts لدرس «نقطة البداية الحديثة: bootstrapApplication و appConfig»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/main.ts؟",
-          "توجيه محدد في src/main.ts: ركّز على كتابة الصيغة المطلوبة: bootstrapApplication(App, appConfig)",
-          "كشف الحل لملف src/main.ts: bootstrapApplication(App, appConfig)"
+          "في src/main.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ bootstrapApplication(App, appConfig)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/main.ts؟",
+          "الصيغة المستهدفة في src/main.ts: bootstrapApplication(App, appConfig)",
+          "الحل الكامل لملف src/main.ts: bootstrapApplication(App, appConfig)"
         ]
       }
     ],
@@ -454,7 +454,7 @@
       "المرحلة 4: انطلاق منصة سينما خطوة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في نقطة البداية الحديثة: bootstrapApplication و appConfig\nbootstrapApplication(App, appConfig)",
       "fixedCode": "bootstrapApplication(App, appConfig)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -514,10 +514,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «نظام التحكم بالتدفق الحديث: البديل الصريح لـ *ngIf بـ @if»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «الفكرة المعمارية ومقارنة @if مع *ngIf الكلاسيكي».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200)",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200)"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200)",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200)"
         ]
       },
       {
@@ -551,10 +551,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «نظام التحكم بالتدفق الحديث: البديل الصريح لـ *ngIf بـ @if»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تشريح بنية كتلة @if و @else الشرطية».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200)",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200)"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200)",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200)"
         ]
       },
       {
@@ -590,10 +590,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «نظام التحكم بالتدفق الحديث: البديل الصريح لـ *ngIf بـ @if»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200)",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200)"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200)",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200)"
         ]
       },
       {
@@ -626,10 +626,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «نظام التحكم بالتدفق الحديث: البديل الصريح لـ *ngIf بـ @if»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200)",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200)"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200)",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200)"
         ]
       },
       {
@@ -668,10 +668,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «نظام التحكم بالتدفق الحديث: البديل الصريح لـ *ngIf بـ @if»، تأمل كيف تتأثر الصياغة حول شرط @if في القالب عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية شرط @if في القالب في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @if (totalPrice() >= 200)",
-          "كشف الحل لملف src/app/app.html: @if (totalPrice() >= 200)"
+          "في قالب src/app/app.html، استخدم كتلة @if (...) { ... } للتحكم الشرطي في ظهور العنصر.",
+          "هل الشرط داخل @if يقرأ الخاصية أو الإشارة الصحيحة بأقواس () إن كانت Signal في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @if (totalPrice() >= 200)",
+          "الحل الكامل لملف src/app/app.html: @if (totalPrice() >= 200)"
         ]
       }
     ],
@@ -688,7 +688,7 @@
       "المرحلة 4: تحديث ذري للـ DOM"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في نظام التحكم بالتدفق الحديث: البديل الصريح لـ *ngIf بـ @if\n@if (totalPrice() >= 200)",
       "fixedCode": "@if (totalPrice() >= 200)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -748,10 +748,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التكرار الحديث سريعة الاستجابة: كتل @for وإلزامية track»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «الفكرة المعمارية: لماذا أصبح track إلزامياً في @for؟».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id)",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id)"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id)",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id)"
         ]
       },
       {
@@ -785,10 +785,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التكرار الحديث سريعة الاستجابة: كتل @for وإلزامية track»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «تشريح بنية كتلة @for وتعبير التعقب track».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id)",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id)"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id)",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id)"
         ]
       },
       {
@@ -824,10 +824,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التكرار الحديث سريعة الاستجابة: كتل @for وإلزامية track»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id)",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id)"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id)",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id)"
         ]
       },
       {
@@ -860,10 +860,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التكرار الحديث سريعة الاستجابة: كتل @for وإلزامية track»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id)",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id)"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id)",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id)"
         ]
       },
       {
@@ -902,10 +902,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التكرار الحديث سريعة الاستجابة: كتل @for وإلزامية track»، تأمل كيف تتأثر الصياغة حول حلقة @for ومعرّف track عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية حلقة @for ومعرّف track في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @for (movie of movies; track movie.id)",
-          "كشف الحل لملف src/app/app.html: @for (movie of movies; track movie.id)"
+          "في قالب src/app/app.html، اكتب كتلة @for الحديثة وحدّد تعبير track فريدًا لكل عنصر داخل القوسين.",
+          "هل أضفت track داخل @for وأغلقت أقواس الكتلة { } بشكل سليم في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @for (movie of movies; track movie.id)",
+          "الحل الكامل لملف src/app/app.html: @for (movie of movies; track movie.id)"
         ]
       }
     ],
@@ -922,7 +922,7 @@
       "المرحلة 4: تحديث العنصر المتغير فقط في DOM"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في التكرار الحديث سريعة الاستجابة: كتل @for وإلزامية track\n@for (movie of movies; track movie.id)",
       "fixedCode": "@for (movie of movies; track movie.id)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -982,10 +982,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة الحالات الفارغة بأناقة: كتلة @empty»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية ومخطط تدفق كتلة @empty».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty {",
-          "كشف الحل لملف src/app/app.html: @empty {"
+          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق كتلة @empty»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty {",
+          "الحل الكامل لملف src/app/app.html: @empty {"
         ]
       },
       {
@@ -1019,10 +1019,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة الحالات الفارغة بأناقة: كتلة @empty»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لكتلة التكرار مع المعالجة الفارغة @empty».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty {",
-          "كشف الحل لملف src/app/app.html: @empty {"
+          "في src/app/app.html لخطوة «تشريح البنية النحوية لكتلة التكرار مع المعالجة الفارغة @empty»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty {",
+          "الحل الكامل لملف src/app/app.html: @empty {"
         ]
       },
       {
@@ -1058,10 +1058,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة الحالات الفارغة بأناقة: كتلة @empty»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty {",
-          "كشف الحل لملف src/app/app.html: @empty {"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty {",
+          "الحل الكامل لملف src/app/app.html: @empty {"
         ]
       },
       {
@@ -1094,10 +1094,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة الحالات الفارغة بأناقة: كتلة @empty»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty {",
-          "كشف الحل لملف src/app/app.html: @empty {"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty {",
+          "الحل الكامل لملف src/app/app.html: @empty {"
         ]
       },
       {
@@ -1136,10 +1136,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «معالجة الحالات الفارغة بأناقة: كتلة @empty»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @empty {",
-          "كشف الحل لملف src/app/app.html: @empty {"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @empty {) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @empty {",
+          "الحل الكامل لملف src/app/app.html: @empty {"
         ]
       }
     ],
@@ -1155,7 +1155,7 @@
       "المرحلة 3: رسالة اعتذار أنيقة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في معالجة الحالات الفارغة بأناقة: كتلة @empty\n@empty {",
       "fixedCode": "@empty {",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1215,10 +1215,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التبديل متعدد الخيارات الحديث: @switch و @case و @default»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «الفكرة الهندسية ومخطط تدفق التبديل الشرطي المتعدد @switch».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @switch (bookingStatus)",
-          "كشف الحل لملف src/app/app.html: @switch (bookingStatus)"
+          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق التبديل الشرطي المتعدد @switch»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @switch (bookingStatus)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @switch (bookingStatus)",
+          "الحل الكامل لملف src/app/app.html: @switch (bookingStatus)"
         ]
       },
       {
@@ -1252,10 +1252,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التبديل متعدد الخيارات الحديث: @switch و @case و @default»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تشريح البنية النحوية لكتل @switch و @case و @default».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @switch (bookingStatus)",
-          "كشف الحل لملف src/app/app.html: @switch (bookingStatus)"
+          "في src/app/app.html لخطوة «تشريح البنية النحوية لكتل @switch و @case و @default»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @switch (bookingStatus)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @switch (bookingStatus)",
+          "الحل الكامل لملف src/app/app.html: @switch (bookingStatus)"
         ]
       },
       {
@@ -1291,10 +1291,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التبديل متعدد الخيارات الحديث: @switch و @case و @default»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @switch (bookingStatus)",
-          "كشف الحل لملف src/app/app.html: @switch (bookingStatus)"
+          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @switch (bookingStatus)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @switch (bookingStatus)",
+          "الحل الكامل لملف src/app/app.html: @switch (bookingStatus)"
         ]
       },
       {
@@ -1327,10 +1327,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التبديل متعدد الخيارات الحديث: @switch و @case و @default»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @switch (bookingStatus)",
-          "كشف الحل لملف src/app/app.html: @switch (bookingStatus)"
+          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @switch (bookingStatus)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @switch (bookingStatus)",
+          "الحل الكامل لملف src/app/app.html: @switch (bookingStatus)"
         ]
       },
       {
@@ -1369,10 +1369,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التبديل متعدد الخيارات الحديث: @switch و @case و @default»، تأمل كيف تتأثر الصياغة حول السطر المستهدف في الخطوة عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية السطر المستهدف في الخطوة في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @switch (bookingStatus)",
-          "كشف الحل لملف src/app/app.html: @switch (bookingStatus)"
+          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @switch (bookingStatus)) دون إتلاف بقية الملف.",
+          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @switch (bookingStatus)",
+          "الحل الكامل لملف src/app/app.html: @switch (bookingStatus)"
         ]
       }
     ],
@@ -1388,7 +1388,7 @@
       "المرحلة 3: عرض بطاقة الحالة"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في التبديل متعدد الخيارات الحديث: @switch و @case و @default\n@switch (bookingStatus)",
       "fixedCode": "@switch (bookingStatus)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
@@ -1448,10 +1448,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحميل المؤجل الذكي: @defer و @placeholder»، تأمل كيف تتأثر الصياغة حول كتلة التحميل المؤجل @defer عند تنفيذ «الفكرة الهندسية ومخطط تدفق التحميل المؤجل الذكي @defer».",
-          "تعتمد موثوقية كتلة التحميل المؤجل @defer في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @defer (on viewport)",
-          "كشف الحل لملف src/app/app.html: @defer (on viewport)"
+          "في src/app/app.html، استخدم كتلة @defer لتحميل الجزء الثقيل عند الطلب مع @placeholder عند الحاجة.",
+          "هل وضعت المكون المستهدف داخل جسم @defer { ... } بشكل صحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @defer (on viewport)",
+          "الحل الكامل لملف src/app/app.html: @defer (on viewport)"
         ]
       },
       {
@@ -1485,10 +1485,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحميل المؤجل الذكي: @defer و @placeholder»، تأمل كيف تتأثر الصياغة حول كتلة التحميل المؤجل @defer عند تنفيذ «تشريح بنية التحميل المؤجل ومحفزات الرؤية وقوالب البديل».",
-          "تعتمد موثوقية كتلة التحميل المؤجل @defer في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @defer (on viewport)",
-          "كشف الحل لملف src/app/app.html: @defer (on viewport)"
+          "في src/app/app.html، استخدم كتلة @defer لتحميل الجزء الثقيل عند الطلب مع @placeholder عند الحاجة.",
+          "هل وضعت المكون المستهدف داخل جسم @defer { ... } بشكل صحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @defer (on viewport)",
+          "الحل الكامل لملف src/app/app.html: @defer (on viewport)"
         ]
       },
       {
@@ -1524,10 +1524,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحميل المؤجل الذكي: @defer و @placeholder»، تأمل كيف تتأثر الصياغة حول كتلة التحميل المؤجل @defer عند تنفيذ «اكتب وطبّق في المحرر».",
-          "تعتمد موثوقية كتلة التحميل المؤجل @defer في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @defer (on viewport)",
-          "كشف الحل لملف src/app/app.html: @defer (on viewport)"
+          "في src/app/app.html، استخدم كتلة @defer لتحميل الجزء الثقيل عند الطلب مع @placeholder عند الحاجة.",
+          "هل وضعت المكون المستهدف داخل جسم @defer { ... } بشكل صحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @defer (on viewport)",
+          "الحل الكامل لملف src/app/app.html: @defer (on viewport)"
         ]
       },
       {
@@ -1560,10 +1560,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحميل المؤجل الذكي: @defer و @placeholder»، تأمل كيف تتأثر الصياغة حول كتلة التحميل المؤجل @defer عند تنفيذ «تعديل موجّه وتجربة تفاعلية».",
-          "تعتمد موثوقية كتلة التحميل المؤجل @defer في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @defer (on viewport)",
-          "كشف الحل لملف src/app/app.html: @defer (on viewport)"
+          "في src/app/app.html، استخدم كتلة @defer لتحميل الجزء الثقيل عند الطلب مع @placeholder عند الحاجة.",
+          "هل وضعت المكون المستهدف داخل جسم @defer { ... } بشكل صحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @defer (on viewport)",
+          "الحل الكامل لملف src/app/app.html: @defer (on viewport)"
         ]
       },
       {
@@ -1602,10 +1602,10 @@
           }
         ],
         "hints": [
-          "في ملف src/app/app.html لدرس «التحميل المؤجل الذكي: @defer و @placeholder»، تأمل كيف تتأثر الصياغة حول كتلة التحميل المؤجل @defer عند تنفيذ «تأكد من الفكرة بسؤال سريع».",
-          "تعتمد موثوقية كتلة التحميل المؤجل @defer في Angular وTypeScript على الدقة في الاسم والنوع وموضع القوس. هل تحققت من مطابقة السطر لما تطلبه الخطوة في src/app/app.html؟",
-          "توجيه محدد في src/app/app.html: ركّز على كتابة الصيغة المطلوبة: @defer (on viewport)",
-          "كشف الحل لملف src/app/app.html: @defer (on viewport)"
+          "في src/app/app.html، استخدم كتلة @defer لتحميل الجزء الثقيل عند الطلب مع @placeholder عند الحاجة.",
+          "هل وضعت المكون المستهدف داخل جسم @defer { ... } بشكل صحيح في src/app/app.html؟",
+          "الصيغة المستهدفة في src/app/app.html: @defer (on viewport)",
+          "الحل الكامل لملف src/app/app.html: @defer (on viewport)"
         ]
       }
     ],
@@ -1621,7 +1621,7 @@
       "المرحلة 3: جلب كود المقاعد وتشغيله"
     ],
     "bugRepair": {
-      "brokenCode": "export const defaultCity = الرياض;",
+      "brokenCode": "// خطأ مقصود في التحميل المؤجل الذكي: @defer و @placeholder\n@defer (on viewport)",
       "fixedCode": "@defer (on viewport)",
       "question": "ما هو الخطأ البرمجي في الكود ولماذا يرفض مترجم Angular و TypeScript تنفيذه؟",
       "explanation": "في لغة TypeScript و Angular، يجب الالتزام الصارم بقواعد الأنواع وصياغة القوالب وتحديد النصوص بين علامات تنصيص لتفادي أخطاء وقت الترجمة.",
