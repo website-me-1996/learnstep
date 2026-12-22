@@ -58,10 +58,10 @@
         </form>
       }
       @if (!failedAttempt()) {
-      @if (scene.hint && !hint()) { <button (click)="showHint(1)">{{ a.text('تلميح','Hint') }}</button> }
+      @if (scene.hint && !hint()) { <button (click)="showHint(1)">{{ a.text('تلميح 1 — يوجّه انتباهك','Hint 1 — directs focus') }}</button> }
       @if (hint()) {
         <p>{{ label(scene.hint) }}</p>
-        @if (scene.detail && hint() === 1) { <button (click)="showHint(2)">{{ a.text('وضح أكتر','More detail') }}</button> }
+        @if (scene.detail && hint() === 1) { <button (click)="showHint(2)">{{ a.text('تلميح 2 — يشرح القاعدة','Hint 2 — explains the rule') }}</button> }
         @if (hint() === 2) { <p>{{ label(scene.detail) }}</p> }
       }
       }
@@ -76,7 +76,7 @@
     @if (done) {
       @if (scene.after; as after) { <ng-container *ngTemplateOutlet="grid; context: {$implicit:after}" /> }
       <p>{{ label(scene.effect) }}</p>
-      @if (session.cursor === p.scenes.length-1 && verification.verified && p.recap) {
+      @if (session.cursor === p.scenes.length-1 && verification.verified && p.recap && label(p.recap) !== label(scene.effect)) {
         <h3>{{ a.text('ملخص المثال','Example recap') }}</h3><p>{{ label(p.recap) }}</p>
       }
     }

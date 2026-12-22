@@ -65,6 +65,7 @@ await mkdir("build", { recursive: true });
 await writeFile("build/courses.sqlite.tmp", bytes);
 await rename("build/courses.sqlite.tmp", "build/courses.sqlite");
 if (process.argv.includes("--publish")) {
+  await mkdir("dist", { recursive: true });
   for (const [track, json] of output) {
     await writeFile("dist/" + track + "-lessons.json", json);
   }

@@ -41,6 +41,10 @@ function variants(track,source){
 
 import { compareWeb, experimentValid, webTasks } from "../src/app/features/lessons/web/web-check.ts";
 
+const shouldPreserveComments = (lessonId, before, target) =>
+  ["html-11-comments","css-05-comments","js-06-js-comments"].includes(lessonId) ||
+  /<!--|\/\*|\/\//.test(`${before}\n${target}`);
+
 for (const track of ["html","css","js"]) {
   const {lessons} = JSON.parse(readFileSync(new URL("../"+track+"-lessons.json",import.meta.url),"utf8"));
   let count = 0, alternatives = 0;
@@ -50,12 +54,13 @@ for (const track of ["html","css","js"]) {
       assert.ok(task, lesson.id);
       const {target,before,step}=task;
       const label=lesson.id+" "+step.id;
+      const preserveComments=shouldPreserveComments(lesson.id,before,target);
       for(const alternate of variants(track,target)){
-        assert.equal(compareWeb(track,alternate,before,target).ok,true,label+" alternative "+alternatives);
+        assert.equal(compareWeb(track,alternate,before,target,preserveComments).ok,true,label+" alternative "+alternatives);
         alternatives++;
       }
       for (const candidate of [before,before+"\n",before.replace(/ /,"  "),""]) {
-        assert.equal(compareWeb(track,candidate,before,target).ok,false,label);
+        assert.equal(compareWeb(track,candidate,before,target,preserveComments).ok,false,label);
       }
       count++;
     }
@@ -64,8 +69,9 @@ for (const track of ["html","css","js"]) {
       code+(track==="css" ? "\nh1 { color:red; }" : "\nconsole.log(10)");
     assert.ok(experimentValid(track,experiment,code,lesson.code),lesson.id);
     const {brokenCode,fixedCode}=lesson.bugRepair;
-    assert.ok(compareWeb(track,fixedCode,brokenCode,fixedCode).ok,lesson.id);
-    assert.ok(!compareWeb(track,brokenCode,brokenCode,fixedCode).ok,lesson.id);
+    const repairPreserveComments=shouldPreserveComments(lesson.id,brokenCode,fixedCode);
+    assert.ok(compareWeb(track,fixedCode,brokenCode,fixedCode,repairPreserveComments).ok,lesson.id);
+    assert.ok(!compareWeb(track,brokenCode,brokenCode,fixedCode,repairPreserveComments).ok,lesson.id);
   }
   console.log(track,lessons.length,"lessons,",count,"edits,",alternatives,"generated equivalent edits");
 }

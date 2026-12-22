@@ -59,7 +59,10 @@ npm run build -- --configuration production</pre>
       <learnstep-ghost-typing-pad [target]="ghostTarget" [label]="target" (applied)="applyGhostCode($event)" />
     }
     <button class="save" [disabled]="busy() || building()" (click)="save()">{{a.text('حفظ الملفات','Save files')}}</button>
-    <button class="zip" (click)="download()">{{a.text('تنزيل ZIP','Download ZIP')}}</button>
+    <details class="more-tools">
+      <summary>{{a.text('أدوات إضافية','More tools')}}</summary>
+      <button class="zip" (click)="download()">{{a.text('تنزيل ZIP','Download ZIP')}}</button>
+    </details>
     @if(dirty()){<p>{{a.text('احفظ التغييرات قبل مغادرة الصفحة','Save changes before leaving')}}</p>}
     @if(!lesson().command){<p>{{a.text('الفحص يطابق المقطع المطلوب ويتأكد من وجود تعديل في التجربة. راجع النتيجة بتشغيل المشروع محليًا.','Checks compare the required snippet and detect experimental edits. Run locally to verify behavior.')}}</p>}
     @if(failedAttempt(); as failedCheck){

@@ -71,7 +71,7 @@
     </div>
   </div>
   @if (available() && phase!=='diagnose' && phase!=='complete' && phase!=='project') {
-    <p class="action-caption">{{ a.text('شغّل للمعاينة، وتحقّق لحفظ الخطوة الصحيحة.', 'Run to preview; check to save a correct step.') }}</p>
+    <p class="action-caption">{{ live() ? a.text('ستتحدث المعاينة تلقائياً أثناء الكتابة — اضغط «تحقق من إجابتي» لحفظ الخطوة.', 'Preview updates automatically as you type — select Check to save.') : a.text('توقّع النتيجة ثم اضغط «تشغيل» للمعاينة، واضغط «تحقق» لحفظ الخطوة.', 'Predict the output, press Run to preview, then Check to save.') }}</p>
   }
   <div class="editor-actions">
   @if (available() && phase!=='diagnose' && phase!=='complete') {
@@ -81,7 +81,10 @@
   }
   @if (phase!=='diagnose') {
   <button type="button" (click)="run()">{{ a.text('تشغيل','Run') }}</button>
-  <button type="button" [disabled]="blocked() || saving() || checking()" (click)="save()">{{ a.text('حفظ المسودة','Save draft') }}</button>
+  <details class="more-tools">
+    <summary>{{ a.text('أدوات إضافية','More tools') }}</summary>
+    <button type="button" [disabled]="blocked() || saving() || checking()" (click)="save()">{{ a.text('حفظ المسودة','Save draft') }}</button>
+  </details>
   }
   </div>
   @if (error()) { <p class="diagnostic" role="alert" dir="auto">{{ diagnostic }}</p> }
@@ -93,7 +96,7 @@
   @if (!failedAttempt()) {
   @if (task()?.step?.hints; as hints) {
     @for (tip of hints.slice(0,detail()); track $index) { <p dir="auto">{{ translate(tip) }}</p> }
-    @if (detail()<hints.length) { <button class="coach" (click)="hint()">{{ detail() ? a.text('وضح أكتر','More detail') : a.text('تلميح للتعديل','Edit hint') }}</button> }
+    @if (detail()<hints.length) { <button class="coach" (click)="hint()">{{ detail() ? a.text('تلميح 2 — يشرح القاعدة','Hint 2 — explains the rule') : a.text('تلميح 1 — يوجّه انتباهك','Hint 1 — directs focus') }}</button> }
   }
   }
   @if (solution && (phase==='edit' || phase==='repair')) {

@@ -356,7 +356,22 @@ function validateCurriculumFile(filePath) {
     return { valid: false, errors: [`${baseName}: JSON parse error: ${err.message}`], lessonCount: 0 };
   }
 
-  return validateCurriculumData(parsed, baseName);
+  const res = validateCurriculumData(parsed, baseName);
+  // QUALITY_GATE_CHECKS_V1: Prevent raw SQL comments & unmatched quotes in concept/whyUse
+  if (Array.isArray(parsed.lessons)) {
+    parsed.lessons.forEach((lesson, idx) => {
+      const cText = String(lesson.concept || "");
+      const wText = String(lesson.whyUse || "");
+      if (cText.includes("-- قرار التصميم") || wText.includes("-- قرار التصميم")) {
+        res.errors.push(`${baseName}: lessons[${idx}] (${lesson.id}) leaked raw SQL comment '-- قرار التصميم' into concept/whyUse.`);
+      }
+      if (/»/.test(cText) && !/«/.test(cText)) {
+        res.errors.push(`${baseName}: lessons[${idx}] (${lesson.id}) contains unmatched closing quote '»' in concept.`);
+      }
+    });
+    res.valid = res.errors.length === 0;
+  }
+  return res;
 }
 
 /**

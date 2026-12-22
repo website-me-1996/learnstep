@@ -92,7 +92,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
       <div class="hint-actions">
         @if (stage() < 2) {
           <button type="button" (click)="showHint()">
-            {{ stage() ? a.text("تلميح أوضح", "More detail") : a.text("تلميح لمحاولتي", "Hint for my attempt") }}
+            {{ stage() ? a.text("تلميح 2 — يشرح القاعدة", "Hint 2 — explains the rule") : a.text("تلميح 1 — يوجّه انتباهك", "Hint 1 — directs your focus") }}
           </button>
         }
         @if (stage() > 0) {

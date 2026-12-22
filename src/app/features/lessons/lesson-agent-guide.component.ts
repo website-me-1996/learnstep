@@ -14,7 +14,7 @@ const englishVisual:Record<string,string>={
  @if(plan();as guide){
  <details class="agent-guide">
    <summary>{{a.text("توجيه التطبيق","Practice guidance")}} · <span data-agent-level>{{levelLabel()}}</span></summary>
-   <p data-agent-visual>{{a.text(guide.exercise.visual,visual())}}</p>
+   <p data-agent-visual>{{visualText(guide.exercise.visual)}}</p>
    <p>{{a.text("خطوتك الحالية:","Current step:")}} <span dir="auto">{{task()}}</span></p>
    @if(failed() && guide.evaluation?.passed===false){
      <p data-agent-next="retry">{{a.text("أعد المحاولة في ضوء التلميح المرتبط بخطئك.","Retry using the hint for your actual error.")}}</p>
@@ -56,6 +56,12 @@ export class LessonAgentGuideComponent{
      level==="practicing"?this.a.text("تطبيق مع مراجعة","Practice with review"):this.a.text("تطبيق موجّه","Guided practice");
  }
  visual(){return englishVisual[this.track()]||"One change → visible effect";}
+ visualText(defaultAr:string){
+   if(this.track()==="database" && this.activity()!=="sql"){
+     return this.a.text("السيناريو ← القرار ← الأثر على البيانات","Scenario → decision → effect on data");
+   }
+   return this.a.text(defaultAr,this.visual());
+ }
  approach(){
    // Never present stale historical failure guidance as current editor feedback.
    const level=this.plan()?.level;

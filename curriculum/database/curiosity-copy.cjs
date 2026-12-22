@@ -134,7 +134,8 @@ function makeDatabaseCopy({ module, title, order, code, changes, project, analys
   const frame = PHASE_FRAMES[module.id] || PHASE_FRAMES["phase-0-foundations"];
   const topicHook = findTopicHook(title, frame);
   const clauses = extractSqlClauses(code);
-  const clauseText = clauses.length ? `عبر ${clauses.join(" و")}` : "بتمثيل منظم للبيانات";
+  const isConceptualPhase = module.id === "phase-0-foundations" || module.id === "phase-1-data-thinking" || module.id === "phase-2-system-analysis";
+  const clauseText = (!isConceptualPhase && clauses.length) ? `عبر ${clauses.join(" و")}` : "بتمثيل واضح ومنظم للبيانات";
   const firstChange = (changes && changes[0]) ? changes[0] : null;
   const targetDetail = firstChange && firstChange.to && !/^(decision|tested|accepted)_context$/.test(firstChange.to)
     ? ` (${firstChange.to})`

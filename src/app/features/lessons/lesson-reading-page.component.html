@@ -8,19 +8,10 @@
     }
     <article class="lesson-content">
       <h1 [attr.dir]="direction(current.course.track, current.lesson.title)">{{ translate(current.course.track, current.lesson.title) }}</h1>
-      @if (statusSteps().length) {
-        <learnstep-lesson-status-banner
-          [steps]="statusSteps()"
-          [current]="index()"
-          [kind]="statusKind()"
-          [message]="appearance.text('راجع الفكرة أو نفّذ المطلوب في الخطوة الحالية.', 'Review the idea or complete the task in the current step.')" />
-      }
       @if (current.lesson.concept || current.lesson.whyUse || current.lesson.skill) {
         <details class="lesson-reference" data-lesson-reference="concept" [class.focus-curtain-blur]="focusAi.isBlurred()" (toggle)="onReferenceToggle($event)">
           <summary>{{ appearance.text('افهم الفكرة', 'Understand the idea') }}</summary>
-          @if (current.lesson.skill) {
-            <p class="reference-skill" dir="auto">{{ translate(current.course.track,current.lesson.skill) }}</p>
-          }
+
       @if (current.lesson.concept) {
         <section class="reference-block">
           <h2>{{ appearance.text('الفكرة', 'The concept') }}</h2>
@@ -73,13 +64,13 @@
         @error { <p role="alert">{{ appearance.text('تعذّر فتح المحرر','Editor could not load') }}</p> }
       }
       </div>
-      @if (current.lesson.code) {
+      @if (current.lesson.code && current.course.track !== 'database') {
         <details class="lesson-reference" data-lesson-reference="example" [class.focus-curtain-blur]="focusAi.isBlurred()" (toggle)="onReferenceToggle($event)">
           <summary>{{ appearance.text('مثال من المنهج', 'Curriculum example') }}</summary>
           <pre dir="ltr" tabindex="0" role="region" [attr.aria-label]="appearance.text('مثال من المنهج','Curriculum example')"><code>{{ current.lesson.code }}</code></pre>
         </details>
       }
-      @if (current.lesson.steps.length) {
+      @if (current.lesson.steps.length && current.course.track !== 'database') {
         <details class="lesson-reference" data-lesson-reference="steps" [open]="readingRequested()" [class.focus-curtain-blur]="focusAi.isBlurred()" (toggle)="onReferenceToggle($event)">
           <summary>{{ appearance.text('خطوات الشرح', 'Reading steps') }}</summary>
           <p class="reference-caption">{{ appearance.text('مرجع للشرح؛ لا يغيّر تقدم التدريب.', 'Reading reference; does not change exercise progress.') }}</p>
