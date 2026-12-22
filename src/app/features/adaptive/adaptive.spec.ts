@@ -2,7 +2,7 @@ import {it,expect} from 'vitest'
 import {day,identify,preferred,readTrials,recommend,topicGroups,topics,type Trial,type Topic} from './adaptive'
 import {drill} from './drills'
 import {catalog} from '../lessons/intelligence-catalog'
-import {ADAPTIVE_TOPICS} from '../../../../progress-sync-data.js'
+import {ADAPTIVE_TOPICS} from "../../core/sync/progress-sync-data";
 const now=Date.now()
 const sample=(seed:number,ok=true,method:Trial['method']='visual',at=now):Trial=>({method,topic:'loop',at,seed,ok})
 const attempts=[0,1,2,3,4,5].map(i=>sample(i,i%2===0,i%2?'steps':'visual',i<3?now-day:now))

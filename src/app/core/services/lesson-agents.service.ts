@@ -1,5 +1,5 @@
 import {Injectable,inject,signal,DestroyRef} from "@angular/core";
-import {createLearningAgents,AgentContext,AgentPlan} from "../../../../learning-agents.js";
+import {createLearningAgents,AgentContext,AgentPlan} from "../tutor/learning-agents";
 import {LEARNER_STORAGE,LearnerStorageService} from "./learner-storage.service";
 
 export type LessonAgentContext=AgentContext;

@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from "@angular/core";
 import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
-import { chooseTrustedWorkout } from "../../../../hybrid-tutor-policy.js";
+import { chooseTrustedWorkout } from "../tutor/hybrid-tutor-policy";
 import { LEARNER_STORAGE } from "./learner-storage.service";
 import {
   diagnoseCodeAttempt,

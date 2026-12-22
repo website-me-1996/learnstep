@@ -1,7 +1,7 @@
 import { expect, it } from "vitest";
-import { practiceLabs, practiceTracks, practiceTopics, practiceLevels } from "../../../../practice-catalog.js";
-import { buildSteps } from "../../../../guided-web-steps.js";
-import { buildFiles, makeBuildPage } from "../../../../guided-web-engine.js";
+import { practiceLabs, practiceTracks, practiceTopics, practiceLevels } from "./engine/practice-catalog";
+import { buildSteps } from "../lessons/web/engine/guided-web-steps";
+import { buildFiles, makeBuildPage } from "../lessons/web/engine/guided-web-engine";
 import { checkpoint } from "./catalog.component";
 import { restoreProject } from "./build-page.component";
 

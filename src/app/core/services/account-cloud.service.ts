@@ -2,7 +2,7 @@ import {Injectable,inject,signal} from "@angular/core";
 import {AngularWorkspaceStorageService} from "./angular-workspace-storage.service";
 import {LearnerStorageService} from "./learner-storage.service";
 import {AngularWorkspaceRecord} from "../../shared/models/angular-workspace";
-import {AccountSnapshot,emptySnapshot,hasLearningData,isLearningKey,MAX_ACCOUNT_BYTES,sortedSnapshot,validSnapshot} from "../../../../account-cloud-data.js";
+import {AccountSnapshot,emptySnapshot,hasLearningData,isLearningKey,MAX_ACCOUNT_BYTES,sortedSnapshot,validSnapshot} from "../data/account-cloud-data";
 
 type Remote={revision:number;savedAt:number|null;snapshot:AccountSnapshot|null};
 type Phase="checking"|"unconfigured"|"guest"|"ready"|"needs-consent"|"conflict"|"other-account"|"error"|"offline"|"syncing"|"restore-waiting";

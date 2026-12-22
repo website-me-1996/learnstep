@@ -7,7 +7,7 @@
       @switch (phase) {
         @case ('edit') {
           @if (task(); as current) {
-            <h3>{{ a.text('تعديل','Edit') }} {{ position().index+1 }} / {{ tasks().length }} · {{ translate(current.step.title) }}</h3>
+            <h3>{{ a.text('تعديل','Edit') }} {{ position().index+1 }} {{ a.text('من','of') }} {{ tasks().length }} — {{ translate(current.step.title) }}</h3>
             <p dir="auto">{{ translate(current.step.instruction) }}</p>
           }
         }
@@ -62,7 +62,7 @@
     </div>
     <div class="preview-pane" [hidden]="phase==='diagnose'">
       <h3>{{a.text('نتيجة التشغيل','Run output')}}</h3>
-      @if(!visible()){<p class="preview-empty">{{a.text('اضغط تشغيل لعرض النتيجة.','Press Run to see the result.')}}</p>}
+      @if(!visible()){<p class="preview-empty">{{ live() ? a.text('ستتحدث المعاينة تلقائياً أثناء الكتابة.','Preview updates automatically as you type.') : a.text('اضغط «تشغيل» لرؤية النتيجة.','Press Run to see the result.') }}</p>}
       @if (track() === 'js') {
         <iframe #preview sandbox="allow-scripts" referrerpolicy="no-referrer" [hidden]="!visible()" [title]="a.text('نتيجة التشغيل','Code output')"></iframe>
       } @else {
@@ -71,7 +71,7 @@
     </div>
   </div>
   @if (available() && phase!=='diagnose' && phase!=='complete' && phase!=='project') {
-    <p class="action-caption">{{ live() ? a.text('ستتحدث المعاينة تلقائياً أثناء الكتابة — اضغط «تحقق من إجابتي» لحفظ الخطوة.', 'Preview updates automatically as you type — select Check to save.') : a.text('توقّع النتيجة ثم اضغط «تشغيل» للمعاينة، واضغط «تحقق» لحفظ الخطوة.', 'Predict the output, press Run to preview, then Check to save.') }}</p>
+    <p class="action-caption">{{ live() ? a.text('ستتحدث المعاينة تلقائياً أثناء الكتابة — اضغط «تحقق من إجابتي» لحفظ الخطوة.', 'Preview updates automatically as you type — select Check to save.') : a.text('اضغط «تشغيل» لرؤية النتيجة، ثم «تحقق من إجابتي» لحفظ الخطوة.', 'Press Run to see the result, then Check to save.') }}</p>
   }
   <div class="editor-actions">
   @if (available() && phase!=='diagnose' && phase!=='complete') {
@@ -100,7 +100,7 @@
   }
   }
   @if (solution && (phase==='edit' || phase==='repair')) {
-    <button (click)="showSolution.set(!showSolution())">{{ showSolution() ? a.text('إخفاء الحل','Hide solution') : a.text('عرض الحل','Show solution') }}</button>
+    <button (click)="showSolution.set(!showSolution())">{{ showSolution() ? a.text('إخفاء الحل','Hide solution') : a.text('عرض الحل — مع تفسيره','Show solution — with explanation') }}</button>
     @if (showSolution()) { <pre dir="ltr">{{ solution }}</pre> }
   }
   @if (blocked()) { <p role="alert">{{ a.text('الحفظ متوقف لوجود اختلاف في النسخة أو تعذّر قراءة السجل.','Saving disabled due to a version mismatch or unreadable record.') }}</p> }

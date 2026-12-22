@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from "@angular/core";
-import { readLinkCode } from "../../../../progress-sync-client.js";
-import { createProgressStore, mergeProgress, sameProgress } from "../../../../progress-sync-data.js";
+import { readLinkCode } from "../../core/sync/progress-sync-client";
+import { createProgressStore, mergeProgress, sameProgress } from "../../core/sync/progress-sync-data";
 import { AngularWorkspaceStorageService } from "../../core/services/angular-workspace-storage.service";
 import { LEARNER_STORAGE, LearnerStorageService } from "../../core/services/learner-storage.service";
 import { ProgressSyncService } from "../../core/services/progress-sync.service";

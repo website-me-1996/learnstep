@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { practiceLabs } from "../../../../practice-catalog.js";
+import { practiceLabs } from "./engine/practice-catalog";
 import { checkPracticeStep } from "./practice-check";
 import { practiceGuidance } from "./practice-feedback";
 import { buildCsharpHintOptions } from "./csharp-hints";

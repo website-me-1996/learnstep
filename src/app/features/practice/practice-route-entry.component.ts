@@ -1,7 +1,7 @@
 import { Component, computed, inject } from "@angular/core";
 import { ActivatedRoute, RouterLink } from "@angular/router";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { practiceLabs } from "../../../../practice-catalog.js";
+import { practiceLabs } from "./engine/practice-catalog";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LabComponent } from "./lab.component";
 

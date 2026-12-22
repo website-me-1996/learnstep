@@ -1,6 +1,6 @@
-import {diagnoseCsharpAttempt as diagnoseLegacy} from "../../../../practice-csharp-coach.js";
-import type {Lab} from "../../../../practice-catalog.js";
-import type {Step,Result,Pair} from "./lab-model";
+import {diagnoseCsharpAttempt as diagnoseLegacy} from "./engine/practice-csharp-coach.ts";
+import type {Lab} from "./engine/practice-catalog.ts";
+import type {Step,Result,Pair} from "./lab-model.ts";
 interface CoachInput {lab?:Lab;step?:Step;userCode?:string;snippets?:Record<string,string>;attempt?:Result|null;language?:"ar"|"en";stage?:number}
 interface HintOption {angle:string;ar:string;en:string;modelLabel:string}
 interface HintOptions {stage:number;fallback:Pair;anchors:string[];options:HintOption[];evidence:Record<string,unknown>}

@@ -7,7 +7,7 @@
     "duration": "20 دقيقة",
     "level": "متقدم",
     "summary": "بناء المعمارية المؤسسية لمنصة حجز السينما (Khotwa Cinema Pro) وتقسيم المشروع إلى طبقات معمارية واضحة ومستقلة (core و features و shared)؛ تحديد عقود الحالة المشتركة ونماذج البيانات الصارمة (Strongly Typed State Contracts) عبر واجهة CinemaAppState لتنظيم حالة حجز الفيلم والمقاعد المختارة وأكواد الخصم والضرائب، مما يضمن أماناً نوعياً شاملاً وسهولة مرتفع في التوسع والاختبار.",
-    "concept": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ في المشاريع البرمجية الضخمة والتطبيقات المؤسسية (Enterprise Applications)، لا يُكتب الكود بصورة عشوائية داخل ملفات متفرقة، بل يُبنى على أسس معمارية نظيفة تضمن قابلية الصيانة والتوسع لسنوات طويلة بين فرق عمل متعددة. يُعد نمط المعمارية الموزعة (Modular Architecture) المعيار الذهبي في مشاريع Angular الاحترافية؛ حيث يُقسّم التطبيق هندسياً إلى ثلاثة مجلدات رئيسية واضحة المعالم:\n1. مجلد core: يحتوي على الخدمات الفردية المركزية (Singletons)، ومستودعات الحالة الشاملة للتطبيق (Global State Stores)، والموديلات الأساسية ونماذج البيانات المشتركة بين كل أجزاء النظام، بالإضافة إلى المعترضات الشبكية (HTTP Interceptors) والحراس الأمنيين (Guards).\n2. مجلد features: يضم الشاشات والوحدات الوظيفية المستقلة للتطبيق (مثل كتالوج الأفلام movie-catalog، ومصفوفة المقاعد seat-matrix، وشاشة الدفع checkout، والتذكرة الرقمية ticket-pass)، بحيث يمتلك كل جزء مكوناته وخدماته الخاصة دون تداخل.\n3. مجلد shared: يحتوي على المكونات البصرية القابلة لإعادة الاستخدام (UI Components) مثل الأزرار والبطاقات، والموجهات المخصصة، والأنابيب (Pipes)، ومساعدات التنسيق.\nتبدأ هذه المعمارية بتعريف \"عقد الحالة المركزي\" (Central State Contract) عبر واجهة CinemaAppState؛ وهي واجهة صلبة تحدد شكل حالة التطبيق بدقة متناهية: معرف الفيلم المختار (selectedMovieId)، ومصفوفة معرفات المقاعد المحجوزة (selectedSeats)، وكود الخصم المطبق (couponCode)، ونسبة الخصم الحالية (discountRate). هذا العقد الصارم يمنع أي أخطاء نوعية أثناء تداول الحالة بين شاشات السينما المختلفة.",
+    "concept": "في المشاريع البرمجية الضخمة والتطبيقات المؤسسية (Enterprise Applications)، لا يُكتب الكود بصورة عشوائية داخل ملفات متفرقة، بل يُبنى على أسس معمارية نظيفة تضمن قابلية الصيانة والتوسع لسنوات طويلة بين فرق عمل متعددة. يُعد نمط المعمارية الموزعة (Modular Architecture) المعيار الذهبي في مشاريع Angular الاحترافية؛ حيث يُقسّم التطبيق هندسياً إلى ثلاثة مجلدات رئيسية واضحة المعالم:\n1. مجلد core: يحتوي على الخدمات الفردية المركزية (Singletons)، ومستودعات الحالة الشاملة للتطبيق (Global State Stores)، والموديلات الأساسية ونماذج البيانات المشتركة بين كل أجزاء النظام، بالإضافة إلى المعترضات الشبكية (HTTP Interceptors) والحراس الأمنيين (Guards).\n2. مجلد features: يضم الشاشات والوحدات الوظيفية المستقلة للتطبيق (مثل كتالوج الأفلام movie-catalog، ومصفوفة المقاعد seat-matrix، وشاشة الدفع checkout، والتذكرة الرقمية ticket-pass)، بحيث يمتلك كل جزء مكوناته وخدماته الخاصة دون تداخل.\n3. مجلد shared: يحتوي على المكونات البصرية القابلة لإعادة الاستخدام (UI Components) مثل الأزرار والبطاقات، والموجهات المخصصة، والأنابيب (Pipes)، ومساعدات التنسيق.\nتبدأ هذه المعمارية بتعريف \"عقد الحالة المركزي\" (Central State Contract) عبر واجهة CinemaAppState؛ وهي واجهة صلبة تحدد شكل حالة التطبيق بدقة متناهية: معرف الفيلم المختار (selectedMovieId)، ومصفوفة معرفات المقاعد المحجوزة (selectedSeats)، وكود الخصم المطبق (couponCode)، ونسبة الخصم الحالية (discountRate). هذا العقد الصارم يمنع أي أخطاء نوعية أثناء تداول الحالة بين شاشات السينما المختلفة.",
     "flow": "رسم هيكل المجلدات وعقود الحالة ⟶ فصل المسؤوليات (Core/Features/Shared) ⟶ قابلية للتوسع واختبارات الوحدة",
     "task": "عرّف واجهة حالة السينما المركزية CinemaAppState بخصائص الفيلم والمقاعد والكوبون.",
     "file": "src/app/core/models/cinema-state.model.ts",
@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «الفكرة المعمارية: تقسيم التطبيقات المؤسسية وعقود الحالة».",
-          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
-          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
-          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "في src/app/core/models/cinema-state.model.ts ضمن «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» («الفكرة المعمارية: تقسيم التطبيقات المؤسسية وعقود الحالة»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى CinemaAppState في «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface CinemaAppState` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل CinemaAppState؟"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «تشريح واجهة حالة التطبيق CinemaAppState».",
-          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
-          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
-          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "في src/app/core/models/cinema-state.model.ts ضمن «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» («تشريح واجهة حالة التطبيق CinemaAppState»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى CinemaAppState في «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface CinemaAppState` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل CinemaAppState؟"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «اكتب وطبّق في المحرر».",
-          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
-          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
-          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "في src/app/core/models/cinema-state.model.ts ضمن «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» («اكتب وطبّق في المحرر»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى CinemaAppState في «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface CinemaAppState` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل CinemaAppState؟"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
-          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
-          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
-          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "في src/app/core/models/cinema-state.model.ts ضمن «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» («تعديل موجّه وتجربة تفاعلية»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى CinemaAppState في «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface CinemaAppState` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل CinemaAppState؟"
         ]
       },
       {
@@ -200,17 +200,17 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة CinemaAppState وحقولها داخل src/app/core/models/cinema-state.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
-          "هل طابقت أسماء الحقول وأنواعها داخل CinemaAppState بالضبط مع المطلوب في src/app/core/models/cinema-state.model.ts؟",
-          "الصيغة المستهدفة في src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {",
-          "الحل الكامل لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {"
+          "في src/app/core/models/cinema-state.model.ts ضمن «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» («تأكد من الفكرة بسؤال سريع»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى CinemaAppState في «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface CinemaAppState` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/core/models/cinema-state.model.ts: export interface CinemaAppState {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل CinemaAppState؟"
         ]
       }
     ],
     "legacyId": "capstone-01",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 51,
-    "whyUse": "تطبيق «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «تخطيط معمارية منصة حجز السينما المؤسسية (Khotwa Cinema Pro: Enterprise Architecture & State Models)» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/guide/components",
     "breakdown": [
@@ -279,10 +279,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.ts لخطوة «الفكرة المعمارية: مستودع الحالة المركزي بالإشارات (Signals Store)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts ضمن «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («الفكرة المعمارية: مستودع الحالة المركزي بالإشارات (Signals Store)»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («الفكرة المعمارية: مستودع الحالة المركزي بالإشارات (Signals Store)»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/core/store/cinema.store.ts؟",
+          "بنية الصياغة المطلوبة في src/app/core/store/cinema.store.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.ts: export class CinemaStore {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/core/store/cinema.store.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/core/store/cinema.store.ts أن بقية أجزاء «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -316,10 +316,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.ts لخطوة «تشريح إشارة المقاعد selectedSeats ودالة toggleSeat»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts ضمن «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («تشريح إشارة المقاعد selectedSeats ودالة toggleSeat»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («تشريح إشارة المقاعد selectedSeats ودالة toggleSeat»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/core/store/cinema.store.ts؟",
+          "بنية الصياغة المطلوبة في src/app/core/store/cinema.store.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.ts: export class CinemaStore {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/core/store/cinema.store.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/core/store/cinema.store.ts أن بقية أجزاء «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -355,10 +355,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts ضمن «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/core/store/cinema.store.ts؟",
+          "بنية الصياغة المطلوبة في src/app/core/store/cinema.store.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.ts: export class CinemaStore {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/core/store/cinema.store.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/core/store/cinema.store.ts أن بقية أجزاء «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -391,10 +391,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts ضمن «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/core/store/cinema.store.ts؟",
+          "بنية الصياغة المطلوبة في src/app/core/store/cinema.store.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.ts: export class CinemaStore {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/core/store/cinema.store.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/core/store/cinema.store.ts أن بقية أجزاء «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -403,11 +403,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "كيف نحدث مصفوفة المقاعد المختارة داخل CinemaStore عند نقر مقعد؟",
         "options": [
-          "باستدعاء .update() لإضافة المقعد إن لم يكن موجوداً أو إزالته إن كان موجوداً",
           "بإعادة تحميل الصفحة",
+          "باستدعاء .update() لإضافة المقعد إن لم يكن موجوداً أو إزالته إن كان موجوداً",
           "بمسح قاعدة البيانات"
         ],
-        "correct": 0,
+        "correct": 1,
         "task": "كيف نحدث مصفوفة المقاعد المختارة داخل CinemaStore عند نقر مقعد؟",
         "benefit": "أحسنت! استخدام .update() مع دمج أو تصفية العناصر يتبع مبدأ عدم التعديل المباشر (Immutability) ويطلق التحديثات التفاعلية فورياً.",
         "objective": "كيف نحدث مصفوفة المقاعد المختارة داخل CinemaStore عند نقر مقعد؟",
@@ -433,17 +433,17 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaStore) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.ts: export class CinemaStore {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.ts: export class CinemaStore {"
+          "في src/app/core/store/cinema.store.ts ضمن «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/core/store/cinema.store.ts؟",
+          "بنية الصياغة المطلوبة في src/app/core/store/cinema.store.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.ts: export class CinemaStore {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/core/store/cinema.store.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/core/store/cinema.store.ts أن بقية أجزاء «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» لم تتأثر سلبًا؟"
         ]
       }
     ],
     "legacyId": "capstone-02",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 52,
-    "whyUse": "تطبيق «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «بناء مستودع الحالة المركزي المتكامل (Cinema Signals Store)» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/guide/signals",
     "breakdown": [
@@ -512,10 +512,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
-          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts ضمن «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» («الفكرة المعمارية: الفلترة الحية عبر الإشارات المشتقة (Live Reactive Filtering)»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»؟"
         ]
       },
       {
@@ -549,10 +549,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
-          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts ضمن «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» («تشريح تركيبة computed() ودالة التصفية filter()»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»؟"
         ]
       },
       {
@@ -588,10 +588,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
-          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts ضمن «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» («اكتب وطبّق في المحرر»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»؟"
         ]
       },
       {
@@ -624,10 +624,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
-          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts ضمن «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» («تعديل موجّه وتجربة تفاعلية»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»؟"
         ]
       },
       {
@@ -636,11 +636,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الميزة التي توفرها computed() في شاشات البحث والفلترة المباشرة؟",
         "options": [
-          "تصفية القائمة فوراً عند كل ضغطة مفتاح مع تخزين النتيجة مؤقتاً لأداء مرتفع",
           "إرسال طلبات بحث إلى محركات خارجية",
-          "حفظ النتائج في ملف وورد"
+          "حفظ النتائج في ملف وورد",
+          "تصفية القائمة فوراً عند كل ضغطة مفتاح مع تخزين النتيجة مؤقتاً لأداء مرتفع"
         ],
-        "correct": 0,
+        "correct": 2,
         "task": "ما الميزة التي توفرها computed() في شاشات البحث والفلترة المباشرة؟",
         "benefit": "إجابة رائعة! الذاكرة المخبأة (Memoization) والتتبع الدقيق للاعتماديات يمنحان computed تفوقاً ساحقاً في عمليات الفلترة اللحظية.",
         "objective": "ما الميزة التي توفرها computed() في شاشات البحث والفلترة المباشرة؟",
@@ -666,17 +666,17 @@
           }
         ],
         "hints": [
-          "في src/app/features/movies/movie-catalog.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/movies/movie-catalog.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(",
-          "الحل الكامل لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter("
+          "في src/app/features/movies/movie-catalog.component.ts ضمن «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» («تأكد من الفكرة بسؤال سريع»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/movies/movie-catalog.component.ts: filteredMovies = computed(() => this.movies().filter(\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)»؟"
         ]
       }
     ],
     "legacyId": "capstone-03",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 53,
-    "whyUse": "تطبيق «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «بطاقة الفيلم التفاعلية وشريط البحث والفلترة الفورية (Live Movie Catalog & computed Filtering)» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/guide/signals#computed-signals",
     "breakdown": [
@@ -745,10 +745,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/seat-matrix.component.ts لخطوة «الفكرة المعمارية: مصفوفة المقاعد وفصل العرض عن منطق الحالة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
-          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts ضمن «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («الفكرة المعمارية: مصفوفة المقاعد وفصل العرض عن منطق الحالة»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («الفكرة المعمارية: مصفوفة المقاعد وفصل العرض عن منطق الحالة»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/booking/seat-matrix.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/booking/seat-matrix.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/booking/seat-matrix.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/booking/seat-matrix.component.ts أن بقية أجزاء «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -782,10 +782,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/seat-matrix.component.ts لخطوة «تشريح حقن CinemaStore ودالة onSeatClick»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
-          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts ضمن «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («تشريح حقن CinemaStore ودالة onSeatClick»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («تشريح حقن CinemaStore ودالة onSeatClick»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/booking/seat-matrix.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/booking/seat-matrix.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/booking/seat-matrix.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/booking/seat-matrix.component.ts أن بقية أجزاء «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -821,10 +821,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/seat-matrix.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
-          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts ضمن «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/booking/seat-matrix.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/booking/seat-matrix.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/booking/seat-matrix.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/booking/seat-matrix.component.ts أن بقية أجزاء «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -857,10 +857,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/seat-matrix.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
-          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts ضمن «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/booking/seat-matrix.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/booking/seat-matrix.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/booking/seat-matrix.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/booking/seat-matrix.component.ts أن بقية أجزاء «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -899,17 +899,17 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/seat-matrix.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class SeatMatrixComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/seat-matrix.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {",
-          "الحل الكامل لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {"
+          "في src/app/features/booking/seat-matrix.component.ts ضمن «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/booking/seat-matrix.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/booking/seat-matrix.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/booking/seat-matrix.component.ts: export class SeatMatrixComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/booking/seat-matrix.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/booking/seat-matrix.component.ts أن بقية أجزاء «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» لم تتأثر سلبًا؟"
         ]
       }
     ],
     "legacyId": "capstone-04",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 54,
-    "whyUse": "تطبيق «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «مصفوفة قاعة العرض التفاعلية الذكية (Interactive Seat Matrix Component)» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/guide/components",
     "breakdown": [
@@ -978,10 +978,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
-          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts ضمن «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» («الفكرة الهندسية: الحسابات المالية التفاعلية بدقة عبر computed()»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»؟"
         ]
       },
       {
@@ -1015,10 +1015,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
-          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts ضمن «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» («تشريح صياغة computed() وتطبيق معادلة الضريبة والخصم»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»؟"
         ]
       },
       {
@@ -1054,10 +1054,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
-          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts ضمن «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» («اكتب وطبّق في المحرر»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»؟"
         ]
       },
       {
@@ -1090,10 +1090,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
-          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts ضمن «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» («تعديل موجّه وتجربة تفاعلية»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»؟"
         ]
       },
       {
@@ -1102,11 +1102,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "كيف يتم حساب ضريبة القيمة المضافة 15% بعد الخصم تلقائياً؟",
         "options": [
-          "داخل دالة computed() تضرب السعر المخفض في 1.15 وتتحدث تلقائياً مع أي تغيير",
           "بكتابة القيمة يدوياً في القالب",
+          "داخل دالة computed() تضرب السعر المخفض في 1.15 وتتحدث تلقائياً مع أي تغيير",
           "بسؤال الزائر عن نسبة الضريبة"
         ],
-        "correct": 0,
+        "correct": 1,
         "task": "كيف يتم حساب ضريبة القيمة المضافة 15% بعد الخصم تلقائياً؟",
         "benefit": "إجابة صحيحة تماماً! دالة computed() تضمن اشتقاق القيمة المالية تلقائياً وتحديث الواجهة فور حدوث أي تعديل في السعر أو الخصم.",
         "objective": "كيف يتم حساب ضريبة القيمة المضافة 15% بعد الخصم تلقائياً؟",
@@ -1132,17 +1132,17 @@
           }
         ],
         "hints": [
-          "في src/app/features/checkout/checkout.component.ts، استخدم دالة computed() لتعريف الحالة التفاعلية وتذكّر أن القراءة تتم باستدعائها بأقواس ().",
-          "هل استدعيت computed() بالنوع أو القيمة الابتدائية الصحيحة وربطتها باسم الخاصية المطلوب في src/app/features/checkout/checkout.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {",
-          "الحل الكامل لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {"
+          "في src/app/features/checkout/checkout.component.ts ضمن «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» («تأكد من الفكرة بسؤال سريع»)، راجع مصدر الحالة التفاعلية وتوقّع أي جزء من القالب سيتحدث تلقائيًا عند تغيّرها.",
+          "في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»، عند استخدام computed() كيف تقرأ قيمتها داخل القالب، وهل مرّرت قيمة ابتدائية أو دالة اشتقاق سليمة؟",
+          "بنية الصياغة المطلوبة: استدعاء `computed(...)` بحالته الابتدائية أو دالته السهمية دون تعديل مباشر بـ =.",
+          "الحل الدقيق لملف src/app/features/checkout/checkout.component.ts: finalTotal = computed(() => {\nلماذا؟ تتبع Angular اعتماديات computed() بدقة فتحدّث العقدة المتأثرة فقط داخل DOM عند كل تغيّر.\nسؤال تثبيت سريع: لماذا نستدعي الإشارة بأقواس () عند قراءة قيمتها داخل القالب في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع»؟"
         ]
       }
     ],
     "legacyId": "capstone-05",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 55,
-    "whyUse": "تطبيق «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «استمارة تأكيد الحجز وحساب التكلفة مع كود الخصم وطرق الدفع» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/guide/signals#computed-signals",
     "breakdown": [
@@ -1212,10 +1212,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «الفكرة الهندسية: تذكرة الصعود الرقمية وتكامل واجهات المتصفح الأصلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
-          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts ضمن «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («الفكرة الهندسية: تذكرة الصعود الرقمية وتكامل واجهات المتصفح الأصلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («الفكرة الهندسية: تذكرة الصعود الرقمية وتكامل واجهات المتصفح الأصلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/tickets/ticket-pass.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/tickets/ticket-pass.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/tickets/ticket-pass.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/tickets/ticket-pass.component.ts أن بقية أجزاء «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1249,10 +1249,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «تشريح صياغة input.required ودالة printTicket()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
-          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts ضمن «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («تشريح صياغة input.required ودالة printTicket()»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («تشريح صياغة input.required ودالة printTicket()»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/tickets/ticket-pass.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/tickets/ticket-pass.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/tickets/ticket-pass.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/tickets/ticket-pass.component.ts أن بقية أجزاء «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1288,10 +1288,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
-          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts ضمن «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/tickets/ticket-pass.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/tickets/ticket-pass.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/tickets/ticket-pass.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/tickets/ticket-pass.component.ts أن بقية أجزاء «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1324,10 +1324,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
-          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts ضمن «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/tickets/ticket-pass.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/tickets/ticket-pass.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/tickets/ticket-pass.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/tickets/ticket-pass.component.ts أن بقية أجزاء «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1336,11 +1336,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هي دالة المتصفح الأصلية المستخدمة لطباعة تذكرة الحجز مباشرة؟",
         "options": [
-          "استدعاء الدالة window.print()",
           "استدعاء الدالة document.savePDF()",
-          "استدعاء الدالة console.log()"
+          "استدعاء الدالة console.log()",
+          "استدعاء الدالة window.print()"
         ],
-        "correct": 0,
+        "correct": 2,
         "task": "ما هي دالة المتصفح الأصلية المستخدمة لطباعة تذكرة الحجز مباشرة؟",
         "benefit": "إجابة رائعة! دالة window.print() هي دالة المتصفح المعيارية لفتح حوار الطباعة وتصدير المستند بصيغة PDF فورياً.",
         "objective": "ما هي دالة المتصفح الأصلية المستخدمة لطباعة تذكرة الحجز مباشرة؟",
@@ -1366,17 +1366,17 @@
           }
         ],
         "hints": [
-          "في src/app/features/tickets/ticket-pass.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class TicketPassComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/tickets/ticket-pass.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {",
-          "الحل الكامل لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {"
+          "في src/app/features/tickets/ticket-pass.component.ts ضمن «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/features/tickets/ticket-pass.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/features/tickets/ticket-pass.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/features/tickets/ticket-pass.component.ts: export class TicketPassComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/features/tickets/ticket-pass.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/features/tickets/ticket-pass.component.ts أن بقية أجزاء «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» لم تتأثر سلبًا؟"
         ]
       }
     ],
     "legacyId": "capstone-06",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 56,
-    "whyUse": "تطبيق «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «بطاقة التذكرة الإلكترونية الرقمية (Digital Boarding Pass Ticket)» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/guide/components",
     "breakdown": [
@@ -1445,10 +1445,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.spec.ts لخطوة «الفكرة الهندسية: اختبارات الوحدة السريعة لمخازن الحالة بـ Vitest»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في ملف الاختبار src/app/core/store/cinema.store.spec.ts ضمن «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» («الفكرة الهندسية: اختبارات الوحدة السريعة لمخازن الحالة بـ Vitest»)، راجع النتيجة المتوقعة وتوقّع متى ينجح الاختبار ومتى يفشل.",
+          "في «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، هل يقارن expect(...) الناتج الفعلي بالقيمة المرجعية المطابقة لسيناريو الخطوة؟",
+          "بنية الصياغة المطلوبة: حالة اختبار `it('...', () => { expect(...).toBe(...); })` تتحقق من سلوك واحد محدد.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {\nلماذا؟ الاختبارات المعزولة تكشف الانحدارات مبكرًا قبل وصول أي تعديل إلى المستخدم.\nسؤال تثبيت سريع: لماذا يفضّل اختبار سلوك واحد واضح في كل كتلة it()؟"
         ]
       },
       {
@@ -1482,10 +1482,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.spec.ts لخطوة «تشريح صياغة describe و it و expect(actual).toEqual(expected)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في ملف الاختبار src/app/core/store/cinema.store.spec.ts ضمن «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» («تشريح صياغة describe و it و expect(actual).toEqual(expected)»)، راجع النتيجة المتوقعة وتوقّع متى ينجح الاختبار ومتى يفشل.",
+          "في «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، هل يقارن expect(...) الناتج الفعلي بالقيمة المرجعية المطابقة لسيناريو الخطوة؟",
+          "بنية الصياغة المطلوبة: حالة اختبار `it('...', () => { expect(...).toBe(...); })` تتحقق من سلوك واحد محدد.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {\nلماذا؟ الاختبارات المعزولة تكشف الانحدارات مبكرًا قبل وصول أي تعديل إلى المستخدم.\nسؤال تثبيت سريع: لماذا يفضّل اختبار سلوك واحد واضح في كل كتلة it()؟"
         ]
       },
       {
@@ -1521,10 +1521,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.spec.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في ملف الاختبار src/app/core/store/cinema.store.spec.ts ضمن «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» («اكتب وطبّق في المحرر»)، راجع النتيجة المتوقعة وتوقّع متى ينجح الاختبار ومتى يفشل.",
+          "في «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، هل يقارن expect(...) الناتج الفعلي بالقيمة المرجعية المطابقة لسيناريو الخطوة؟",
+          "بنية الصياغة المطلوبة: حالة اختبار `it('...', () => { expect(...).toBe(...); })` تتحقق من سلوك واحد محدد.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {\nلماذا؟ الاختبارات المعزولة تكشف الانحدارات مبكرًا قبل وصول أي تعديل إلى المستخدم.\nسؤال تثبيت سريع: لماذا يفضّل اختبار سلوك واحد واضح في كل كتلة it()؟"
         ]
       },
       {
@@ -1557,10 +1557,10 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.spec.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في ملف الاختبار src/app/core/store/cinema.store.spec.ts ضمن «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» («تعديل موجّه وتجربة تفاعلية»)، راجع النتيجة المتوقعة وتوقّع متى ينجح الاختبار ومتى يفشل.",
+          "في «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، هل يقارن expect(...) الناتج الفعلي بالقيمة المرجعية المطابقة لسيناريو الخطوة؟",
+          "بنية الصياغة المطلوبة: حالة اختبار `it('...', () => { expect(...).toBe(...); })` تتحقق من سلوك واحد محدد.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {\nلماذا؟ الاختبارات المعزولة تكشف الانحدارات مبكرًا قبل وصول أي تعديل إلى المستخدم.\nسؤال تثبيت سريع: لماذا يفضّل اختبار سلوك واحد واضح في كل كتلة it()؟"
         ]
       },
       {
@@ -1599,17 +1599,17 @@
           }
         ],
         "hints": [
-          "في src/app/core/store/cinema.store.spec.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ describe('CinemaStore', () =>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/core/store/cinema.store.spec.ts؟",
-          "الصيغة المستهدفة في src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {",
-          "الحل الكامل لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {"
+          "في ملف الاختبار src/app/core/store/cinema.store.spec.ts ضمن «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» («تأكد من الفكرة بسؤال سريع»)، راجع النتيجة المتوقعة وتوقّع متى ينجح الاختبار ومتى يفشل.",
+          "في «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest»، هل يقارن expect(...) الناتج الفعلي بالقيمة المرجعية المطابقة لسيناريو الخطوة؟",
+          "بنية الصياغة المطلوبة: حالة اختبار `it('...', () => { expect(...).toBe(...); })` تتحقق من سلوك واحد محدد.",
+          "الحل الدقيق لملف src/app/core/store/cinema.store.spec.ts: describe('CinemaStore', () => {\nلماذا؟ الاختبارات المعزولة تكشف الانحدارات مبكرًا قبل وصول أي تعديل إلى المستخدم.\nسؤال تثبيت سريع: لماذا يفضّل اختبار سلوك واحد واضح في كل كتلة it()؟"
         ]
       }
     ],
     "legacyId": "capstone-07",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 57,
-    "whyUse": "تطبيق «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «كتابة اختبارات الوحدة الحقيقية للمكونات والـ Signals بـ Vitest» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/guide/testing",
     "breakdown": [
@@ -1639,7 +1639,7 @@
     "duration": "20 دقيقة",
     "level": "متقدم",
     "summary": "فهم وتطبيق استراتيجيات تحسين الأداء لبناء الإنتاج Production Build في Angular؛ ضبط إعدادات angular.json لتفعيل optimization: true وخاصية outputHashing: all، وفهم تقنية استبعاد الأكواد الميتة (Tree-shaking) لتقليص حجم الحزم البرمجية وتسريع وقت التحميل الأولي للمستخدمين.",
-    "concept": "ما السؤال العملي الذي يدفعنا لاستخدام «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» داخل تطبيق السينما؟ عند الانتقال بتطبيق Angular من بيئة التطوير المحلية (Development) إلى بيئة الإنتاج الحقيقية (Production)، يصبح حجم الحزم البرمجية وزمن التحميل الأولي (First Contentful Paint) معيار النجاح الفارق للتطبيق وتجربة المستخدم وترتيب محركات البحث (SEO). في بيئة التطوير، يتم التركيز على سرعة البناء وإعادة التحميل الفوري وتوفير خرائط المصدر (Source Maps) لتسهيل تصحيح الأخطاء، مما يجعل الحزم كبيرة الحجم وغير مهيأة للنشر العام.\nلتحقيق أعلى كفاءة إنتاجية، يعتمد مهندسو Angular على أدوات البناء المتقدمة المضبوطة عبر ملف الإعداد المركزي angular.json. يتم تكوين خيارات البناء تحت الهدف \"build\" والتهيئة الخاصة بـ \"configurations.production\". في هذه التهيئة، نفعّل خيارين هندسيين بالغي الأهمية:\n1. خيار \"optimization\": true: وهو المسؤول عن تفعيل سلسلة من التحسينات المرتفع؛ تشمل ضغط الأكواد المصدرية (Minification)، وحذف التعليقات والمسافات البيضاء، وإعادة تسمية المتغيرات بأسماء مختصرة (Munging)، والأهم من ذلك تفعيل تقنية استبعاد الأكواد غير المستخدمة المعروفة بـ Tree-shaking؛ حيث تقوم أداة البناء بفحص شجرة استيرادات المشروع بالكامل وحذف أي دوال أو فئات تم استيرادها جزئياً ولم يتم استدعاؤها فعلياً في كود التطبيق، مما يوفر عشرات الكيلوبايتات الثمينة.\n2. خيار \"outputHashing\": \"all\": الذي يضيف قيمة تشفير عشوائية (Hash) لكل اسم ملف مبني (مثل main.7b3e2a.js)؛ يضمن هذا التجزير كسر التخزين المؤقت للمتصفح (Cache Busting) عند نشر أي إصدار جديد، ليحصل الزوار فوراً على أحدث كود دون الحاجة لإعادة تحميل قسري.\nبتطبيق هذه الإعدادات الصارمة، نضمن أن منصة سينما خطوة الاحترافية تقدم أسرع تجربة تصفح ممكنة للمستخدمين على مختلف شبكات الاتصال.",
+    "concept": "عند الانتقال بتطبيق Angular من بيئة التطوير المحلية (Development) إلى بيئة الإنتاج الحقيقية (Production)، يصبح حجم الحزم البرمجية وزمن التحميل الأولي (First Contentful Paint) معيار النجاح الفارق للتطبيق وتجربة المستخدم وترتيب محركات البحث (SEO). في بيئة التطوير، يتم التركيز على سرعة البناء وإعادة التحميل الفوري وتوفير خرائط المصدر (Source Maps) لتسهيل تصحيح الأخطاء، مما يجعل الحزم كبيرة الحجم وغير مهيأة للنشر العام.\nلتحقيق أعلى كفاءة إنتاجية، يعتمد مهندسو Angular على أدوات البناء المتقدمة المضبوطة عبر ملف الإعداد المركزي angular.json. يتم تكوين خيارات البناء تحت الهدف \"build\" والتهيئة الخاصة بـ \"configurations.production\". في هذه التهيئة، نفعّل خيارين هندسيين بالغي الأهمية:\n1. خيار \"optimization\": true: وهو المسؤول عن تفعيل سلسلة من التحسينات المرتفع؛ تشمل ضغط الأكواد المصدرية (Minification)، وحذف التعليقات والمسافات البيضاء، وإعادة تسمية المتغيرات بأسماء مختصرة (Munging)، والأهم من ذلك تفعيل تقنية استبعاد الأكواد غير المستخدمة المعروفة بـ Tree-shaking؛ حيث تقوم أداة البناء بفحص شجرة استيرادات المشروع بالكامل وحذف أي دوال أو فئات تم استيرادها جزئياً ولم يتم استدعاؤها فعلياً في كود التطبيق، مما يوفر عشرات الكيلوبايتات الثمينة.\n2. خيار \"outputHashing\": \"all\": الذي يضيف قيمة تشفير عشوائية (Hash) لكل اسم ملف مبني (مثل main.7b3e2a.js)؛ يضمن هذا التجزير كسر التخزين المؤقت للمتصفح (Cache Busting) عند نشر أي إصدار جديد، ليحصل الزوار فوراً على أحدث كود دون الحاجة لإعادة تحميل قسري.\nبتطبيق هذه الإعدادات الصارمة، نضمن أن منصة سينما خطوة الاحترافية تقدم أسرع تجربة تصفح ممكنة للمستخدمين على مختلف شبكات الاتصال.",
     "flow": "تفعيل optimization في angular.json ⟶ تشغيل ng build ⟶ التأكد من خفة الحزمة",
     "task": "تحقق من تفعيل خاصية optimization: true في إعدادات بناء الإنتاج داخل angular.json.",
     "file": "angular.json",
@@ -1678,10 +1678,10 @@
           }
         ],
         "hints": [
-          "في angular.json لخطوة «الفكرة الهندسية: بناء الإنتاج الأمثل وتقنية Tree-shaking»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
-          "الصيغة المستهدفة في angular.json: \"optimization\": true",
-          "الحل الكامل لملف angular.json: \"optimization\": true"
+          "في angular.json ضمن «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («الفكرة الهندسية: بناء الإنتاج الأمثل وتقنية Tree-shaking»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («الفكرة الهندسية: بناء الإنتاج الأمثل وتقنية Tree-shaking»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل angular.json؟",
+          "بنية الصياغة المطلوبة في angular.json: أضف مقطعًا متكاملًا يبدأ بـ `optimization:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف angular.json: \"optimization\": true\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل angular.json يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل angular.json أن بقية أجزاء «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1715,10 +1715,10 @@
           }
         ],
         "hints": [
-          "في angular.json لخطوة «تشريح إعدادات production داخل ملف angular.json»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
-          "الصيغة المستهدفة في angular.json: \"optimization\": true",
-          "الحل الكامل لملف angular.json: \"optimization\": true"
+          "في angular.json ضمن «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («تشريح إعدادات production داخل ملف angular.json»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («تشريح إعدادات production داخل ملف angular.json»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل angular.json؟",
+          "بنية الصياغة المطلوبة في angular.json: أضف مقطعًا متكاملًا يبدأ بـ `optimization:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف angular.json: \"optimization\": true\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل angular.json يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل angular.json أن بقية أجزاء «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1754,10 +1754,10 @@
           }
         ],
         "hints": [
-          "في angular.json لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
-          "الصيغة المستهدفة في angular.json: \"optimization\": true",
-          "الحل الكامل لملف angular.json: \"optimization\": true"
+          "في angular.json ضمن «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل angular.json؟",
+          "بنية الصياغة المطلوبة في angular.json: أضف مقطعًا متكاملًا يبدأ بـ `optimization:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف angular.json: \"optimization\": true\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل angular.json يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل angular.json أن بقية أجزاء «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1790,10 +1790,10 @@
           }
         ],
         "hints": [
-          "في angular.json لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
-          "الصيغة المستهدفة في angular.json: \"optimization\": true",
-          "الحل الكامل لملف angular.json: \"optimization\": true"
+          "في angular.json ضمن «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل angular.json؟",
+          "بنية الصياغة المطلوبة في angular.json: أضف مقطعًا متكاملًا يبدأ بـ `optimization:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف angular.json: \"optimization\": true\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل angular.json يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل angular.json أن بقية أجزاء «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1802,11 +1802,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الفائدة الأساسية من تفعيل optimization: true في بناء الإنتاج لـ Angular؟",
         "options": [
-          "ضغط الكود واستبعاد الأجزاء غير المستخدمة (Tree-shaking) لتسريع تحميل الموقع",
           "تغيير خطوط الموقع",
+          "ضغط الكود واستبعاد الأجزاء غير المستخدمة (Tree-shaking) لتسريع تحميل الموقع",
           "منع المستخدمين من التقاط لقطة شاشة"
         ],
-        "correct": 0,
+        "correct": 1,
         "task": "ما الفائدة الأساسية من تفعيل optimization: true في بناء الإنتاج لـ Angular؟",
         "benefit": "إجابة صحيحة! تفعيل optimization يقوم بضغط الكود وتطبيق Tree-shaking لحذف الأكواد الميتة وتقليل زمن التحميل.",
         "objective": "ما الفائدة الأساسية من تفعيل optimization: true في بناء الإنتاج لـ Angular؟",
@@ -1832,17 +1832,17 @@
           }
         ],
         "hints": [
-          "في angular.json لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ \"optimization\": true) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في angular.json؟",
-          "الصيغة المستهدفة في angular.json: \"optimization\": true",
-          "الحل الكامل لملف angular.json: \"optimization\": true"
+          "في angular.json ضمن «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل angular.json؟",
+          "بنية الصياغة المطلوبة في angular.json: أضف مقطعًا متكاملًا يبدأ بـ `optimization:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف angular.json: \"optimization\": true\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل angular.json يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل angular.json أن بقية أجزاء «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» لم تتأثر سلبًا؟"
         ]
       }
     ],
     "legacyId": "capstone-08",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 58,
-    "whyUse": "تطبيق «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «تحسين الأداء وفحص حزم بناء الإنتاج وتطبيق Tree-shaking» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/tools/cli/deployment",
     "breakdown": [
@@ -1911,10 +1911,10 @@
           }
         ],
         "hints": [
-          "في README.md لخطوة «الفكرة الهندسية: التوثيق المعماري وتأهيل المشاريع لسوق العمل»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
-          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md ضمن «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («الفكرة الهندسية: التوثيق المعماري وتأهيل المشاريع لسوق العمل»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («الفكرة الهندسية: التوثيق المعماري وتأهيل المشاريع لسوق العمل»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل README.md؟",
+          "بنية الصياغة المطلوبة في README.md: أضف مقطعًا متكاملًا يبدأ بـ `الصياغة المطلوبة` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل README.md يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل README.md أن بقية أجزاء «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1948,10 +1948,10 @@
           }
         ],
         "hints": [
-          "في README.md لخطوة «تشريح هيكل التوثيق المؤسسي وقرارات المعمارية الحديثة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
-          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md ضمن «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («تشريح هيكل التوثيق المؤسسي وقرارات المعمارية الحديثة»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («تشريح هيكل التوثيق المؤسسي وقرارات المعمارية الحديثة»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل README.md؟",
+          "بنية الصياغة المطلوبة في README.md: أضف مقطعًا متكاملًا يبدأ بـ `الصياغة المطلوبة` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل README.md يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل README.md أن بقية أجزاء «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1987,10 +1987,10 @@
           }
         ],
         "hints": [
-          "في README.md لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
-          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md ضمن «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل README.md؟",
+          "بنية الصياغة المطلوبة في README.md: أضف مقطعًا متكاملًا يبدأ بـ `الصياغة المطلوبة` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل README.md يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل README.md أن بقية أجزاء «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2023,10 +2023,10 @@
           }
         ],
         "hints": [
-          "في README.md لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
-          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md ضمن «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل README.md؟",
+          "بنية الصياغة المطلوبة في README.md: أضف مقطعًا متكاملًا يبدأ بـ `الصياغة المطلوبة` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل README.md يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل README.md أن بقية أجزاء «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2035,11 +2035,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هو العنصر الأكثر أهمية لتوثيقه في GitHub عند التقدم لوظيفة مهندس Angular؟",
         "options": [
-          "توضيح المعمارية النظيفة، مبررات القرارات التقنية (مثل Signals و DI الوظيفي)، والاختبارات",
           "وضع صورة شخصية في كل ملف",
-          "إخفاء الكود البرمجي عن الجميع"
+          "إخفاء الكود البرمجي عن الجميع",
+          "توضيح المعمارية النظيفة، مبررات القرارات التقنية (مثل Signals و DI الوظيفي)، والاختبارات"
         ],
-        "correct": 0,
+        "correct": 2,
         "task": "ما هو العنصر الأكثر أهمية لتوثيقه في GitHub عند التقدم لوظيفة مهندس Angular؟",
         "benefit": "إجابة مثالية! مدراء التوظيف والمهندسون يقيّمون فهمك للمعمارية ومبررات قراراتك البرمجية وجودة الاختبارات.",
         "objective": "ما هو العنصر الأكثر أهمية لتوثيقه في GitHub عند التقدم لوظيفة مهندس Angular؟",
@@ -2065,17 +2065,17 @@
           }
         ],
         "hints": [
-          "في README.md لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ # منصة سينما) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في README.md؟",
-          "الصيغة المستهدفة في README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)",
-          "الحل الكامل لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)"
+          "في README.md ضمن «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل README.md؟",
+          "بنية الصياغة المطلوبة في README.md: أضف مقطعًا متكاملًا يبدأ بـ `الصياغة المطلوبة` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف README.md: # منصة سينما خطوة الاحترافية (Khotwa Cinema Pro)\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل README.md يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل README.md أن بقية أجزاء «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» لم تتأثر سلبًا؟"
         ]
       }
     ],
     "legacyId": "capstone-09",
     "skill": "المرحلة 7: مشروع التخرج المؤسسي واختبارات الوحدة",
     "order": 59,
-    "whyUse": "تطبيق «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» داخل مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
+    "whyUse": "تطبيق «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» ضمن مشروع حجز السينما يربط بين التنظيم النظيف للكود ووضوح الاختبار والصيانة عندما تتوسع شاشات التطبيق.",
     "browserMechanics": "تجمع أدوات البناء مكونات السينما وتزيل الشيفرة غير المستعملة (Tree-shaking) وتضغط المخرجات في «المراجعة المعمارية الشاملة وتأهيل المشروع لسوق العمل» ليصل المتصفح إلى ملفات واضحة وصغيرة الحجم.",
     "documentationUrl": "https://angular.dev/overview",
     "breakdown": [

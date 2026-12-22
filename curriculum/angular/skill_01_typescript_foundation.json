@@ -6,8 +6,8 @@
     "title": "ما هو TypeScript ولماذا تحتاجه Angular؟",
     "duration": "15 دقيقة",
     "level": "مبتدئ",
-    "summary": "ما السؤال العملي الذي يدفعنا لاستخدام «ما هو TypeScript ولماذا تحتاجه Angular؟» داخل تطبيق السينما؟ — مقدمة جوهرية تشرح فلسفة TypeScript كنظام أنواع صارم فوق JavaScript، وكيف يحمي تطبيقات Angular من الأخطاء الصامتة عبر الأنواع البدائية (string, number, boolean).",
-    "concept": "ما السؤال العملي الذي يدفعنا لاستخدام «ما هو TypeScript ولماذا تحتاجه Angular؟» داخل تطبيق السينما؟ لغة TypeScript هي امتداد مرتفع (Superset) لـ JavaScript يضيف نظام الأنواع الساكنة (Static Typing). في JavaScript العادية، يمكن لمتغير أن يحتوي نصاً ثم يتحول فجأة لرقم دون تنبيه، مما يؤدي لانهيار التطبيق في يد المستخدم. Angular صُممت بالكامل فوق TypeScript لضمان موثوقية الأنظمة الضخمة؛ حيث يفحص المترجم صحة الأنواع البدائية الأساسية الثلاثة (string للنصوص، number للأرقام، boolean للقيم المنطقية) أثناء الكتابة مباشرة.",
+    "summary": "نبدأ بمشكلة عملية في حجز التذاكر: تمرير نص '85' مكان رقم السعر 85 يعطي نتيجة خاطئة بصمت، وكيف يحمينا TypeScript بفحص الأنواع قبل التشغيل.",
+    "concept": "تخيّل أن دالة حساب الفاتورة استقبلت سعر التذكرة كنص '85' بدل رقم 85، فعند جمع رسوم الخدمة 15 ستحصل على '8515' بدل 100 دون أن يظهر خطأ في المتصفح. الحل هو فحص نوع كل قيمة أثناء الكتابة داخل المحرر قبل أن يصل الكود للمستخدم؛ هذه الفكرة تُسمى الأنواع الساكنة (Static Typing)، وهي السبب الرئيسي لبناء Angular فوق TypeScript.",
     "flow": "كود TypeScript مع أنواع بدائية (.ts) ⟶ فحص صارم أثناء الكتابة في المحرر ⟶ تحويل (Transpilation) إلى JavaScript نظيف يعمل في المتصفح",
     "task": "افتح الملف src/app/models/movie.model.ts وعرّف ثابت المدينة الافتراضية للسينما defaultCinemaCity بنوع string وقيمة 'الرياض'.",
     "file": "src/app/models/movie.model.ts",
@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "في src/app/models/movie.model.ts (خطوة «الفكرة الأساسية ومخطط التدفق» بدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «ما هو TypeScript ولماذا تحتاجه Angular؟»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `defaultCinemaCity` مع نوع `string` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل string؟"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "في src/app/models/movie.model.ts (خطوة «تشريح الأنواع البدائية (Primitive Types) والتصريح الصريح» بدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «ما هو TypeScript ولماذا تحتاجه Angular؟»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `defaultCinemaCity` مع نوع `string` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل string؟"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "في src/app/models/movie.model.ts (خطوة «اكتب وطبّق في المحرر» بدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «ما هو TypeScript ولماذا تحتاجه Angular؟»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `defaultCinemaCity` مع نوع `string` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل string؟"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "في src/app/models/movie.model.ts (خطوة «تعديل موجّه وتجربة تفاعلية» بدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «ما هو TypeScript ولماذا تحتاجه Angular؟»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `defaultCinemaCity` مع نوع `string` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل string؟"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم defaultCinemaCity بنوع string داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم defaultCinemaCity والنوع string قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';"
+          "في src/app/models/movie.model.ts (خطوة «تأكد من الفكرة بسؤال سريع» بدرس «ما هو TypeScript ولماذا تحتاجه Angular؟»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «ما هو TypeScript ولماذا تحتاجه Angular؟»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `defaultCinemaCity` مع نوع `string` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const defaultCinemaCity: string = 'الرياض';\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل string؟"
         ]
       }
     ],
@@ -239,8 +239,8 @@
     "title": "مصفوفات البيانات والـ Tuples في TypeScript",
     "duration": "15 دقيقة",
     "level": "مبتدئ",
-    "summary": "التعامل الاحترافي مع القوائم والمصفوفات المكتوبة بدقة (string[], number[])، واستخدام الـ Tuples لتحديد عناصر ثابتة الطول والنوع، وقفل التعديل بـ readonly لحماية قوائم السينما من التغيير العشوائي.",
-    "concept": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ في JavaScript، يمكن للمصفوفة أن تجمع أرقاماً ونصوصاً وكائنات مشوهة دون أي قيود، مما يجعل معالجة القوائم غير آمنة. يقدم TypeScript طريقتين للتحكم في القوائم: مصفوفات الأنواع الصريحة مثل string[] التي تضمن أن كل عنصر هو نص نقي، ومفهوم Tuples الذي يحدد مصفوفة ثابتة الطول بترتيب أنواع محدد بدقة (مثل [string, number] لتمثيل اسم الصالة وسعتها). ولضمان عدم قيام أي جزء من التطبيق بحذف أو تعديل عناصر القوائم الثابتة عبر push() أو pop()، نستخدم الكلمة المفتاحية readonly لقفل المصفوفة وجعلها للقراءة فقط.",
+    "summary": "نمنع خلط أسماء الأفلام مع أرقام التقييم داخل قائمة واحدة باستخدام المصفوفات المحددة النوع وTuple الثابت الترتيب.",
+    "concept": "لو خزّنت بيانات قاعة السينما في مصفوفة عادية قد ينتهي بك الحال بنصين ورقم بترتيب عشوائي، فيقرأ التطبيق اسم القاعة كسعة مقاعد. الفكرة الأساسية هنا هي تحديد نوع عناصر القائمة، وعندما نحتاج ترتيبًا ثابتًا (مثل اسم الصالة ثم عدد المقاعد) نستخدم ما يُسمى Tuple مثل [string, number]، ويمكننا حمايته من التعديل العشوائي بـ readonly.",
     "flow": "عناصر القائمة ⟶ تحديد النوع string[] مع التجميد readonly ⟶ منع push() العشوائي ⟶ حماية تصنيفات الأفلام من التلاعب",
     "task": "افتح الملف src/app/models/movie.model.ts وعرّف مصفوفة تصنيفات السينما cinemaGenres كمصفوفة نصوص غير قابلة للتعديل readonly string[] تحتوي على التصنيفات الرئيسية.",
     "file": "src/app/models/movie.model.ts",
@@ -279,10 +279,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "في src/app/models/movie.model.ts (خطوة «الفكرة الأساسية ومخطط التدفق» بدرس «مصفوفات البيانات والـ Tuples في TypeScript»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «مصفوفات البيانات والـ Tuples في TypeScript»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `cinemaGenres` مع نوع `readonly string[]` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل readonly string[]؟"
         ]
       },
       {
@@ -316,10 +316,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "في src/app/models/movie.model.ts (خطوة «تشريح مصفوفات الأنواع والـ Tuples والـ readonly» بدرس «مصفوفات البيانات والـ Tuples في TypeScript»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «مصفوفات البيانات والـ Tuples في TypeScript»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `cinemaGenres` مع نوع `readonly string[]` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل readonly string[]؟"
         ]
       },
       {
@@ -355,10 +355,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "في src/app/models/movie.model.ts (خطوة «اكتب وطبّق في المحرر» بدرس «مصفوفات البيانات والـ Tuples في TypeScript»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «مصفوفات البيانات والـ Tuples في TypeScript»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `cinemaGenres` مع نوع `readonly string[]` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل readonly string[]؟"
         ]
       },
       {
@@ -391,10 +391,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "في src/app/models/movie.model.ts (خطوة «تعديل موجّه وتجربة تفاعلية» بدرس «مصفوفات البيانات والـ Tuples في TypeScript»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «مصفوفات البيانات والـ Tuples في TypeScript»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `cinemaGenres` مع نوع `readonly string[]` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل readonly string[]؟"
         ]
       },
       {
@@ -403,11 +403,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الذي يحدث عند محاولة استدعاء دالة .push('مغامرة') على مصفوفة معرّفة بنوع readonly string[]؟",
         "options": [
-          "يرفض TypeScript العملية ويصدر خطأً أثناء الترجمة لأن المصفوفة مخصصة للقراءة فقط",
           "تتم إضافة العنصر في بداية المصفوفة بدلاً من نهايتها",
+          "يرفض TypeScript العملية ويصدر خطأً أثناء الترجمة لأن المصفوفة مخصصة للقراءة فقط",
           "يتم تحويل العنصر إلى رقم تلقائياً قبل إضافته"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "إجابة دقيقة! مصفوفات readonly تحظر كافة العمليات المغيّرة للحالة وتضمن بقاء القوائم نقية.",
         "task": "ما الذي يحدث عند محاولة استدعاء دالة .push('مغامرة') على مصفوفة معرّفة بنوع readonly string[]؟",
         "objective": "ما الذي يحدث عند محاولة استدعاء دالة .push('مغامرة') على مصفوفة معرّفة بنوع readonly string[]؟",
@@ -433,10 +433,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم cinemaGenres بنوع readonly string[] داخل src/app/models/movie.model.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم cinemaGenres والنوع readonly string[] قبل علامة = في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];"
+          "في src/app/models/movie.model.ts (خطوة «تأكد من الفكرة بسؤال سريع» بدرس «مصفوفات البيانات والـ Tuples في TypeScript»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «مصفوفات البيانات والـ Tuples في TypeScript»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/models/movie.model.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `cinemaGenres` مع نوع `readonly string[]` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export const cinemaGenres: readonly string[] = ['أكشن', 'دراما', 'كوميديا', 'خيال علمي'];\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل readonly string[]؟"
         ]
       }
     ],
@@ -473,8 +473,8 @@
     "title": "واجهات البيانات (Interfaces) وهيكلة كائنات السينما",
     "duration": "15 دقيقة",
     "level": "مبتدئ",
-    "summary": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ — بناء العقود الهيكلية للكائنات باستخدام Interfaces، وتحديد الخصائص الإلزامية والاختيارية (?) وحماية المعرفات بـ readonly لتمثيل بيانات كائن الفيلم Movie بدقة متناهية.",
-    "concept": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ في تطبيقات الويب، تمثل الكائنات (Objects) حجر الزاوية لنقل البيانات؛ فكل فيلم في السينما يملك معرفاً، عنواناً، تقييماً، وسعراً. الـ Interface في TypeScript هي 'عقد معماري' يحدد أسماء الحقول وأنواعها بدقة متناهية. إذا أنشأت كائناً ينقصه حقل إلزامي أو أخطأت في كتابة اسمه (مثل titl بدلاً من title)، سيرفض المترجم الكود فوراً. تتيح لنا الـ Interfaces أيضاً تحديد حقول اختيارية عبر علامة الاستفهام (?)، وحماية الحقول الحساسة مثل المعرف الرقمي id من إعادة التعيين عبر كلمة readonly.",
+    "summary": "نمنع الأخطاء الإملائية في أسماء خصائص كائن الفيلم (مثل titl بدل title) عبر عقد واضح يحدد الحقول وأنواعها.",
+    "concept": "عندما ترسل كائن فيلم بين شاشات تطبيق السينما، خطأ بسيط مثل كتابة titl بدل title يجعل العنوان يظهر فارغًا دون تنبيه واضح. الحل هو تعريف شكل الكائن مسبقًا في عقد واحد يحدد أسماء الحقول وأنواعها الإلزامية، وهذا العقد يُسمى Interface، وبعدها يمكن إضافة الحقول الاختيارية (?) أو الثابتة (readonly) عند الحاجة.",
     "flow": "عقد interface Movie ⟶ إنشاء كائن مطابق للعقد ⟶ فحص فوري للحقول الإلزامية والاختيارية ⟶ منع الأخطاء الإملائية وتفكك البيانات",
     "task": "افتح الملف src/app/models/movie.model.ts وعرّف واجهة بيانات الفيلم interface Movie بالعقد الكامل الذي يضم id المحمي، وخصائص الفيلم الإلزامية، وحقل isAvailable الاختياري.",
     "file": "src/app/models/movie.model.ts",
@@ -513,10 +513,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «الفكرة الأساسية ومخطط التدفق».",
-          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "في src/app/models/movie.model.ts ضمن «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» («الفكرة الأساسية ومخطط التدفق»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى Movie في «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface Movie` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export interface Movie {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل Movie؟"
         ]
       },
       {
@@ -550,10 +550,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «تشريح واجهة البيانات (Interface Anatomy)».",
-          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "في src/app/models/movie.model.ts ضمن «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» («تشريح واجهة البيانات (Interface Anatomy)»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى Movie في «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface Movie` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export interface Movie {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل Movie؟"
         ]
       },
       {
@@ -589,10 +589,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «اكتب وطبّق في المحرر».",
-          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "في src/app/models/movie.model.ts ضمن «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» («اكتب وطبّق في المحرر»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى Movie في «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface Movie` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export interface Movie {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل Movie؟"
         ]
       },
       {
@@ -625,10 +625,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
-          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "في src/app/models/movie.model.ts ضمن «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» («تعديل موجّه وتجربة تفاعلية»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى Movie في «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface Movie` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export interface Movie {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل Movie؟"
         ]
       },
       {
@@ -637,11 +637,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هي وظيفة علامة الاستفهام (?) عند وضعها بعد اسم الخاصية في الـ Interface (مثل isAvailable?: boolean)؟",
         "options": [
-          "تجعل الخاصية اختيارية، بحيث يُسمح بإنشاء الكائن سواء وُجدت هذه الخاصية أو تم الاستغناء عنها",
           "تجعل الخاصية سرية ومشفرة داخل المتصفح",
-          "تمنع قراءة الخاصية إلا بعد دفع قيمة التذكرة"
+          "تمنع قراءة الخاصية إلا بعد دفع قيمة التذكرة",
+          "تجعل الخاصية اختيارية، بحيث يُسمح بإنشاء الكائن سواء وُجدت هذه الخاصية أو تم الاستغناء عنها"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "إجابة صحيحة ومتقنة! علامة الاستفهام تمنح الواجهات مرونة لتمثيل البيانات غير المؤكدة أو الاختيارية.",
         "task": "ما هي وظيفة علامة الاستفهام (?) عند وضعها بعد اسم الخاصية في الـ Interface (مثل isAvailable?: boolean)؟",
         "objective": "ما هي وظيفة علامة الاستفهام (?) عند وضعها بعد اسم الخاصية في الـ Interface (مثل isAvailable?: boolean)؟",
@@ -667,10 +667,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة Movie وحقولها داخل src/app/models/movie.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
-          "هل طابقت أسماء الحقول وأنواعها داخل Movie بالضبط مع المطلوب في src/app/models/movie.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/movie.model.ts: export interface Movie {",
-          "الحل الكامل لملف src/app/models/movie.model.ts: export interface Movie {"
+          "في src/app/models/movie.model.ts ضمن «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» («تأكد من الفكرة بسؤال سريع»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى Movie في «واجهات البيانات (Interfaces) وهيكلة كائنات السينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface Movie` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/movie.model.ts: export interface Movie {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل Movie؟"
         ]
       }
     ],
@@ -707,8 +707,8 @@
     "title": "الأنواع المركبة (Type Aliases) والـ Union Types",
     "duration": "15 دقيقة",
     "level": "مبتدئ",
-    "summary": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ — صياغة الأسماء المستعارة للأنواع (Type Aliases) وتوظيف الـ Union Types لحصر فئات مقاعد السينما وخيارات الحجز في قيم نصية محددة وآمنة تماماً.",
-    "concept": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ في عالم البرمجة الواقعي، لا نريد للمقعد أن يقبل أي نص عشوائي مثل 'مقعد_غريب' أو 'كرسي_مكسور'؛ بل نريد حصر فئات المقاعد في خيارات دقيقة ومحددة: إما عادي 'standard'، أو مميز 'vip'، أو جناح فاخر 'suite'. يمنحنا TypeScript ميزة Type Aliases عبر كلمة type لإنشاء اسم نوع مخصص، وبالاشتراك مع Union Types (رمز الخط الرأسي |) يمكننا تعريف نوع اتحادي حصري يمنع إدخال أي قيمة خارج هذه الخيارات الثلاثة تماماً، مما يحمي محرك حساب الأسعار وواجهة المقاعد من الأخطاء الكارثية.",
+    "summary": "بدل السماح بكتابة أي نص عشوائي لفئة المقعد في تطبيق السينما، نحصر القيم في خيارات محددة ومعتمدة فقط.",
+    "concept": "إذا قبل حقل فئة المقعد أي نص حر مثل 'مميز جداً' أو 'vip ' بمسافة زائدة، تتعطل معادلة تسعير التذكرة فورًا. الفكرة الأساسية هي تقييد المتغير بقائمة صغيرة من القيم المسموحة فقط (مثل 'standard' أو 'vip' أو 'suite')؛ نعبّر عن ذلك باسم نوع مخصص (Type Alias) يضم خيارات متبادلة (Union Type).",
     "flow": "type SeatTier = 'standard' | 'vip' | 'suite' ⟶ فحص الإدخال ⟶ قبول القيم المعتمدة فقط ⟶ منع النصوص العشوائية وحماية تسعير المقاعد",
     "task": "افتح الملف src/app/models/seat.model.ts وعرّف النوع المخصص لفئات المقاعد SeatTier ليقتصر حصرياً على 'standard' أو 'vip' أو 'suite'.",
     "file": "src/app/models/seat.model.ts",
@@ -747,10 +747,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «الفكرة الأساسية ومخطط التدفق».",
-          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "في src/app/models/seat.model.ts ضمن «الأنواع المركبة (Type Aliases) والـ Union Types» («الفكرة الأساسية ومخطط التدفق»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف type المسمّى SeatTier في «الأنواع المركبة (Type Aliases) والـ Union Types» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `type SeatTier` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';\nلماذا؟ تعريف type يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل SeatTier؟"
         ]
       },
       {
@@ -784,10 +784,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «تشريح الأسماء المستعارة والاتحاد (Type Aliases & Unions)».",
-          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "في src/app/models/seat.model.ts ضمن «الأنواع المركبة (Type Aliases) والـ Union Types» («تشريح الأسماء المستعارة والاتحاد (Type Aliases & Unions)»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف type المسمّى SeatTier في «الأنواع المركبة (Type Aliases) والـ Union Types» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `type SeatTier` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';\nلماذا؟ تعريف type يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل SeatTier؟"
         ]
       },
       {
@@ -823,10 +823,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «اكتب وطبّق في المحرر».",
-          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "في src/app/models/seat.model.ts ضمن «الأنواع المركبة (Type Aliases) والـ Union Types» («اكتب وطبّق في المحرر»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف type المسمّى SeatTier في «الأنواع المركبة (Type Aliases) والـ Union Types» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `type SeatTier` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';\nلماذا؟ تعريف type يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل SeatTier؟"
         ]
       },
       {
@@ -859,10 +859,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
-          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "في src/app/models/seat.model.ts ضمن «الأنواع المركبة (Type Aliases) والـ Union Types» («تعديل موجّه وتجربة تفاعلية»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف type المسمّى SeatTier في «الأنواع المركبة (Type Aliases) والـ Union Types» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `type SeatTier` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';\nلماذا؟ تعريف type يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل SeatTier؟"
         ]
       },
       {
@@ -901,10 +901,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة SeatTier وحقولها داخل src/app/models/seat.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
-          "هل طابقت أسماء الحقول وأنواعها داخل SeatTier بالضبط مع المطلوب في src/app/models/seat.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';",
-          "الحل الكامل لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';"
+          "في src/app/models/seat.model.ts ضمن «الأنواع المركبة (Type Aliases) والـ Union Types» («تأكد من الفكرة بسؤال سريع»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف type المسمّى SeatTier في «الأنواع المركبة (Type Aliases) والـ Union Types» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `type SeatTier` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/seat.model.ts: export type SeatTier = 'standard' | 'vip' | 'suite';\nلماذا؟ تعريف type يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل SeatTier؟"
         ]
       }
     ],
@@ -941,8 +941,8 @@
     "title": "كتابة الدوال بدقة بالغة (Typed Functions & Return Types)",
     "duration": "15 دقيقة",
     "level": "مبتدئ",
-    "summary": "ما السؤال العملي الذي يدفعنا لاستخدام «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)» داخل تطبيق السينما؟ — التحكم التام في مدخلات ومخرجات الدوال عبر كتابة أنواع المعاملات بدقة، وتحديد نوع القيمة المعادة (Return Type)، وتوظيف المعاملات الافتراضية لمنع الأخطاء الحسابية في أسعار التذاكر.",
-    "concept": "ما السؤال العملي الذي يدفعنا لاستخدام «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)» داخل تطبيق السينما؟ في JavaScript التقليدية، تقبل الدوال أي مدخلات وتُرجع أي مخرجات؛ فإذا مررت نصاً لدالة جمع، دمجت النصوص بدلاً من جمع الأرقام. يقضي TypeScript على هذه العشوائية بفرض كتابة نوع كل معامل صراحة بعد اسمه (مثل basePrice: number)، وتحديد نوع القيمة المعادة بعد قوسي الدالة (مثل : number). يمنحك هذا شبكة أمان تمنع نسيان كلمة return، وتمنع إرجاع نوع خاطئ، وتضمن أن استدعاء الدالة في مكونات سينما خطوة يتم دائماً بمدخلات ومخرجات سليمة كامل.",
+    "summary": "نضمن أن دالة حساب سعر التذكرة تستقبل أرقامًا فقط وتُرجع رقمًا دائمًا قبل استدعائها في أي مكوّن.",
+    "concept": "في JavaScript العادية، يمكنك تمرير نص لدالة حساب السعر أو نسيان كلمة return فتعود القيمة undefined وتظهر للمستخدم NaN. الحل هو التصريح بنوع كل مدخل ونوع الناتج المتوقع في توقيع الدالة نفسها؛ وهذا ما يُسمى الدالة المحددة الأنواع (Typed Function).",
     "flow": "معاملات محددة النوع (basePrice: number, discountPercent: number) ⟶ منطق حساب الخصم ⟶ ناتج رقمي مضمون (: number)",
     "task": "افتح الملف src/app/models/pricing.utils.ts وأضف دالة calculateFinalPrice التي تستقبل السعر الأساسي basePrice ونسبة الخصم discountPercent كأرقام وتعيد السعر النهائي الصافي بعد الخصم بنوع رقمي number صريح.",
     "file": "src/app/models/pricing.utils.ts",
@@ -981,10 +981,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/pricing.utils.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
-          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts ضمن «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)» («الفكرة الأساسية ومخطط التدفق»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة calculateFinalPrice؟",
+          "بنية الصياغة المطلوبة: `function calculateFinalPrice(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل calculateFinalPrice إلى نوع مختلف؟"
         ]
       },
       {
@@ -1018,10 +1018,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/pricing.utils.ts لخطوة «تشريح توقيع الدالة وأنواع الإرجاع (Function Signature)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
-          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts ضمن «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)» («تشريح توقيع الدالة وأنواع الإرجاع (Function Signature)»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة calculateFinalPrice؟",
+          "بنية الصياغة المطلوبة: `function calculateFinalPrice(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل calculateFinalPrice إلى نوع مختلف؟"
         ]
       },
       {
@@ -1057,10 +1057,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/pricing.utils.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
-          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts ضمن «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)» («اكتب وطبّق في المحرر»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة calculateFinalPrice؟",
+          "بنية الصياغة المطلوبة: `function calculateFinalPrice(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل calculateFinalPrice إلى نوع مختلف؟"
         ]
       },
       {
@@ -1093,10 +1093,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/pricing.utils.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
-          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts ضمن «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)» («تعديل موجّه وتجربة تفاعلية»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة calculateFinalPrice؟",
+          "بنية الصياغة المطلوبة: `function calculateFinalPrice(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل calculateFinalPrice إلى نوع مختلف؟"
         ]
       },
       {
@@ -1105,11 +1105,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الفائدة الجوهرية من تحديد نوع القيمة المعادة (: number) بعد قوسي معاملات الدالة في TypeScript؟",
         "options": [
-          "إلزام الدالة بإرجاع نفس النوع والتنبيه فوراً إذا تم إرجاع قيمة مخالفة أو نسي المبرمج كتابة return",
           "تحويل أي ناتج نصي إلى رقم التلقائي دون فحص",
+          "إلزام الدالة بإرجاع نفس النوع والتنبيه فوراً إذا تم إرجاع قيمة مخالفة أو نسي المبرمج كتابة return",
           "منع استدعاء الدالة أكثر من مرة واحدة في الصفحة"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "ملاحظة دقيقة: تحديد نوع الإرجاع يمنع السهو البرمجي ويضمن أن المتغيرات المستقبلة للناتج تحصل على بيانات صحيحة دائماً.",
         "task": "ما الفائدة الجوهرية من تحديد نوع القيمة المعادة (: number) بعد قوسي معاملات الدالة في TypeScript؟",
         "objective": "ما الفائدة الجوهرية من تحديد نوع القيمة المعادة (: number) بعد قوسي معاملات الدالة في TypeScript؟",
@@ -1135,10 +1135,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/pricing.utils.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function calculateFinalPrice(basePrice:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/pricing.utils.ts؟",
-          "الصيغة المستهدفة في src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {",
-          "الحل الكامل لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {"
+          "في src/app/models/pricing.utils.ts ضمن «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)» («تأكد من الفكرة بسؤال سريع»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «كتابة الدوال بدقة بالغة (Typed Functions & Return Types)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة calculateFinalPrice؟",
+          "بنية الصياغة المطلوبة: `function calculateFinalPrice(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/pricing.utils.ts: export function calculateFinalPrice(basePrice: number, discountPercent: number): number {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل calculateFinalPrice إلى نوع مختلف؟"
         ]
       }
     ],
@@ -1214,10 +1214,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/hall.model.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
-          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts ضمن «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/models/hall.model.ts؟",
+          "بنية الصياغة المطلوبة في src/app/models/hall.model.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/models/hall.model.ts: export class CinemaHall {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/models/hall.model.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/models/hall.model.ts أن بقية أجزاء «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1251,10 +1251,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/hall.model.ts لخطوة «تشريح الأصناف ومحددات الوصول ومعلمات المنشئ (Parameter Properties)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
-          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts ضمن «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («تشريح الأصناف ومحددات الوصول ومعلمات المنشئ (Parameter Properties)»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («تشريح الأصناف ومحددات الوصول ومعلمات المنشئ (Parameter Properties)»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/models/hall.model.ts؟",
+          "بنية الصياغة المطلوبة في src/app/models/hall.model.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/models/hall.model.ts: export class CinemaHall {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/models/hall.model.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/models/hall.model.ts أن بقية أجزاء «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1290,10 +1290,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/hall.model.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
-          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts ضمن «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/models/hall.model.ts؟",
+          "بنية الصياغة المطلوبة في src/app/models/hall.model.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/models/hall.model.ts: export class CinemaHall {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/models/hall.model.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/models/hall.model.ts أن بقية أجزاء «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1326,10 +1326,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/hall.model.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
-          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts ضمن «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/models/hall.model.ts؟",
+          "بنية الصياغة المطلوبة في src/app/models/hall.model.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/models/hall.model.ts: export class CinemaHall {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/models/hall.model.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/models/hall.model.ts أن بقية أجزاء «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1338,11 +1338,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "أي من محددات الوصول التالية يمنع قراءة المتغير أو تعديله مباشرة من خارج حدود الصنف (Class)؟",
         "options": [
-          "محدد الوصول private",
           "محدد الوصول public",
-          "الكلمة المفتاحية export"
+          "الكلمة المفتاحية export",
+          "محدد الوصول private"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "إجابة صحيحة ومثالية! محدد private يضمن التغليف التام للبيانات الحساسة ويمنع الوصول الخارجي غير المصرح به.",
         "task": "أي من محددات الوصول التالية يمنع قراءة المتغير أو تعديله مباشرة من خارج حدود الصنف (Class)؟",
         "objective": "أي من محددات الوصول التالية يمنع قراءة المتغير أو تعديله مباشرة من خارج حدود الصنف (Class)؟",
@@ -1368,10 +1368,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/hall.model.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaHall) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/hall.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/hall.model.ts: export class CinemaHall {",
-          "الحل الكامل لملف src/app/models/hall.model.ts: export class CinemaHall {"
+          "في src/app/models/hall.model.ts ضمن «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/models/hall.model.ts؟",
+          "بنية الصياغة المطلوبة في src/app/models/hall.model.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/models/hall.model.ts: export class CinemaHall {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/models/hall.model.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/models/hall.model.ts أن بقية أجزاء «البرمجة كائنية التوجه (OOP): الأصناف ومحددات الوصول» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -1408,8 +1408,8 @@
     "title": "القوالب العامة المتقدمة (Generics <T>)",
     "duration": "15 دقيقة",
     "level": "متوسط",
-    "summary": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ — صياغة القوالب العامة (Generics <T>) لبناء واجهات ودوال قابلة لإعادة الاستخدام مع مختلف أنواع البيانات (كأفلام ومقاعد وحجوزات) مع الاحتفاظ بالأمان النوعي الصارم (Type Safety).",
-    "concept": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ في تطبيقات الويب الحديثة، ترد استجابات الخوادم (HTTP Responses) بهيكل موحد يضم حقولاً مثل: success و timestamp وحقل data الذي يحمل البيانات الفعلية. قد تكون البيانات قائمة أفلام Movie[] تارة، أو تفاصيل مقعد Seat تارة أخرى، أو كائن حجز Booking. بدون Generics، سنضطر لاستخدام any (مما يفقدنا كافة فوائد TypeScript) أو إعادة كتابة واجهة مكررة لكل نوع! يحل مفهوم Generics <T> هذه المشكلة جذرياً عبر معامل النوع المتغير T؛ حيث نصمم واجهة ApiResponse<T> كقالب عام يتشكل بنوع البيانات الممرر له مع توفير أمان نوعي كامل وإكمال تلقائي كامل.",
+    "summary": "صياغة القوالب العامة (Generics <T>) لبناء واجهات ودوال قابلة لإعادة الاستخدام مع مختلف أنواع البيانات (كأفلام ومقاعد وحجوزات) مع الاحتفاظ بالأمان النوعي الصارم (Type Safety).",
+    "concept": "في تطبيقات الويب الحديثة، ترد استجابات الخوادم (HTTP Responses) بهيكل موحد يضم حقولاً مثل: success و timestamp وحقل data الذي يحمل البيانات الفعلية. قد تكون البيانات قائمة أفلام Movie[] تارة، أو تفاصيل مقعد Seat تارة أخرى، أو كائن حجز Booking. بدون Generics، سنضطر لاستخدام any (مما يفقدنا كافة فوائد TypeScript) أو إعادة كتابة واجهة مكررة لكل نوع! يحل مفهوم Generics <T> هذه المشكلة جذرياً عبر معامل النوع المتغير T؛ حيث نصمم واجهة ApiResponse<T> كقالب عام يتشكل بنوع البيانات الممرر له مع توفير أمان نوعي كامل وإكمال تلقائي كامل.",
     "flow": "واجهة عامة ApiResponse<T> ⟶ استبدال T بـ Movie[] ⟶ كائن استجابة يضمن أن data مصفوفة أفلام نقية دون any",
     "task": "افتح الملف src/app/models/api-response.model.ts وعرّف واجهة الاستجابة العامة interface ApiResponse<T> التي تقبل معامل النوع T وتحتوي على success منطقي، و data من النوع T، و message اختياري، و timestamp رقمي.",
     "file": "src/app/models/api-response.model.ts",
@@ -1448,10 +1448,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «الفكرة الأساسية ومخطط التدفق».",
-          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
-          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "في src/app/models/api-response.model.ts ضمن «القوالب العامة المتقدمة (Generics <T>)» («الفكرة الأساسية ومخطط التدفق»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى ApiResponse في «القوالب العامة المتقدمة (Generics <T>)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface ApiResponse` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل ApiResponse؟"
         ]
       },
       {
@@ -1485,10 +1485,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «تشريح معامل النوع العام (Type Parameter <T>)».",
-          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
-          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "في src/app/models/api-response.model.ts ضمن «القوالب العامة المتقدمة (Generics <T>)» («تشريح معامل النوع العام (Type Parameter <T>)»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى ApiResponse في «القوالب العامة المتقدمة (Generics <T>)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface ApiResponse` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل ApiResponse؟"
         ]
       },
       {
@@ -1524,10 +1524,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «اكتب وطبّق في المحرر».",
-          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
-          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "في src/app/models/api-response.model.ts ضمن «القوالب العامة المتقدمة (Generics <T>)» («اكتب وطبّق في المحرر»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى ApiResponse في «القوالب العامة المتقدمة (Generics <T>)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface ApiResponse` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل ApiResponse؟"
         ]
       },
       {
@@ -1560,10 +1560,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «تعديل موجّه وتجربة تفاعلية».",
-          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
-          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "في src/app/models/api-response.model.ts ضمن «القوالب العامة المتقدمة (Generics <T>)» («تعديل موجّه وتجربة تفاعلية»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى ApiResponse في «القوالب العامة المتقدمة (Generics <T>)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface ApiResponse` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل ApiResponse؟"
         ]
       },
       {
@@ -1602,10 +1602,10 @@
           }
         ],
         "hints": [
-          "تحقق من تعريف النوع أو الواجهة ApiResponse وحقولها داخل src/app/models/api-response.model.ts في خطوة «تأكد من الفكرة بسؤال سريع».",
-          "هل طابقت أسماء الحقول وأنواعها داخل ApiResponse بالضبط مع المطلوب في src/app/models/api-response.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/api-response.model.ts: export interface ApiResponse<T> {",
-          "الحل الكامل لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {"
+          "في src/app/models/api-response.model.ts ضمن «القوالب العامة المتقدمة (Generics <T>)» («تأكد من الفكرة بسؤال سريع»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف interface المسمّى ApiResponse في «القوالب العامة المتقدمة (Generics <T>)» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `interface ApiResponse` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/api-response.model.ts: export interface ApiResponse<T> {\nلماذا؟ تعريف interface يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل ApiResponse؟"
         ]
       }
     ],
@@ -1641,8 +1641,8 @@
     "title": "التعدادات (Enums) وإدارة الحالات الثابتة للسينما",
     "duration": "15 دقيقة",
     "level": "مبتدئ",
-    "summary": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ — تعلم كيفية استخدام التعدادات (Enums) في TypeScript لإدارة وتوحيد حالات حجز التذاكر ومقاعد السينما بثبات ومنع أخطاء السلاسل النصية العشوائية (Magic Strings).",
-    "concept": "كيف نمنع تمرير نص بالخطأ مكان السعر أو كتابة حالة حجز بإملاء مختلف قبل تشغيل المتصفح؟ الـ Enum (التعداد) هو بنية بيانات خاصة في TypeScript تتيح تجميع مجموعة من الثوابت المترابطة بأسماء واضحة ومقروءة. في تطبيقات حجز التذاكر والسينما، بدلاً من استخدام نصوص حرة وعرضة للأخطاء الإملائية مثل 'confirmed' أو 'Pending' أو 'canceled'، نستخدم enum BookingStatus ليصبح كود التطبيق آمناً، واضح المعالم، وسهل الصيانة.",
+    "summary": "تعلم كيفية استخدام التعدادات (Enums) في TypeScript لإدارة وتوحيد حالات حجز التذاكر ومقاعد السينما بثبات ومنع أخطاء السلاسل النصية العشوائية (Magic Strings).",
+    "concept": "الـ Enum (التعداد) هو بنية بيانات خاصة في TypeScript تتيح تجميع مجموعة من الثوابت المترابطة بأسماء واضحة ومقروءة. في تطبيقات حجز التذاكر والسينما، بدلاً من استخدام نصوص حرة وعرضة للأخطاء الإملائية مثل 'confirmed' أو 'Pending' أو 'canceled'، نستخدم enum BookingStatus ليصبح كود التطبيق آمناً، واضح المعالم، وسهل الصيانة.",
     "flow": "تعريف enum BookingStatus ⟶ اختيار الحالة بحصانة نوعية ⟶ منع السلاسل النصية العشوائية (Magic Strings) ⟶ تتبع تدفق الحجز بدقة",
     "task": "افتح ملف src/app/models/booking.model.ts وعرّف التعداد BookingStatus بحالات الحجز الثلاث: PENDING و CONFIRMED و CANCELLED.",
     "file": "src/app/models/booking.model.ts",
@@ -1681,10 +1681,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts ضمن «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» («الفكرة الأساسية ومخطط التدفق»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف enum المسمّى BookingStatus في «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `enum BookingStatus` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export enum BookingStatus {\nلماذا؟ تعريف enum يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل BookingStatus؟"
         ]
       },
       {
@@ -1718,10 +1718,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «تشريح صياغة التعداد (Enum Syntax)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts ضمن «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» («تشريح صياغة التعداد (Enum Syntax)»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف enum المسمّى BookingStatus في «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `enum BookingStatus` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export enum BookingStatus {\nلماذا؟ تعريف enum يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل BookingStatus؟"
         ]
       },
       {
@@ -1757,10 +1757,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts ضمن «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» («اكتب وطبّق في المحرر»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف enum المسمّى BookingStatus في «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `enum BookingStatus` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export enum BookingStatus {\nلماذا؟ تعريف enum يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل BookingStatus؟"
         ]
       },
       {
@@ -1793,10 +1793,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts ضمن «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» («تعديل موجّه وتجربة تفاعلية»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف enum المسمّى BookingStatus في «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `enum BookingStatus` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export enum BookingStatus {\nلماذا؟ تعريف enum يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل BookingStatus؟"
         ]
       },
       {
@@ -1805,11 +1805,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "لماذا نفضل استخدام String Enum لحالات الحجز بدلاً من كتابة نصوص عادية (Strings) في كود Angular؟",
         "options": [
-          "لتوحيد مسميات الحالات ومنع الأخطاء الإملائية وتسهيل قراءة الحالة أثناء فحص الشبكة وسجلات الخادم",
           "لأن TypeScript يمنع استخدام النصوص تماماً في المتصفحات الحديثة",
+          "لتوحيد مسميات الحالات ومنع الأخطاء الإملائية وتسهيل قراءة الحالة أثناء فحص الشبكة وسجلات الخادم",
           "لتسريع سرعة معالج بطاقة الرسوميات (GPU) في جهاز العميل"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "إجابة صحيحة! الـ Enums تضمن دقة منطق الأعمال وتزيل خطر الأخطاء الإملائية القاتلة.",
         "task": "لماذا نفضل استخدام String Enum لحالات الحجز بدلاً من كتابة نصوص عادية (Strings) في كود Angular؟",
         "objective": "لماذا نفضل استخدام String Enum لحالات الحجز بدلاً من كتابة نصوص عادية (Strings) في كود Angular؟",
@@ -1835,10 +1835,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export enum BookingStatus) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export enum BookingStatus {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export enum BookingStatus {"
+          "في src/app/models/booking.model.ts ضمن «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» («تأكد من الفكرة بسؤال سريع»)، راقب الحقول التي يتوقعها التطبيق وتوقّع ماذا يحدث عند خطأ إملائي في أحدها.",
+          "هل يعرّف enum المسمّى BookingStatus في «التعدادات (Enums) وإدارة الحالات الثابتة للسينما» كل حقل مطلوب بنوعه الصحيح دون نسيان الفواصل بين الأسطر؟",
+          "بنية الصياغة المطلوبة: `enum BookingStatus` يضم الحقول وأنواعها فقط دون قيم فعلية (خارج وقت التشغيل).",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export enum BookingStatus {\nلماذا؟ تعريف enum يوثق العقد بين ملفات المشروع ويتيح للمترجم اكتشاف الحقول الناقصة أثناء الكتابة.\nسؤال تثبيت سريع: ماذا يحدث لو أضفت علامة ? بعد اسم أحد الحقول داخل BookingStatus؟"
         ]
       }
     ],
@@ -1875,8 +1875,8 @@
     "title": "مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular",
     "duration": "15 دقيقة",
     "level": "متوسط",
-    "summary": "ما السؤال العملي الذي يدفعنا لاستخدام «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular» داخل تطبيق السينما؟ — استكشاف آلية عمل الزخارف (Decorators) وكيف تضيف البيانات الوصفية (Metadata) إلى الأصناف والدوال، لفهم ما يحدث خلف كواليس زخارف Angular مثل @Component و @Injectable.",
-    "concept": "ما السؤال العملي الذي يدفعنا لاستخدام «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular» داخل تطبيق السينما؟ الزخرف (Decorator) هو دالة خاصة تبدأ بعلامة @ وتُطبَّق على الأصناف (Classes) أو الدوال أو الخصائص لتعديل سلوكها أو إرفاق بيانات وصفية (Metadata) إضافية بها دون تعديل الكود الداخلي للصنف. في Angular، الزخارف مثل @Component و @Injectable هي سر عمل الإطار؛ فهي تخبر Angular أن كلاس معين ليس مجرد صنف عادي بل هو مكون واجهة يملك قالباً ورابطاً ومحدداً.",
+    "summary": "استكشاف آلية عمل الزخارف (Decorators) وكيف تضيف البيانات الوصفية (Metadata) إلى الأصناف والدوال، لفهم ما يحدث خلف كواليس زخارف Angular مثل @Component و @Injectable.",
+    "concept": "الزخرف (Decorator) هو دالة خاصة تبدأ بعلامة @ وتُطبَّق على الأصناف (Classes) أو الدوال أو الخصائص لتعديل سلوكها أو إرفاق بيانات وصفية (Metadata) إضافية بها دون تعديل الكود الداخلي للصنف. في Angular، الزخارف مثل @Component و @Injectable هي سر عمل الإطار؛ فهي تخبر Angular أن كلاس معين ليس مجرد صنف عادي بل هو مكون واجهة يملك قالباً ورابطاً ومحدداً.",
     "flow": "صنف TypeScript عادي ⟶ تطبيق زخرف دالي @LogComponent ⟶ حقن بيانات وصفية (Metadata) ⟶ تعرف النظام على طبيعة ودور الصنف",
     "task": "افتح ملف src/app/models/metadata.demo.ts واكتب دالة الزخرف LogComponent التي تسجل اسم المكون عند تعريفه.",
     "file": "src/app/models/metadata.demo.ts",
@@ -1915,10 +1915,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/metadata.demo.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
-          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
-          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts ضمن «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular» («الفكرة الأساسية ومخطط التدفق»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة LogComponent؟",
+          "بنية الصياغة المطلوبة: `function LogComponent(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل LogComponent إلى نوع مختلف؟"
         ]
       },
       {
@@ -1952,10 +1952,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/metadata.demo.ts لخطوة «تشريح دالة الزخرف (Decorator Anatomy)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
-          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
-          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts ضمن «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular» («تشريح دالة الزخرف (Decorator Anatomy)»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة LogComponent؟",
+          "بنية الصياغة المطلوبة: `function LogComponent(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل LogComponent إلى نوع مختلف؟"
         ]
       },
       {
@@ -1991,10 +1991,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/metadata.demo.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
-          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
-          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts ضمن «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular» («اكتب وطبّق في المحرر»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة LogComponent؟",
+          "بنية الصياغة المطلوبة: `function LogComponent(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل LogComponent إلى نوع مختلف؟"
         ]
       },
       {
@@ -2027,10 +2027,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/metadata.demo.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
-          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
-          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts ضمن «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular» («تعديل موجّه وتجربة تفاعلية»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة LogComponent؟",
+          "بنية الصياغة المطلوبة: `function LogComponent(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل LogComponent إلى نوع مختلف؟"
         ]
       },
       {
@@ -2039,11 +2039,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هو الدور الحقيقي للزخارف (Decorators) مثل @Component و @Injectable في Angular؟",
         "options": [
-          "تزويد الكلاس ببيانات وصفية (Metadata) تمكن إطار العمل من معرفة كيفية تصييره وحقن تبعياته",
           "تحويل كود TypeScript إلى لغة C++ لتشغيلها على بطاقات الشاشة",
-          "ضغط صور ومقاطع فيديو تطبيق السينما قبل عرضها"
+          "ضغط صور ومقاطع فيديو تطبيق السينما قبل عرضها",
+          "تزويد الكلاس ببيانات وصفية (Metadata) تمكن إطار العمل من معرفة كيفية تصييره وحقن تبعياته"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "ممتاز! الزخارف تزود محرك Angular بالبيانات الوصفية (Metadata) اللازمة لتشغيل المكونات والخدمات.",
         "task": "ما هو الدور الحقيقي للزخارف (Decorators) مثل @Component و @Injectable في Angular؟",
         "objective": "ما هو الدور الحقيقي للزخارف (Decorators) مثل @Component و @Injectable في Angular؟",
@@ -2069,10 +2069,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/metadata.demo.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function LogComponent(target:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/metadata.demo.ts؟",
-          "الصيغة المستهدفة في src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {",
-          "الحل الكامل لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {"
+          "في src/app/models/metadata.demo.ts ضمن «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular» («تأكد من الفكرة بسؤال سريع»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «مدخل إلى الزخارف (Decorators) ومفهوم Metadata في Angular»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة LogComponent؟",
+          "بنية الصياغة المطلوبة: `function LogComponent(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/metadata.demo.ts: export function LogComponent(target: Function) {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل LogComponent إلى نوع مختلف؟"
         ]
       }
     ],
@@ -2109,8 +2109,8 @@
     "title": "الأمان التام ضد القيم المعدومة (Null Safety & Operators)",
     "duration": "15 دقيقة",
     "level": "متوسط",
-    "summary": "ما السؤال العملي الذي يدفعنا لاستخدام «الأمان التام ضد القيم المعدومة (Null Safety & Operators)» داخل تطبيق السينما؟ — إتقان الحماية من أخطاء انهيار التطبيق الشائعة (Cannot read properties of undefined) باستخدام عاملي Optional Chaining (?.) و Nullish Coalescing (??) في منطق حجز السينما.",
-    "concept": "ما السؤال العملي الذي يدفعنا لاستخدام «الأمان التام ضد القيم المعدومة (Null Safety & Operators)» داخل تطبيق السينما؟ أشهر خطأ برمجي يواجه مطوري الويب هو الانهيار عند محاولة قراءة خاصية من كائن غير موجود (TypeError: Cannot read properties of undefined). يقدم TypeScript حلاً جذرياً مزدوجاً: معامل السلسلة الاختيارية (?.) الذي يتوقف بسلام إذا كانت القيمة معدومة دون إطلاق خطأ، ومعامل الدمج العدمي (??) الذي يوفر قيمة بديلة افتراضية آمنة عندما تكون القيمة null أو undefined حصراً.",
+    "summary": "إتقان الحماية من أخطاء انهيار التطبيق الشائعة (Cannot read properties of undefined) باستخدام عاملي Optional Chaining (?.) و Nullish Coalescing (??) في منطق حجز السينما.",
+    "concept": "أشهر خطأ برمجي يواجه مطوري الويب هو الانهيار عند محاولة قراءة خاصية من كائن غير موجود (TypeError: Cannot read properties of undefined). يقدم TypeScript حلاً جذرياً مزدوجاً: معامل السلسلة الاختيارية (?.) الذي يتوقف بسلام إذا كانت القيمة معدومة دون إطلاق خطأ، ومعامل الدمج العدمي (??) الذي يوفر قيمة بديلة افتراضية آمنة عندما تكون القيمة null أو undefined حصراً.",
     "flow": "استقبال كائن بيانات الزائر ⟶ فحص المسار بأمان عبر customer?.phone ⟶ توفير بديل افتراضي عبر ?? 'غير متوفر' ⟶ واجهة مستقرة تماماً دون انهيار",
     "task": "افتح ملف src/app/models/booking.model.ts واكتب الدالة getCustomerPhone التي تستخدم ?. و ?? لقراءة هاتف العميل بأمان تام.",
     "file": "src/app/models/booking.model.ts",
@@ -2149,10 +2149,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts ضمن «الأمان التام ضد القيم المعدومة (Null Safety & Operators)» («الفكرة الأساسية ومخطط التدفق»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة getCustomerPhone؟",
+          "بنية الصياغة المطلوبة: `function getCustomerPhone(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل getCustomerPhone إلى نوع مختلف؟"
         ]
       },
       {
@@ -2186,10 +2186,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «تشريح عاملي الأمان (?.) و (??)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts ضمن «الأمان التام ضد القيم المعدومة (Null Safety & Operators)» («تشريح عاملي الأمان (?.) و (??)»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة getCustomerPhone؟",
+          "بنية الصياغة المطلوبة: `function getCustomerPhone(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل getCustomerPhone إلى نوع مختلف؟"
         ]
       },
       {
@@ -2225,10 +2225,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts ضمن «الأمان التام ضد القيم المعدومة (Null Safety & Operators)» («اكتب وطبّق في المحرر»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة getCustomerPhone؟",
+          "بنية الصياغة المطلوبة: `function getCustomerPhone(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل getCustomerPhone إلى نوع مختلف؟"
         ]
       },
       {
@@ -2261,10 +2261,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts ضمن «الأمان التام ضد القيم المعدومة (Null Safety & Operators)» («تعديل موجّه وتجربة تفاعلية»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة getCustomerPhone؟",
+          "بنية الصياغة المطلوبة: `function getCustomerPhone(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل getCustomerPhone إلى نوع مختلف؟"
         ]
       },
       {
@@ -2303,10 +2303,10 @@
           }
         ],
         "hints": [
-          "في src/app/models/booking.model.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function getCustomerPhone(customer?:) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/models/booking.model.ts؟",
-          "الصيغة المستهدفة في src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {",
-          "الحل الكامل لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {"
+          "في src/app/models/booking.model.ts ضمن «الأمان التام ضد القيم المعدومة (Null Safety & Operators)» («تأكد من الفكرة بسؤال سريع»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «الأمان التام ضد القيم المعدومة (Null Safety & Operators)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة getCustomerPhone؟",
+          "بنية الصياغة المطلوبة: `function getCustomerPhone(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/models/booking.model.ts: export function getCustomerPhone(customer?: { phone?: string }): string {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل getCustomerPhone إلى نوع مختلف؟"
         ]
       }
     ],

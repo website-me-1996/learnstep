@@ -3,7 +3,7 @@ import {LEARNER_STORAGE,LearnerStorageService} from "./learner-storage.service";
 import {isCourseTrack,type CourseTrack} from "../../shared/models/curriculum";
 import {historyKey,historyRow,parseHistory,mergeHistory,isMethod,type StudyMethod,type HistoryRecord,type HistoryRow} from "../../shared/models/learning-history";
 import type {LearnerWeeklyEvent} from "../../shared/models/learner-progress";
-import {cleanWeeklyEvents} from "../../../../weekly-coach.js";
+import {cleanWeeklyEvents} from "../tutor/weekly-coach";
 
 interface StudySession {profile:string;track:CourseTrack;method:StudyMethod;start:number;end:number}
 @Injectable({providedIn:"root"})

@@ -1,10 +1,10 @@
 import { Component, computed, inject, signal } from "@angular/core";
 import { ActivatedRoute, Router, RouterLink } from "@angular/router";
 import { toSignal } from "@angular/core/rxjs-interop";
-import { Lab, practiceTracks, practiceLabs, practiceLevels, practiceTopics } from "../../../../practice-catalog.js";
-import { restoreCheckpoint } from "../../../../practice-checkpoint.js";
-import { buildSteps } from "../../../../guided-web-steps.js";
-import { restoreBuildAnswers } from "../../../../guided-web-engine.js";
+import { Lab, practiceTracks, practiceLabs, practiceLevels, practiceTopics } from "./engine/practice-catalog";
+import { restoreCheckpoint } from "./engine/practice-checkpoint";
+import { buildSteps } from "../lessons/web/engine/guided-web-steps";
+import { restoreBuildAnswers } from "../lessons/web/engine/guided-web-engine";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LEARNER_STORAGE, LearnerStorageService } from "../../core/services/learner-storage.service";
 import { BidiTextComponent } from "../../shared/components/bidi-text.component";

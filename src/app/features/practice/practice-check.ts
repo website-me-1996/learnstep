@@ -1,7 +1,7 @@
 import { checkWebSnippet } from "./practice-web-check.ts";
 import { runnerFeedback, sqlMismatch, consoleMismatch } from "./practice-feedback.ts";
 
-import type {Lab} from "../../../../practice-catalog.js";
+import type {Lab} from "./engine/practice-catalog";
 import type {Step,Result,Pair,Output,PracticeCase,SqlCell,CompilerDiagnostic} from "./lab-model";
 type Snippets=Record<string,string>;
 type SqlTable={columns:string[];rows:SqlCell[][];name?:string};

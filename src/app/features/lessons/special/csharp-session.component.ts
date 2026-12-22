@@ -16,9 +16,9 @@ import { LearningFeedbackService } from "../../../core/services/learning-feedbac
 import { CourseDocument, CourseLesson } from "../../../shared/models/curriculum";
 import { SpecialStorage } from "./special-storage";
 import { initialSource, openCsharp } from "./csharp-session";
-import { runProgram, Run } from "../../../../../csharp-runtime.js";
+import { runProgram, Run } from "./csharp-engine/csharp-runtime";
 import {checkChallenge} from "./csharp-challenge";
-import { DotnetRunner } from "../../../../../csharp-dotnet-client.js";
+import { DotnetRunner } from "./csharp-engine/csharp-dotnet-client";
 
 @Component({
   selector:"learnstep-csharp",providers:[SpecialStorage],imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,GhostTypingPadComponent,JsonPipe,KeyValuePipe,RouterLink,LessonAgentGuideComponent,RunBenefitComponent],

@@ -14,8 +14,8 @@ import { AppearancePreferencesService } from "../../../core/services/appearance-
 import { LearnerStorageService, LEARNER_STORAGE } from "../../../core/services/learner-storage.service";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { CourseLesson } from "../../../shared/models/curriculum";
-import { createPracticeRunners } from "../../../../../practice-runners.js";
-import { prepareDatabaseLesson, evaluateDatabaseSql } from "../../../../../database-lesson-plan.js";
+import { createPracticeRunners } from "../../practice/engine/practice-runners";
+import { prepareDatabaseLesson, evaluateDatabaseSql } from "./engine/database-lesson-plan";
 import { databaseLessonVerification, databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer } from "./database-lesson-answer";
 import { Label, Outcome, Plan, Session, Table } from "./database-types";
 

@@ -1,6 +1,6 @@
-import type { Lab } from "../../../../practice-catalog.js";
+import type { Lab } from "./engine/practice-catalog";
 import { expandPracticeTemplate } from "./practice-check";
-import { restoreCheckpoint } from "../../../../practice-checkpoint.js";
+import { restoreCheckpoint } from "./engine/practice-checkpoint";
 
 export type Pair=[string,string];
 export interface Output {

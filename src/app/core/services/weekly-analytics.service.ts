@@ -3,7 +3,7 @@ import {
   cleanWeeklyEvents,
   summarizeWeek,
   weeklyPlanOptions
-} from "../../../../weekly-coach.js";
+} from "../tutor/weekly-coach";
 import {
   LearnerWeeklyEvent,
   WeeklyCoachingSummary,

@@ -42,10 +42,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts ضمن «إعداد مسارات الصفحات (`Routes`)» («الفكرة الأساسية ومخطط التدفق»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «إعداد مسارات الصفحات (`Routes`)»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -79,10 +79,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts ضمن «إعداد مسارات الصفحات (`Routes`)» («تشريح مصفوفة Routes»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «إعداد مسارات الصفحات (`Routes`)»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -118,10 +118,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts ضمن «إعداد مسارات الصفحات (`Routes`)» («اكتب وطبّق في المحرر»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «إعداد مسارات الصفحات (`Routes`)»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -154,10 +154,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts ضمن «إعداد مسارات الصفحات (`Routes`)» («تعديل موجّه وتجربة تفاعلية»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «إعداد مسارات الصفحات (`Routes`)»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -196,10 +196,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes"
+          "في src/app/app.routes.ts ضمن «إعداد مسارات الصفحات (`Routes`)» («تأكد من الفكرة بسؤال سريع»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «إعداد مسارات الصفحات (`Routes`)»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       }
     ],
@@ -272,10 +272,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
-          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html ضمن «عرض الصفحة الحالية بـ `<router-outlet>`» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «عرض الصفحة الحالية بـ `<router-outlet>`» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<main` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «عرض الصفحة الحالية بـ `<router-outlet>`» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -309,10 +309,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تشريح وسم <router-outlet />»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
-          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html ضمن «عرض الصفحة الحالية بـ `<router-outlet>`» («تشريح وسم <router-outlet />»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «عرض الصفحة الحالية بـ `<router-outlet>`» («تشريح وسم <router-outlet />»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<main` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «عرض الصفحة الحالية بـ `<router-outlet>`» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -348,10 +348,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
-          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html ضمن «عرض الصفحة الحالية بـ `<router-outlet>`» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «عرض الصفحة الحالية بـ `<router-outlet>`» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<main` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «عرض الصفحة الحالية بـ `<router-outlet>`» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -384,10 +384,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
-          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html ضمن «عرض الصفحة الحالية بـ `<router-outlet>`» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «عرض الصفحة الحالية بـ `<router-outlet>`» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<main` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «عرض الصفحة الحالية بـ `<router-outlet>`» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -396,11 +396,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هو دور الوسم <router-outlet /> في قوالب Angular؟",
         "options": [
-          "يمثل المكان المخصص لعرض وتبديل مكونات الصفحات النشطة",
           "يقوم برسم زر خروج من الموقع",
+          "يمثل المكان المخصص لعرض وتبديل مكونات الصفحات النشطة",
           "يعرض إعلانات تلقائية"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "حفظ دور الوسم الأساسي <router-outlet />.",
         "task": "ما هو دور الوسم <router-outlet /> في قوالب Angular؟",
         "objective": "ما هو دور الوسم <router-outlet /> في قوالب Angular؟",
@@ -426,10 +426,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <main class=\"router-viewport\"><router-outlet /></main>) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>",
-          "الحل الكامل لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>"
+          "في src/app/app.html ضمن «عرض الصفحة الحالية بـ `<router-outlet>`» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «عرض الصفحة الحالية بـ `<router-outlet>`» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<main` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <main class=\"router-viewport\"><router-outlet /></main>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «عرض الصفحة الحالية بـ `<router-outlet>`» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -502,10 +502,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html ضمن «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط» («الفكرة الأساسية ومخطط التدفق»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -539,10 +539,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html ضمن «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط» («تشريح توجيه routerLink و routerLinkActive»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -578,10 +578,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html ضمن «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط» («اكتب وطبّق في المحرر»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -614,10 +614,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html ضمن «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط» («تعديل موجّه وتجربة تفاعلية»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -626,11 +626,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "لماذا نفضل استخدام routerLink بدلاً من href في روابط التنقل داخل Angular؟",
         "options": [
-          "لمنع إعادة تحميل الصفحة بالكامل والانتقال فوريًا دون وميض",
           "لأن href لا تعمل في المتصفحات الحديثة",
-          "لتصغير حجم الصور"
+          "لتصغير حجم الصور",
+          "لمنع إعادة تحميل الصفحة بالكامل والانتقال فوريًا دون وميض"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "ترسيخ أفضل ممارسات الروابط بـ routerLink.",
         "task": "لماذا نفضل استخدام routerLink بدلاً من href في روابط التنقل داخل Angular؟",
         "objective": "لماذا نفضل استخدام routerLink بدلاً من href في روابط التنقل داخل Angular؟",
@@ -656,10 +656,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>",
-          "الحل الكامل لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>"
+          "في src/app/app.html ضمن «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط» («تأكد من الفكرة بسؤال سريع»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «الانتقال السريع بـ `routerLink` وتمييز الرابط النشط»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.html: <nav class=\"cinema-nav\"><a routerLink=\"/movies\" routerLinkActive=\"active\">الأفلام</a>\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       }
     ],

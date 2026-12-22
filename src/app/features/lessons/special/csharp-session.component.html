@@ -1,5 +1,5 @@
 <section>
-  <h2>{{r.step+1}} / {{lesson().steps.length}} · {{tr(step.title)}}</h2>
+  <h2>{{r.step+1}} {{a.text('من','of')}} {{lesson().steps.length}} — {{tr(step.title)}}</h2>
   <p>{{tr(step.instruction)}}</p>
   <learnstep-lesson-agent-guide track="csharp" [lessonId]="lesson().id" [stepId]="step.id"
     [concept]="tr(lesson().title)" [task]="tr(step.instruction)" [activity]="step.type || step.id"
@@ -11,9 +11,6 @@
       <button class="choice" (click)="choose($index)">{{tr(option)}}</button>
     }
   } @else if(step.id!=='idea'){
-    <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
-      {{a.text('المحرر البسيط','Plain editor')}}
-    </button>
     <ng-template #fallback>
     <label>C#
       <textarea #src dir="ltr" maxlength="16000" rows="10" spellcheck="false" [readOnly]="busy() || step.id==='trace'" [value]="code" (input)="edit(src.value)"></textarea>
@@ -45,15 +42,33 @@
     <button [disabled]="busy()" (click)="run(true)">{{a.text('نفّذ خطوة','Step through')}}</button>
     @if(busy()){
       <button (click)="stop()">{{a.text('إيقاف','Stop')}}</button>
-    } @else {
-      <button class="dotnet" (click)="dotnet()">{{a.text('تشغيل محلي بـ .NET (تحميل عند الطلب)','Run locally with .NET (on-demand download)')}}</button>
     }
+    <details class="more-tools">
+      <summary>{{a.text('أدوات إضافية','More tools')}}</summary>
+      <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
+        {{a.text('المحرر البسيط','Plain editor')}}
+      </button>
+      @if(!busy()){
+        <button class="dotnet" (click)="dotnet()">{{a.text('تشغيل محلي بـ .NET (تحميل عند الطلب)','Run locally with .NET (on-demand download)')}}</button>
+      }
+    </details>
     @if(trace?.trace?.[cursor];as frame){
       <div class="trace">
-        {{a.text('سطر','Line')}} {{frame.line}} · {{frame.action}}
+        <p><strong>{{a.text('السطر الحالي:','Current line:')}}</strong> {{a.text('سطر','Line')}} {{frame.line}} · {{frame.action}}</p>
         <pre dir="ltr">{{frame.source}}</pre>
         @for(variable of frame.variables | keyvalue; track variable.key){
           <div dir="ltr">{{variable.key}} = {{variable.value.value | json}}</div>
+        }
+        <p><strong>{{a.text('الناتج حتى الآن:','Output so far:')}}</strong></p>
+        @if(frame.output){
+          <pre dir="ltr">{{frame.output}}</pre>
+        } @else {
+          <small>{{a.text('لا يوجد ناتج مطبوع بعد.','No output printed yet.')}}</small>
+        }
+        @if(trace?.trace?.[cursor + 1];as nextFrame){
+          <p><strong>{{a.text('السطر التالي:','Next line:')}}</strong> {{a.text('سطر','Line')}} {{nextFrame.line}} — <code dir="ltr">{{nextFrame.source}}</code></p>
+        } @else {
+          <p><strong>{{a.text('السطر التالي:','Next line:')}}</strong> {{a.text('نهاية التنفيذ','End of execution')}}</p>
         }
       </div>
     }

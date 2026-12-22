@@ -42,10 +42,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: export class CinemaService",
-          "الحل الكامل لملف src/app/cinema.service.ts: export class CinemaService"
+          "في src/app/cinema.service.ts ضمن «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: export class CinemaService\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -79,10 +79,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «تشريح زخرف @Injectable»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: export class CinemaService",
-          "الحل الكامل لملف src/app/cinema.service.ts: export class CinemaService"
+          "في src/app/cinema.service.ts ضمن «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («تشريح زخرف @Injectable»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («تشريح زخرف @Injectable»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: export class CinemaService\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -118,10 +118,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: export class CinemaService",
-          "الحل الكامل لملف src/app/cinema.service.ts: export class CinemaService"
+          "في src/app/cinema.service.ts ضمن «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: export class CinemaService\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -154,10 +154,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: export class CinemaService",
-          "الحل الكامل لملف src/app/cinema.service.ts: export class CinemaService"
+          "في src/app/cinema.service.ts ضمن «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: export class CinemaService\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -196,10 +196,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: export class CinemaService",
-          "الحل الكامل لملف src/app/cinema.service.ts: export class CinemaService"
+          "في src/app/cinema.service.ts ضمن «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: export class CinemaService\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «إنشاء خدمة الأفلام وحفظ البيانات (`@Injectable`)» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -272,10 +272,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
-          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
-          "الصيغة المستهدفة في src/app/app.ts: private readonly cinemaService = inject(CinemaService);",
-          "الحل الكامل لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);"
+          "في src/app/app.ts ضمن «حقن واستخدام الخدمة (`inject()`)» («الفكرة الأساسية ومخطط التدفق»)، انتبه لمكان طلب التبعية وتوقّع كيف يصل الكود إلى الخدمة دون new.",
+          "في «حقن واستخدام الخدمة (`inject()`)»، هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل استخدامها داخل src/app/app.ts؟",
+          "بنية الصياغة المطلوبة: حقن التبعية عبر `inject(ServiceName)` أو تسجيل دالة مزوّد عميل الشبكة مع خيار fetch ضمن providers.",
+          "الحل الدقيق لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);\nلماذا؟ يفصل حقن التبعيات إنشاء الخدمات عن المكونات فيسهل اختبارها واستبدالها في تطبيق السينما.\nسؤال تثبيت سريع: لماذا لا يُنصح باستدعاء inject() خارج سياق الإنشاء أو الحقل في الصنف؟"
         ]
       },
       {
@@ -309,10 +309,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
-          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
-          "الصيغة المستهدفة في src/app/app.ts: private readonly cinemaService = inject(CinemaService);",
-          "الحل الكامل لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);"
+          "في src/app/app.ts ضمن «حقن واستخدام الخدمة (`inject()`)» («تشريح دالة inject() الحديثة»)، انتبه لمكان طلب التبعية وتوقّع كيف يصل الكود إلى الخدمة دون new.",
+          "في «حقن واستخدام الخدمة (`inject()`)»، هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل استخدامها داخل src/app/app.ts؟",
+          "بنية الصياغة المطلوبة: حقن التبعية عبر `inject(ServiceName)` أو تسجيل دالة مزوّد عميل الشبكة مع خيار fetch ضمن providers.",
+          "الحل الدقيق لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);\nلماذا؟ يفصل حقن التبعيات إنشاء الخدمات عن المكونات فيسهل اختبارها واستبدالها في تطبيق السينما.\nسؤال تثبيت سريع: لماذا لا يُنصح باستدعاء inject() خارج سياق الإنشاء أو الحقل في الصنف؟"
         ]
       },
       {
@@ -348,10 +348,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
-          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
-          "الصيغة المستهدفة في src/app/app.ts: private readonly cinemaService = inject(CinemaService);",
-          "الحل الكامل لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);"
+          "في src/app/app.ts ضمن «حقن واستخدام الخدمة (`inject()`)» («اكتب وطبّق في المحرر»)، انتبه لمكان طلب التبعية وتوقّع كيف يصل الكود إلى الخدمة دون new.",
+          "في «حقن واستخدام الخدمة (`inject()`)»، هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل استخدامها داخل src/app/app.ts؟",
+          "بنية الصياغة المطلوبة: حقن التبعية عبر `inject(ServiceName)` أو تسجيل دالة مزوّد عميل الشبكة مع خيار fetch ضمن providers.",
+          "الحل الدقيق لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);\nلماذا؟ يفصل حقن التبعيات إنشاء الخدمات عن المكونات فيسهل اختبارها واستبدالها في تطبيق السينما.\nسؤال تثبيت سريع: لماذا لا يُنصح باستدعاء inject() خارج سياق الإنشاء أو الحقل في الصنف؟"
         ]
       },
       {
@@ -384,10 +384,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
-          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
-          "الصيغة المستهدفة في src/app/app.ts: private readonly cinemaService = inject(CinemaService);",
-          "الحل الكامل لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);"
+          "في src/app/app.ts ضمن «حقن واستخدام الخدمة (`inject()`)» («تعديل موجّه وتجربة تفاعلية»)، انتبه لمكان طلب التبعية وتوقّع كيف يصل الكود إلى الخدمة دون new.",
+          "في «حقن واستخدام الخدمة (`inject()`)»، هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل استخدامها داخل src/app/app.ts؟",
+          "بنية الصياغة المطلوبة: حقن التبعية عبر `inject(ServiceName)` أو تسجيل دالة مزوّد عميل الشبكة مع خيار fetch ضمن providers.",
+          "الحل الدقيق لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);\nلماذا؟ يفصل حقن التبعيات إنشاء الخدمات عن المكونات فيسهل اختبارها واستبدالها في تطبيق السينما.\nسؤال تثبيت سريع: لماذا لا يُنصح باستدعاء inject() خارج سياق الإنشاء أو الحقل في الصنف؟"
         ]
       },
       {
@@ -396,11 +396,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هي الدالة الحديثة في Angular المستخدمة لحقن الخدمات في سطر واحد؟",
         "options": [
-          "دالة inject()",
           "دالة require()",
+          "دالة inject()",
           "دالة import()"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "تثبيت دالة inject() الحديثة لحقن التبعيات.",
         "task": "ما هي الدالة الحديثة في Angular المستخدمة لحقن الخدمات في سطر واحد؟",
         "objective": "ما هي الدالة الحديثة في Angular المستخدمة لحقن الخدمات في سطر واحد؟",
@@ -426,10 +426,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.ts، استخدم inject() لحقن الخدمة المطلوبة داخل سياق الإنشاء وتأكد من استيرادها أعلى الملف.",
-          "هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل تمريرها إلى inject() في src/app/app.ts؟",
-          "الصيغة المستهدفة في src/app/app.ts: private readonly cinemaService = inject(CinemaService);",
-          "الحل الكامل لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);"
+          "في src/app/app.ts ضمن «حقن واستخدام الخدمة (`inject()`)» («تأكد من الفكرة بسؤال سريع»)، انتبه لمكان طلب التبعية وتوقّع كيف يصل الكود إلى الخدمة دون new.",
+          "في «حقن واستخدام الخدمة (`inject()`)»، هل استوردت الخدمة أو HttpClient من حزمتها الصحيحة قبل استخدامها داخل src/app/app.ts؟",
+          "بنية الصياغة المطلوبة: حقن التبعية عبر `inject(ServiceName)` أو تسجيل دالة مزوّد عميل الشبكة مع خيار fetch ضمن providers.",
+          "الحل الدقيق لملف src/app/app.ts: private readonly cinemaService = inject(CinemaService);\nلماذا؟ يفصل حقن التبعيات إنشاء الخدمات عن المكونات فيسهل اختبارها واستبدالها في تطبيق السينما.\nسؤال تثبيت سريع: لماذا لا يُنصح باستدعاء inject() خارج سياق الإنشاء أو الحقل في الصنف؟"
         ]
       }
     ],
@@ -502,10 +502,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ chooseMovie(name: string): void) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }",
-          "الحل الكامل لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }"
+          "في src/app/cinema.service.ts ضمن «مشاركة التعديل عبر دوال الخدمة» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مشاركة التعديل عبر دوال الخدمة» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `chooseMoviename:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «مشاركة التعديل عبر دوال الخدمة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -539,10 +539,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «تشريح دالة set() في الخدمة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ chooseMovie(name: string): void) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }",
-          "الحل الكامل لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }"
+          "في src/app/cinema.service.ts ضمن «مشاركة التعديل عبر دوال الخدمة» («تشريح دالة set() في الخدمة»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مشاركة التعديل عبر دوال الخدمة» («تشريح دالة set() في الخدمة»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `chooseMoviename:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «مشاركة التعديل عبر دوال الخدمة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -578,10 +578,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ chooseMovie(name: string): void) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }",
-          "الحل الكامل لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }"
+          "في src/app/cinema.service.ts ضمن «مشاركة التعديل عبر دوال الخدمة» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مشاركة التعديل عبر دوال الخدمة» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `chooseMoviename:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «مشاركة التعديل عبر دوال الخدمة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -614,10 +614,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ chooseMovie(name: string): void) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }",
-          "الحل الكامل لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }"
+          "في src/app/cinema.service.ts ضمن «مشاركة التعديل عبر دوال الخدمة» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مشاركة التعديل عبر دوال الخدمة» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `chooseMoviename:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «مشاركة التعديل عبر دوال الخدمة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -626,11 +626,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الفائدة من وضع دوال تعديل البيانات داخل الخدمة وليس في المكون فقط؟",
         "options": [
-          "لتوفير طريقة موحدة وموثوقة لتعديل البيانات يشاركها أي مكون في الموقع",
           "لجعل سرعة تحميل الصفحة أقل",
-          "لتغيير لون النصوص"
+          "لتغيير لون النصوص",
+          "لتوفير طريقة موحدة وموثوقة لتعديل البيانات يشاركها أي مكون في الموقع"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "فهم مبدأ فصل الاهتمامات وحفظ المنطق المشترك في الخدمات.",
         "task": "ما الفائدة من وضع دوال تعديل البيانات داخل الخدمة وليس في المكون فقط؟",
         "objective": "ما الفائدة من وضع دوال تعديل البيانات داخل الخدمة وليس في المكون فقط؟",
@@ -656,10 +656,10 @@
           }
         ],
         "hints": [
-          "في src/app/cinema.service.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ chooseMovie(name: string): void) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/cinema.service.ts؟",
-          "الصيغة المستهدفة في src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }",
-          "الحل الكامل لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }"
+          "في src/app/cinema.service.ts ضمن «مشاركة التعديل عبر دوال الخدمة» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «مشاركة التعديل عبر دوال الخدمة» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/cinema.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/cinema.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `chooseMoviename:` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/cinema.service.ts: chooseMovie(name: string): void { this.selectedMovie.set(name); }\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/cinema.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/cinema.service.ts أن بقية أجزاء «مشاركة التعديل عبر دوال الخدمة» لم تتأثر سلبًا؟"
         ]
       }
     ],

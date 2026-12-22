@@ -20,12 +20,13 @@
     }
   ],
   "assets": {
-    "directory": "./build/cloudflare-legacy",
+    "directory": "./build/cloudflare-angular",
     "binding": "ASSETS",
     "run_worker_first": [
       "/api/progress/*",
       "/api/account/*",
-      "/assets/ort-wasm-simd-threaded*"
+      "/assets/ort-wasm-simd-threaded*",
+      "/api/model-assets/*"
     ],
     "html_handling": "none",
     "not_found_handling": "single-page-application"
@@ -53,6 +54,13 @@
   },
   "vars": {
     "ACCOUNT_ORIGIN": "https://learn-step.dev",
-    "ACCOUNT_D1_ENABLED": "false"
+    "ACCOUNT_D1_ENABLED": "true"
+  },
+  "secrets": {
+    "required": [
+      "GOOGLE_CLIENT_ID",
+      "GOOGLE_CLIENT_SECRET",
+      "ACCOUNT_SESSION_SECRET"
+    ]
   }
 }

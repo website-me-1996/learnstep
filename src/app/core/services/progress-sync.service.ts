@@ -1,5 +1,5 @@
 import { Inject, Injectable, InjectionToken } from "@angular/core";
-import { createSyncClient, makeLinkCode, readLinkCode } from "../../../../progress-sync-client.js";
+import { createSyncClient, makeLinkCode, readLinkCode } from "../sync/progress-sync-client";
 import {
   ProgressSyncSession
 } from "../../shared/models/progress-sync";

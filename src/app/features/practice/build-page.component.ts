@@ -1,7 +1,7 @@
 import { Component, ElementRef, ViewChild, inject, signal } from "@angular/core";
 import { RouterLink } from "@angular/router";
-import { buildSteps, BuildStep } from "../../../../guided-web-steps.js";
-import { buildFiles, checkBuildAnswer, classifyGuidedError, makeBuildPage, maxInputLength, restoreBuildAnswers } from "../../../../guided-web-engine.js";
+import { buildSteps, BuildStep } from "../lessons/web/engine/guided-web-steps";
+import { buildFiles, checkBuildAnswer, classifyGuidedError, makeBuildPage, maxInputLength, restoreBuildAnswers } from "../lessons/web/engine/guided-web-engine";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { LearningFeedbackService } from "../../core/services/learning-feedback.service";

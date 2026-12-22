@@ -149,7 +149,7 @@ export function buildReexplanations(
     ? `Analogy to make it click: ${analogy[1]}`
     : `Quick map (${lineEn}): compare what the step asks to add against what is currently in the editor.`;
 
-  // Angle 2: Step-by-step mental execution ("يا كمبيوتر") + parallel mini-example
+  // Angle 2: Step-by-step mental execution trace + parallel mini-example
   const parallel = PARALLEL_EXAMPLES[attempt.track] ?? PARALLEL_EXAMPLES["js"];
   const traceAr = `${diagnosis.styles.steps[0]}\n${parallel[0]}`;
   const traceEn = `${diagnosis.styles.steps[1]}\n${parallel[1]}`;

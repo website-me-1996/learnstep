@@ -256,7 +256,12 @@ function sqlExample(title, index) {
   if (t.includes("index") || t.includes("explain") || t.includes("performance")) return "EXPLAIN (ANALYZE, BUFFERS) SELECT * FROM products WHERE product_name = 'Notebook';";
   if (t.includes("recursive") || t.includes("tree")) return "WITH RECURSIVE tree AS (SELECT id, parent_id, name FROM departments WHERE parent_id IS NULL) SELECT * FROM tree;";
   if (t.includes("window") || t.includes("row_number") || t.includes("lag") || t.includes("rank")) return "SELECT product_id, sold_at, ROW_NUMBER() OVER (PARTITION BY product_id ORDER BY sold_at) AS position FROM sales;";
-  return "SELECT '" + title.replace(/'/g, "''") + "' AS lesson_context;";
+  const domainQueries = [
+    "SELECT sale_id, amount FROM daily_sales;",
+    "SELECT student_id, phone FROM students;",
+    "SELECT item_id, quantity FROM pharmacy_stock;"
+  ];
+  return domainQueries[index % domainQueries.length];
 }
 
 function phaseFor(module, title) {
@@ -266,12 +271,25 @@ function phaseFor(module, title) {
 }
 
 function buildChanges(code, title, index) {
-  const marker = "lesson_context";
-  if (code.includes(marker)) {
+  if (code.includes("daily_sales")) {
     return [
-      { from: marker, to: "decision_context", title: "سمِّ القرار الذي يوضحه المثال" },
-      { from: "decision_context", to: "tested_context", title: "اجعل أثر القرار قابلًا للفحص" },
-      { from: "tested_context", to: "accepted_context", title: "ثبّت النتيجة المقبولة" }
+      { from: "SELECT sale_id, amount", to: "SELECT sale_id, sale_date, amount", title: "أضف تاريخ البيع للتمييز" },
+      { from: "FROM daily_sales;", to: "FROM daily_sales WHERE sale_date = CURRENT_DATE;", title: "اعزل مبيعات اليوم فقط" },
+      { from: "CURRENT_DATE;", to: "CURRENT_DATE ORDER BY sale_id;", title: "رتّب السجلات للتحقق" }
+    ];
+  }
+  if (code.includes("students")) {
+    return [
+      { from: "SELECT student_id, phone", to: "SELECT student_id, full_name, phone", title: "أضف اسم الطالب للوضوح" },
+      { from: "FROM students;", to: "FROM students WHERE phone IS NOT NULL;", title: "استبعد الأرقام غير المسجلة" },
+      { from: "IS NOT NULL;", to: "IS NOT NULL ORDER BY student_id;", title: "رتّب الطلاب بالمعرّف الثابت" }
+    ];
+  }
+  if (code.includes("pharmacy_stock")) {
+    return [
+      { from: "SELECT item_id, quantity", to: "SELECT item_id, item_name, quantity", title: "أضف اسم الدواء للتعريف" },
+      { from: "FROM pharmacy_stock;", to: "FROM pharmacy_stock WHERE quantity >= 0;", title: "تحقق من سلامة الكميات" },
+      { from: "quantity >= 0;", to: "quantity >= 0 ORDER BY quantity;", title: "رتّب الأصناف حسب الرصيد" }
     ];
   }
   if (code.includes("products")) {
@@ -361,11 +379,17 @@ function lessonFrom(module, title, order) {
       options: repairOptions,
       correctOptionIndex
     },
-    quiz: {
-      question: "ما القرار الأصغر الذي يمكن اختباره الآن دون تخمين بقية النظام؟",
-      options: ["القرار الموضح في خطوة الدرس", "إنشاء كل الجداول دفعة واحدة", "إضافة علاقة بلا سؤال", "تجاهل البيانات القديمة"],
-      correct: 0
-    },
+    quiz: (() => {
+      const quizOptions = ["القرار الموضح في خطوة الدرس", "إنشاء كل الجداول دفعة واحدة", "إضافة علاقة بلا سؤال", "تجاهل البيانات القديمة"];
+      const quizCorrect = order % quizOptions.length;
+      const correctAnswer = quizOptions.shift();
+      quizOptions.splice(quizCorrect, 0, correctAnswer);
+      return {
+        question: "ما القرار الأصغر الذي يمكن اختباره الآن دون تخمين بقية النظام؟",
+        options: quizOptions,
+        correct: quizCorrect
+      };
+    })(),
     projectContext: project,
     prerequisites: order === 0 ? [] : ["database:" + (order - 1)],
     learningOutcomes: ["يصف المشكلة قبل اختيار الجدول", "ينفذ تعديلًا قابلًا للتحقق", "يربط القرار بأثر في منتج حقيقي"],

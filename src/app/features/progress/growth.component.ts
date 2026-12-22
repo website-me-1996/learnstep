@@ -67,7 +67,7 @@ export class GrowthComponent {
       let route:string[]|undefined;
       if(lessonId==="guided-invitation") route=["/build-page"];
       else if(lessonId.startsWith("practice-")){
-        const {practiceLabs}=await import("../../../../practice-catalog.js");
+        const {practiceLabs}=await import("../practice/engine/practice-catalog");
         const lab=practiceLabs.find(l=>!l.href && "practice-"+l.id===lessonId);
         if(lab) route=["/practice",lab.track,lab.id];
       } else if(isCourseTrack(track)){

@@ -333,44 +333,136 @@ function validateCurriculumData(data, sourceName = "curriculum") {
 }
 
 /**
+ * Quality Gate checks for curriculum JSON files.
+ * Hard errors always fail validation.
+ * Warnings become hard errors when options.strictQuality is true.
+ */
+function runQualityGate(parsed, baseName, absPath, options = {}) {
+  const strictQuality = Boolean(options.strictQuality);
+  const errors = [];
+  const warnings = [];
+  const lessons = Array.isArray(parsed && parsed.lessons) ? parsed.lessons : [];
+
+  // 1) Raw SQL comment leak & unmatched guillemets in concept / whyUse
+  lessons.forEach((lesson, idx) => {
+    const label = `${baseName}: lessons[${idx}] (${lesson && lesson.id ? lesson.id : "unknown"})`;
+    const cText = String((lesson && lesson.concept) || "");
+    const wText = String((lesson && lesson.whyUse) || "");
+
+    if (cText.includes("-- قرار التصميم") || wText.includes("-- قرار التصميم")) {
+      errors.push(`${label} leaked raw SQL comment '-- قرار التصميم' into concept/whyUse.`);
+    }
+
+    for (const [field, text] of [["concept", cText], ["whyUse", wText]]) {
+      const opens = (text.match(/«/g) || []).length;
+      const closes = (text.match(/»/g) || []).length;
+      if (closes > 0 && opens === 0) {
+        errors.push(`${label} contains unmatched closing quote '»' in ${field}.`);
+      } else if (opens !== closes) {
+        errors.push(`${label} contains unbalanced guillemets '«'/'»' (${opens}/${closes}) in ${field}.`);
+      }
+    }
+  });
+
+  // 2) public/ sync check for database-lessons.json, angular-lessons.json, and csharp-lessons.json
+  const syncedTracks = new Set(["database-lessons.json", "angular-lessons.json", "csharp-lessons.json"]);
+  if (absPath && syncedTracks.has(baseName)) {
+    const publicPath = path.join(path.dirname(absPath), "public", baseName);
+    if (!fs.existsSync(publicPath)) {
+      errors.push(`${baseName}: Missing synchronized copy at public/${baseName}.`);
+    } else {
+      const rootBuf = fs.readFileSync(absPath);
+      const pubBuf = fs.readFileSync(publicPath);
+      if (!rootBuf.equals(pubBuf)) {
+        errors.push(`${baseName}: Out of sync with public/${baseName} (contents differ).`);
+      }
+    }
+  }
+
+  // 3) Quiz answer bias (> 45% on a single correct option index)
+  const quizCounts = new Map();
+  let quizTotal = 0;
+  lessons.forEach((lesson) => {
+    if (lesson && lesson.quiz && typeof lesson.quiz.correct === "number") {
+      quizCounts.set(lesson.quiz.correct, (quizCounts.get(lesson.quiz.correct) || 0) + 1);
+      quizTotal += 1;
+    }
+    if (lesson && Array.isArray(lesson.steps)) {
+      lesson.steps.forEach((step) => {
+        if (step && step.id === "quiz" && typeof step.correct === "number") {
+          quizCounts.set(step.correct, (quizCounts.get(step.correct) || 0) + 1);
+          quizTotal += 1;
+        }
+      });
+    }
+  });
+  if (quizTotal >= 10) {
+    for (const [optIdx, count] of quizCounts.entries()) {
+      const pct = (count / quizTotal) * 100;
+      if (pct > 45) {
+        const msg = `${baseName}: Quiz answer bias detected — option index ${optIdx} is correct in ${count}/${quizTotal} (${pct.toFixed(1)}%) of quizzes (limit: 45%).`;
+        if (strictQuality) errors.push(msg);
+        else warnings.push(msg);
+      }
+    }
+  }
+
+  // 4) Severe hint repetition (> 40 identical hint strings in one track)
+  const hintFreq = new Map();
+  lessons.forEach((lesson) => {
+    if (!lesson || !Array.isArray(lesson.steps)) return;
+    lesson.steps.forEach((step) => {
+      if (!step || !Array.isArray(step.hints)) return;
+      step.hints.forEach((hint) => {
+        const hintText = typeof hint === "string" ? hint : (hint && typeof hint === "object" ? hint.text : "");
+        const normalized = String(hintText || "").trim();
+        if (normalized) {
+          hintFreq.set(normalized, (hintFreq.get(normalized) || 0) + 1);
+        }
+      });
+    });
+  });
+  for (const [hintText, count] of hintFreq.entries()) {
+    if (count > 40) {
+      const preview = hintText.length > 72 ? hintText.slice(0, 71) + "…" : hintText;
+      const msg = `${baseName}: Repeated hint detected (${count}x > 40): "${preview}"`;
+      if (strictQuality) errors.push(msg);
+      else warnings.push(msg);
+    }
+  }
+
+  return { errors, warnings };
+}
+
+/**
  * Validates a single JSON curriculum file path.
  */
-function validateCurriculumFile(filePath) {
+function validateCurriculumFile(filePath, options = {}) {
   const absPath = path.resolve(filePath);
   const baseName = path.basename(absPath);
 
   if (!fs.existsSync(absPath)) {
-    return { valid: false, errors: [`File not found: ${filePath}`], lessonCount: 0 };
+    return { valid: false, errors: [`File not found: ${filePath}`], warnings: [], lessonCount: 0 };
   }
 
   const buffer = fs.readFileSync(absPath);
   const utf8Check = validateBufferUtf8NoBom(buffer, baseName);
   if (!utf8Check.valid) {
-    return { valid: false, errors: utf8Check.errors, lessonCount: 0 };
+    return { valid: false, errors: utf8Check.errors, warnings: [], lessonCount: 0 };
   }
 
   let parsed;
   try {
     parsed = JSON.parse(utf8Check.text);
   } catch (err) {
-    return { valid: false, errors: [`${baseName}: JSON parse error: ${err.message}`], lessonCount: 0 };
+    return { valid: false, errors: [`${baseName}: JSON parse error: ${err.message}`], warnings: [], lessonCount: 0 };
   }
 
   const res = validateCurriculumData(parsed, baseName);
-  // QUALITY_GATE_CHECKS_V1: Prevent raw SQL comments & unmatched quotes in concept/whyUse
-  if (Array.isArray(parsed.lessons)) {
-    parsed.lessons.forEach((lesson, idx) => {
-      const cText = String(lesson.concept || "");
-      const wText = String(lesson.whyUse || "");
-      if (cText.includes("-- قرار التصميم") || wText.includes("-- قرار التصميم")) {
-        res.errors.push(`${baseName}: lessons[${idx}] (${lesson.id}) leaked raw SQL comment '-- قرار التصميم' into concept/whyUse.`);
-      }
-      if (/»/.test(cText) && !/«/.test(cText)) {
-        res.errors.push(`${baseName}: lessons[${idx}] (${lesson.id}) contains unmatched closing quote '»' in concept.`);
-      }
-    });
-    res.valid = res.errors.length === 0;
-  }
+  const gate = runQualityGate(parsed, baseName, absPath, options);
+  res.errors.push(...gate.errors);
+  res.warnings = gate.warnings;
+  res.valid = res.errors.length === 0;
   return res;
 }
 
@@ -507,7 +599,10 @@ function runSelfTest() {
  * CLI runner.
  */
 function main() {
-  const args = process.argv.slice(2);
+  const rawArgs = process.argv.slice(2);
+  const warnOnly = rawArgs.includes("--warn-quality");
+  const strictQuality = !warnOnly && process.env.STRICT_QUALITY !== "0";
+  const args = rawArgs.filter((arg) => arg !== "--strict-quality" && arg !== "--warn-quality");
   let filesToValidate = [];
 
   if (args.length > 0) {
@@ -555,7 +650,11 @@ function main() {
 
   for (const file of filesToValidate) {
     console.log(`\nValidating: ${file}...`);
-    const res = validateCurriculumFile(file);
+    const res = validateCurriculumFile(file, { strictQuality });
+    if (res.warnings && res.warnings.length > 0) {
+      console.warn(`⚠ ${file} quality gate warning(s) (${res.warnings.length}):`);
+      res.warnings.forEach((w) => console.warn(`  - ${w}`));
+    }
     if (!res.valid) {
       hasErrors = true;
       console.error(`✖ ${file} FAILED validation with ${res.errors.length} error(s):`);
@@ -590,6 +689,7 @@ module.exports = {
   validateLesson,
   validateCurriculumData,
   validateCurriculumFile,
+  runQualityGate,
   createReferenceFixture,
   runSelfTest
 };

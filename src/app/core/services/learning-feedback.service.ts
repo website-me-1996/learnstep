@@ -1,7 +1,7 @@
-import {canonicalStar, distinctStars} from "../../../../reward-identity.js";
+import {canonicalStar, distinctStars} from "../domain/reward-identity";
 import { Injectable, inject, signal, DestroyRef } from "@angular/core";
 import { LessonAgentsService } from "./lesson-agents.service";
-import { createWeeklyJournal } from "../../../../weekly-coach.js";
+import { createWeeklyJournal } from "../tutor/weekly-coach";
 import { LearningHistoryService } from "./learning-history.service";
 import { AppearancePreferencesService } from "./appearance-preferences.service";
 import { LEARNER_STORAGE, LearnerStorageService } from "./learner-storage.service";

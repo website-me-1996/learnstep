@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "في src/app/app.routes.ts (خطوة «الفكرة المعمارية لمصفوفة Routes المستقلة ومخرج التوجيه» بدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `routes` مع نوع `Routes` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes = [\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل Routes؟"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "في src/app/app.routes.ts (خطوة «تشريح البنية النحوية لـ Routes وخاصية pathMatch: 'full'» بدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `routes` مع نوع `Routes` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes = [\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل Routes؟"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "في src/app/app.routes.ts (خطوة «اكتب وطبّق في المحرر» بدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `routes` مع نوع `Routes` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes = [\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل Routes؟"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "في src/app/app.routes.ts (خطوة «تعديل موجّه وتجربة تفاعلية» بدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `routes` مع نوع `Routes` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes = [\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل Routes؟"
         ]
       },
       {
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم routes بنوع Routes داخل src/app/app.routes.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم routes والنوع Routes قبل علامة = في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: export const routes: Routes = [",
-          "الحل الكامل لملف src/app/app.routes.ts: export const routes: Routes = ["
+          "في src/app/app.routes.ts (خطوة «تأكد من الفكرة بسؤال سريع» بدرس «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «إعداد المسارات الحديثة ومصفوفة Routes المستقلة»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `routes` مع نوع `Routes` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/app.routes.ts: export const routes: Routes = [\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل Routes؟"
         ]
       }
     ],
@@ -279,10 +279,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
-          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts ضمن «التحميل الكسول للمكونات عبر loadComponent» («الفكرة المعمارية للتحميل الكسول (Lazy Loading) وتقسيم الحزم»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «التحميل الكسول للمكونات عبر loadComponent»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -316,10 +316,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
-          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts ضمن «التحميل الكسول للمكونات عبر loadComponent» («تشريح البنية النحوية لخاصية loadComponent والاستيراد الديناميكي»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «التحميل الكسول للمكونات عبر loadComponent»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -355,10 +355,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
-          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts ضمن «التحميل الكسول للمكونات عبر loadComponent» («اكتب وطبّق في المحرر»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «التحميل الكسول للمكونات عبر loadComponent»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -391,10 +391,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
-          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts ضمن «التحميل الكسول للمكونات عبر loadComponent» («تعديل موجّه وتجربة تفاعلية»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «التحميل الكسول للمكونات عبر loadComponent»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       },
       {
@@ -403,11 +403,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هو الهدف الرئيسي من استخدام التحميل الكسول (Lazy Loading) للمسارات؟",
         "options": [
-          "تقليل حجم الحزمة الابتدائية وتسريع زمن فتح التطبيق للزائر",
           "تقليل استهلاك ذاكرة الخادم",
+          "تقليل حجم الحزمة الابتدائية وتسريع زمن فتح التطبيق للزائر",
           "منع المستخدم من مشاركة الرابط"
         ],
-        "correct": 0,
+        "correct": 1,
         "task": "ما هو الهدف الرئيسي من استخدام التحميل الكسول (Lazy Loading) للمسارات؟",
         "benefit": "ملاحظة دقيقة: التحميل الكسول يهدف إلى تقسيم كود التطبيق إلى حزم صغيرة، بحيث يتم تنزيل حزم الشاشات والميزات الثانوية فقط عندما يقرر الزائر فتحها، مما يمنح التطبيق سرعة تشغيل أولية ملحوظ.",
         "objective": "ما هو الهدف الرئيسي من استخدام التحميل الكسول (Lazy Loading) للمسارات؟",
@@ -433,10 +433,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.routes.ts، راجع تعريف المسار (path) والمكوّن أو التحميل الكسول loadComponent المرتبط به.",
-          "هل كتبت المسار بدون شرطة مائلة زائدة في البداية وربطته بالمكوّن الصحيح في src/app/app.routes.ts؟",
-          "الصيغة المستهدفة في src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')",
-          "الحل الكامل لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')"
+          "في src/app/app.routes.ts ضمن «التحميل الكسول للمكونات عبر loadComponent» («تأكد من الفكرة بسؤال سريع»)، تتبّع مسار الرابط وتوقّع أي مكوّن سيُحمَّل عند فتح العنوان.",
+          "في «التحميل الكسول للمكونات عبر loadComponent»، هل كتبت قيمة path بدون شرطة مائلة زائدة في البداية وربطتها بالمكوّن الصحيح داخل src/app/app.routes.ts؟",
+          "بنية الصياغة المطلوبة: كائن مسار يحتوي `path` و`component` أو `loadComponent: () => import(...)`.",
+          "الحل الدقيق لملف src/app/app.routes.ts: loadComponent: () => import('./features/booking/booking.component')\nلماذا؟ يتيح التحميل الكسول عبر loadComponent تقليل حجم الحزمة الأولى وتحميل كل شاشة عند زيارتها فقط.\nسؤال تثبيت سريع: لماذا يفضّل استخدام routerLink بدل href العادي في التنقل الداخلي؟"
         ]
       }
     ],
@@ -512,10 +512,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking.component.ts لخطوة «الفكرة المعمارية لربط معاملات الرابط كمدخلات إشارات»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
-          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts ضمن «قراءة معاملات الرابط الذكية كـ Signal Inputs» («الفكرة المعمارية لربط معاملات الرابط كمدخلات إشارات»)، راجع اتجاه تدفق البيانات بين الأب والابن وتوقّع أثر تغييرها.",
+          "في «قراءة معاملات الرابط الذكية كـ Signal Inputs»، هل حددت نوع البيانات داخل input<...>() بوضوح وهل استوردت input من @angular/core؟",
+          "بنية الصياغة المطلوبة: تعريف الحقل عبر واجهة الإشارات الحديثة `input<Type>(...)` بدل المزخرف الكلاسيكي.",
+          "الحل الدقيق لملف src/app/features/booking/booking.component.ts: id = input.required<string>();\nلماذا؟ واجهات input/output/model تعطي تحققًا صارمًا للأنواع وتندمج مباشرة مع محرك Signals.\nسؤال تثبيت سريع: متى تختار model() بدل الاكتفاء بـ input() داخل «قراءة معاملات الرابط الذكية كـ Signal Inputs»؟"
         ]
       },
       {
@@ -549,10 +549,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking.component.ts لخطوة «تشريح البنية النحوية لدالة input.required<string>() وربط المسار»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
-          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts ضمن «قراءة معاملات الرابط الذكية كـ Signal Inputs» («تشريح البنية النحوية لدالة input.required<string>() وربط المسار»)، راجع اتجاه تدفق البيانات بين الأب والابن وتوقّع أثر تغييرها.",
+          "في «قراءة معاملات الرابط الذكية كـ Signal Inputs»، هل حددت نوع البيانات داخل input<...>() بوضوح وهل استوردت input من @angular/core؟",
+          "بنية الصياغة المطلوبة: تعريف الحقل عبر واجهة الإشارات الحديثة `input<Type>(...)` بدل المزخرف الكلاسيكي.",
+          "الحل الدقيق لملف src/app/features/booking/booking.component.ts: id = input.required<string>();\nلماذا؟ واجهات input/output/model تعطي تحققًا صارمًا للأنواع وتندمج مباشرة مع محرك Signals.\nسؤال تثبيت سريع: متى تختار model() بدل الاكتفاء بـ input() داخل «قراءة معاملات الرابط الذكية كـ Signal Inputs»؟"
         ]
       },
       {
@@ -588,10 +588,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
-          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts ضمن «قراءة معاملات الرابط الذكية كـ Signal Inputs» («اكتب وطبّق في المحرر»)، راجع اتجاه تدفق البيانات بين الأب والابن وتوقّع أثر تغييرها.",
+          "في «قراءة معاملات الرابط الذكية كـ Signal Inputs»، هل حددت نوع البيانات داخل input<...>() بوضوح وهل استوردت input من @angular/core؟",
+          "بنية الصياغة المطلوبة: تعريف الحقل عبر واجهة الإشارات الحديثة `input<Type>(...)` بدل المزخرف الكلاسيكي.",
+          "الحل الدقيق لملف src/app/features/booking/booking.component.ts: id = input.required<string>();\nلماذا؟ واجهات input/output/model تعطي تحققًا صارمًا للأنواع وتندمج مباشرة مع محرك Signals.\nسؤال تثبيت سريع: متى تختار model() بدل الاكتفاء بـ input() داخل «قراءة معاملات الرابط الذكية كـ Signal Inputs»؟"
         ]
       },
       {
@@ -624,10 +624,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
-          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts ضمن «قراءة معاملات الرابط الذكية كـ Signal Inputs» («تعديل موجّه وتجربة تفاعلية»)، راجع اتجاه تدفق البيانات بين الأب والابن وتوقّع أثر تغييرها.",
+          "في «قراءة معاملات الرابط الذكية كـ Signal Inputs»، هل حددت نوع البيانات داخل input<...>() بوضوح وهل استوردت input من @angular/core؟",
+          "بنية الصياغة المطلوبة: تعريف الحقل عبر واجهة الإشارات الحديثة `input<Type>(...)` بدل المزخرف الكلاسيكي.",
+          "الحل الدقيق لملف src/app/features/booking/booking.component.ts: id = input.required<string>();\nلماذا؟ واجهات input/output/model تعطي تحققًا صارمًا للأنواع وتندمج مباشرة مع محرك Signals.\nسؤال تثبيت سريع: متى تختار model() بدل الاكتفاء بـ input() داخل «قراءة معاملات الرابط الذكية كـ Signal Inputs»؟"
         ]
       },
       {
@@ -636,11 +636,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الميزة التي يقدمها تفعيل withComponentInputBinding() في التوجيه؟",
         "options": [
-          "قراءة معاملات الرابط مباشرة كـ Signal Inputs داخل المكون دون الحاجة لـ ActivatedRoute",
           "إعادة توجيه المستخدم لصفحة تسجيل الدخول",
-          "إخفاء شريط العنوان"
+          "إخفاء شريط العنوان",
+          "قراءة معاملات الرابط مباشرة كـ Signal Inputs داخل المكون دون الحاجة لـ ActivatedRoute"
         ],
-        "correct": 0,
+        "correct": 2,
         "task": "ما الميزة التي يقدمها تفعيل withComponentInputBinding() في التوجيه؟",
         "benefit": "إجابة صحيحة! تفعيل withComponentInputBinding() في provideRouter يلغي الحاجة تماماً لحقن ActivatedRoute والاشتراك في paramMap، حيث يقوم Angular بربط متغيرات الرابط مباشرة بمدخلات الإشارة بالمكون.",
         "objective": "ما الميزة التي يقدمها تفعيل withComponentInputBinding() في التوجيه؟",
@@ -666,10 +666,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ id = input.required<string>();) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/features/booking/booking.component.ts؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking.component.ts: id = input.required<string>();",
-          "الحل الكامل لملف src/app/features/booking/booking.component.ts: id = input.required<string>();"
+          "في src/app/features/booking/booking.component.ts ضمن «قراءة معاملات الرابط الذكية كـ Signal Inputs» («تأكد من الفكرة بسؤال سريع»)، راجع اتجاه تدفق البيانات بين الأب والابن وتوقّع أثر تغييرها.",
+          "في «قراءة معاملات الرابط الذكية كـ Signal Inputs»، هل حددت نوع البيانات داخل input<...>() بوضوح وهل استوردت input من @angular/core؟",
+          "بنية الصياغة المطلوبة: تعريف الحقل عبر واجهة الإشارات الحديثة `input<Type>(...)` بدل المزخرف الكلاسيكي.",
+          "الحل الدقيق لملف src/app/features/booking/booking.component.ts: id = input.required<string>();\nلماذا؟ واجهات input/output/model تعطي تحققًا صارمًا للأنواع وتندمج مباشرة مع محرك Signals.\nسؤال تثبيت سريع: متى تختار model() بدل الاكتفاء بـ input() داخل «قراءة معاملات الرابط الذكية كـ Signal Inputs»؟"
         ]
       }
     ],
@@ -745,10 +745,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
-          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "في src/app/guards/booking.guard.ts (خطوة «الفكرة المعمارية: حراسة المسارات بدوال وظيفية خفيفة CanActivateFn» بدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/guards/booking.guard.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `bookingGuard` مع نوع `CanActivateFn` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل CanActivateFn؟"
         ]
       },
       {
@@ -782,10 +782,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
-          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "في src/app/guards/booking.guard.ts (خطوة «تشريح صياغة CanActivateFn واستخدام دالة inject(Router)» بدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/guards/booking.guard.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `bookingGuard` مع نوع `CanActivateFn` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل CanActivateFn؟"
         ]
       },
       {
@@ -821,10 +821,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
-          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "في src/app/guards/booking.guard.ts (خطوة «اكتب وطبّق في المحرر» بدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/guards/booking.guard.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `bookingGuard` مع نوع `CanActivateFn` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل CanActivateFn؟"
         ]
       },
       {
@@ -857,10 +857,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
-          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "في src/app/guards/booking.guard.ts (خطوة «تعديل موجّه وتجربة تفاعلية» بدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/guards/booking.guard.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `bookingGuard` مع نوع `CanActivateFn` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل CanActivateFn؟"
         ]
       },
       {
@@ -899,10 +899,10 @@
           }
         ],
         "hints": [
-          "أضف تصدير ثابت جديد باسم bookingGuard بنوع CanActivateFn داخل src/app/guards/booking.guard.ts دون حذف الكود الموجود.",
-          "هل كتبت الكلمة المفتاحية export const ثم الاسم bookingGuard والنوع CanActivateFn قبل علامة = في src/app/guards/booking.guard.ts؟",
-          "الصيغة المستهدفة في src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {",
-          "الحل الكامل لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {"
+          "في src/app/guards/booking.guard.ts (خطوة «تأكد من الفكرة بسؤال سريع» بدرس «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»)، وجّه تركيزك لإضافة ثابت مُصدَّر جديد وتوقّع كيف ستستورده بقية ملفات السينما.",
+          "في «حماية المسارات بالحراس الوظيفيين (Functional Guards via CanActivateFn)»، ما الكلمتان المفتاحيتان لتصدير ثابت، وهل حدّدت النوع بعد اسم الثابت وقبل علامة المساواة داخل src/app/guards/booking.guard.ts؟",
+          "بنية الصياغة المطلوبة: ثابت مُصدَّر بالاسم `bookingGuard` مع نوع `CanActivateFn` وقيمة مبدئية تنتهي بفاصلة منقوطة.",
+          "الحل الدقيق لملف src/app/guards/booking.guard.ts: export const bookingGuard: CanActivateFn = (route, state) => {\nلماذا؟ التصدير بـ export يسمح للمكونات الأخرى باستيراد الثابت، وتحديد النوع يمنع إسناد قيمة مخالفة له.\nسؤال تثبيت سريع: لو أردت لاحقًا حفظ سعر تذكرة رقمي كـ ثابت مُصدَّر، أي نوع ستكتب بدل CanActivateFn؟"
         ]
       }
     ],
@@ -979,10 +979,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
-          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
-          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts ضمن «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable» («الفكرة المعمارية: النماذج الارتكاسية الصارمة والأمان النوعي الكامل»)، راقب قواعد التحقق وتوقّع حالة النموذج عندما تكون القيمة فارغة أو غير صالحة.",
+          "في «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، هل تتطابق أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "بنية الصياغة المطلوبة: `new FormGroup({ field: new FormControl(..., validators) })` مع أنواع واضحة للحقول.",
+          "الحل الدقيق لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({\nلماذا؟ تجمع النماذج الارتكاسية حالة الحقول وقواعد التحقق في مكان واحد قابل للاختبار قبل الإرسال.\nسؤال تثبيت سريع: ماذا يفيد خيار nonNullable عند إنشاء FormControl داخل «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»؟"
         ]
       },
       {
@@ -1016,10 +1016,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
-          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
-          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts ضمن «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable» («تشريح صياغة FormGroup وخيار { nonNullable: true }»)، راقب قواعد التحقق وتوقّع حالة النموذج عندما تكون القيمة فارغة أو غير صالحة.",
+          "في «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، هل تتطابق أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "بنية الصياغة المطلوبة: `new FormGroup({ field: new FormControl(..., validators) })` مع أنواع واضحة للحقول.",
+          "الحل الدقيق لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({\nلماذا؟ تجمع النماذج الارتكاسية حالة الحقول وقواعد التحقق في مكان واحد قابل للاختبار قبل الإرسال.\nسؤال تثبيت سريع: ماذا يفيد خيار nonNullable عند إنشاء FormControl داخل «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»؟"
         ]
       },
       {
@@ -1055,10 +1055,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
-          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
-          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts ضمن «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable» («اكتب وطبّق في المحرر»)، راقب قواعد التحقق وتوقّع حالة النموذج عندما تكون القيمة فارغة أو غير صالحة.",
+          "في «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، هل تتطابق أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "بنية الصياغة المطلوبة: `new FormGroup({ field: new FormControl(..., validators) })` مع أنواع واضحة للحقول.",
+          "الحل الدقيق لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({\nلماذا؟ تجمع النماذج الارتكاسية حالة الحقول وقواعد التحقق في مكان واحد قابل للاختبار قبل الإرسال.\nسؤال تثبيت سريع: ماذا يفيد خيار nonNullable عند إنشاء FormControl داخل «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»؟"
         ]
       },
       {
@@ -1091,10 +1091,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
-          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
-          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts ضمن «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable» («تعديل موجّه وتجربة تفاعلية»)، راقب قواعد التحقق وتوقّع حالة النموذج عندما تكون القيمة فارغة أو غير صالحة.",
+          "في «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، هل تتطابق أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "بنية الصياغة المطلوبة: `new FormGroup({ field: new FormControl(..., validators) })` مع أنواع واضحة للحقول.",
+          "الحل الدقيق لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({\nلماذا؟ تجمع النماذج الارتكاسية حالة الحقول وقواعد التحقق في مكان واحد قابل للاختبار قبل الإرسال.\nسؤال تثبيت سريع: ماذا يفيد خيار nonNullable عند إنشاء FormControl داخل «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»؟"
         ]
       },
       {
@@ -1103,11 +1103,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما التأثير المباشر لإضافة الخيار { nonNullable: true } عند تعريف FormControl في Angular؟",
         "options": [
-          "يضمن أن استدعاء reset() يعيد الحقل لقيمته الابتدائية بدلاً من تحويله إلى null",
           "يمنع المستخدم نهائياً من تعديل النص المكتوب في الحقل",
+          "يضمن أن استدعاء reset() يعيد الحقل لقيمته الابتدائية بدلاً من تحويله إلى null",
           "يحول حقل الإدخال إلى عنصر للقراءة فقط ويحذف النموذج من الشاشة"
         ],
-        "correct": 0,
+        "correct": 1,
         "task": "ما التأثير المباشر لإضافة الخيار { nonNullable: true } عند تعريف FormControl في Angular؟",
         "benefit": "إجابة صحيحة ومتقنة! خيار nonNullable يمنع تحول القيمة إلى null عند عمل reset ويضمن بقاء نوع الحقل منسجماً مع قيمته الأصلية.",
         "objective": "ما التأثير المباشر لإضافة الخيار { nonNullable: true } عند تعريف FormControl في Angular؟",
@@ -1133,10 +1133,10 @@
           }
         ],
         "hints": [
-          "في src/app/features/booking/booking-form.component.ts، اربط حقول النموذج عبر FormGroup/FormControl وأضف قواعد Validators المطلوبة.",
-          "هل طابقت أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
-          "الصيغة المستهدفة في src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({",
-          "الحل الكامل لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({"
+          "في src/app/features/booking/booking-form.component.ts ضمن «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable» («تأكد من الفكرة بسؤال سريع»)، راقب قواعد التحقق وتوقّع حالة النموذج عندما تكون القيمة فارغة أو غير صالحة.",
+          "في «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»، هل تتطابق أسماء الحقول بين تعريف النموذج في TypeScript وخصائص formControlName في القالب؟",
+          "بنية الصياغة المطلوبة: `new FormGroup({ field: new FormControl(..., validators) })` مع أنواع واضحة للحقول.",
+          "الحل الدقيق لملف src/app/features/booking/booking-form.component.ts: bookingForm = new FormGroup({\nلماذا؟ تجمع النماذج الارتكاسية حالة الحقول وقواعد التحقق في مكان واحد قابل للاختبار قبل الإرسال.\nسؤال تثبيت سريع: ماذا يفيد خيار nonNullable عند إنشاء FormControl داخل «النماذج الارتكاسية الصارمة: FormGroup و FormControl وخيار nonNullable»؟"
         ]
       }
     ],
@@ -1213,10 +1213,10 @@
           }
         ],
         "hints": [
-          "في src/app/validators/cinema.validators.ts لخطوة «الفكرة المعمارية: مدققات الأعمال المخصصة وعقد ValidationErrors»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
-          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
-          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts ضمن «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)» («الفكرة المعمارية: مدققات الأعمال المخصصة وعقد ValidationErrors»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة saudiPhoneValidator؟",
+          "بنية الصياغة المطلوبة: `function saudiPhoneValidator(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل saudiPhoneValidator إلى نوع مختلف؟"
         ]
       },
       {
@@ -1250,10 +1250,10 @@
           }
         ],
         "hints": [
-          "في src/app/validators/cinema.validators.ts لخطوة «تشريح صياغة ValidatorFn واستخدام التعبير النمطي Regex»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
-          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
-          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts ضمن «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)» («تشريح صياغة ValidatorFn واستخدام التعبير النمطي Regex»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة saudiPhoneValidator؟",
+          "بنية الصياغة المطلوبة: `function saudiPhoneValidator(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل saudiPhoneValidator إلى نوع مختلف؟"
         ]
       },
       {
@@ -1289,10 +1289,10 @@
           }
         ],
         "hints": [
-          "في src/app/validators/cinema.validators.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
-          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
-          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts ضمن «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)» («اكتب وطبّق في المحرر»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة saudiPhoneValidator؟",
+          "بنية الصياغة المطلوبة: `function saudiPhoneValidator(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل saudiPhoneValidator إلى نوع مختلف؟"
         ]
       },
       {
@@ -1325,10 +1325,10 @@
           }
         ],
         "hints": [
-          "في src/app/validators/cinema.validators.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
-          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
-          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts ضمن «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)» («تعديل موجّه وتجربة تفاعلية»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة saudiPhoneValidator؟",
+          "بنية الصياغة المطلوبة: `function saudiPhoneValidator(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل saudiPhoneValidator إلى نوع مختلف؟"
         ]
       },
       {
@@ -1337,11 +1337,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ماذا يجب أن تُرجع دالة المدقق المخصص (Custom Validator) في Angular إذا كانت القيمة المدخلة مطابقة تماماً للشروط؟",
         "options": [
-          "القيمة null للإشارة إلى عدم وجود أي أخطاء في الحقل",
           "كائن يحتوي على { valid: true }",
-          "القيمة true كقيمة منطقية مجردة"
+          "القيمة true كقيمة منطقية مجردة",
+          "القيمة null للإشارة إلى عدم وجود أي أخطاء في الحقل"
         ],
-        "correct": 0,
+        "correct": 2,
         "task": "ماذا يجب أن تُرجع دالة المدقق المخصص (Custom Validator) في Angular إذا كانت القيمة المدخلة مطابقة تماماً للشروط؟",
         "benefit": "إجابة صحيحة ورائعة! في معمارية Angular للنماذج، إرجاع null هو الإشارة الرسمية الوحيدة إلى أن الحقل صالح تماماً وخالٍ من أخطاء التحقق.",
         "objective": "ماذا يجب أن تُرجع دالة المدقق المخصص (Custom Validator) في Angular إذا كانت القيمة المدخلة مطابقة تماماً للشروط؟",
@@ -1367,10 +1367,10 @@
           }
         ],
         "hints": [
-          "في src/app/validators/cinema.validators.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export function saudiPhoneValidator():) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/validators/cinema.validators.ts؟",
-          "الصيغة المستهدفة في src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {",
-          "الحل الكامل لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {"
+          "في src/app/validators/cinema.validators.ts ضمن «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)» («تأكد من الفكرة بسؤال سريع»)، حدّد المدخلات والمخرجات المتوقعة وتوقّع الناتج عند تمرير قيمة اختبار.",
+          "في «التحقق المتقدم والمدققات المخصصة (Custom Validators: saudiPhoneValidator)»، هل كتبت نوع كل معامل ونوع القيمة المُعادة بعد قوسي الدالة saudiPhoneValidator؟",
+          "بنية الصياغة المطلوبة: `function saudiPhoneValidator(param: Type): ReturnType { return ...; }`.",
+          "الحل الدقيق لملف src/app/validators/cinema.validators.ts: export function saudiPhoneValidator(): ValidatorFn {\nلماذا؟ تحديد أنواع المعاملات والإرجاع يمنع تمرير قيمة خاطئة أو نسيان كلمة return داخل جسم الدالة.\nسؤال تثبيت سريع: كيف ينبهك المترجم لو عدّلت قيمة الإرجاع داخل saudiPhoneValidator إلى نوع مختلف؟"
         ]
       }
     ],

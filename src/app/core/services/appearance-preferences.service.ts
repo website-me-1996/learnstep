@@ -1,4 +1,4 @@
-import {distinctStars} from "../../../../reward-identity.js";
+import {distinctStars} from "../domain/reward-identity";
 import { Inject, Injectable, InjectionToken, computed, signal } from "@angular/core";
 import {
   APPEARANCE_FONTS,

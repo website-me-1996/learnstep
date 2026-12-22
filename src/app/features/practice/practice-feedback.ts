@@ -1,4 +1,4 @@
-import type {Lab} from "../../../../practice-catalog.js";
+import type {Lab} from "./engine/practice-catalog";
 import type {Step,Pair,Result,SqlCell} from "./lab-model";
 type SqlActual={columns:string[];rows:SqlCell[][]};
 type SqlExpected={columns?:string[];rows:SqlCell[][]};
@@ -99,9 +99,13 @@ export function runnerFeedback(kind:string, diagnostic = ""):Pair {
     "المشغّل ماقدرش يجهز. كودك محفوظ. جرّب التشغيل مرة تانية بعد ما الاتصال يستقر.",
     "The runner could not start. Your code is saved. Retry once the connection is stable."
   ];
+  if (/syntax|unexpected|parse|unterminated/i.test(diagnostic)) return [
+    "الخطأ في صياغة الكود (Syntax)، لا في النتيجة بعد. افتح التفاصيل وابدأ بالسطر المذكور لمراجعة الأقواس وعلامات التنصيص والفواصل.",
+    "This is a syntax error, not an output mismatch yet. Open the details and start at the reported line to check brackets, quotes, and punctuation."
+  ];
   return [
-    "الخطوة ما كملتش التشغيل. افتح تفاصيل الخطأ وجرّب تاني بعد مراجعته.",
-    "The step could not finish running. Review the error details and retry."
+    "توقّف التنفيذ قبل مطابقة النتيجة. افتح التفاصيل لتعرف هل الخطأ في الصياغة أم في النتيجة، وقارن الناتج الحالي بالناتج المتوقع عند توفره.",
+    "Execution could not finish with a matching result. Open details to see whether it is a syntax or output issue, and compare your actual output with the expected output when available."
   ];
 }
 

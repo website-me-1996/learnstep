@@ -39,7 +39,7 @@ export class SkillReviewComponent{
       let route:string[]|undefined;
       if(row.lessonId==="guided-invitation")route=["/build-page"];
       else if(row.lessonId.startsWith("practice-")){
-        const {practiceLabs}=await import("../../../../practice-catalog.js");
+        const {practiceLabs}=await import("../practice/engine/practice-catalog");
         const lab=practiceLabs.find(l=>!l.href&&"practice-"+l.id===row.lessonId);
         if(lab)route=["/practice",lab.track,lab.id];
       }else{

@@ -1,4 +1,4 @@
-import { checkBuildAnswer } from "../../../../guided-web-engine.js";
+import { checkBuildAnswer } from "../lessons/web/engine/guided-web-engine.ts";
 import { htmlSyntaxError, isSafeExtraHtmlAttribute, matchesHtmlAttribute } from "../lessons/web/html-answer-check.ts";
 
 import {checkScript} from "./practice-script-check.ts";

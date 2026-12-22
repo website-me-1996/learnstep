@@ -68,6 +68,8 @@ function fallbackByKind(track: string, kind: string, line?: number): {
   const byError: Record<string, readonly [string, string]> = {
     syntax: ["راجع علامات الفتح والإغلاق والفواصل قبل موضع الخطأ مباشرة.", "Check opening/closing delimiters, quotes, or semicolons immediately before the error."],
     name: ["طابق اسم المتغير أو الخاصية أو العمود حرفًا بحرف مع تعريفه.", "Match the variable, property, or column name character by character with its definition."],
+    type: ["راجع توافق نوع القيمة مع النوع المصرّح به (مثل string مقابل number) أو مع نوع معامل الدالة.", "Check that the value's type matches the declared type (for example, string vs. number) or the expected parameter type."],
+    logic: ["الصياغة سليمة، لكن الشرط أو ترتيب الحساب ينتج سلوكًا مختلفًا؛ تتبّع القيم خطوة بخطوة على مثال واحد.", "The syntax is valid, but the condition or calculation order produces a different behavior; trace one concrete input step by step."],
     unchanged: ["غيّر القيمة المطلوبة نفسها مع الإبقاء على بقية المثال سليمًا.", "Update the requested value itself while keeping the rest of the example intact."],
     output: ["قارن أول فرق ظهر بين الناتج الفعلي والمطلوب، وعدّل سببًا واحدًا فقط.", "Compare the first difference between your output and the expected output; change one thing at a time."],
     concept: ["استبعد خيارًا يتعارض مع مثال الدرس قبل أن تختار إجابة أخرى.", "Eliminate one option that contradicts the lesson example before choosing again."],

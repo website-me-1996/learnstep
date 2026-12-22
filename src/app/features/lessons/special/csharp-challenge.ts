@@ -1,4 +1,4 @@
-import {runProgram,type Run,type TraceItem} from "../../../../../csharp-runtime.js";
+import {runProgram,type Run,type TraceItem} from "./csharp-engine/csharp-runtime.ts";
 interface Expression{op?:string;left?:Expression;right?:Expression;expression?:Expression;args?:Expression[];indices?:Expression[]}
 interface Statement{kind:string;name?:string;update?:Statement|string;target?:Expression;expression?:Expression;condition?:Expression;method?:string;body?:Statement|Statement[];consequent?:Statement;alternate?:Statement;initializer?:Statement;creator?:Statement;methods?:Map<string,Statement>}
 interface RuntimeTrace extends TraceItem{kind:string;name?:string;reads:string[];call?:{name:string};collectionOps?:{method:string}[];accesses?:{name:string;mode:string;indices:unknown[]}[];fields?:{field:string;mode:string}[];loop?:{kind:string;depth:number;phase:string};clause?:string}

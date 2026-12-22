@@ -1,5 +1,5 @@
 import initSqlJs from "sql.js";
-import { runSqliteLab } from "../../../../practice-sqlite.js";
+import { runSqliteLab } from "./engine/practice-sqlite";
 
 const wasmUrl = new URL("/assets/sql-wasm-browser.wasm", self.location.origin).href;
 let sqlite;

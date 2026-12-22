@@ -1,5 +1,5 @@
 import { Component, computed, inject, input, signal } from "@angular/core";
-import { buildBenefitOptions } from "../../../../tutor-content.js";
+import { buildBenefitOptions } from "../../core/tutor/tutor-content";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LocalTutorService } from "../../core/services/local-tutor.service";
 import { LearnerStorageService } from "../../core/services/learner-storage.service";

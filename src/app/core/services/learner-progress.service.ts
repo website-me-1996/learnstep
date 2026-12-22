@@ -1,4 +1,4 @@
-import {distinctStars} from "../../../../reward-identity.js";
+import {distinctStars} from "../domain/reward-identity";
 import { Injectable } from "@angular/core";
 import {
   LearnerWeeklyEvent,

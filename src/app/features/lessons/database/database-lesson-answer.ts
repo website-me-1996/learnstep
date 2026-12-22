@@ -1,4 +1,4 @@
-import { practiceInputLimit } from "../../../../../practice-check.js";
+import { practiceInputLimit } from "../../practice/practice-check.ts";
 import type {Answer,Label,Outcome,Plan,Scene,Session,Table} from "./database-types";
 
 type Prediction=Extract<Scene,{kind:"predict"}>;

@@ -1,7 +1,7 @@
 <section>
   @if(warning()){<p role="alert">{{warning()}}</p>}
   @if(ready()){
-    <h2>{{index+1}} / {{lesson().steps.length}} · {{tr(step.title)}}</h2>
+    <h2>{{index+1}} {{a.text('من','of')}} {{lesson().steps.length}} — {{tr(step.title)}}</h2>
     @if(step.explanation && step.id!=='quiz'){<p>{{tr(step.explanation)}}</p>}
     @if(lesson().command){
       <p>{{a.text('التشغيل اختياري. يفتح WebContainer ويتصل بسجل npm لتنزيل الحزم داخل المتصفح. يمكنك بدلًا من ذلك تنزيل ZIP والبناء محليًا.','Optional WebContainer build connects to npm to install packages in your browser. You can also export ZIP and build locally.')}}</p>
@@ -34,9 +34,6 @@ npm run build -- --configuration production</pre>
         @for(file of paths;track file){<option [value]="file" [selected]="file===path">{{file}}</option>}
       </select>
     </label>
-    <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
-      {{a.text('المحرر البسيط','Plain editor')}}
-    </button>
     <ng-template #fallback>
     <label dir="ltr">{{path}}
       <textarea dir="ltr" #editor [readOnly]="busy() || building()" rows="12" spellcheck="false" maxlength="500000" [value]="files[path]" (input)="edit(editor.value)"></textarea>
@@ -61,6 +58,9 @@ npm run build -- --configuration production</pre>
     <button class="save" [disabled]="busy() || building()" (click)="save()">{{a.text('حفظ الملفات','Save files')}}</button>
     <details class="more-tools">
       <summary>{{a.text('أدوات إضافية','More tools')}}</summary>
+      <button class="toggle-source" type="button" [attr.aria-pressed]="plain()" (click)="plain.set(!plain())">
+        {{a.text('المحرر البسيط','Plain editor')}}
+      </button>
       <button class="zip" (click)="download()">{{a.text('تنزيل ZIP','Download ZIP')}}</button>
     </details>
     @if(dirty()){<p>{{a.text('احفظ التغييرات قبل مغادرة الصفحة','Save changes before leaving')}}</p>}

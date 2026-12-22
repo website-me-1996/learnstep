@@ -1,6 +1,6 @@
 import { Injectable, inject } from "@angular/core";
 import { LEARNER_STORAGE, LearnerStorageService } from "./learner-storage.service";
-import { cleanWeeklyEvents } from "../../../../weekly-coach.js";
+import { cleanWeeklyEvents } from "../tutor/weekly-coach";
 import { learningInsights, DAY } from "../../features/dashboard/learner-insights";
 import { readTrials, recommend, preferred, topics, type Topic, type Trial } from "../../features/adaptive/adaptive";
 import type { LearnerWeeklyEvent } from "../../shared/models/learner-progress";

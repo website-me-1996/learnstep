@@ -46,10 +46,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/app-classic.module.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
-          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
-          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts ضمن «المعمارية الكلاسيكية وتشريح الـ NgModule» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المعمارية الكلاسيكية وتشريح الـ NgModule» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/app-classic.module.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/app-classic.module.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/app-classic.module.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/app-classic.module.ts أن بقية أجزاء «المعمارية الكلاسيكية وتشريح الـ NgModule» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -83,10 +83,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/app-classic.module.ts لخطوة «تشريح الأركان الأربعة للـ NgModule»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
-          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
-          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts ضمن «المعمارية الكلاسيكية وتشريح الـ NgModule» («تشريح الأركان الأربعة للـ NgModule»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المعمارية الكلاسيكية وتشريح الـ NgModule» («تشريح الأركان الأربعة للـ NgModule»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/app-classic.module.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/app-classic.module.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/app-classic.module.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/app-classic.module.ts أن بقية أجزاء «المعمارية الكلاسيكية وتشريح الـ NgModule» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -122,10 +122,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/app-classic.module.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
-          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
-          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts ضمن «المعمارية الكلاسيكية وتشريح الـ NgModule» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المعمارية الكلاسيكية وتشريح الـ NgModule» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/app-classic.module.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/app-classic.module.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/app-classic.module.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/app-classic.module.ts أن بقية أجزاء «المعمارية الكلاسيكية وتشريح الـ NgModule» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -158,10 +158,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/app-classic.module.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
-          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
-          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts ضمن «المعمارية الكلاسيكية وتشريح الـ NgModule» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المعمارية الكلاسيكية وتشريح الـ NgModule» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/app-classic.module.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/app-classic.module.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/app-classic.module.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/app-classic.module.ts أن بقية أجزاء «المعمارية الكلاسيكية وتشريح الـ NgModule» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -170,11 +170,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "أين يجب تسجيل المكون الكلاسيكي (Component) حتى يتعرف عليه قالب Angular ويتمكن من عرضه؟",
         "options": [
-          "في مصفوفة declarations داخل الـ NgModule التابع لها المكون",
           "في مصفوفة providers الخاصة بالخدمات فقط",
+          "في مصفوفة declarations داخل الـ NgModule التابع لها المكون",
           "داخل ملف package.json بجانب التبعيات الخارجية"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "ملاحظة دقيقة: مصفوفة declarations هي المكان الوحيد الذي يُعلن فيه المكون الكلاسيكي ليتعرف عليه مترجم Angular.",
         "task": "أين يجب تسجيل المكون الكلاسيكي (Component) حتى يتعرف عليه قالب Angular ويتمكن من عرضه؟",
         "objective": "أين يجب تسجيل المكون الكلاسيكي (Component) حتى يتعرف عليه قالب Angular ويتمكن من عرضه؟",
@@ -200,10 +200,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/app-classic.module.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class AppClassicModule) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/app-classic.module.ts؟",
-          "الصيغة المستهدفة في src/app/classic/app-classic.module.ts: export class AppClassicModule {}",
-          "الحل الكامل لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}"
+          "في src/app/classic/app-classic.module.ts ضمن «المعمارية الكلاسيكية وتشريح الـ NgModule» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «المعمارية الكلاسيكية وتشريح الـ NgModule» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/app-classic.module.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/app-classic.module.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/app-classic.module.ts: export class AppClassicModule {}\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/app-classic.module.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/app-classic.module.ts أن بقية أجزاء «المعمارية الكلاسيكية وتشريح الـ NgModule» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -281,10 +281,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-card-classic.component.ts لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
-          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts ضمن «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-card-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-card-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-card-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-card-classic.component.ts أن بقية أجزاء «تشريح المكون الكلاسيكي وتوصيله بالوحدة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -318,10 +318,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-card-classic.component.ts لخطوة «تشريح المكون الكلاسيكي والمحدد (Selector)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
-          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts ضمن «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («تشريح المكون الكلاسيكي والمحدد (Selector)»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («تشريح المكون الكلاسيكي والمحدد (Selector)»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-card-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-card-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-card-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-card-classic.component.ts أن بقية أجزاء «تشريح المكون الكلاسيكي وتوصيله بالوحدة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -357,10 +357,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-card-classic.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
-          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts ضمن «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-card-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-card-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-card-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-card-classic.component.ts أن بقية أجزاء «تشريح المكون الكلاسيكي وتوصيله بالوحدة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -393,10 +393,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-card-classic.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
-          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts ضمن «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-card-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-card-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-card-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-card-classic.component.ts أن بقية أجزاء «تشريح المكون الكلاسيكي وتوصيله بالوحدة» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -405,11 +405,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ماذا يحدث إذا استخدمت وسم <app-movie-card-classic> في قالب التطبيق دون إضافة المكون إلى مصفوفة declarations في الـ NgModule؟",
         "options": [
-          "يظهر خطأ في الكونسول: 'app-movie-card-classic is not a known element' وتفشل الصفحة في تصيير العنصر",
           "يقوم Angular بتحويل المكون تلقائياً إلى صفحة ويب خارجية",
-          "يعمل المكون بشكل طبيعي دون أي مشكلة لأن Angular يكتشفه التلقائي"
+          "يعمل المكون بشكل طبيعي دون أي مشكلة لأن Angular يكتشفه التلقائي",
+          "يظهر خطأ في الكونسول: 'app-movie-card-classic is not a known element' وتفشل الصفحة في تصيير العنصر"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "إجابة عبقرية! هذا الخطأ الكلاسيكي هو أشهر خطأ يواجهه مطورو Angular في المشاريع التراثية لغياب التصريح في declarations.",
         "task": "ماذا يحدث إذا استخدمت وسم <app-movie-card-classic> في قالب التطبيق دون إضافة المكون إلى مصفوفة declarations في الـ NgModule؟",
         "objective": "ماذا يحدث إذا استخدمت وسم <app-movie-card-classic> في قالب التطبيق دون إضافة المكون إلى مصفوفة declarations في الـ NgModule؟",
@@ -435,10 +435,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-card-classic.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class MovieCardClassicComponent) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-card-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {",
-          "الحل الكامل لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {"
+          "في src/app/classic/movie-card-classic.component.ts ضمن «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تشريح المكون الكلاسيكي وتوصيله بالوحدة» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-card-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-card-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-card-classic.component.ts: export class MovieCardClassicComponent {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-card-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-card-classic.component.ts أن بقية أجزاء «تشريح المكون الكلاسيكي وتوصيله بالوحدة» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -515,10 +515,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html ضمن «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<button` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «العرض والربط الكلاسيكي (Interpolation & Property Binding)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -552,10 +552,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تشريح صيغة الأقواس المربعة [ ] والتضمين النصي {{ }}»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html ضمن «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («تشريح صيغة الأقواس المربعة [ ] والتضمين النصي {{ }}»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («تشريح صيغة الأقواس المربعة [ ] والتضمين النصي {{ }}»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<button` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «العرض والربط الكلاسيكي (Interpolation & Property Binding)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -591,10 +591,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html ضمن «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<button` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «العرض والربط الكلاسيكي (Interpolation & Property Binding)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -627,10 +627,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html ضمن «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<button` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «العرض والربط الكلاسيكي (Interpolation & Property Binding)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -669,10 +669,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>",
-          "الحل الكامل لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>"
+          "في src/app/app.html ضمن «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «العرض والربط الكلاسيكي (Interpolation & Property Binding)» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `<button` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: <button class=\"btn-book\" [disabled]=\"isSoldOut\">حجز التذكرة</button>\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «العرض والربط الكلاسيكي (Interpolation & Property Binding)» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -749,10 +749,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «الفكرة الأساسية ومخطط التدفق»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
-          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html ضمن «الاستماع للأحداث (Event Binding (click))» («الفكرة الأساسية ومخطط التدفق»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «الاستماع للأحداث (Event Binding (click))» («الفكرة الأساسية ومخطط التدفق»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `clickonBookTicket` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: (click)=\"onBookTicket()\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «الاستماع للأحداث (Event Binding (click))» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -786,10 +786,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تشريح صيغة الأقواس الدائرية ( ) واستدعاء الدوال»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
-          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html ضمن «الاستماع للأحداث (Event Binding (click))» («تشريح صيغة الأقواس الدائرية ( ) واستدعاء الدوال»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «الاستماع للأحداث (Event Binding (click))» («تشريح صيغة الأقواس الدائرية ( ) واستدعاء الدوال»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `clickonBookTicket` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: (click)=\"onBookTicket()\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «الاستماع للأحداث (Event Binding (click))» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -825,10 +825,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
-          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html ضمن «الاستماع للأحداث (Event Binding (click))» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «الاستماع للأحداث (Event Binding (click))» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `clickonBookTicket` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: (click)=\"onBookTicket()\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «الاستماع للأحداث (Event Binding (click))» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -861,10 +861,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
-          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html ضمن «الاستماع للأحداث (Event Binding (click))» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «الاستماع للأحداث (Event Binding (click))» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `clickonBookTicket` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: (click)=\"onBookTicket()\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «الاستماع للأحداث (Event Binding (click))» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -873,11 +873,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الرمز المستخدم في قوالب Angular لربط الأحداث (Event Binding) مثل النقر أو الإدخال؟",
         "options": [
-          "الأقواس الدائرية ( ) حول اسم الحدث مثل (click)",
           "الأقواس المربعة [ ] حول اسم الحدث مثل [click]",
+          "الأقواس الدائرية ( ) حول اسم الحدث مثل (click)",
           "الأقواس المعقوفة { } حول اسم الحدث مثل {click}"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "أحسنت! الأقواس الدائرية ( ) ترمز لانطلاق الحدث من القالب للكلاس، بينما المربعة [ ] ترمز لتدفق البيانات من الكلاس للقالب.",
         "task": "ما الرمز المستخدم في قوالب Angular لربط الأحداث (Event Binding) مثل النقر أو الإدخال؟",
         "objective": "ما الرمز المستخدم في قوالب Angular لربط الأحداث (Event Binding) مثل النقر أو الإدخال؟",
@@ -903,10 +903,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ (click)=\"onBookTicket()\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: (click)=\"onBookTicket()\"",
-          "الحل الكامل لملف src/app/app.html: (click)=\"onBookTicket()\""
+          "في src/app/app.html ضمن «الاستماع للأحداث (Event Binding (click))» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «الاستماع للأحداث (Event Binding (click))» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `clickonBookTicket` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: (click)=\"onBookTicket()\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «الاستماع للأحداث (Event Binding (click))» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -983,10 +983,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق *ngIf و ng-template»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («الفكرة الهندسية ومخطط تدفق *ngIf و ng-template»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («الفكرة الهندسية ومخطط تدفق *ngIf و ng-template»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngIfisAvailable` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1020,10 +1020,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تشريح البنية النحوية للشرط الكلاسيكي والقوالب البديلة»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («تشريح البنية النحوية للشرط الكلاسيكي والقوالب البديلة»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («تشريح البنية النحوية للشرط الكلاسيكي والقوالب البديلة»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngIfisAvailable` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1059,10 +1059,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngIfisAvailable` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1095,10 +1095,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngIfisAvailable` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1107,11 +1107,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الفرق الأساسي بين إخفاء عنصر باستخدام تنسيق CSS (display: none) وبين استخدام التوجيه الهيكلي *ngIf؟",
         "options": [
-          "*ngIf يحذف العنصر ومستمعات أحداثه تماماً من شجرة DOM عند خطأ الشرط، بينما display: none يبقيه في الـ DOM مخفياً بصرياً فقط",
           "display: none يحذف العنصر من الذاكرة، بينما *ngIf يغير لون خلفية العنصر فقط",
-          "لا يوجد أي فرق بينهما فكلاهما يؤدي نفس النتيجة تماماً في المتصفح والذاكرة"
+          "لا يوجد أي فرق بينهما فكلاهما يؤدي نفس النتيجة تماماً في المتصفح والذاكرة",
+          "*ngIf يحذف العنصر ومستمعات أحداثه تماماً من شجرة DOM عند خطأ الشرط، بينما display: none يبقيه في الـ DOM مخفياً بصرياً فقط"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "إجابة صحيحة تماماً! التوجيهات الهيكلية تتلاعب بتركيب الـ DOM الفعلي، مما يحسن الأداء ويحمي أمان الواجهة من التفاعل مع عناصر غير مصرح بها.",
         "task": "ما الفرق الأساسي بين إخفاء عنصر باستخدام تنسيق CSS (display: none) وبين استخدام التوجيه الهيكلي *ngIf؟",
         "objective": "ما الفرق الأساسي بين إخفاء عنصر باستخدام تنسيق CSS (display: none) وبين استخدام التوجيه الهيكلي *ngIf؟",
@@ -1137,10 +1137,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngIf=\"isAvailable; else soldOutTpl\") دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"",
-          "الحل الكامل لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngIfisAvailable` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngIf=\"isAvailable; else soldOutTpl\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: الشرط *ngIf والبديل ng-template» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -1216,10 +1216,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق التكرار الكلاسيكي *ngFor»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («الفكرة الهندسية ومخطط تدفق التكرار الكلاسيكي *ngFor»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («الفكرة الهندسية ومخطط تدفق التكرار الكلاسيكي *ngFor»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngForlet` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1253,10 +1253,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تشريح الصيغة النحوية للمتغيرات المساعدة في *ngFor»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («تشريح الصيغة النحوية للمتغيرات المساعدة في *ngFor»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («تشريح الصيغة النحوية للمتغيرات المساعدة في *ngFor»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngForlet` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1292,10 +1292,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngForlet` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1328,10 +1328,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngForlet` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1370,10 +1370,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ *ngFor=\"let movie of) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"",
-          "الحل الكامل لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\""
+          "في src/app/app.html ضمن «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngForlet` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: *ngFor=\"let movie of classicMovies; let i = index\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيه الهيكلي الكلاسيكي: التكرار *ngFor وتتبع الفهارس» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -1450,10 +1450,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «الفكرة الهندسية ومخطط تدفق [ngClass] و [ngStyle]»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html ضمن «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («الفكرة الهندسية ومخطط تدفق [ngClass] و [ngStyle]»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («الفكرة الهندسية ومخطط تدفق [ngClass] و [ngStyle]»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngClass{` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1487,10 +1487,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تشريح البنية النحوية لتوجيه الربط الشرطي [ngClass]»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html ضمن «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («تشريح البنية النحوية لتوجيه الربط الشرطي [ngClass]»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («تشريح البنية النحوية لتوجيه الربط الشرطي [ngClass]»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngClass{` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1526,10 +1526,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html ضمن «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngClass{` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1562,10 +1562,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html ضمن «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngClass{` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1574,11 +1574,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الفرق الجوهري بين التوجيه الهيكلي (مثل *ngIf) والتوجيه السمي (مثل [ngClass])؟",
         "options": [
-          "التوجيه الهيكلي يضيف أو يحذف عناصر من شجرة DOM بالكامل، بينما التوجيه السمي يعدل مظهر أو خصائص عنصر قائم دون حذفه",
           "التوجيه السمي يتطلب دائماً علامة النجمة * قبله، بينما التوجيه الهيكلي يوضع بين أقواس مربعة []",
+          "التوجيه الهيكلي يضيف أو يحذف عناصر من شجرة DOM بالكامل، بينما التوجيه السمي يعدل مظهر أو خصائص عنصر قائم دون حذفه",
           "التوجيه الهيكلي يعمل مع ملفات CSS فقط، بينما التوجيه السمي يرسل طلبات HTTP للخادم"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "إجابة صحيحة واعية! التوجيهات الهيكلية تغير هيكل الصفحة (Structural)، بينما التوجيهات السمية تُغني سمات ومظهر العناصر الموجودة بالفعل (Attribute).",
         "task": "ما الفرق الجوهري بين التوجيه الهيكلي (مثل *ngIf) والتوجيه السمي (مثل [ngClass])؟",
         "objective": "ما الفرق الجوهري بين التوجيه الهيكلي (مثل *ngIf) والتوجيه السمي (مثل [ngClass])؟",
@@ -1604,10 +1604,10 @@
           }
         ],
         "hints": [
-          "في src/app/app.html لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ [ngClass]=\"{ 'badge discount':) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/app.html؟",
-          "الصيغة المستهدفة في src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"",
-          "الحل الكامل لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\""
+          "في src/app/app.html ضمن «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/app.html؟",
+          "بنية الصياغة المطلوبة في src/app/app.html: أضف مقطعًا متكاملًا يبدأ بـ `ngClass{` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/app.html: [ngClass]=\"{ 'badge discount': hasDiscount, 'badge normal': !hasDiscount }\"\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/app.html يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/app.html أن بقية أجزاء «التوجيهات السمية الكلاسيكية: [ngClass] و [ngStyle]» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -1684,10 +1684,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-detail-classic.component.ts لخطوة «الفكرة الهندسية ومخطط تدفق البيانات عبر @Input()»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
-          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts ضمن «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («الفكرة الهندسية ومخطط تدفق البيانات عبر @Input()»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («الفكرة الهندسية ومخطط تدفق البيانات عبر @Input()»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-detail-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-detail-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Input` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-detail-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-detail-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1721,10 +1721,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-detail-classic.component.ts لخطوة «تشريح المزخرف @Input() وتحديد النوع وقيمة البداية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
-          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts ضمن «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («تشريح المزخرف @Input() وتحديد النوع وقيمة البداية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («تشريح المزخرف @Input() وتحديد النوع وقيمة البداية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-detail-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-detail-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Input` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-detail-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-detail-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1760,10 +1760,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-detail-classic.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
-          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts ضمن «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-detail-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-detail-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Input` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-detail-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-detail-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1796,10 +1796,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-detail-classic.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
-          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts ضمن «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-detail-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-detail-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Input` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-detail-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-detail-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1808,11 +1808,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما الغرض الأساسي من استخدام المزخرف @Input() في مكونات Angular الكلاسيكية؟",
         "options": [
-          "تمكين المكون الابن من استقبال قيم وبيانات ممررة إليه مباشرة من المكون الأب عبر ربط الخصائص في القالب",
           "إرسال إشعارات ونقرات من المكون الابن إلى المكون الأب تلقائياً",
-          "تخزين بيانات المكون بشكل دائم في قاعدة بيانات السيرفر"
+          "تخزين بيانات المكون بشكل دائم في قاعدة بيانات السيرفر",
+          "تمكين المكون الابن من استقبال قيم وبيانات ممررة إليه مباشرة من المكون الأب عبر ربط الخصائص في القالب"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "إجابة صحيحة بامتياز! مزخرف @Input() يمثل بوابة الدخول الهابطة للبيانات من المكون الأب إلى الابن، بينما يُستخدم @Output() للتدفق الصاعد العكسي.",
         "task": "ما الغرض الأساسي من استخدام المزخرف @Input() في مكونات Angular الكلاسيكية؟",
         "objective": "ما الغرض الأساسي من استخدام المزخرف @Input() في مكونات Angular الكلاسيكية؟",
@@ -1838,10 +1838,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/movie-detail-classic.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Input() title: string) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/movie-detail-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';",
-          "الحل الكامل لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';"
+          "في src/app/classic/movie-detail-classic.component.ts ضمن «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/movie-detail-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/movie-detail-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Input` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/movie-detail-classic.component.ts: @Input() title: string = '';\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/movie-detail-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/movie-detail-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي بين المكونات: التمرير للابن بـ @Input()» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -1918,10 +1918,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/seat-item-classic.component.ts لخطوة «الفكرة الأساسية وتدفق الأحداث للأعلى»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
-          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts ضمن «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («الفكرة الأساسية وتدفق الأحداث للأعلى»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («الفكرة الأساسية وتدفق الأحداث للأعلى»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/seat-item-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/seat-item-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Output` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/seat-item-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/seat-item-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1955,10 +1955,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/seat-item-classic.component.ts لخطوة «تشريح الزخرف @Output() ومطلق الأحداث EventEmitter»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
-          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts ضمن «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («تشريح الزخرف @Output() ومطلق الأحداث EventEmitter»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («تشريح الزخرف @Output() ومطلق الأحداث EventEmitter»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/seat-item-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/seat-item-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Output` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/seat-item-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/seat-item-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -1994,10 +1994,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/seat-item-classic.component.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
-          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts ضمن «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/seat-item-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/seat-item-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Output` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/seat-item-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/seat-item-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2030,10 +2030,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/seat-item-classic.component.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
-          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts ضمن «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/seat-item-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/seat-item-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Output` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/seat-item-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/seat-item-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2072,10 +2072,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/seat-item-classic.component.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ @Output() seatSelected =) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/seat-item-classic.component.ts؟",
-          "الصيغة المستهدفة في src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();",
-          "الحل الكامل لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();"
+          "في src/app/classic/seat-item-classic.component.ts ضمن «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/seat-item-classic.component.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/seat-item-classic.component.ts: أضف مقطعًا متكاملًا يبدأ بـ `@Output` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/seat-item-classic.component.ts: @Output() seatSelected = new EventEmitter<string>();\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/seat-item-classic.component.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/seat-item-classic.component.ts أن بقية أجزاء «التواصل الكلاسيكي: إرسال الأحداث بـ @Output() و EventEmitter» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -2153,10 +2153,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html ضمن «منقيات البيانات الكلاسيكية (Built-in Pipes)» («الفكرة الأساسية وفلسفة أنابيب التحويل (Pipes)»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «منقيات البيانات الكلاسيكية (Built-in Pipes)»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2190,10 +2190,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html ضمن «منقيات البيانات الكلاسيكية (Built-in Pipes)» («تشريح بنية واستدعاء الأنابيب (Pipe Syntax & Arguments)»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «منقيات البيانات الكلاسيكية (Built-in Pipes)»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2229,10 +2229,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html ضمن «منقيات البيانات الكلاسيكية (Built-in Pipes)» («اكتب وطبّق في المحرر»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «منقيات البيانات الكلاسيكية (Built-in Pipes)»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2265,10 +2265,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html ضمن «منقيات البيانات الكلاسيكية (Built-in Pipes)» («تعديل موجّه وتجربة تفاعلية»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «منقيات البيانات الكلاسيكية (Built-in Pipes)»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2277,11 +2277,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ماذا يحدث للبيانات الأصلية المخزنة في كلاس المكون عند تطبيق أنبوب (Pipe) عليها في القالب؟",
         "options": [
-          "تبقى القيمة الأصلية كما هي تماماً دون أي تغيير، ويقتصر التحويل على طريقة العرض المرئي في القالب فقط",
           "تتحول القيمة الأصلية في الكلاس تلقائياً ودائماً إلى سلسلة نصية مشفرة",
+          "تبقى القيمة الأصلية كما هي تماماً دون أي تغيير، ويقتصر التحويل على طريقة العرض المرئي في القالب فقط",
           "يتم حذف المتغير من الذاكرة لتوفير استهلاك المتصفح"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "إجابة صحيحة ومتقنة! الأنابيب في Angular نقية ولا تغير في حالة البيانات الأصلية (Pure Transformations).",
         "task": "ماذا يحدث للبيانات الأصلية المخزنة في كلاس المكون عند تطبيق أنبوب (Pipe) عليها في القالب؟",
         "objective": "ماذا يحدث للبيانات الأصلية المخزنة في كلاس المكون عند تطبيق أنبوب (Pipe) عليها في القالب؟",
@@ -2307,10 +2307,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}",
-          "الحل الكامل لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}"
+          "في قالب src/app/app.html ضمن «منقيات البيانات الكلاسيكية (Built-in Pipes)» («تأكد من الفكرة بسؤال سريع»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «منقيات البيانات الكلاسيكية (Built-in Pipes)»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ 85 | currency:'USD':'symbol':'1.2-2' }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       }
     ],
@@ -2387,10 +2387,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/cinema-classic.service.ts لخطوة «الفكرة الأساسية ومبدأ حقن التبعيات (DI)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
-          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
-          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts ضمن «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («الفكرة الأساسية ومبدأ حقن التبعيات (DI)»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («الفكرة الأساسية ومبدأ حقن التبعيات (DI)»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/cinema-classic.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/cinema-classic.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/cinema-classic.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/cinema-classic.service.ts أن بقية أجزاء «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2424,10 +2424,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/cinema-classic.service.ts لخطوة «تشريح الزخرف @Injectable وحقن المنشئ الكلاسيكي»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
-          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
-          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts ضمن «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («تشريح الزخرف @Injectable وحقن المنشئ الكلاسيكي»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («تشريح الزخرف @Injectable وحقن المنشئ الكلاسيكي»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/cinema-classic.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/cinema-classic.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/cinema-classic.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/cinema-classic.service.ts أن بقية أجزاء «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2463,10 +2463,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/cinema-classic.service.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
-          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
-          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts ضمن «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/cinema-classic.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/cinema-classic.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/cinema-classic.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/cinema-classic.service.ts أن بقية أجزاء «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2499,10 +2499,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/cinema-classic.service.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
-          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
-          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts ضمن «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/cinema-classic.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/cinema-classic.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/cinema-classic.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/cinema-classic.service.ts أن بقية أجزاء «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2511,11 +2511,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما المعنى الهندسي لخيار { providedIn: 'root' } داخل الزخرف @Injectable()؟",
         "options": [
-          "يجعل الخدمة مسجلة في الحاقن الجذري للتطبيق كنسخة مفردة واحدة (Singleton) تشترك فيها كافة المكونات",
           "يقوم بتثبيت الخدمة في المجلد الجذري لنظام التشغيل ويندوز مباشرة",
-          "يمنع حقن الخدمة داخل أي مكون إلا بعد موافقة مستخدم الموقع"
+          "يمنع حقن الخدمة داخل أي مكون إلا بعد موافقة مستخدم الموقع",
+          "يجعل الخدمة مسجلة في الحاقن الجذري للتطبيق كنسخة مفردة واحدة (Singleton) تشترك فيها كافة المكونات"
         ],
-        "correct": 0,
+        "correct": 2,
         "benefit": "إجابة عبقرية! providedIn: 'root' يضمن كائناً مفرد كفوءاً ويسمح لـ Angular بإجراء تقليم الشجرة (Tree-shaking) للخدمات غير المستخدمة تلقائياً.",
         "task": "ما المعنى الهندسي لخيار { providedIn: 'root' } داخل الزخرف @Injectable()؟",
         "objective": "ما المعنى الهندسي لخيار { providedIn: 'root' } داخل الزخرف @Injectable()؟",
@@ -2541,10 +2541,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/cinema-classic.service.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class CinemaClassicService) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/cinema-classic.service.ts؟",
-          "الصيغة المستهدفة في src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {",
-          "الحل الكامل لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {"
+          "في src/app/classic/cinema-classic.service.ts ضمن «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/cinema-classic.service.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/cinema-classic.service.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/cinema-classic.service.ts: export class CinemaClassicService {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/cinema-classic.service.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/cinema-classic.service.ts أن بقية أجزاء «حقن التبعيات الكلاسيكي عبر المنشئ (Constructor DI)» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -2621,10 +2621,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/rx-demo.ts لخطوة «الفكرة الأساسية وتدفقات البيانات المستمرة (Observables)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
-          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
-          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts ضمن «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («الفكرة الأساسية وتدفقات البيانات المستمرة (Observables)»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («الفكرة الأساسية وتدفقات البيانات المستمرة (Observables)»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/rx-demo.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/rx-demo.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/rx-demo.ts: export class RxDemo {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/rx-demo.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/rx-demo.ts أن بقية أجزاء «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2658,10 +2658,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/rx-demo.ts لخطوة «تشريح صياغة الاشتراك والإلغاء (Subscribe & Unsubscribe Pattern)»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
-          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
-          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts ضمن «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («تشريح صياغة الاشتراك والإلغاء (Subscribe & Unsubscribe Pattern)»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («تشريح صياغة الاشتراك والإلغاء (Subscribe & Unsubscribe Pattern)»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/rx-demo.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/rx-demo.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/rx-demo.ts: export class RxDemo {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/rx-demo.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/rx-demo.ts أن بقية أجزاء «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2697,10 +2697,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/rx-demo.ts لخطوة «اكتب وطبّق في المحرر»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
-          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
-          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts ضمن «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («اكتب وطبّق في المحرر»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («اكتب وطبّق في المحرر»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/rx-demo.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/rx-demo.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/rx-demo.ts: export class RxDemo {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/rx-demo.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/rx-demo.ts أن بقية أجزاء «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2733,10 +2733,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/rx-demo.ts لخطوة «تعديل موجّه وتجربة تفاعلية»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
-          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
-          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts ضمن «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («تعديل موجّه وتجربة تفاعلية»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («تعديل موجّه وتجربة تفاعلية»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/rx-demo.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/rx-demo.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/rx-demo.ts: export class RxDemo {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/rx-demo.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/rx-demo.ts أن بقية أجزاء «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» لم تتأثر سلبًا؟"
         ]
       },
       {
@@ -2775,10 +2775,10 @@
           }
         ],
         "hints": [
-          "في src/app/classic/rx-demo.ts لخطوة «تأكد من الفكرة بسؤال سريع»، أضف أو حدّث المقطع المطلوب (يبدأ بـ export class RxDemo) دون إتلاف بقية الملف.",
-          "هل طابقت الكلمات المفتاحية وعلامات التنصيص والفواصل المنقوطة للمطلوب في src/app/classic/rx-demo.ts؟",
-          "الصيغة المستهدفة في src/app/classic/rx-demo.ts: export class RxDemo {",
-          "الحل الكامل لملف src/app/classic/rx-demo.ts: export class RxDemo {"
+          "في src/app/classic/rx-demo.ts ضمن «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («تأكد من الفكرة بسؤال سريع»)، حدّد موضع الإضافة أولًا وتوقّع أثرها على سلوك تطبيق السينما.",
+          "في «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» («تأكد من الفكرة بسؤال سريع»)، هل طابقت الأسماء والأقواس وعلامات التنصيص مع البنية التي يتوقعها Angular داخل src/app/classic/rx-demo.ts؟",
+          "بنية الصياغة المطلوبة في src/app/classic/rx-demo.ts: أضف مقطعًا متكاملًا يبدأ بـ `export` مع إغلاق كل الأقواس والفاصلة المنقوطة عند اللزوم.",
+          "الحل الدقيق لملف src/app/classic/rx-demo.ts: export class RxDemo {\nلماذا؟ الالتزام ببنية Angular وTypeScript داخل src/app/classic/rx-demo.ts يضمن فحصًا سليمًا وقت الترجمة دون أخطاء خفية.\nسؤال تثبيت سريع: كيف تتأكد بعد تعديل src/app/classic/rx-demo.ts أن بقية أجزاء «تدفقات RxJS الكلاسيكية: Observables وإلغاء الاشتراك» لم تتأثر سلبًا؟"
         ]
       }
     ],
@@ -2855,10 +2855,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
-          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html ضمن «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي» («الفكرة الأساسية وعبقرية الأنبوب التلقائي async»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ currentMovie$ | async }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2892,10 +2892,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
-          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html ضمن «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي» («تشريح استهلاك التدفقات بأنبوب async»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ currentMovie$ | async }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2931,10 +2931,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
-          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html ضمن «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي» («اكتب وطبّق في المحرر»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ currentMovie$ | async }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2967,10 +2967,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
-          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html ضمن «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي» («تعديل موجّه وتجربة تفاعلية»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ currentMovie$ | async }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       },
       {
@@ -2979,11 +2979,11 @@
         "title": "تأكد من الفكرة بسؤال سريع",
         "question": "ما هي الميزة الجوهرية لاستخدام async pipe في قوالب Angular مقارنة بالاشتراك اليدوي بـ .subscribe()؟",
         "options": [
-          "يقوم بالاشتراك التلقائي وإلغاء الاشتراك ذاتياً (Automatic Unsubscribe) عند تدمير المكون لمنع تسريب الذاكرة",
           "يقوم بتغيير نوع قاعدة البيانات على الخادم إلى MongoDB تلقائياً",
+          "يقوم بالاشتراك التلقائي وإلغاء الاشتراك ذاتياً (Automatic Unsubscribe) عند تدمير المكون لمنع تسريب الذاكرة",
           "يلغي الحاجة إلى تنزيل مكتبة TypeScript في بيئة التطوير"
         ],
-        "correct": 0,
+        "correct": 1,
         "benefit": "إجابة مثالية! أنبوب async هو المعيار القياسي لإدارة دورة حياة اشتراكات التدفقات الارتكاسية في Angular بأمان مطلق.",
         "task": "ما هي الميزة الجوهرية لاستخدام async pipe في قوالب Angular مقارنة بالاشتراك اليدوي بـ .subscribe()؟",
         "objective": "ما هي الميزة الجوهرية لاستخدام async pipe في قوالب Angular مقارنة بالاشتراك اليدوي بـ .subscribe()؟",
@@ -3009,10 +3009,10 @@
           }
         ],
         "hints": [
-          "في قالب src/app/app.html، اعرض القيمة داخل قوسي الربط النصي {{ ... }} بنفس اسم الخاصية في المكوّن.",
-          "هل الاسم المكتوب داخل {{ ... }} يطابق الخاصية المعرّفة في المكوّن حرفًا بحرف؟",
-          "الصيغة المستهدفة في src/app/app.html: {{ currentMovie$ | async }}",
-          "الحل الكامل لملف src/app/app.html: {{ currentMovie$ | async }}"
+          "في قالب src/app/app.html ضمن «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي» («تأكد من الفكرة بسؤال سريع»)، راقب موضع النص المعروض وتوقّع القيمة التي ستظهر للمستخدم في المتصفح.",
+          "في «الاستهلاك الآمن في القالب بأنبوب async pipe التلقائي»، هل الاسم المكتوب داخل {{ ... }} يطابق خاصية المكوّن حرفًا بحرف، وهل أضفت () إن كانت إشارة Signal؟",
+          "بنية الصياغة المطلوبة: ربط نصي داخل القالب بقوسين مزدوجين `{{ اسم_الخاصية }}` دون علامات تنصيص حول الاسم.",
+          "الحل الدقيق لملف src/app/app.html: {{ currentMovie$ | async }}\nلماذا؟ يقوم الربط النصي (Interpolation) بتقييم التعبير وعرض الناتج تلقائيًا كلما تغيرت القيمة.\nسؤال تثبيت سريع: ماذا يحدث لو كتبت اسم الخاصية بين علامتي تنصيص مفردتين داخل {{ ... }}؟"
         ]
       }
     ],
