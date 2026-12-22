@@ -1,6 +1,7 @@
 import {RunBenefitComponent, RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { GhostTypingPadComponent } from "../focus/ghost-typing-pad.component";
 import { playHarmonicRewardChime } from "../../../core/focus-ai";
 import { FocusAiService } from "../../../core/services/focus-ai.service";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
@@ -20,7 +21,7 @@ import { CourseLesson } from "../../../shared/models/curriculum";
 import { previewDocument } from "./web-preview";
 
 @Component({
-  imports:[AttemptCoachComponent,LessonAgentGuideComponent,RunBenefitComponent],
+  imports:[AttemptCoachComponent,GhostTypingPadComponent,LessonAgentGuideComponent,RunBenefitComponent],
   selector:"learnstep-web-editor",
   templateUrl:"./web-editor.component.html",
   styleUrl:"./web-editor.component.css"
@@ -276,6 +277,11 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   insert(symbol:string) {
     if(this.checking() || this.saving()) return;
     this.editor.dispatch(this.editor.state.replaceSelection(symbol));
+    this.editor.focus();
+  }
+  applyGhostCode(code:string) {
+    if(!this.editor || this.checking() || this.saving()) return;
+    this.editor.dispatch({changes:{from:0,to:this.editor.state.doc.length,insert:code}});
     this.editor.focus();
   }
   setLive(value:boolean){

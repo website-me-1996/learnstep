@@ -1,6 +1,7 @@
 import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { GhostTypingPadComponent } from "../focus/ghost-typing-pad.component";
 import { FocusAiService } from "../../../core/services/focus-ai.service";
 import { playHarmonicRewardChime } from "../../../core/focus-ai";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
@@ -20,7 +21,7 @@ import { Label, Outcome, Plan, Session, Table } from "./database-types";
 
 @Component({
   selector:"learnstep-db-session",
-  imports:[AttemptCoachComponent,NgTemplateOutlet,LessonAgentGuideComponent,RunBenefitComponent],
+  imports:[AttemptCoachComponent,GhostTypingPadComponent,NgTemplateOutlet,LessonAgentGuideComponent,RunBenefitComponent],
   templateUrl:"./database-session.component.html",
   styleUrl:"./database-session.component.css"
 })

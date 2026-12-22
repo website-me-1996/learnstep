@@ -1,0 +1,166 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.ghost-pad {
+  margin-block: 0.65rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px dashed var(--app-accent, #176745);
+  border-radius: var(--ui-control-radius, 0.7rem);
+  background: var(--app-soft, rgba(23, 103, 69, 0.08));
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.ghost-pad.complete {
+  border-style: solid;
+  border-color: var(--app-green, #176745);
+  background: color-mix(in srgb, var(--app-green, #176745) 10%, var(--app-surface, #fff));
+}
+
+.ghost-pad-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+  margin-block-end: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--app-muted);
+}
+
+.ghost-pad-title {
+  font-weight: 600;
+  color: var(--app-ink);
+}
+
+.ghost-pad-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.ghost-pad-pct {
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-ink);
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: var(--app-surface, #fff);
+  border: 1px solid var(--app-line);
+}
+
+.ghost-pad-pct.done {
+  color: var(--app-green, #176745);
+  border-color: var(--app-green, #176745);
+}
+
+.ghost-btn {
+  margin: 0;
+  min-height: 30px;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--app-line);
+  border-radius: 0.5rem;
+  background: var(--app-surface, #fff);
+  color: var(--app-ink);
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ghost-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ghost-btn-apply {
+  border-color: var(--app-accent, #176745);
+  background: var(--app-accent, #176745);
+  color: var(--app-surface, #fff);
+}
+
+.ghost-stage {
+  position: relative;
+  width: 100%;
+  direction: ltr;
+  border-radius: 0.55rem;
+  border: 1px solid var(--app-line);
+  background: var(--app-raised, var(--app-surface, #fff));
+  overflow: hidden;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ghost-stage:focus-within {
+  border-color: var(--app-accent, #176745);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent, #176745) 22%, transparent);
+}
+
+.ghost-visual,
+.ghost-input {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border: 0;
+  width: 100%;
+  box-sizing: border-box;
+  direction: ltr;
+  text-align: left;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.94rem;
+  font-variant-ligatures: none;
+  line-height: 1.65;
+  letter-spacing: 0;
+  tab-size: 2;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ghost-visual {
+  min-height: 2.9rem;
+  background: transparent;
+  color: var(--app-ink);
+  pointer-events: none;
+  user-select: none;
+}
+
+.ghost-input {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  caret-color: var(--app-accent, #176745);
+  background: transparent;
+  resize: none;
+  overflow: hidden;
+  outline: none;
+}
+
+.ch-correct {
+  color: var(--app-accent, #176745);
+  font-weight: 600;
+  opacity: 1;
+}
+
+.ch-wrong {
+  color: #b42318;
+  background: rgba(217, 45, 32, 0.16);
+  border-radius: 2px;
+  opacity: 1;
+}
+
+.ch-cursor {
+  color: var(--app-ink);
+  border-bottom: 2px solid var(--app-accent, #176745);
+}
+
+.ch-pending {
+  color: var(--app-ink);
+}
+
+.ghost-hint {
+  margin: 0.4rem 0 0;
+  font-size: 0.75rem;
+  color: var(--app-muted);
+}

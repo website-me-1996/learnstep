@@ -56,13 +56,7 @@ npm run build -- --configuration production</pre>
       }
     }
     @if (focusAi.ghostEnabled() && ghostTarget && step.id !== 'quiz') {
-      <div class="ghost-layer" dir="ltr" [attr.aria-label]="a.text('طبقة الكود الشبح المرجعية', 'Ghost-text reference layer')">
-        <div class="ghost-meta">
-          <span>{{ a.text('الكود الشبح', 'Ghost-Text') }} · {{ target }}</span>
-          <strong>{{ focusAi.ghostMatchPct() }}%</strong>
-        </div>
-        <pre dir="ltr" [style.opacity]="focusAi.ghostOpacity()"><code>{{ ghostTarget }}</code></pre>
-      </div>
+      <learnstep-ghost-typing-pad [target]="ghostTarget" [label]="target" (applied)="applyGhostCode($event)" />
     }
     <button class="save" [disabled]="busy() || building()" (click)="save()">{{a.text('حفظ الملفات','Save files')}}</button>
     <button class="zip" (click)="download()">{{a.text('تنزيل ZIP','Download ZIP')}}</button>

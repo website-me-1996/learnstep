@@ -3,6 +3,7 @@ import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { GhostTypingPadComponent } from "../focus/ghost-typing-pad.component";
 import { FocusAiService } from "../../../core/services/focus-ai.service";
 import { playHarmonicRewardChime } from "../../../core/focus-ai";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
@@ -20,7 +21,7 @@ import {checkChallenge} from "./csharp-challenge";
 import { DotnetRunner } from "../../../../../csharp-dotnet-client.js";
 
 @Component({
-  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,JsonPipe,KeyValuePipe,RouterLink,LessonAgentGuideComponent,RunBenefitComponent],
+  selector:"learnstep-csharp",providers:[SpecialStorage],imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,GhostTypingPadComponent,JsonPipe,KeyValuePipe,RouterLink,LessonAgentGuideComponent,RunBenefitComponent],
   templateUrl:"./csharp-session.component.html",styleUrl:"./special.css"
 })
 export class CsharpSessionComponent implements OnInit,OnDestroy {
@@ -121,6 +122,13 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     if (!input && this.focusAi.ghostEnabled()) {
       this.focusAi.updateGhostMatch(value, this.ghostTarget);
     }
+  }
+  applyGhostCode(snippet:string){
+    const trimmed = snippet.trim();
+    if (!trimmed || this.code.includes(trimmed)) return;
+    const isFullProgram = /\bclass\b|\bMain\s*\(/.test(trimmed) || !this.code.trim();
+    const next = isFullProgram ? trimmed : `${this.code.trimEnd()}\n${trimmed}`;
+    this.edit(next);
   }
   grade(pass:boolean,kind="output",stage?:number,line?:number){
     const attemptKey = `${this.lesson().id}:${this.step.id}`;

@@ -4,6 +4,7 @@ import { NgTemplateOutlet } from "@angular/common";
 import { SourceEditorComponent } from "./source-editor.component";
 import { answerIssue } from "./angular-answer";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
+import { GhostTypingPadComponent } from "../focus/ghost-typing-pad.component";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { FocusAiService } from "../../../core/services/focus-ai.service";
 import { playHarmonicRewardChime } from "../../../core/focus-ai";
@@ -19,7 +20,7 @@ import { workspace, Mode } from "./angular-session";
 import { isAllowedProjectPath, matchesExpectedSnippet, normalizeWhitespace, stripAngularComments } from "./angular-snippets";
 
 @Component({
-  selector:"learnstep-angular", imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,RouterLink,LessonAgentGuideComponent,RunBenefitComponent], providers:[SpecialStorage],
+  selector:"learnstep-angular", imports:[NgTemplateOutlet,SourceEditorComponent,AttemptCoachComponent,GhostTypingPadComponent,RouterLink,LessonAgentGuideComponent,RunBenefitComponent], providers:[SpecialStorage],
   templateUrl:"./angular-session.component.html",styleUrl:"./special.css"
 })
 export class AngularSessionComponent implements OnInit {
@@ -145,6 +146,14 @@ export class AngularSessionComponent implements OnInit {
     if (this.focusAi.ghostEnabled()) {
       this.focusAi.updateGhostMatch(code, this.ghostTarget);
     }
+  }
+  applyGhostCode(snippet:string){
+    this.path = this.target;
+    const current = this.files[this.path] ?? "";
+    const trimmed = snippet.trim();
+    if (!trimmed || current.includes(trimmed)) return;
+    const next = current.trim() ? `${current.trimEnd()}\n\n${trimmed}\n` : `${trimmed}\n`;
+    this.edit(next);
   }
 
   async save(index=this.index,mode=this.mode,finish=false,practice=false){

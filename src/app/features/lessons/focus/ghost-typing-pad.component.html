@@ -1,0 +1,44 @@
+<div class="ghost-pad" [class.complete]="match().isComplete">
+  <div class="ghost-pad-header">
+    <span class="ghost-pad-title">
+      {{ a.text('الكود الشبح', 'Ghost-Text') }}@if (label()) { · <bdi dir="ltr">{{ label() }}</bdi>}
+    </span>
+    <div class="ghost-pad-actions">
+      <strong class="ghost-pad-pct" [class.done]="match().isComplete">{{ match().pct }}%</strong>
+      <button
+        type="button"
+        class="ghost-btn"
+        [disabled]="!typed().length"
+        (click)="reset()">
+        {{ a.text('مسح وإعادة', 'Reset') }}
+      </button>
+      @if (match().isComplete) {
+        <button
+          type="button"
+          class="ghost-btn ghost-btn-apply"
+          (click)="applyToEditor()">
+          {{ a.text('إدراج السطر في المحرر', 'Insert into editor') }}
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="ghost-stage" dir="ltr">
+    <pre class="ghost-visual" aria-hidden="true">@for (tok of tokens(); track $index) {<span [class]="'ch ch-' + tok.state" [style.opacity]="tok.state === 'pending' || tok.state === 'cursor' ? focusAi.ghostOpacity() : 1">{{ tok.char }}</span>}</pre>
+    <textarea
+      class="ghost-input"
+      dir="ltr"
+      spellcheck="false"
+      autocomplete="off"
+      autocapitalize="off"
+      [attr.aria-label]="a.text('اكتب الكود فوق الظل الشبح مباشرة', 'Type the code directly over the ghost shadow')"
+      [value]="typed()"
+      (input)="onInput($any($event.target).value)"></textarea>
+  </div>
+
+  @if (!typed().length) {
+    <p class="ghost-hint">
+      {{ a.text('اضغط داخل المربع واكتب فوق الحروف الشفافة لتثبيت الصياغة بيدك.', 'Click inside the box and type directly over the ghost letters to build muscle memory.') }}
+    </p>
+  }
+</div>
