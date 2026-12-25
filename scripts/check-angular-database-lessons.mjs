@@ -36,6 +36,19 @@ for (const lesson of course.lessons) {
     scenes++;
     const label = `${prefix}/${scene.id}`;
     const attempts = ["", "لا أعرف", "not sure", "wrong value", "؟؟؟", "999999"];
+    if (Array.isArray(scene.quizzes) && scene.quizzes.length > 0) {
+      for (const [qIdx, q] of scene.quizzes.entries()) {
+        assert.ok(q.id && q.question && q.explanation, `${label}/q${qIdx} missing fields`);
+        assert.ok(Array.isArray(q.options) && q.options.length >= 2, `${label}/q${qIdx} invalid options`);
+        assert.ok(Number.isInteger(q.correct) && q.correct >= 0 && q.correct < q.options.length, `${label}/q${qIdx} invalid correct index`);
+        for (let optIdx = 0; optIdx < q.options.length; optIdx++) {
+          const res = current.evaluateDatabaseQuiz(scene, qIdx, optIdx);
+          assert.equal(res.correct, optIdx === q.correct, `${label}/q${qIdx}/opt${optIdx}`);
+          assert.equal(res.explanation, q.explanation, `${label}/q${qIdx} explanation mismatch`);
+          checks++;
+        }
+      }
+    }
     if (scene.kind === "choice") {
       for (let i = 0; i < scene.options.length; i++) {
         attempts.push(i, ...scene.options[i], ...(scene.aliases?.[i] ?? []));
@@ -78,5 +91,5 @@ for (const lesson of course.lessons) {
     }
   }
 }
-assert.equal(course.lessons.length, 124);
+assert.equal(course.lessons.length, 134);
 console.log("DATABASE_LESSONS_CHECK", JSON.stringify({ lessons: course.lessons.length, scenes, sqlScenes, checks }));

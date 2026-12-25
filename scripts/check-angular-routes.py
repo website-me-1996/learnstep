@@ -11,7 +11,7 @@ READY = {
     "database": 'learnstep-db-session [aria-live="polite"]',
     "angular": "learnstep-angular h2", "csharp": "learnstep-csharp h2"
 }
-COUNTS = {"html":54, "css":94, "js":119, "database":124, "angular":106, "csharp":117}
+COUNTS = {"html":54, "css":94, "js":119, "database":134, "angular":106, "csharp":117}
 
 
 def check(browser, base, track, lang):

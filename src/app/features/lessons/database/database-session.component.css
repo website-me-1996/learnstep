@@ -42,3 +42,274 @@ button,textarea{border-radius:var(--ui-control-radius)}
   font-size: 0.92rem;
   user-select: none;
 }
+
+.dbms-interactive-step {
+  display: grid;
+  gap: 0.95rem;
+  margin-block: 0.75rem 1rem;
+}
+
+.dbms-step-heading {
+  margin: 0.4rem 0 0;
+  font-size: 1.05rem;
+  color: var(--app-accent);
+}
+
+.dbms-step-para,
+.dbms-step-quote {
+  margin: 0;
+  line-height: 1.85;
+  color: var(--app-ink);
+}
+
+.dbms-step-para code,
+.dbms-list code,
+.dbms-step-quote code {
+  display: inline-block;
+  padding: 0.08rem 0.4rem;
+  border-radius: 0.35rem;
+  background: var(--app-soft);
+  color: var(--app-accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+
+.dbms-step-quote {
+  padding: 0.65rem 0.9rem;
+  border-inline-start: 3px solid var(--app-accent);
+  border-radius: var(--ui-control-radius);
+  background: var(--app-soft);
+}
+
+.dbms-list {
+  margin: 0;
+  padding-inline-start: 1.35rem;
+  display: grid;
+  gap: 0.45rem;
+  line-height: 1.8;
+}
+
+.dbms-diagram {
+  margin: 0.4rem 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--app-line);
+  border-radius: var(--ui-radius);
+  background: var(--app-raised);
+  display: grid;
+  gap: 0.8rem;
+}
+
+.dbms-diagram-title {
+  font-size: 0.84rem;
+  font-weight: 750;
+  color: var(--app-accent);
+}
+
+.dbms-diagram-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+}
+
+.dbms-diagram-group {
+  padding: 0.75rem;
+  border: 1px dashed var(--app-line);
+  border-radius: var(--ui-control-radius);
+  background: var(--app-surface);
+  display: grid;
+  gap: 0.6rem;
+}
+
+.dbms-diagram-group h5 {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--app-accent);
+}
+
+.dbms-diagram-nodes {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.dbms-diagram-nodes.is-lr {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.dbms-diagram-nodes.is-td {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dbms-node {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.65rem 0.8rem;
+  border: 1.5px solid var(--app-accent);
+  border-radius: 0.65rem;
+  background: var(--app-surface);
+  color: var(--app-ink);
+  text-align: center;
+  line-height: 1.5;
+  font-size: 0.88rem;
+}
+
+.dbms-node .node-primary {
+  font-weight: 750;
+  color: var(--app-accent);
+}
+
+.dbms-node[data-shape="cylinder"] {
+  border-radius: 0.85rem / 0.45rem;
+  border-top-width: 4px;
+  border-bottom-width: 4px;
+  background: var(--app-soft);
+}
+
+.dbms-node[data-shape="diamond"] {
+  border-style: dashed;
+  border-width: 2px;
+  background: color-mix(in srgb, var(--app-soft) 75%, var(--app-surface));
+}
+
+.dbms-node[data-shape="double-rect"] {
+  border-style: double;
+  border-width: 4px;
+}
+
+.dbms-diagram-edges {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.dbms-edge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.55rem;
+  background: var(--app-surface);
+  border: 1px solid var(--app-line);
+  font-size: 0.84rem;
+}
+
+.edge-node {
+  font-weight: 650;
+  color: var(--app-ink);
+}
+
+.edge-connector {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--app-accent);
+  font-weight: 700;
+}
+
+.edge-connector small {
+  font-weight: 600;
+  color: var(--app-muted);
+}
+
+.dbms-quiz-section {
+  display: grid;
+  gap: 0.85rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--app-line);
+}
+
+.dbms-quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.dbms-quiz-head h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--app-accent);
+}
+
+.dbms-quiz-progress {
+  font-size: 0.82rem;
+  font-weight: 750;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: var(--app-soft);
+  color: var(--app-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.dbms-quiz-card {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem;
+  border: 1px solid var(--app-line);
+  border-radius: var(--ui-control-radius);
+  background: var(--app-raised);
+}
+
+.dbms-quiz-card.is-solved {
+  border-color: color-mix(in srgb, var(--app-accent) 55%, var(--app-line));
+}
+
+.dbms-quiz-question {
+  margin: 0;
+  line-height: 1.75;
+}
+
+.dbms-quiz-options {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.quiz-option {
+  width: 100%;
+  margin: 0;
+  text-align: start;
+  line-height: 1.6;
+}
+
+.quiz-option.selected-correct {
+  border-color: var(--app-accent);
+  background: var(--app-soft);
+  font-weight: 700;
+}
+
+.quiz-option.selected-wrong {
+  border-color: #b45309;
+  background: color-mix(in srgb, #f59e0b 14%, var(--app-surface));
+}
+
+.quiz-explanation {
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.55rem;
+  border-inline-start: 3px solid var(--app-accent);
+  background: var(--app-surface);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.quiz-explanation.is-wrong {
+  border-inline-start-color: #b45309;
+}
+
+.quiz-explanation p {
+  margin: 0.25rem 0 0;
+}
+
+.dbms-quiz-gate {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--app-muted);
+}
+
+.dbms-hint-text {
+  margin: 0.35rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border-inline-start: 3px solid var(--app-accent);
+  background: var(--app-soft);
+  border-radius: var(--ui-control-radius);
+  line-height: 1.7;
+}

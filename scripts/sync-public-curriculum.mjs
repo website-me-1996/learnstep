@@ -3,7 +3,7 @@
 import {mkdir,readFile,writeFile} from "node:fs/promises";
 import assert from "node:assert/strict";
 import {lessonTracks} from "../curriculum-language.js";
-const expected={html:54,css:94,js:119,database:124,angular:106,csharp:117};
+const expected={html:54,css:94,js:119,database:134,angular:106,csharp:117};
 export async function syncPublicCurriculum(){
  const files=await Promise.all(lessonTracks.map(async track=>{
   const name=track+"-lessons.json",bytes=await readFile(new URL("../"+name,import.meta.url));
@@ -19,5 +19,5 @@ export async function syncPublicCurriculum(){
   if(!prior?.equals(bytes))await writeFile(dest,bytes);
   assert.ok((await readFile(dest)).equals(bytes),name+" generated asset mismatch");
  }
- console.log("Generated public curriculum from 614 canonical lessons.");
+ console.log("Generated public curriculum from 624 canonical lessons.");
 }

@@ -398,7 +398,17 @@ export const lessonAliases: Readonly<Record<string, Readonly<Record<string, stri
     "database-121-pos": "database:120",
     "database-122-lesson": "database:121",
     "database-123-lesson": "database:122",
-    "database-124-lesson": "database:123"
+    "database-124-lesson": "database:123",
+    "dbms-ch01-l01": "database:124",
+    "dbms-ch01-l02": "database:125",
+    "dbms-ch01-l03": "database:126",
+    "dbms-ch02-l04": "database:127",
+    "dbms-ch02-l05": "database:128",
+    "dbms-ch02-l06": "database:129",
+    "dbms-ch02-l07": "database:130",
+    "dbms-ch03-l08": "database:131",
+    "dbms-ch03-l09": "database:132",
+    "dbms-ch03-l10": "database:133"
   }
 };
 

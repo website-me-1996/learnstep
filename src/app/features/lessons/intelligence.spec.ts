@@ -85,7 +85,7 @@ it('handles Egyptian Arabic & English concept contrasts and re-explanation follo
   expect(hrefSrcEn).toContain('About');
   expect(hrefSrcEn).not.toMatch(/[\u0600-\u06FF]/);
 });
-it('keeps all concepts',()=>expect(new Set(catalog.map(x=>x.id)).size).toBe(614));
+it('keeps all concepts',()=>expect(new Set(catalog.map(x=>x.id)).size).toBe(624));
 it('names a single missing field without guessing aliases',()=>{
   const query='SELECT Name, Score FROM Students';
   expect(missingColumn(query,['name'])?.[0]).toContain('Score');

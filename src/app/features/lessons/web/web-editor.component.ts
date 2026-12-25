@@ -9,7 +9,10 @@ import { CurriculumLocaleService } from "../../../core/services/curriculum-local
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { WebPhase, webPosition } from "../../../shared/models/web-progress";
 import { Comparison, compareWeb, experimentValid, webTasks } from "./web-check";
-import { computed, effect, AfterViewInit, HostListener, Component, ElementRef, OnDestroy, ViewChild, inject, input, signal } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Router } from "@angular/router";
+import { CurriculumDataService } from "../../../core/services/curriculum-data.service";
+import { computed, effect, AfterViewInit, HostListener, Component, ElementRef, Injector, OnDestroy, ViewChild, inject, input, signal } from "@angular/core";
 import { basicSetup, EditorView } from "codemirror";
 import { html } from "@codemirror/lang-html";
 import { css } from "@codemirror/lang-css";
@@ -34,6 +37,10 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
   readonly focusAi = inject(FocusAiService);
   private readonly reader = inject(LearnerStorageService);
   private readonly activities = inject(LearnerActivityService);
+  private readonly http = inject(HttpClient, { optional: true });
+  private readonly router = inject(Router, { optional: true });
+  private readonly injector = inject(Injector);
+  readonly nextLesson = signal<{ id: string; title: string } | null>(null);
   readonly lesson = input.required<CourseLesson>();
   readonly track = input.required<string>();
   readonly feedback = signal("");
@@ -82,6 +89,37 @@ export class WebEditorComponent implements AfterViewInit, OnDestroy {
         this.focusAi.updateGhostMatch(this.editor.state.doc.toString(), this.solution ?? "");
       }
     });
+    effect(onCleanup => {
+      const track = this.track();
+      const lessonId = this.lesson().id;
+      this.nextLesson.set(null);
+      if (!this.http) return;
+      const sub = this.injector.get(CurriculumDataService).loadCourse(track).subscribe({
+        next: course => {
+          const idx = course.lessons.findIndex(item => item.id === lessonId);
+          const next = idx >= 0 ? course.lessons[idx + 1] : undefined;
+          this.nextLesson.set(next ? { id: next.id, title: next.title } : null);
+        },
+        error: () => this.nextLesson.set(null)
+      });
+      onCleanup(() => sub.unsubscribe());
+    });
+  }
+
+  get nextLessonRoute(): readonly string[] {
+    const next = this.nextLesson();
+    return next ? ["/learning-paths", this.track(), next.id] : ["/learning-paths", this.track()];
+  }
+
+  get nextLessonHref(): string {
+    return "/" + this.nextLessonRoute.map(part => encodeURIComponent(part)).join("/");
+  }
+
+  goNext(event: Event): void {
+    if (this.router) {
+      event.preventDefault();
+      void this.router.navigate(this.nextLessonRoute);
+    }
   }
 
   translate(text:string) { return this.locale.translate(this.track(),text); }

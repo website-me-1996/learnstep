@@ -8,7 +8,7 @@ import {gzipSync} from "node:zlib";
 const root = resolve("build/angular-app/browser");
 const read = path => readFileSync(join(root, path));
 const json = path => JSON.parse(read(path));
-const expected = {html:54, css:94, js:119, database:124, angular:106, csharp:117};
+const expected = {html:54, css:94, js:119, database:134, angular:106, csharp:117};
 const {tracks} = json("assets/course-catalog.json");
 const index=json("assets/completion-index.json");
 assert.equal(index.version,1);
@@ -67,7 +67,7 @@ assert.ok(metrics.entry.bytes < 1_000_000);
 assert.equal(metrics.localTutor?.files ?? 0, 0, "Legacy ONNX/WASM local tutor assets must not be shipped in Angular output");
 assert.equal(metrics.sqlite.files, 1);
 assert.ok(read("assets/sql-wasm-browser.wasm").equals(readFileSync("node_modules/sql.js/dist/sql-wasm-browser.wasm")));
-console.log("Verified 614 mirrored lessons, six English packs, zero ONNX/WASM bloat, and",runtime.files.length,".NET file hashes.");
+console.log("Verified 624 mirrored lessons, six English packs, zero ONNX/WASM bloat, and",runtime.files.length,".NET file hashes.");
 console.table(metrics);
 
 const discoveryFiles=["agent-manifest.json","learnstep.network.json","links.json","oaw-runtime.js","oaw-protocol.js","ai-catalog.json",".well-known/ai-catalog.json","robots.txt"];

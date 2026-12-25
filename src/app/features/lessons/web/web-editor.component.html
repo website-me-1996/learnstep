@@ -27,7 +27,16 @@
           <p dir="auto">{{ translate(repair.explanation) }}</p>
         }
         @case ('project') { <p>{{ a.text('تم الإصلاح. أضف تجربتك لمشروعك لتسجيل إكمال الدرس.','Repair verified. Add your experiment to finish the lesson.') }}</p> }
-        @case ('complete') { <h3>{{ a.text('الدرس مكتمل','Lesson complete') }}</h3> }
+        @case ('complete') {
+          <h3>{{ a.text('الدرس مكتمل','Lesson complete') }}</h3>
+          <a class="check next-lesson-link" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-block-start:.6rem;padding:.5rem .9rem;border-radius:.6rem;text-decoration:none" [href]="nextLessonHref" (click)="goNext($event)">
+            @if (nextLesson(); as next) {
+              {{ a.text('الدرس التالي','Next lesson') }}: <bdi>{{ translate(next.title) }}</bdi> <span aria-hidden="true">{{ a.locale() === 'en' ? '→' : '←' }}</span>
+            } @else {
+              {{ a.text('العودة إلى قائمة الدروس','Back to lesson list') }} <span aria-hidden="true">{{ a.locale() === 'en' ? '→' : '←' }}</span>
+            }
+          </a>
+        }
       }
     </div>
     @if(phase!=='complete' && phase!=='project'){

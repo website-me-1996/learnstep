@@ -1,4 +1,50 @@
+const fs = require("node:fs");
+const path = require("node:path");
+
+const dbmsChapter01Raw = JSON.parse(fs.readFileSync(path.join(__dirname, "dbms_chapter01_interactive_lessons.json"), "utf8"));
+const dbmsCh02Ch03Raw = JSON.parse(fs.readFileSync(path.join(__dirname, "dbms_ch02_ch03_interactive_lessons.json"), "utf8"));
+
+const dbmsChapters = [
+  {
+    id: "dbms-ch01-fundamentals",
+    chapterNumber: 1,
+    title: "الفصل الأول: أساسيات قواعد البيانات ومستخدموها",
+    titleEn: "Chapter 1: Database and Database Users",
+    description: "مدخل تفاعلي شامل إلى البيانات والمعلومات ونظام إدارة قواعد البيانات (DBMS)، مع تطبيق عملي على نظام الجامعة وخصائص القواعد وفريق العمل.",
+    icon: "📘",
+    rawLessons: dbmsChapter01Raw.lessons
+  },
+  {
+    id: "dbms-ch02-concepts-architecture",
+    chapterNumber: 2,
+    title: "الفصل الثاني: مفاهيم ومعمارية أنظمة قواعد البيانات",
+    titleEn: "Chapter 2: Database System Concepts & Architecture",
+    description: "فهم تجريد البيانات ونماذج البيانات والسكيما ومعمارية الثلاث مستويات واستقلالية البيانات ومكونات محرك الـ DBMS ومعمارية العميل والخادم.",
+    icon: "🏛️",
+    rawLessons: dbmsCh02Ch03Raw.chapters[0].lessons
+  },
+  {
+    id: "dbms-ch03-erd-modeling",
+    chapterNumber: 3,
+    title: "الفصل الثالث: نموذج الكيانات والعلاقات (ERD)",
+    titleEn: "Chapter 3: Entity-Relationship Model (ERD)",
+    description: "تأسيس عملي لنموذج الكيانات والعلاقات، تصنيف الصفات وأنواعها، ورموز الرسم القياسية والصفة المفتاحية والكيان الضعيف.",
+    icon: "📐",
+    rawLessons: dbmsCh02Ch03Raw.chapters[1].lessons
+  }
+];
+
 const modules = [
+  ...dbmsChapters.map(ch => ({
+    id: ch.id,
+    title: ch.title,
+    titleEn: ch.titleEn,
+    description: ch.description,
+    icon: ch.icon,
+    chapterNumber: ch.chapterNumber,
+    isInteractiveChapter: true,
+    lessons: ch.rawLessons.map(l => l.titleAr)
+  })),
   {
     id: "phase-0-foundations",
     title: "المرحلة 0: البداية من الواقع والبيانات",
@@ -309,7 +355,7 @@ function buildChanges(code, title, index) {
 
 const { makeDatabaseCopy } = require("./curiosity-copy.cjs");
 
-function lessonFrom(module, title, order) {
+function lessonFrom(module, title, order, globalOrder = order) {
   const code = sqlExample(title, order);
   const changes = buildChanges(code, title, order);
   const finalCode = changes.reduce((value, change) => value.replace(change.from, change.to), code);
@@ -351,7 +397,7 @@ function lessonFrom(module, title, order) {
   return {
     id: "database-" + String(order + 1).padStart(3, "0") + "-" + slugify(title),
     legacyId: "database:" + order,
-    order,
+    order: globalOrder,
     module: module.id,
     phase: phaseFor(module, title),
     title,
@@ -391,22 +437,220 @@ function lessonFrom(module, title, order) {
       };
     })(),
     projectContext: project,
-    prerequisites: order === 0 ? [] : ["database:" + (order - 1)],
+    prerequisites: order === 0 ? ["database:133"] : ["database:" + (order - 1)],
     learningOutcomes: ["يصف المشكلة قبل اختيار الجدول", "ينفذ تعديلًا قابلًا للتحقق", "يربط القرار بأثر في منتج حقيقي"],
     commonMisconceptions: ["ليس كل اسم في الوصف جدولًا", "شكل الشاشة لا يثبت وجود علاقة", "النتيجة الصحيحة تحتاج قاعدة عمل قابلة للشرح"],
     acceptanceCriteria: ["الكود النهائي قابل للقراءة", "كل خطوة تبني على الحالة السابقة", "يمكن شرح سبب القرار واختباره"]
   };
 }
 
+function stripMarkdownPlain(text) {
+  return String(text || "")
+    .replace(/<br\s*\/?>/gi, " ")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/\*\*([^*]+)\*\*/g, "$1")
+    .replace(/\*([^*]+)\*/g, "$1")
+    .replace(/`([^`]+)`/g, "$1")
+    .replace(/\|/g, " ")
+    .replace(/[«»]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function rotateOptions(options, targetCorrectIndex) {
+  const list = options.slice();
+  const safeTarget = ((targetCorrectIndex % list.length) + list.length) % list.length;
+  return { list, safeTarget };
+}
+
+function withRotatedCorrect(options, originalCorrectIndex, desiredCorrectIndex) {
+  const list = options.slice();
+  const safeOrig = Math.max(0, Math.min(list.length - 1, originalCorrectIndex));
+  const safeDesired = desiredCorrectIndex % list.length;
+  if (safeDesired !== safeOrig) {
+    const tmp = list[safeDesired];
+    list[safeDesired] = list[safeOrig];
+    list[safeOrig] = tmp;
+  }
+  return { options: list, correct: safeDesired };
+}
+
+function buildDbmsWhyUse(chapter, rawLesson) {
+  const map = {
+    "dbms-ch01-l01": "فهم الفرق بين البيانات والمعلومات ووظائف نظام إدارة قواعد البيانات يضع أساسًا سليمًا قبل تصميم الجداول أو كتابة الاستعلامات في أي نظام واقعي.",
+    "dbms-ch01-l02": "دراسة مثال الجامعة وكوارث نظام الملفات التقليدي توضّح لماذا تعتمد المنتجات الحديثة على مستودع مركزي ذاتي الوصف يمنع التكرار والتضارب.",
+    "dbms-ch01-l03": "معرفة الاستقلالية والعروض المتعددة والتحكم في التزامن وأدوار الفريق تساعدك على بناء أنظمة متعددة المستخدمين آمنة وموثوقة.",
+    "dbms-ch02-l04": "التمييز بين نماذج البيانات الثلاثة والسكيما يتيح لك التواصل بدقة مع أصحاب المصلحة والمطورين دون خلط التفاصيل التخزينية بالتصميم المفاهيمي.",
+    "dbms-ch02-l05": "معمارية الثلاث مستويات واستقلالية البيانات تحمي تطبيقات المستخدمين من الانهيار عند تطوير هيكل القاعدة أو تغيير وسائط التخزين.",
+    "dbms-ch02-l06": "فهم رحلة الاستعلام ومكونات محرك التنفيذ والأدوات الإدارية يمنحك رؤية واضحة لتشخيص البطء وحماية البيانات بالنسخ الاحتياطي.",
+    "dbms-ch02-l07": "اختيار معمارية الطبقتين أو الثلاث طبقات يؤثر مباشرة على سهولة الصيانة وتكلفة أجهزة العملاء ومستوى الأمان في تطبيقات الويب والمؤسسات.",
+    "dbms-ch03-l08": "إتقان الكيانات والصفات والعلاقات هو الخطوة الأولى لتحويل متطلبات الواقع إلى مخطط ERD واضح وقابل للتنفيذ كجداول.",
+    "dbms-ch03-l09": "تصنيف الصفات بدقة بين بسيطة ومركّبة ومتعددة القيم ومخزّنة ومحسوبة يمنع أخطاء التصميم ويحفظ سلامة البيانات من البداية.",
+    "dbms-ch03-l10": "معرفة رموز الرسم القياسية وتمييز الصفة المفتاحية والكيان الضعيف تجعل مخططات ERD لغة هندسية موحدة يفهمها كل أعضاء الفريق."
+  };
+  return map[rawLesson.id] || ("يساعدك هذا الدرس ضمن " + chapter.title + " على ربط المفاهيم النظرية بقرارات تصميم وتنفيذ عملية قابلة للاختبار.");
+}
+
+function dbmsLessonFrom(chapter, rawLesson, globalOrder) {
+  const legacyNumber = 124 + globalOrder;
+  const legacyId = "database:" + legacyNumber;
+  const firstStep = rawLesson.steps[0];
+  const openingSnippet = stripMarkdownPlain(firstStep ? firstStep.contentMarkdown : "").slice(0, 220);
+  const conceptBase = stripMarkdownPlain(rawLesson.summaryAr);
+  const concept = conceptBase + (openingSnippet ? " — " + openingSnippet : "");
+  const whyUse = buildDbmsWhyUse(chapter, rawLesson);
+  const browserMechanics = "يعرض الدرس كل خطوة تفاعلياً مع الجداول والمخططات البصرية، ويشترط الإجابة الصحيحة عن أسئلة التحقق وعرض التفسير العلمي لكل سؤال قبل فتح الخطوة التالية.";
+
+  const steps = rawLesson.steps.map(rawStep => {
+    const cleanTitle = rawStep.titleAr.replace(/^الخطوة\s*\d+\s*:\s*/, "").trim();
+    const quizItems = Array.isArray(rawStep.quiz) ? rawStep.quiz : [];
+    const primaryQuiz = quizItems[0];
+    const secondaryQuiz = quizItems[1];
+    const plainContent = stripMarkdownPlain(rawStep.contentMarkdown);
+    const shortInstruction = plainContent.length > 220 ? plainContent.slice(0, 220) + "…" : plainContent;
+    const rawQuestion = primaryQuiz ? stripMarkdownPlain(primaryQuiz.questionAr) : cleanTitle;
+    const guidingQuestion = rawQuestion.endsWith("؟") ? rawQuestion : rawQuestion + "؟";
+
+    const hints = [
+      "في «" + rawStep.titleAr + "»، اربط الموقف الواقعي بالمصطلح الأساسي قبل اختيار الإجابة.",
+      "فكّر في هذه النقطة من الدرس (" + rawStep.id + "): " + guidingQuestion,
+      "تذكّر المفهوم المحوري في " + cleanTitle + ": " + (primaryQuiz ? stripMarkdownPlain(primaryQuiz.explanationAr) : shortInstruction),
+      "الخلاصة الكاملة لـ " + rawStep.id + ": " + quizItems.map(q => stripMarkdownPlain(q.explanationAr)).join(" | ")
+    ];
+
+    return {
+      id: rawStep.id,
+      stepNumber: rawStep.stepNumber,
+      title: rawStep.titleAr,
+      objective: "إتقان " + cleanTitle,
+      type: "quiz",
+      instruction: shortInstruction || rawStep.titleAr,
+      benefit: primaryQuiz ? stripMarkdownPlain(primaryQuiz.explanationAr) : cleanTitle,
+      contentMarkdown: rawStep.contentMarkdown,
+      visualDiagramMermaid: rawStep.visualDiagramMermaid === undefined ? null : rawStep.visualDiagramMermaid,
+      quiz: quizItems.map(q => ({
+        id: q.id,
+        questionAr: q.questionAr,
+        options: q.options.slice(),
+        correctIndex: q.correctIndex,
+        explanationAr: q.explanationAr
+      })),
+      errorRules: [],
+      hints
+    };
+  });
+
+  const lastStep = rawLesson.steps[rawLesson.steps.length - 1];
+  const lastQuiz = (lastStep && Array.isArray(lastStep.quiz) && lastStep.quiz[lastStep.quiz.length - 1]) || firstStep.quiz[0];
+  const rotatedRepair = withRotatedCorrect(lastQuiz.options, lastQuiz.correctIndex, globalOrder);
+
+  const firstQuiz = firstStep.quiz[0];
+  const rotatedLessonQuiz = withRotatedCorrect(firstQuiz.options, firstQuiz.correctIndex, globalOrder);
+
+  const code = "-- " + rawLesson.id + "\nSELECT relation_name, no_of_columns FROM dbms_catalog;";
+  const expected = code + "\n-- verified: " + rawLesson.steps.length + " interactive steps";
+
+  return {
+    id: rawLesson.id,
+    legacyId,
+    order: globalOrder,
+    module: chapter.id,
+    chapter: {
+      id: chapter.id,
+      number: chapter.chapterNumber,
+      titleAr: chapter.title,
+      titleEn: chapter.titleEn
+    },
+    phase: chapter.title + " — " + rawLesson.titleAr,
+    title: rawLesson.titleAr,
+    skill: chapter.id,
+    duration: "25 دقيقة",
+    level: "مبتدئ",
+    summary: rawLesson.summaryAr,
+    concept,
+    whyUse,
+    browserMechanics,
+    documentationUrl: docs.foundation,
+    file: "concepts.sql",
+    flow: "موقف واقعي ⟶ شرح وجدول/رسم بصري ⟶ اختبار تفاعلي مع التفسير ⟶ الخطوة التالية",
+    task: "اقرأ خطوات «" + rawLesson.titleAr + "» وأجب بشكل صحيح عن جميع أسئلة كل خطوة لفتح الخطوة التالية.",
+    code,
+    expected,
+    reference: docs.foundation,
+    breakdown: rawLesson.steps.map(s => s.titleAr),
+    steps,
+    bugRepair: {
+      brokenCode: "-- فهم غير دقيق في " + rawLesson.id,
+      fixedCode: "-- القاعدة الصحيحة: " + stripMarkdownPlain(lastQuiz.explanationAr),
+      question: lastQuiz.questionAr,
+      explanation: lastQuiz.explanationAr,
+      options: rotatedRepair.options,
+      correctOptionIndex: rotatedRepair.correct
+    },
+    quiz: {
+      question: firstQuiz.questionAr,
+      options: rotatedLessonQuiz.options,
+      correct: rotatedLessonQuiz.correct
+    },
+    projectContext: "أنظمة قواعد البيانات التأسيسية (الجامعة، البنك، المتاجر)",
+    prerequisites: globalOrder === 0 ? [] : ["database:" + (124 + globalOrder - 1)],
+    learningOutcomes: ["يفهم المفهوم النظري عبر موقف واقعي", "يقرأ الجداول والمخططات البصرية للدرس", "يجتاز أسئلة التحقق ويدرك تفسير كل إجابة"],
+    commonMisconceptions: ["حفظ المصطلح الإنجليزي قبل فهم المشكلة الواقعية", "الانتقال للخطوة التالية قبل التحقق من تفسير الإجابة"],
+    acceptanceCriteria: ["إتمام جميع خطوات الدرس التفاعلية", "الإجابة الصحيحة عن كافة أسئلة الاختبار في كل خطوة"]
+  };
+}
+
 function buildCurriculum() {
   const lessons = [];
-  modules.forEach(function(module) { module.lessons.forEach(function(title) { lessons.push(lessonFrom(module, title, lessons.length)); }); });
+  const chaptersSummary = [];
+
+  dbmsChapters.forEach(function(chapter) {
+    const ids = [];
+    chapter.rawLessons.forEach(function(rawLesson) {
+      const lesson = dbmsLessonFrom(chapter, rawLesson, lessons.length);
+      lessons.push(lesson);
+      ids.push(lesson.id);
+    });
+    chaptersSummary.push({
+      id: chapter.id,
+      chapterNumber: chapter.chapterNumber,
+      title: chapter.title,
+      titleEn: chapter.titleEn,
+      description: chapter.description,
+      icon: chapter.icon,
+      lessonCount: ids.length,
+      lessonIds: ids
+    });
+  });
+
+  let existingIndex = 0;
+  modules.forEach(function(module) {
+    if (module.isInteractiveChapter) return;
+    const ids = [];
+    module.lessons.forEach(function(title) {
+      const lesson = lessonFrom(module, title, existingIndex, lessons.length);
+      lessons.push(lesson);
+      ids.push(lesson.id);
+      existingIndex += 1;
+    });
+    chaptersSummary.push({
+      id: module.id,
+      chapterNumber: null,
+      title: module.title,
+      description: module.description,
+      icon: module.icon,
+      lessonCount: ids.length,
+      lessonIds: ids
+    });
+  });
+
   return {
     schemaVersion: "1.0.0",
     track: "database",
     title: "مسار قواعد البيانات والمنتجات الواقعية: من الصفر إلى التصميم والتنفيذ",
-    description: "رحلة مترابطة تبدأ من فهم البيانات وتحليل الأنظمة، ثم تصميم ERD والجداول وكتابة SQL واختبارها، وتنتهي بمشروعات صيدلية وكاشير ومدرسة قابلة للمراجعة.",
+    description: "رحلة مترابطة تبدأ بأساسيات ومعمارية أنظمة قواعد البيانات ونموذج ERD، ثم تحليل الأنظمة وتصميم الجداول وكتابة SQL واختبارها، وتنتهي بمشروعات صيدلية وكاشير ومدرسة قابلة للمراجعة.",
     totalLessons: lessons.length,
+    chapters: chaptersSummary,
     modules: Object.fromEntries(modules.map(function(module) {
       return [module.id, { id: module.id, title: module.title, description: module.description, icon: module.icon, badge: module.lessons.length + " درسًا", lessonCount: module.lessons.length }];
     })),
@@ -414,4 +658,4 @@ function buildCurriculum() {
   };
 }
 
-module.exports = { modules, buildCurriculum };
+module.exports = { modules, dbmsChapters, buildCurriculum };

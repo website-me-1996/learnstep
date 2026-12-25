@@ -15,7 +15,22 @@
     }
     <header class="section-heading">
       <h1 [attr.dir]="direction(currentCourse.title)">{{ translate(currentCourse.title) }}</h1>
-      <span>{{ formatCount(currentCourse.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}</span>
+      <div class="track-summary-row">
+        <span>{{ formatCount(currentCourse.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}</span>
+        @if (completedCount() > 0) {
+          <span class="track-done-pill">{{ formatCount(completedCount()) }} / {{ formatCount(currentCourse.totalLessons) }} {{ appearance.text('مكتمل', 'completed') }}</span>
+        }
+      </div>
+      @if (nextLesson(); as target) {
+        <a class="jump-next-lesson" [routerLink]="[target.id]">
+          @if (completedCount() > 0) {
+            {{ appearance.text('متابعة الدرس التالي:', 'Continue next lesson:') }} {{ formatCount(nextLessonIndex() + 1) }} — <bdi>{{ translate(target.title) }}</bdi>
+          } @else {
+            {{ appearance.text('ابدأ بالدرس الأول:', 'Start with lesson 1:') }} <bdi>{{ translate(target.title) }}</bdi>
+          }
+          <span class="lesson-arrow" aria-hidden="true">←</span>
+        </a>
+      }
       <details class="course-about">
         <summary>{{ appearance.text('عن المسار', 'About this path') }}</summary>
         <p [attr.dir]="direction(currentCourse.description)">{{ translate(currentCourse.description) }}</p>
@@ -33,9 +48,16 @@
       @for (item of results(); track item.lesson.id) {
         @let lesson = item.lesson;
         <li [value]="item.index + 1">
-          <a [routerLink]="[lesson.id]">
-            <span class="lesson-order">{{ formatCount(item.index + 1) }}</span>
-            <span class="lesson-title" [attr.dir]="direction(lesson.title)">{{ translate(lesson.title) }}</span>
+          <a [routerLink]="[lesson.id]" [class.completed]="isCompleted(lesson.id)" [class.next-lesson]="isNext(lesson.id)">
+            <span class="lesson-order" [attr.aria-label]="isCompleted(lesson.id) ? appearance.text('مكتمل','Completed') : null">
+              @if (isCompleted(lesson.id)) { ✓ } @else { {{ formatCount(item.index + 1) }} }
+            </span>
+            <span class="lesson-title-wrap">
+              <span class="lesson-title" [attr.dir]="direction(lesson.title)">{{ translate(lesson.title) }}</span>
+              @if (isNext(lesson.id)) {
+                <span class="lesson-next-badge">{{ appearance.text('الدرس التالي', 'Next lesson') }}</span>
+              }
+            </span>
             <span class="lesson-arrow" aria-hidden="true">←</span>
           </a>
         </li>

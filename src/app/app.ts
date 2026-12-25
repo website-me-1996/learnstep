@@ -27,17 +27,15 @@ export class App {
   readonly mobileMenuOpen = signal(false);
   readonly sidebarCollapsed = signal(false);
   readonly sidebar = computed(() => this.wide() && !!this.cloud.account() &&
-    ["/home", "/dashboard", "/profile", "/learning-paths", "/practice", "/progress", "/settings"].includes(this.routePath()));
+    ["/home", "/dashboard", "/profile", "/learning-paths", "/project", "/practice", "/progress", "/settings"].includes(this.routePath()));
   readonly menuExpanded = computed(() => this.wide() ? !this.sidebarCollapsed() : this.mobileMenuOpen());
   readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>("menuToggle");
   readonly navItems = [
     {route:"/home",ar:"الرئيسية",en:"Home",icon:"home"},
-    {route:"/dashboard",ar:"لوحة المتعلم",en:"Dashboard",icon:"dashboard"},
     {route:"/learning-paths",ar:"المسارات",en:"Learning paths",icon:"paths"},
-    {route:"/practice",ar:"التطبيق",en:"Practice",icon:"code"},
+    {route:"/practice",ar:"التمارين",en:"Practice",icon:"code"},
     {route:"/project",ar:"مشروعاتي",en:"Projects",icon:"folder"},
-    {route:"/progress",ar:"التقدم",en:"Progress",icon:"chart"},
-    {route:"/settings",ar:"الإعدادات",en:"Settings",icon:"settings"}
+    {route:"/progress",ar:"تقدمي",en:"Progress",icon:"chart"}
   ] as const;
   
   toggleMenu(): void {

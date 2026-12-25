@@ -18,12 +18,22 @@ function compile() {
   const rootData = buildCurriculum();
   const allLessons = rootData.lessons;
   console.log(`\nTotal lessons generated: ${allLessons.length} across ${modules.length} stages`);
+  const seenIds = new Set();
+  const seenLegacyIds = new Set();
   allLessons.forEach((lesson, index) => {
-    if (lesson.order !== index || lesson.legacyId !== `database:${index}`) {
-      throw new Error(`Lesson identity mismatch at index ${index}`);
+    if (lesson.order !== index) {
+      throw new Error(`Lesson order mismatch at index ${index}: got ${lesson.order}`);
     }
+    if (!lesson.id || seenIds.has(lesson.id)) {
+      throw new Error(`Duplicate or missing lesson id at index ${index}: ${lesson.id}`);
+    }
+    seenIds.add(lesson.id);
+    if (!/^database:\d{1,3}$/.test(lesson.legacyId || "") || seenLegacyIds.has(lesson.legacyId)) {
+      throw new Error(`Invalid or duplicate legacyId at index ${index}: ${lesson.legacyId}`);
+    }
+    seenLegacyIds.add(lesson.legacyId);
   });
-  console.log(`✔ order 0..${allLessons.length - 1} and legacyId database:0..database:${allLessons.length - 1} verified.`);
+  console.log(`✔ order 0..${allLessons.length - 1}, unique ids (${seenIds.size}), and unique legacyIds (${seenLegacyIds.size}) verified.`);
 
   const jsonString = JSON.stringify(rootData, null, 2);
   const outPath = path.resolve(__dirname, "database-lessons.json");
@@ -43,7 +53,7 @@ function compile() {
 
   // Validate using canonical validator
   console.log("\nRunning strict canonical validator on generated file...");
-  const validation = validateCurriculumFile(outPath);
+  const validation = validateCurriculumFile(outPath, { strictQuality: true });
   if (!validation.valid) {
     console.error("✖ Validation failed with errors:");
     validation.errors.forEach((err) => console.error("  - " + err));

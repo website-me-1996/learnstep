@@ -1,5 +1,5 @@
 // Concept retrieval & rich bilingual (Arabic/Egyptian + English) Q&A grounded
-// in all 614 lessons. The host owns grading; zero hallucination.
+// in all 624 lessons. The host owns grading; zero hallucination.
 import { catalog } from "./intelligence-catalog";
 import { BILINGUAL_CONCEPTS, formatConceptExample, type BilingualConcept } from "./bilingual-concepts";
 import { isReexplainRequest } from "../../core/services/reexplain";

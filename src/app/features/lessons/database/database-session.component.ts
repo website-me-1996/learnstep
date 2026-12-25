@@ -8,7 +8,10 @@ import { LocalTutorService } from "../../../core/services/local-tutor.service";
 import { LearnerActivityService } from "../../../core/services/learner-activity.service";
 import { lessonComplete } from "../../../shared/models/web-progress";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
-import { Component, OnDestroy, OnInit, effect, inject, input, signal } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Router } from "@angular/router";
+import { CurriculumDataService } from "../../../core/services/curriculum-data.service";
+import { Component, Injector, OnDestroy, OnInit, effect, inject, input, signal } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../../core/services/learner-storage.service";
@@ -16,8 +19,8 @@ import { CurriculumLocaleService } from "../../../core/services/curriculum-local
 import { CourseLesson } from "../../../shared/models/curriculum";
 import { createPracticeRunners } from "../../practice/engine/practice-runners";
 import { prepareDatabaseLesson, evaluateDatabaseSql } from "./engine/database-lesson-plan";
-import { databaseLessonVerification, databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer } from "./database-lesson-answer";
-import { Label, Outcome, Plan, Session, Table } from "./database-types";
+import { databaseLessonVerification, databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer, evaluateDatabaseQuiz, areAllSceneQuizzesSolved } from "./database-lesson-answer";
+import { FlowDiagramNode, Label, Outcome, Plan, SceneQuiz, Session, Table, VisualFlowDiagram } from "./database-types";
 
 @Component({
   selector:"learnstep-db-session",
@@ -36,6 +39,10 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   private readonly tutor = inject(LocalTutorService);
   readonly focusAi = inject(FocusAiService);
   private readonly actions = inject(LearnerActivityService);
+  private readonly http = inject(HttpClient, { optional: true });
+  private readonly router = inject(Router, { optional: true });
+  private readonly injector = inject(Injector);
+  readonly nextLesson = signal<{ id: string; title: string } | null>(null);
   readonly completed = signal(false);
   readonly rewardError = signal(false);
   private readonly profiles = inject(LearnerStorageService);
@@ -64,6 +71,40 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
         this.focusAi.updateGhostMatch(this.answer?.draft ?? "", this.ghostTarget);
       }
     });
+    effect(onCleanup => {
+      const lessonId = this.lesson().id;
+      this.nextLesson.set(null);
+      if (!this.http) return;
+      const sub = this.injector.get(CurriculumDataService).loadCourse("database").subscribe({
+        next: course => {
+          const idx = course.lessons.findIndex(item => item.id === lessonId);
+          const next = idx >= 0 ? course.lessons[idx + 1] : undefined;
+          this.nextLesson.set(next ? { id: next.id, title: next.title } : null);
+        },
+        error: () => this.nextLesson.set(null)
+      });
+      onCleanup(() => sub.unsubscribe());
+    });
+  }
+
+  get nextLessonRoute(): readonly string[] {
+    const next = this.nextLesson();
+    return next ? ["/learning-paths", "database", next.id] : ["/learning-paths", "database"];
+  }
+
+  get nextLessonHref(): string {
+    return "/" + this.nextLessonRoute.map(part => encodeURIComponent(part)).join("/");
+  }
+
+  goNext(event: Event): void {
+    if (this.router) {
+      event.preventDefault();
+      void this.router.navigate(this.nextLessonRoute);
+    }
+  }
+
+  translateTitle(title: string): string {
+    return this.locale.translate("database", title);
   }
 
   get ghostTarget(): string {
@@ -180,6 +221,81 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   showHint(stage:number) {
     this.hint.set(stage);
     this.record(undefined,stage);
+  }
+  quizChoice(quizId: string): number | undefined {
+    return this.answer.quizChoices?.[quizId];
+  }
+  isQuizSolved(quiz: SceneQuiz): boolean {
+    return this.quizChoice(quiz.id) === quiz.correct;
+  }
+  solvedQuizCount(): number {
+    const quizzes = this.scene.quizzes ?? [];
+    return quizzes.filter(q => this.isQuizSolved(q)).length;
+  }
+  diagramNode(diag: VisualFlowDiagram, id: string): FlowDiagramNode | undefined {
+    return diag.nodes.find(node => node.id === id);
+  }
+  diagramGroupNodes(diag: VisualFlowDiagram, groupId: string): FlowDiagramNode[] {
+    return diag.nodes.filter(node => node.groupId === groupId);
+  }
+  diagramGroupEdges(diag: VisualFlowDiagram, groupId: string) {
+    return diag.edges.filter(edge => edge.groupId === groupId);
+  }
+  diagramNodeLabel(diag: VisualFlowDiagram, id: string): string {
+    const node = this.diagramNode(diag, id);
+    return node ? node.lines[0] || id : id;
+  }
+  diagramArrowGlyph(arrow: "-->" | "<-->" | "---", direction: "LR" | "TD"): string {
+    if (arrow === "---") return direction === "LR" ? "—" : "│";
+    if (arrow === "<-->") return direction === "LR" ? "⇄" : "⇅";
+    return direction === "LR" ? "→" : "↓";
+  }
+  checkQuiz(quizIndex: number, optionIndex: number): void {
+    const quiz = this.scene.quizzes?.[quizIndex];
+    if (!quiz || this.busy()) return;
+    const prevChoices = this.answer.quizChoices ?? {};
+    const nextChoices = { ...prevChoices, [quiz.id]: optionIndex };
+    this.answer.quizChoices = nextChoices;
+    this.failedAttempt.set(null);
+    const evaluated = evaluateDatabaseQuiz(this.scene, quizIndex, optionIndex);
+    const attemptKey = `${this.lesson().id}:${this.scene.id}:${quiz.id}`;
+    if (evaluated.correct) {
+      const allSolved = areAllSceneQuizzesSolved(this.scene, nextChoices);
+      if (allSolved) {
+        this.answer.state = "correct";
+        playHarmonicRewardChime(this.session.cursor === this.plan()!.scenes.length - 1, this.focusAi.sensoryEnabled());
+        this.feedback.set(this.a.text(
+          "أحسنت! أجبت عن أسئلة الخطوة بنجاح — يمكنك الانتقال للخطوة التالية.",
+          "Great! All questions in this step are solved — you can move to the next step."
+        ));
+      } else {
+        this.answer.state = "";
+        this.feedback.set(this.a.text(
+          "إجابة صحيحة! أكمل بقية أسئلة الخطوة لفتح الخطوة التالية.",
+          "Correct! Answer the remaining question(s) in this step to continue."
+        ));
+      }
+      this.tutor.noteAttemptResult(this.learner, "database", quiz.question, true, attemptKey);
+      this.record({ status: "correct" });
+    } else {
+      this.answer.state = "";
+      this.feedback.set(this.a.text(
+        "راجع التفسير أسفل السؤال واختر الإجابة الصحيحة للمتابعة.",
+        "Review the explanation below the question and pick the right answer to continue."
+      ));
+      this.failedAttempt.set({
+        profile: this.learner,
+        track: "database",
+        task: quiz.question,
+        attemptKey,
+        kind: "concept",
+        excerpt: quiz.options[optionIndex] ?? "",
+        observed: [evaluated.explanation, evaluated.explanation]
+      });
+      this.tutor.noteAttemptResult(this.learner, "database", quiz.question, false, attemptKey);
+      this.record({ status: "retry", errorType: "concept" });
+    }
+    this.save();
   }
   async check(attempt: number | string) {
     if (this.busy() || this.done || (typeof attempt === "string" && !attempt.trim())) return;

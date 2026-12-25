@@ -150,18 +150,33 @@ const foundationQuestions = {
   47: ["Students", 1, "DepartmentId", ["في قاموس البيانات، اكتب وظيفة DepartmentId في هذا الجدول.", "In the data dictionary, what is the role of DepartmentId?"], [["يشير إلى Departments.Id", "References Departments.Id"], ["يخزن درجة الطالب", "Stores the student’s score"]]]
 };
 
-export function databaseLessonBinding(lesson: { id: string; order: number; code?: string } | null | undefined): Record<string, unknown> | null {
-  if (!lesson || !/^database-\d{3}-/.test(lesson.id)) return null;
-  const number = lesson.order + 1;
-  if (Number(lesson.id.slice(9, 12)) !== number) return null;
+export function databaseLessonBinding(lesson: { id: string; order: number; code?: string; steps?: readonly unknown[] } | null | undefined): Record<string, unknown> | null {
+  if (!lesson) return null;
+  if (Array.isArray(lesson.steps) && lesson.steps.some(s => {
+    const step = s as Record<string, unknown> | null;
+    return !!step && Array.isArray(step["quiz"]) && step["quiz"].length > 0 && typeof step["contentMarkdown"] === "string";
+  })) {
+    return {
+      operation: "interactive-chapter",
+      fixture: { tables: [] },
+      steps: lesson.steps,
+      source: [
+        "فصل تفاعلي في أساسيات ومعمارية وتصميم قواعد البيانات.",
+        "Interactive chapter on DBMS fundamentals, architecture, and ERD."
+      ]
+    };
+  }
+  if (!/^database-\d{3}-/.test(lesson.id)) return null;
+  const number = Number(lesson.id.slice(9, 12));
   const foundation = foundationQuestions[number];
   if (foundation) return {
-    operation: "foundation", fixture: school, foundation, labId: "student-departments",
+    operation: "foundation", lessonNumber: number, fixture: school, foundation, labId: "student-departments",
     source: ["لقطة من بيانات الطلاب والأقسام في التطبيق العملي.", "A scene from the students-and-departments exercise in Practice."]
   };
   const related = relatedExamples[number];
   if (related) return {
     ...related,
+    lessonNumber: number,
     task: related.task || {
       61: ["اعرض Name وDepartmentName وScore. استخدم Unassigned لو اسم القسم مفقود، وحوّل Score إلى نص.",
         "Return Name, DepartmentName and Score. Use Unassigned for a missing department name and convert Score to text."],
@@ -182,12 +197,12 @@ export function databaseLessonBinding(lesson: { id: string; order: number; code?
         : number === 84 || number === 85 ? ["حالة تدريبية لجدول products مبنية على INSERT في الدرس 84.", "A training state for products based on the INSERT in lesson 84."]
           : operation === "schema" ? ["مخطط جدول التدريب من تعريف الدرس.", "A training table schema from the lesson."]
             : fixtureSource;
-    return { operation, fixture, tableName, sql: lesson.code, verify, task: nativeTasks[number], source, original: true,
+    return { operation, lessonNumber: number, fixture, tableName, sql: lesson.code, verify, task: nativeTasks[number], source, original: true,
       ordered: operation === "transaction" || operation === "write" || operation === "schema" };
   }
   const decision = databaseLessonCases[number];
   if (decision) return {
-    operation: "decision", fixture: { tables: [] }, decision,
+    operation: "decision", lessonNumber: number, fixture: { tables: [] }, decision,
     source: ["موقف تدريبي من موضوع الدرس.", "A case study for this lesson."]
   };
   const example = practiceExamples[number];
@@ -198,7 +213,7 @@ export function databaseLessonBinding(lesson: { id: string; order: number; code?
   if (!step || typeof step.example !== "string" || step.depends?.length) return null;
   const cases = step.cases || [];
   return {
-    operation, fixture: lab.fixture, tableName: step.table || lab.fixture.tables[0]?.name,
+    operation, lessonNumber: number, fixture: lab.fixture, tableName: step.table || lab.fixture.tables[0]?.name,
     sql: step.example, verify: step.verify, params: cases[0]?.params, setup: cases[0]?.setup,
     alternateCases: cases.slice(1), ordered: step.ordered, task: step.task,
     labId, labTitle: lab.title, source: ["مثال من تمرين مرتبط بالدرس.", "Example from a related Practice exercise."]

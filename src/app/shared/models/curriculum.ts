@@ -14,7 +14,19 @@ export interface CourseCatalogEntry extends CourseSummary {
   descriptionEn: string;
 }
 
+export interface StepQuizItem {
+  id: string;
+  questionAr: string;
+  options: readonly string[];
+  correctIndex: number;
+  explanationAr: string;
+}
+
 export interface CourseStep {
+  stepNumber?: number;
+  contentMarkdown?: string;
+  visualDiagramMermaid?: string | null;
+  quiz?: readonly StepQuizItem[];
   type?: string;
   code?: string;
   starterCode?: string;
@@ -124,6 +136,34 @@ export function parseCourseCatalog(value: unknown): readonly CourseCatalogEntry[
   });
 }
 
+function parseStepQuiz(value: unknown): readonly StepQuizItem[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+  const items: StepQuizItem[] = [];
+  for (const raw of value) {
+    if (!isRecord(raw) ||
+        !requiredText(raw["id"]) ||
+        !requiredText(raw["questionAr"]) ||
+        !Array.isArray(raw["options"]) ||
+        raw["options"].length < 2 ||
+        !raw["options"].every(requiredText) ||
+        typeof raw["correctIndex"] !== "number" ||
+        !Number.isInteger(raw["correctIndex"]) ||
+        raw["correctIndex"] < 0 ||
+        raw["correctIndex"] >= raw["options"].length ||
+        !requiredText(raw["explanationAr"])) {
+      return undefined;
+    }
+    items.push({
+      id: raw["id"],
+      questionAr: raw["questionAr"],
+      options: raw["options"],
+      correctIndex: raw["correctIndex"],
+      explanationAr: raw["explanationAr"]
+    });
+  }
+  return items.length ? items : undefined;
+}
+
 function parseStep(value: unknown): CourseStep {
   if (!isRecord(value) ||
       !requiredText(value["id"]) ||
@@ -134,6 +174,10 @@ function parseStep(value: unknown): CourseStep {
   }
   return {
     id: value["id"],
+    stepNumber: typeof value["stepNumber"] === "number" && Number.isInteger(value["stepNumber"]) ? value["stepNumber"] : undefined,
+    contentMarkdown: typeof value["contentMarkdown"] === "string" ? value["contentMarkdown"] : undefined,
+    visualDiagramMermaid: typeof value["visualDiagramMermaid"] === "string" ? value["visualDiagramMermaid"] : value["visualDiagramMermaid"] === null ? null : undefined,
+    quiz: parseStepQuiz(value["quiz"]),
     type: typeof value["type"]==="string" ? value["type"] : undefined,
     code: typeof value["code"]==="string" ? value["code"] : undefined,
     starterCode: typeof value["starterCode"]==="string" ? value["starterCode"] : undefined,

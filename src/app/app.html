@@ -21,7 +21,14 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>
         <span>{{appearance.locale() === 'en' ? 'العربية' : 'EN'}}</span>
       </button>
+      <a class="header-icon-link" routerLink="/settings" routerLinkActive="current" ariaCurrentWhenActive="page" [attr.aria-label]="appearance.text('الإعدادات','Settings')" [attr.title]="appearance.text('الإعدادات','Settings')">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="m9 3-.6 2.4-2 .9L4 5.6 2.5 8l1.7 1.9-.1 2.2L2.5 14 4 16.6l2.4-.7 2 1L9 20h3l.6-2.5 2-.9 2.4.7 1.5-2.5-1.7-1.9.1-2.2L18.5 9 17 6.5l-2.4.7-2-1L12 3z" transform="translate(1 0)"/></svg>
+      </a>
       @if(cloud.account()){
+        <a class="account-control" routerLink="/dashboard" routerLinkActive="current" [attr.aria-label]="appearance.text('لوحة المتعلم','Dashboard')" [attr.title]="appearance.text('لوحة المتعلم','Dashboard')">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          <span>{{appearance.text('لوحتي','Dashboard')}}</span>
+        </a>
         <a class="account-control" routerLink="/profile" data-header-account="manage">
           <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"/></svg>
           <span>{{appearance.text('حسابي','My account')}}</span>
@@ -44,12 +51,10 @@
           <svg aria-hidden="true" class="nav-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
             @switch(item.icon){
               @case('home'){<path d="m3 10 9-7 9 7v10H3zM9 20v-7h6v7"/>}
-              @case('dashboard'){<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>}
               @case('paths'){<path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/>}
               @case('code'){<path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-16-4 20"/>}
               @case('folder'){<path d="M3 5h7l2 3h9v12H3z"/>}
               @case('chart'){<path d="M4 20V10h3v10m3 0V4h3v16m3 0v-7h3v7M3 20h18"/>}
-              @case('settings'){<circle cx="12" cy="12" r="3"/><path d="m9 3-.6 2.4-2 .9L4 5.6 2.5 8l1.7 1.9-.1 2.2L2.5 14 4 16.6l2.4-.7 2 1L9 20h3l.6-2.5 2-.9 2.4.7 1.5-2.5-1.7-1.9.1-2.2L18.5 9 17 6.5l-2.4.7-2-1L12 3z" transform="translate(1 0)"/>}
             }
           </svg>
           <span class="nav-label">{{appearance.text(item.ar,item.en)}}</span>

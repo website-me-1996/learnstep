@@ -2,6 +2,7 @@
 import { databaseLessonBinding } from "./database-lesson-catalog.ts";
 import { databaseRecaps } from "./database-lesson-copy.ts";
 import { checkPracticeStep, practiceInputLimit } from "../../../practice/practice-check.ts";
+import { buildInteractiveChapterScenes } from "./dbms-interactive-parser.ts";
 
 const pair = value => [String(value), String(value)];
 const names = values => values.map(value => showCell(value)).join(" · ");
@@ -77,14 +78,14 @@ function queryStage(tables, key) {
   return { name: key, columns: tables.columns, rows: tables.rows };
 }
 
-function authoredFoundation(lesson, binding) {
+function authoredFoundation(lesson, binding, lessonNumber = lesson.order + 1) {
   const [name, row, column, prompt, options, second] = binding.foundation;
   const tables = binding.fixture.tables;
   const source = tables.find(item => item.name === name);
   const related = tables.find(item => item.name === second);
   return [
     ask("foundation", column, prompt, [onlyRow(source, row, [column]), ...(related ? [snapshot(related)] : [])], options, 0, {
-      note: lesson.order + 1 === 14 || lesson.order + 1 === 45 ? source.definition : undefined,
+      note: lessonNumber === 14 || lessonNumber === 45 ? source.definition : undefined,
       after: onlyRow(source, row, [column]),
       hint: second ? [
         "ابدأ من " + column + " في " + name + " وطابقه مع Id في " + second + ".",
@@ -513,10 +514,20 @@ function writeScenes(binding, before, after) {
 export async function prepareDatabaseLesson(lesson, execute) {
   const binding = databaseLessonBinding(lesson);
   if (!binding) return null;
-  const recap = binding.decision?.effect || databaseRecaps[lesson.order + 1];
+  if (binding.operation === "interactive-chapter") {
+    return {
+      lesson,
+      binding,
+      recap: lesson.summary || lesson.whyUse,
+      revision: 1,
+      scenes: buildInteractiveChapterScenes(lesson, binding.steps)
+    };
+  }
+  const lessonNumber = binding.lessonNumber ?? (lesson.order + 1);
+  const recap = binding.decision?.effect || databaseRecaps[lessonNumber];
   const plan = { lesson, binding, recap, revision: 1 };
-  if (binding.decision) return { ...plan, scenes: authoredDecision(binding.decision, lesson.order) };
-  if (binding.operation === "foundation") return { ...plan, scenes: authoredFoundation(lesson, binding) };
+  if (binding.decision) return { ...plan, scenes: authoredDecision(binding.decision, lessonNumber - 1) };
+  if (binding.operation === "foundation") return { ...plan, scenes: authoredFoundation(lesson, binding, lessonNumber) };
   if (!isPrepared(binding)) return null;
   const before = binding.sql.trim();
   const transaction = binding.operation === "transaction";

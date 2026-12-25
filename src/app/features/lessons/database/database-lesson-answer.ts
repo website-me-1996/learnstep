@@ -134,6 +134,19 @@ export function evaluateDatabaseAnswer(scene:Scene, attempt:string|number, progr
   return { status: "retry", errorType: "output" };
 }
 
+export function evaluateDatabaseQuiz(scene:Scene, quizIndex:number, choiceIndex:number):{correct:boolean;explanation:string} {
+  const quiz = scene.quizzes?.[quizIndex];
+  if (!quiz) return { correct: false, explanation: "" };
+  return { correct: choiceIndex === quiz.correct, explanation: quiz.explanation };
+}
+
+export function areAllSceneQuizzesSolved(scene:Scene, choices:Record<string,number>|undefined):boolean {
+  const quizzes = scene.quizzes;
+  if (!quizzes || !quizzes.length) return false;
+  if (!choices) return false;
+  return quizzes.every(q => choices[q.id] === q.correct);
+}
+
 export function databaseVisualRecord(plan:Plan, saved:unknown):Session {
   const value=record(saved);
   const prior=value['revision']===plan.revision?value:{};
@@ -145,10 +158,31 @@ export function databaseVisualRecord(plan:Plan, saved:unknown):Session {
       const [row, column] = key.split(":").map(Number);
       return row < scene.expected.rows.length && column < scene.expected.columns.length;
     }) : [];
+    const rawState = item["state"]==="correct"||item["state"]==="solution"?item["state"]:"";
+    let quizChoices: Record<string, number> | undefined;
+    if (scene.quizzes?.length) {
+      const savedChoices = record(item["quizChoices"]);
+      const parsedChoices: Record<string, number> = {};
+      for (const q of scene.quizzes) {
+        const picked = savedChoices[q.id];
+        if (typeof picked === "number" && Number.isInteger(picked) && picked >= 0 && picked < q.options.length) {
+          parsedChoices[q.id] = picked;
+        }
+      }
+      if (Object.keys(parsedChoices).length > 0) {
+        quizChoices = parsedChoices;
+      } else if (rawState === "correct") {
+        quizChoices = Object.fromEntries(scene.quizzes.map(q => [q.id, q.correct]));
+      }
+    }
+    const state: Answer["state"] = scene.quizzes?.length && quizChoices && Object.keys(record(item["quizChoices"])).length > 0
+      ? (areAllSceneQuizzesSolved(scene, quizChoices) ? "correct" : "")
+      : rawState;
     answers[scene.id] = {
-      state: item["state"]==="correct"||item["state"]==="solution"?item["state"]:"",
+      state,
       draft: typeof item["draft"] === "string" ? item["draft"].slice(0, practiceInputLimit) : "",
       ...(item["scaffold"] === true ? { scaffold: true } : {}),
+      ...(quizChoices ? { quizChoices } : {}),
       shaped: scene.kind === "predict" && item["shaped"] === true,
       cells
     };

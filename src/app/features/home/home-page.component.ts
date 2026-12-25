@@ -1,5 +1,15 @@
-import { TrackCompletionService, type TrackCompletion } from "../../core/services/track-completion.service";
-import { LEARNER_STORAGE } from "../../core/services/learner-storage.service";
+import { TrackCompletionService, type TrackCompletion, completedIds } from "../../core/services/track-completion.service";
+import { LEARNER_STORAGE, LearnerStorageService } from "../../core/services/learner-storage.service";
+import { AngularWorkspaceStorageService } from "../../core/services/angular-workspace-storage.service";
+import { LearnerGrowthService } from "../../core/services/learner-growth.service";
+import {
+  FocusLessonMeta,
+  LessonMasteryRecord,
+  MasteryAnalysisResult,
+  TrackKey,
+  analyzeMasteryAndRecommend
+} from "../../core/focus-ai";
+import { firstValueFrom } from "rxjs";
 import { certificateKey, parseCertificates, type CompletionCertificate } from "../../shared/models/certificates";
 import { AccountCloudService } from "../../core/services/account-cloud.service";
 import { APPEARANCE_THEMES } from "../../shared/models/appearance-preferences";
@@ -16,7 +26,6 @@ import { LearnerResumeError, LearnerResumeSelection } from "../../shared/models/
 import { LearnerProgressResult, LearnerProgressSnapshot } from "../../shared/models/learner-progress";
 import { learnerProgressErrorText } from "../../shared/utils/learner-progress-error";
 import { SavedProjectDataComponent } from "./components/saved-project-data.component";
-import { ModelPanelComponent } from "../settings/model-panel.component";
 
 interface ResumeCard {
   kind: "lesson" | "track" | "complete";
@@ -76,7 +85,7 @@ const PROGRESS_RING_RADIUS = 44;
 const PROGRESS_RING_CIRCUMFERENCE = 2 * Math.PI * PROGRESS_RING_RADIUS;
 
 @Component({
-  imports: [ModelPanelComponent, RouterLink, SavedProjectDataComponent],
+  imports: [RouterLink, SavedProjectDataComponent],
   selector: "learnstep-home-page",
   styleUrl: "./home-page.component.css",
   templateUrl: "./home-page.component.html"
@@ -104,12 +113,39 @@ export class HomePageComponent implements OnInit {
   private readonly resumeRefresh = new Subject<void>();
   private readonly completion = inject(TrackCompletionService);
   private readonly storage = inject(LEARNER_STORAGE);
+  private readonly learnerStorage = inject(LearnerStorageService, { optional: true });
+  private readonly workspace = inject(AngularWorkspaceStorageService, { optional: true });
+  private readonly growthReader = inject(LearnerGrowthService, { optional: true });
   readonly trackRows = signal<TrackCompletion[]>([]);
+  readonly mastery = signal<MasteryAnalysisResult | null>(null);
+  readonly hasSavedProject = signal(false);
   readonly certificates = signal<CompletionCertificate[] | null>(null);
   readonly latestCertificate = computed(() => [...(this.certificates() ?? [])].sort((a, b) => b.issuedAt - a.issuedAt)[0] ?? null);
   readonly trackCompleted = computed(() => {
     const rows = this.trackRows();
     return rows.length === 6 && rows.every(r => r.completed !== null) ? rows.reduce((n, r) => n + r.completed!, 0) : null;
+  });
+  readonly orderedCourses = computed<readonly CourseCatalogEntry[]>(() => {
+    const list = this.courses();
+    if (!this.signedIn() || !list.length) return list;
+    const activeTrack = this.resume()?.track;
+    const rank = (course: CourseCatalogEntry): number => {
+      if (course.track === activeTrack) return 0;
+      const row = this.trackRow(course.track);
+      const completed = row?.completed ?? 0;
+      const percent = row?.percent ?? 0;
+      if (percent >= 100) return 3;
+      if (completed > 0 || percent > 0) return 1;
+      return 2;
+    };
+    return [...list].sort((a, b) => {
+      const diff = rank(a) - rank(b);
+      if (diff !== 0) return diff;
+      const ap = this.trackRow(a.track)?.percent ?? 0;
+      const bp = this.trackRow(b.track)?.percent ?? 0;
+      if (rank(a) === 1 && ap !== bp) return bp - ap;
+      return 0;
+    });
   });
 
   readonly curriculumChart = computed<readonly CurriculumChartSegment[]>(() => {
@@ -213,6 +249,7 @@ export class HomePageComponent implements OnInit {
       let active = true;
       onCleanup(() => { active = false; });
       this.trackRows.set([]);
+      this.mastery.set(null);
       this.certificates.set(null);
       if (!profile) return;
       if (account && phase === "ready") {
@@ -224,12 +261,105 @@ export class HomePageComponent implements OnInit {
         } catch {}
       }
       void this.completion.read(profile).then(rows => {
-        if (active && !this.destroyRef.destroyed) this.trackRows.set(rows);
+        if (!active || this.destroyRef.destroyed) return;
+        this.trackRows.set(rows);
+        if (account) {
+          void this.computeMastery(profile, rows, this.progress()?.journal?.events ?? []).then(result => {
+            if (active && !this.destroyRef.destroyed) this.mastery.set(result);
+          });
+        }
       }).catch(() => {});
     });
   }
 
   trackRow(track: CourseTrack) { return this.trackRows().find(row => row.track === track); }
+  showCardProgress(track: CourseTrack): boolean {
+    const row = this.trackRow(track);
+    if (!row || row.percent === null) return false;
+    return this.signedIn() || (row.completed ?? 0) > 0 || row.percent > 0;
+  }
+  trackActionLabel(course: CourseCatalogEntry): string {
+    const row = this.trackRow(course.track);
+    if (this.signedIn()) {
+      if (row?.percent !== null && row?.percent !== undefined && row.percent >= 100) {
+        return this.appearance.text("مراجعة", "Review");
+      }
+      if (row && ((row.completed ?? 0) > 0 || (row.percent ?? 0) > 0)) {
+        return this.appearance.text("متابعة", "Continue");
+      }
+      return this.appearance.text("ابدأ المسار", "Start path");
+    }
+    return `${this.formatCount(course.totalLessons)} ${this.appearance.text("درسًا", "lessons")}`;
+  }
+  private async computeMastery(
+    profileId: string,
+    rows: TrackCompletion[],
+    events: readonly { track: string; lessonId: string; kind: string; passed?: boolean; concept?: string }[]
+  ): Promise<MasteryAnalysisResult | null> {
+    if (!this.learnerStorage || !this.curriculum.loadCompletionIndex) return null;
+    try {
+      const index = await firstValueFrom(this.curriculum.loadCompletionIndex());
+      const growth = this.learnerStorage.read("growth", profileId);
+      const csharp = this.learnerStorage.read("csharp", profileId);
+      const angular = this.workspace ? await this.workspace.read(profileId).catch(() => null) : null;
+      const curriculumByTrack: Record<TrackKey, FocusLessonMeta[]> = {};
+      const historyMap: Record<string, LessonMasteryRecord> = {};
+      const lessonIdByLegacy = new Map<string, string>();
+      const conceptByLessonId = new Map<string, string>();
+      for (const ev of events) {
+        if (ev.concept && !conceptByLessonId.has(ev.lessonId)) conceptByLessonId.set(ev.lessonId, ev.concept);
+      }
+      for (const course of index) {
+        const saved = course.track === "angular" ? angular : course.track === "csharp" ? csharp : growth;
+        const solvedSet = saved?.ok ? completedIds(course, saved.value) : null;
+        curriculumByTrack[course.track] = course.lessons.map((lesson, idx) => {
+          if (lesson.legacyId) lessonIdByLegacy.set(lesson.legacyId, lesson.id);
+          if (solvedSet?.has(lesson.id)) {
+            historyMap[lesson.id] = { ...(historyMap[lesson.id] ?? {}), solved: true, opened: true };
+          }
+          const title = conceptByLessonId.get(lesson.id)
+            ?? (lesson.legacyId ? conceptByLessonId.get(lesson.legacyId) : undefined)
+            ?? `${this.cardTitle(course.track)} #${idx + 1}`;
+          return { id: lesson.id, trackKey: course.track, title, task: title };
+        });
+      }
+      for (const ev of events) {
+        const canonicalId = lessonIdByLegacy.get(ev.lessonId) ?? ev.lessonId;
+        const rec = historyMap[canonicalId] ?? {};
+        rec.opened = true;
+        if (ev.kind === "attempt" && ev.passed === false) rec.attempts = (rec.attempts ?? 0) + 1;
+        if (ev.kind === "hint") rec.scaffoldUsed = true;
+        historyMap[canonicalId] = rec;
+      }
+      const activeRow = rows.find(r => r.next !== null) ?? rows[0];
+      const currentTrack: TrackKey = activeRow?.track ?? "html";
+      const trackLessons = curriculumByTrack[currentTrack] ?? [];
+      const currentIdx = activeRow?.next ? Math.max(0, trackLessons.findIndex(l => l.id === activeRow.next)) : 0;
+      return analyzeMasteryAndRecommend(historyMap, curriculumByTrack, currentTrack, currentIdx);
+    } catch {
+      return null;
+    }
+  }
+  private refreshSavedProjectFlag(): void {
+    try {
+      const result = this.growthReader?.read();
+      if (!result || !result.ok || !result.value) {
+        this.hasSavedProject.set(false);
+        return;
+      }
+      const data = result.value.projectData;
+      this.hasSavedProject.set(
+        result.value.projectParts.length > 0 ||
+        data.todos.length > 0 ||
+        data.note.length > 0 ||
+        data.gallery.length > 0 ||
+        data.pageSection.title !== "ما أتعلمه الآن" ||
+        data.pageSection.description !== "أبني صفحة شخصية خطوة خطوة."
+      );
+    } catch {
+      this.hasSavedProject.set(false);
+    }
+  }
   trackColor(track: CourseTrack): string { return TRACK_COLORS[track]; }
   certDate(at: number) { return new Intl.DateTimeFormat(this.appearance.locale() === "en" ? "en-US" : "ar-EG", { dateStyle: "medium" }).format(at); }
   certificateTitle(track: CourseTrack) { const course = this.courses().find(x => x.track === track); return course ? this.courseTitle(course) : track; }
@@ -243,6 +373,7 @@ export class HomePageComponent implements OnInit {
   refreshLearner(): void {
     this.loadProgress();
     this.loadResume();
+    this.refreshSavedProjectFlag();
   }
 
   loadCatalog(): void {

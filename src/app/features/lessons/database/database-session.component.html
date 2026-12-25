@@ -27,6 +27,151 @@
     <learnstep-lesson-agent-guide track="database" [lessonId]="lesson().legacyId || lesson().id"
       [stepId]="'visual-'+scene.id" [concept]="lesson().title" [task]="label(scene.prompt)"
       [activity]="scene.kind" [failed]="!!failedAttempt()" [verified]="done" />
+    @if (scene.blocks?.length) {
+      <div class="dbms-interactive-step">
+        @for (block of scene.blocks; track $index) {
+          @switch (block.kind) {
+            @case ('heading') {
+              <h4 class="dbms-step-heading">{{ block.text }}</h4>
+            }
+            @case ('paragraph') {
+              <p class="dbms-step-para">@for (run of block.runs; track $index) {@switch (run.kind) {@case ('strong') {<strong>{{ run.text }}</strong>}@case ('em') {<em>{{ run.text }}</em>}@case ('code') {<code dir="ltr">{{ run.text }}</code>}@case ('br') {<br>}@default {{{ run.text }}}}}</p>
+            }
+            @case ('blockquote') {
+              <blockquote class="dbms-step-quote">@for (run of block.runs; track $index) {@switch (run.kind) {@case ('strong') {<strong>{{ run.text }}</strong>}@case ('em') {<em>{{ run.text }}</em>}@case ('code') {<code dir="ltr">{{ run.text }}</code>}@case ('br') {<br>}@default {{{ run.text }}}}}</blockquote>
+            }
+            @case ('list') {
+              @if (block.ordered) {
+                <ol class="dbms-list">
+                  @for (item of block.items; track $index) {
+                    <li>@for (run of item; track $index) {@switch (run.kind) {@case ('strong') {<strong>{{ run.text }}</strong>}@case ('em') {<em>{{ run.text }}</em>}@case ('code') {<code dir="ltr">{{ run.text }}</code>}@case ('br') {<br>}@default {{{ run.text }}}}}</li>
+                  }
+                </ol>
+              } @else {
+                <ul class="dbms-list">
+                  @for (item of block.items; track $index) {
+                    <li>@for (run of item; track $index) {@switch (run.kind) {@case ('strong') {<strong>{{ run.text }}</strong>}@case ('em') {<em>{{ run.text }}</em>}@case ('code') {<code dir="ltr">{{ run.text }}</code>}@case ('br') {<br>}@default {{{ run.text }}}}}</li>
+                  }
+                </ul>
+              }
+            }
+            @case ('table') {
+              <ng-container *ngTemplateOutlet="grid; context: {$implicit: block.table}" />
+            }
+          }
+        }
+
+        @if (scene.diagram; as diag) {
+          <figure class="dbms-diagram" [attr.data-direction]="diag.direction" [attr.aria-label]="a.text('مخطط بصري للخطوة','Visual diagram for this step')">
+            <figcaption class="dbms-diagram-title">{{ a.text('الخريطة البصرية','Visual diagram') }}</figcaption>
+            @if (diag.groups.length) {
+              <div class="dbms-diagram-groups">
+                @for (group of diag.groups; track group.id) {
+                  <div class="dbms-diagram-group">
+                    <h5>{{ group.title }}</h5>
+                    <div class="dbms-diagram-nodes" [class.is-lr]="diag.direction === 'LR'" [class.is-td]="diag.direction === 'TD'">
+                      @for (node of diagramGroupNodes(diag, group.id); track node.id) {
+                        <div class="dbms-node" [attr.data-shape]="node.shape">
+                          @for (line of node.lines; track $index) {
+                            <span [class.node-primary]="$index === 0">{{ line }}</span>
+                          }
+                        </div>
+                      }
+                    </div>
+                    @if (diagramGroupEdges(diag, group.id).length) {
+                      <div class="dbms-diagram-edges">
+                        @for (edge of diagramGroupEdges(diag, group.id); track $index) {
+                          <div class="dbms-edge">
+                            <span class="edge-node">{{ diagramNodeLabel(diag, edge.from) }}</span>
+                            <span class="edge-connector">
+                              <span class="edge-arrow" aria-hidden="true">{{ diagramArrowGlyph(edge.arrow, diag.direction) }}</span>
+                              @if (edge.label) { <small>{{ edge.label }}</small> }
+                            </span>
+                            <span class="edge-node">{{ diagramNodeLabel(diag, edge.to) }}</span>
+                          </div>
+                        }
+                      </div>
+                    }
+                  </div>
+                }
+              </div>
+            } @else {
+              <div class="dbms-diagram-nodes" [class.is-lr]="diag.direction === 'LR'" [class.is-td]="diag.direction === 'TD'">
+                @for (node of diag.nodes; track node.id; let idx = $index) {
+                  <div class="dbms-node" [attr.data-shape]="node.shape">
+                    @for (line of node.lines; track $index) {
+                      <span [class.node-primary]="$index === 0">{{ line }}</span>
+                    }
+                  </div>
+                }
+              </div>
+              @if (diag.edges.length) {
+                <div class="dbms-diagram-edges">
+                  @for (edge of diag.edges; track $index) {
+                    <div class="dbms-edge">
+                      <span class="edge-node">{{ diagramNodeLabel(diag, edge.from) }}</span>
+                      <span class="edge-connector">
+                        <span class="edge-arrow" aria-hidden="true">{{ diagramArrowGlyph(edge.arrow, diag.direction) }}</span>
+                        @if (edge.label) { <small>{{ edge.label }}</small> }
+                      </span>
+                      <span class="edge-node">{{ diagramNodeLabel(diag, edge.to) }}</span>
+                    </div>
+                  }
+                </div>
+              }
+            }
+          </figure>
+        }
+
+        @if (scene.quizzes?.length) {
+          <section class="dbms-quiz-section" [attr.aria-label]="a.text('اختبار الخطوة','Step quiz')">
+            <div class="dbms-quiz-head">
+              <h4>{{ a.text('اختبار الخطوة — أجب للمتابعة','Step quiz — answer to continue') }}</h4>
+              <span class="dbms-quiz-progress">{{ solvedQuizCount() }} / {{ scene.quizzes!.length }}</span>
+            </div>
+            @for (q of scene.quizzes!; track q.id; let qi = $index) {
+              @let picked = quizChoice(q.id);
+              @let solved = isQuizSolved(q);
+              <article class="dbms-quiz-card" [class.is-solved]="solved" [attr.data-quiz-id]="q.id">
+                <p class="dbms-quiz-question"><strong>{{ qi + 1 }}.</strong> {{ q.question }}</p>
+                <div class="dbms-quiz-options">
+                  @for (opt of q.options; track $index; let oi = $index) {
+                    <button
+                      type="button"
+                      class="choice quiz-option"
+                      [class.selected-correct]="picked === oi && oi === q.correct"
+                      [class.selected-wrong]="picked === oi && oi !== q.correct"
+                      [attr.aria-pressed]="picked === oi"
+                      [disabled]="busy()"
+                      (click)="checkQuiz(qi, oi)">
+                      {{ opt }}
+                    </button>
+                  }
+                </div>
+                @if (picked !== undefined) {
+                  <div class="quiz-explanation" [class.is-correct]="solved" [class.is-wrong]="!solved" role="status">
+                    <strong>{{ solved ? a.text('✓ إجابة صحيحة','✓ Correct answer') : a.text('✕ ليست الإجابة الصحيحة — راجع التفسير وحاول مجدداً','✕ Not quite — review the explanation and try again') }}</strong>
+                    <p>{{ q.explanation }}</p>
+                  </div>
+                }
+              </article>
+            }
+            @if (!done) {
+              <p class="dbms-quiz-gate">{{ a.text('أجب بشكل صحيح عن جميع أسئلة الاختبار في هذه الخطوة لفتح الخطوة التالية.','Answer all quiz questions in this step correctly to unlock the next step.') }}</p>
+            }
+          </section>
+        }
+
+        @if (!done && !failedAttempt()) {
+          @if (scene.hint && !hint()) { <button type="button" (click)="showHint(1)">{{ a.text('تلميح 1 — يوجّه انتباهك','Hint 1 — directs focus') }}</button> }
+          @if (hint()) {
+            <p class="dbms-hint-text">{{ label(scene.hint) }}</p>
+            @if (scene.detail && hint() === 1) { <button type="button" (click)="showHint(2)">{{ a.text('تلميح 2 — يشرح القاعدة','Hint 2 — explains the rule') }}</button> }
+            @if (hint() === 2) { <p class="dbms-hint-text">{{ label(scene.detail) }}</p> }
+          }
+        }
+      </div>
+    } @else {
     @if (scene.focus && !done) { <p>{{ label(scene.focus) }}</p> }
     @for (t of scene.tables; track $index) {
       <ng-container *ngTemplateOutlet="grid; context: {$implicit:t}" />
@@ -66,6 +211,7 @@
       }
       }
     }
+    }
     @if(failedAttempt(); as failedCheck){
       @for(attempt of [failedCheck]; track attempt){
         <learnstep-attempt-coach [attempt]="attempt" (hintShown)="showHint($event)" />
@@ -85,6 +231,13 @@
   }
     @if (completed()) {
       <strong class="completion">{{ a.text('الدرس مكتمل','Lesson complete') }}</strong>
+      <a class="next next-lesson-link" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-inline-start:.6rem;padding:.55rem .95rem;border-radius:.65rem;text-decoration:none" [href]="nextLessonHref" (click)="goNext($event)">
+        @if (nextLesson(); as next) {
+          {{ a.text('الدرس التالي','Next lesson') }}: <bdi>{{ translateTitle(next.title) }}</bdi> <span aria-hidden="true">{{ a.locale() === 'en' ? '→' : '←' }}</span>
+        } @else {
+          {{ a.text('العودة إلى قائمة الدروس','Back to lesson list') }} <span aria-hidden="true">{{ a.locale() === 'en' ? '→' : '←' }}</span>
+        }
+      </a>
     } @else if (session.cursor === p.scenes.length-1 && done) {
       @if (verification.verified) {
         <button type="button" class="finish submit" [disabled]="busy() || storageError()" (click)="finish()">{{ a.text('أضف لمشروعي وأكمل الدرس','Add to project and finish') }}</button>

@@ -1,5 +1,7 @@
 import { TestBed } from "@angular/core/testing";
 import { beforeEach, describe, expect, it } from "vitest";
+import databaseCourse from "../../../../../database-lessons.json";
+import { parseCourseDocument } from "../../../shared/models/curriculum";
 import { LEARNER_STORAGE } from "../../../core/services/learner-storage.service";
 import { DatabaseSessionComponent } from "./database-session.component";
 
@@ -90,5 +92,103 @@ describe("Database lesson sessions", () => {
     await db.finish();
     expect(db.completed()).toBe(false);
     expect(values.has("khotwa-v1")).toBe(false);
+  });
+
+  it("renders interactive DBMS tables, Mermaid diagrams, and gates step completion on all quizzes with explanations", async () => {
+    const course = parseCourseDocument(databaseCourse, "database");
+    expect(course.totalLessons).toBe(134);
+
+    const ch1Lesson1 = course.lessons.find(l => l.id === "dbms-ch01-l01")!;
+    expect(ch1Lesson1).toBeTruthy();
+    expect(ch1Lesson1.legacyId).toBe("database:124");
+    expect(ch1Lesson1.steps).toHaveLength(8);
+
+    const fixture = TestBed.createComponent(DatabaseSessionComponent);
+    fixture.componentRef.setInput("order", 0);
+    fixture.componentRef.setInput("lesson", ch1Lesson1);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const db = fixture.componentInstance;
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelector(".dbms-diagram")).not.toBeNull();
+    expect(root.querySelectorAll(".dbms-quiz-card")).toHaveLength(2);
+    expect(db.done).toBe(false);
+
+    // Move is blocked until all quizzes in step 1 are solved
+    db.move(1);
+    expect(db.session.cursor).toBe(0);
+
+    // Answering only Q1 correctly keeps step incomplete and reveals explanation
+    const q1 = db.scene.quizzes![0];
+    const q2 = db.scene.quizzes![1];
+    db.checkQuiz(0, q1.correct);
+    fixture.detectChanges();
+    expect(db.done).toBe(false);
+    expect(root.querySelector(`[data-quiz-id="${q1.id}"] .quiz-explanation`)?.textContent).toContain(q1.explanation);
+    db.move(1);
+    expect(db.session.cursor).toBe(0);
+
+    // Wrong answer on Q2 keeps step incomplete and shows explanation
+    const wrongIdx = (q2.correct + 1) % q2.options.length;
+    db.checkQuiz(1, wrongIdx);
+    fixture.detectChanges();
+    expect(db.done).toBe(false);
+    expect(root.querySelector(`[data-quiz-id="${q2.id}"] .quiz-explanation.is-wrong`)?.textContent).toContain(q2.explanation);
+
+    // Correct answer on Q2 completes step 1 and unlocks move(1)
+    db.checkQuiz(1, q2.correct);
+    fixture.detectChanges();
+    expect(db.done).toBe(true);
+    db.move(1);
+    fixture.detectChanges();
+    expect(db.session.cursor).toBe(1);
+
+    // Step 2 has a Markdown table rendered via the native #grid table template
+    expect(root.querySelector("table")).not.toBeNull();
+
+    // Complete remaining steps and verify finish records completion under database:124
+    for (let s = 1; s < ch1Lesson1.steps.length; s++) {
+      expect(db.session.cursor).toBe(s);
+      const quizzes = db.scene.quizzes!;
+      quizzes.forEach((quiz, qi) => db.checkQuiz(qi, quiz.correct));
+      expect(db.done).toBe(true);
+      if (s < ch1Lesson1.steps.length - 1) db.move(1);
+    }
+    await db.finish();
+    expect(db.completed()).toBe(true);
+    expect(JSON.parse(values.get("khotwa-growth-v1")!).completed).toContain("database:124");
+    fixture.destroy();
+
+    // Verify subgraph diagram (dbms-ch01-l02 step 5), table + LR diagram (dbms-ch02-l07), and weak entity double-rect (dbms-ch03-l10)
+    const ch1Lesson2 = course.lessons.find(l => l.id === "dbms-ch01-l02")!;
+    const f2 = TestBed.createComponent(DatabaseSessionComponent);
+    f2.componentRef.setInput("order", 1);
+    f2.componentRef.setInput("lesson", ch1Lesson2);
+    f2.detectChanges();
+    await f2.whenStable();
+    for (let s = 0; s < 4; s++) {
+      f2.componentInstance.scene.quizzes!.forEach((quiz, qi) => f2.componentInstance.checkQuiz(qi, quiz.correct));
+      f2.componentInstance.move(1);
+    }
+    f2.detectChanges();
+    expect((f2.nativeElement as HTMLElement).querySelectorAll(".dbms-diagram-group")).toHaveLength(2);
+    expect((f2.nativeElement as HTMLElement).querySelectorAll('[data-shape="cylinder"]').length).toBeGreaterThan(0);
+    f2.destroy();
+
+    const ch3Lesson10 = course.lessons.find(l => l.id === "dbms-ch03-l10")!;
+    const f3 = TestBed.createComponent(DatabaseSessionComponent);
+    f3.componentRef.setInput("order", 9);
+    f3.componentRef.setInput("lesson", ch3Lesson10);
+    f3.detectChanges();
+    await f3.whenStable();
+    for (let s = 0; s < 2; s++) {
+      f3.componentInstance.scene.quizzes!.forEach((quiz, qi) => f3.componentInstance.checkQuiz(qi, quiz.correct));
+      f3.componentInstance.move(1);
+    }
+    f3.detectChanges();
+    expect((f3.nativeElement as HTMLElement).querySelector('[data-shape="double-rect"]')).not.toBeNull();
+    f3.destroy();
   });
 });

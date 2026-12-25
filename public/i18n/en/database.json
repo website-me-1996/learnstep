@@ -5806,6 +5806,20 @@
     "ffdd6715a5798a05": "Check which table side must preserve unmatched rows and whether the join key is unique. Have you checked replacing `inventory_items` to achieve “Compare the name with the responsibility.”?",
     "ffdfdf6930fbd21b": "In “IN and BETWEEN for lists and real fields”, look at `decision_context` and think about the wording needed to accomplish “Make the effect of the decision checkable.”.",
     "ffe2530a3002d000": "Follow the engine question for “Index and when the engine does not use it”, perform the small modification, and then compare the result to the work base.",
-    "fffdbd1f4b8098e9": "The scope of decision in “SQL injection and parameterized queries” within the context of the pharmacy, shares and school while keeping the unknown clear."
+    "fffdbd1f4b8098e9": "The scope of decision in “SQL injection and parameterized queries” within the context of the pharmacy, shares and school while keeping the unknown clear.",
+    "05f344e1fead7be7": "A connected journey starting from DBMS fundamentals, architecture, and ERD modeling, then system analysis, table design, and tested SQL, ending with reviewable pharmacy, POS, and school projects.",
+    "814f4a4bda3d758f": "Chapter 1: Database and Database Users",
+    "423b4ec533cc054d": "Chapter 2: Database System Concepts & Architecture",
+    "1753915f5ad98c4b": "Chapter 3: Entity-Relationship Model (ERD)",
+    "c2a7ee238fdd34bd": "Lesson 1: Database Fundamentals and DBMS",
+    "43bee90990079c6b": "Lesson 2: University Case Study and Why We Left File Processing",
+    "6a0a73c64993dc32": "Lesson 3: Advanced Database Characteristics, Team Roles, and DBMS Advantages",
+    "52be814b725f2a23": "Lesson 4: Data Abstraction, Data Models, and Schema",
+    "4435fd8cba5bab90": "Lesson 5: Database State, Three-Schema Architecture, and DBMS Languages",
+    "2e610ad46059b52e": "Lesson 6: Inside the DBMS Engine, Utilities, and Centralized Systems",
+    "917361172d538ed3": "Lesson 7: Client/Server Architecture (Two-Tier & Three-Tier)",
+    "59518b61eb3d7ca1": "Lesson 8: Introduction to the Entity-Relationship (ER) Model",
+    "477acf45d60482e5": "Lesson 9: Classifying Attributes in ERD",
+    "82e08001cdbd13d3": "Lesson 10: ERD Notation, Key Attributes, and Weak Entities"
   }
 }
