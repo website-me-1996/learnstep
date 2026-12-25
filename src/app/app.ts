@@ -1,9 +1,8 @@
 import {AccountCloudService} from "./core/services/account-cloud.service";
-import {LearningFeedbackService} from "./core/services/learning-feedback.service";
-import {LinkedProgressService} from "./features/settings/linked-progress.service";
+import {LearnerStorageService} from "./core/services/learner-storage.service";
 import { ConfirmationComponent } from "./shared/confirmation.component";
 import { ConfirmationService } from "./core/services/confirmation.service";
-import { afterEveryRender, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from "@angular/core";
+import { afterEveryRender, Component, ComponentRef, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild, ViewContainerRef } from "@angular/core";
 import { NavigationEnd, NavigationSkipped, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
 import { AppearancePreferencesService } from "./core/services/appearance-preferences.service";
@@ -17,7 +16,6 @@ import { PracticeHostComponent } from "./features/practice/practice-host.compone
   templateUrl: "./app.html"
 })
 export class App {
-  readonly rewards=inject(LearningFeedbackService);
   readonly confirmation = inject(ConfirmationService);
   readonly appearance = inject(AppearancePreferencesService);
   readonly cloud = inject(AccountCloudService);
@@ -30,6 +28,9 @@ export class App {
     ["/home", "/dashboard", "/profile", "/learning-paths", "/project", "/practice", "/progress", "/settings"].includes(this.routePath()));
   readonly menuExpanded = computed(() => this.wide() ? !this.sidebarCollapsed() : this.mobileMenuOpen());
   readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>("menuToggle");
+  readonly searchHost = viewChild("searchHost", { read: ViewContainerRef });
+  private searchRef?: ComponentRef<{ open(): void; close(): void; isOpen(): boolean }>;
+  private openingSearch = false;
   readonly navItems = [
     {route:"/home",ar:"الرئيسية",en:"Home",icon:"home"},
     {route:"/learning-paths",ar:"المسارات",en:"Learning paths",icon:"paths"},
@@ -38,6 +39,23 @@ export class App {
     {route:"/progress",ar:"تقدمي",en:"Progress",icon:"chart"}
   ] as const;
   
+  async openSearch(): Promise<void> {
+    if (this.searchRef) {
+      this.searchRef.instance.open();
+      return;
+    }
+    if (this.openingSearch) return;
+    const host = this.searchHost();
+    if (!host) return;
+    this.openingSearch = true;
+    try {
+      const { GlobalSearchDialogComponent } = await import("./shared/global-search-dialog.component");
+      this.searchRef = host.createComponent(GlobalSearchDialogComponent);
+    } finally {
+      this.openingSearch = false;
+    }
+  }
+
   toggleMenu(): void {
     if (this.sidebar()) this.sidebarCollapsed.update(value => !value);
     else if (!this.wide()) this.mobileMenuOpen.update(value => !value);
@@ -65,23 +83,47 @@ export class App {
     const resize=()=>{this.wide.set(media.matches);this.mobileMenuOpen.set(false);};
     media.addEventListener("change",resize);
     ref.onDestroy(()=>media.removeEventListener("change",resize));
-    const sync=inject(LinkedProgressService);
+    const injector = inject(Injector);
+    const learnerStorage = inject(LearnerStorageService);
     const cloud=this.cloud;
     cloud.start(()=>!ref.destroyed && !document.hidden && ["/home","/dashboard", "/profile","/learning-paths","/progress","/settings"].includes(this.path),()=>["/home","/dashboard", "/profile","/settings"].includes(this.path));
     ref.onDestroy(()=>cloud.stop());
     // Do not replace stored progress while an editor or exercise is open.
     const available=()=>!cloud.isBound() && !cloud.account() && !ref.destroyed && !document.hidden && navigator.onLine &&
       ["/home","/dashboard", "/profile","/learning-paths","/progress"].includes(this.path);
-    const refresh=()=>{void sync.background(available).then(changed=>{
-      if(changed && !ref.destroyed) this.appearance.refreshStars();
-    });};
+    const hasLegacyAutoSync=()=>{
+      try{
+        const active=learnerStorage.activeProfile();
+        if(!active.ok)return false;
+        const id=active.value.profile.id;
+        return globalThis.localStorage?.getItem("learnstep-auto-sync-v1:"+id)==="1" &&
+          !!globalThis.localStorage?.getItem("learnstep-sync-code-v1:"+id);
+      }catch{return false;}
+    };
+    const refresh=()=>{
+      if(!available()||!hasLegacyAutoSync())return;
+      void import("./features/settings/linked-progress.service").then(({LinkedProgressService})=>{
+        if(ref.destroyed||!available())return;
+        void injector.get(LinkedProgressService).background(available).then(changed=>{
+          if(changed && !ref.destroyed) this.appearance.refreshStars();
+        });
+      }).catch(()=>{});
+    };
     // Another tab writes the timestamp only after applying all merged records.
     const imported=(event:StorageEvent)=>{
-      if(event.newValue && sync.profile && event.key==="learnstep-sync-time-v1:"+sync.profile.id){
+      const active=learnerStorage.activeProfile();
+      if(event.newValue && active.ok && event.key==="learnstep-sync-time-v1:"+active.value.profile.id){
         this.appearance.refreshStars();
         window.dispatchEvent(new Event("steplearn:progress-imported"));
       }
     };
+    const onGlobalKey = (event: KeyboardEvent) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        void this.openSearch();
+      }
+    };
+    window.addEventListener("keydown", onGlobalKey);
     window.addEventListener("storage",imported);
     const timer=window.setInterval(refresh,60000);
     window.addEventListener("online",refresh);
@@ -89,6 +131,7 @@ export class App {
     ref.onDestroy(()=>{
       this.cancel();
       clearInterval(timer);
+      window.removeEventListener("keydown", onGlobalKey);
       window.removeEventListener("storage",imported);
       window.removeEventListener("online",refresh);
       document.removeEventListener("visibilitychange",refresh);

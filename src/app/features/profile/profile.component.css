@@ -4,3 +4,5 @@
 .hero{background:var(--ui-heading-bg)}
 .stats article{border-block-start:3px solid var(--app-accent)}
 .track button,.name-field input{border-radius:var(--ui-control-radius)}
+.cert-actions{display:flex;flex-wrap:wrap;gap:6px}
+.cert-actions button{flex:1 1 auto;font-size:.9rem}

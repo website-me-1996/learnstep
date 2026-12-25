@@ -8,6 +8,19 @@ export const DEFAULT_MODEL = Object.freeze({
   model: "openai/gpt-4.1-mini"
 });
 
+const TRUSTED_MODEL_ORIGINS = new Set([
+  "https://openrouter.ai",
+  "https://api.openai.com",
+  "https://api.anthropic.com",
+  "https://generativelanguage.googleapis.com",
+  "https://api.groq.com",
+  "https://api.together.xyz",
+  "https://api.mistral.ai",
+  "https://api.deepseek.com",
+  "https://api.fireworks.ai",
+  "https://api.x.ai"
+]);
+
 const MAXIMUM = Object.freeze({ duration: 35000, depth: 5, invocations: 14, contacts: 32, steps: 8 });
 const REQUEST_SCHEMA = {
   type: "object",
@@ -37,6 +50,13 @@ export function setModelConfiguration(configuration, origin = globalThis.locatio
       throw new Error("تحقق من عنوان المزوّد واسم النموذج والمفتاح.");
     }
     if (!key && configuration.keyless !== true) throw new Error("أدخل مفتاح النموذج أو اختر مزوّدًا يعمل بدونه.");
+    if (key && !TRUSTED_MODEL_ORIGINS.has(url.origin) && configuration.confirmCustomOrigin !== true) {
+      const confirmed = typeof globalThis.confirm === "function"
+        && globalThis.confirm(`هل أنت متأكد من إرسال مفتاح API إلى نطاق غير قياسي (${url.origin})؟`);
+      if (!confirmed) {
+        throw new Error("يلزم تأكيد صريح قبل إرسال مفتاح API إلى نطاق غير موثوق.");
+      }
+    }
     const base = url.pathname.replace(/\/+$/, "");
     url.pathname = base.endsWith("/chat/completions") ? base : base + "/chat/completions";
     profile = Object.freeze({ endpoint: url.href, model, key });

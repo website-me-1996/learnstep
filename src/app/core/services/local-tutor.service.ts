@@ -1,4 +1,4 @@
-import { Injectable, computed, inject, signal } from "@angular/core";
+import { DestroyRef, Injectable, computed, inject, signal } from "@angular/core";
 import { WeeklyCoachingSummary } from "../../shared/models/learner-progress";
 import { chooseTrustedWorkout } from "../tutor/hybrid-tutor-policy";
 import { LEARNER_STORAGE } from "./learner-storage.service";
@@ -83,6 +83,7 @@ export function trustedWeeklyPlan(summary: WeeklyCoachingSummary) {
 
 @Injectable({ providedIn: "root" })
 export class LocalTutorService {
+  private readonly destroyRef = inject(DestroyRef);
   private readonly storage = inject(LEARNER_STORAGE) as Storage | null;
   private readonly learnerModel = inject(LearnerModelService);
   private readonly revision = signal(0);
@@ -115,6 +116,11 @@ export class LocalTutorService {
       window.addEventListener("steplearn:progress-saved", bump);
       window.addEventListener("steplearn:progress-imported", bump);
       window.addEventListener("storage", bump);
+      this.destroyRef.onDestroy(() => {
+        window.removeEventListener("steplearn:progress-saved", bump);
+        window.removeEventListener("steplearn:progress-imported", bump);
+        window.removeEventListener("storage", bump);
+      });
     }
   }
 

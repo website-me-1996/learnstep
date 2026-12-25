@@ -45,13 +45,18 @@ export class AngularSessionComponent implements OnInit {
   readonly warning=signal("");
   readonly done=signal(false);
   readonly hints=signal(0);
+  readonly activeStep=signal(0);
   private exported="";
   readonly building=signal(false);
   readonly terminal=signal("");
   private buildController?:AbortController;
   private verifiedBuild="";
+  private autoSaveTimer?:ReturnType<typeof setTimeout>;
   constructor(){
-    this.ref.onDestroy(()=>this.cancelBuild());
+    this.ref.onDestroy(()=>{
+      this.cancelBuild();
+      clearTimeout(this.autoSaveTimer);
+    });
     effect(() => {
       if (this.focusAi.ghostEnabled() && this.ready()) {
         this.focusAi.updateGhostMatch(this.files[this.path] ?? "", this.ghostTarget);
@@ -110,6 +115,57 @@ export class AngularSessionComponent implements OnInit {
   get key(){return this.mode+"/"+this.lesson().id;}
   tr(text:string){return this.locale.translate("angular",text);}
 
+  private autoDraftKey(stepId=this.step?.id??"0",mode=this.mode):string {
+    return `ls-autosave-draft:angular:${this.store.profile||"default"}:${this.lesson().id}:${mode}:${stepId}`;
+  }
+  private readAutoDraft(key=this.autoDraftKey()):{path?:string;files?:Record<string,string>}|null {
+    try {
+      const raw=this.store.storage?.getItem(key);
+      if(!raw) return null;
+      const parsed=JSON.parse(raw) as unknown;
+      if(!parsed || typeof parsed!=="object" || Array.isArray(parsed)) return null;
+      const obj=parsed as Record<string,unknown>;
+      if(!obj["files"] || typeof obj["files"]!=="object" || Array.isArray(obj["files"])) return null;
+      const files:Record<string,string>={};
+      for(const [k,v] of Object.entries(obj["files"] as Record<string,unknown>)){
+        if(isAllowedProjectPath(k) && typeof v==="string" && v.length<=500000) files[k]=v;
+      }
+      if(!Object.keys(files).length) return null;
+      const path=typeof obj["path"]==="string" && isAllowedProjectPath(obj["path"]) && obj["path"] in files ? obj["path"] : undefined;
+      return {path,files};
+    } catch { return null; }
+  }
+  private clearAutoDraft(key=this.autoDraftKey()):void {
+    try { this.store.storage?.removeItem(key); } catch { /* ignore */ }
+  }
+  private restoreAutoDraft():void {
+    const draft=this.readAutoDraft();
+    if(!draft?.files) return;
+    let changed=false;
+    for(const [filePath,content] of Object.entries(draft.files)){
+      if(this.files[filePath]!==content){
+        this.files[filePath]=content;
+        changed=true;
+      }
+    }
+    if(draft.path) this.path=draft.path;
+    if(changed){
+      this.dirty.set(true);
+      this.message.set(this.a.text("تمت استعادة مسودتك تلقائيًا","Draft restored automatically"));
+    }
+  }
+  private scheduleAutoSave():void {
+    clearTimeout(this.autoSaveTimer);
+    const key=this.autoDraftKey();
+    this.autoSaveTimer=setTimeout(()=>{
+      if(this.ref.destroyed || this.busy() || this.building()) return;
+      try {
+        this.store.storage?.setItem(key,JSON.stringify({path:this.path,files:this.files}));
+        if(!this.message()) this.message.set(this.a.text("تم حفظ المسودة تلقائيًا","Draft auto-saved"));
+      } catch { /* ignore storage quota errors */ }
+    },2000);
+  }
+
   async ngOnInit(){
     try{
       const profile=this.store.profile;
@@ -125,7 +181,9 @@ export class AngularSessionComponent implements OnInit {
       const id=p.stepByLesson?.[lesson.id];
       this.index=Math.max(0,lesson.steps.findIndex(s=>s.id===id));
       if(this.index>2 && (lesson.command || typeof this.session.snapshots[this.key]!=="string")) this.index=2;
+      this.activeStep.set(this.index);
       this.done.set(p.completed?.includes(lesson.id)??false);
+      this.restoreAutoDraft();
       this.ready.set(true);
     } catch {
       this.warning.set(this.a.text("تعذر فتح مساحة العمل. لم نغيّر ملفاتك.","Cannot open workspace. Files unchanged."));
@@ -146,6 +204,7 @@ export class AngularSessionComponent implements OnInit {
     if (this.focusAi.ghostEnabled()) {
       this.focusAi.updateGhostMatch(code, this.ghostTarget);
     }
+    this.scheduleAutoSave();
   }
   applyGhostCode(snippet:string){
     this.path = this.target;
@@ -162,6 +221,8 @@ export class AngularSessionComponent implements OnInit {
     this.runBenefit.set(null);
     this.warning.set("");
     this.message.set(""); this.failedAttempt.set(null);
+    const priorDraftKey=this.autoDraftKey();
+    clearTimeout(this.autoSaveTimer);
     try{
       const id=this.lesson().id;
       const profile=this.store.profile;
@@ -192,8 +253,11 @@ export class AngularSessionComponent implements OnInit {
       this.mode=mode;
       this.files[this.target]??="";
       this.index=index;
+      this.activeStep.set(index);
       this.dirty.set(false);
+      this.clearAutoDraft(priorDraftKey);
       this.message.set(this.a.text("تم الحفظ","Saved"));
+      if(priorDraftKey!==this.autoDraftKey()) this.restoreAutoDraft();
       if(!this.store.resume("angular",this.lesson(),index))
         this.warning.set(this.a.text("تعذّر تحديث رابط الاستئناف.","Resume link unavailable."));
       return true;

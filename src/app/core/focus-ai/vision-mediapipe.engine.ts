@@ -9,11 +9,118 @@ import { computeNormalizedIrisY } from './ocular-zone.engine';
 import { CameraSignalOutput, CameraSignalState, NormalizedLandmark } from './types';
 
 export const MEDIAPIPE_CONFIG = {
-  esmUrl: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/+esm',
+  esmUrl: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs',
+  esmSri: 'sha256-QPQSPfzXXPpYrdBGkZzG9S/eZvAJ/1gpl8CbpUxronw=',
   wasmRoot: 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm',
+  wasmLoaderUrl:
+    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_internal.js',
+  wasmLoaderSri: 'sha256-SpfiUgulBsaA7Na6as+xRoiK+g4nRtV/IFNSvG67gus=',
+  wasmBinaryUrl:
+    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_internal.wasm',
+  wasmBinarySri: 'sha256-8A7Ecx+qI7PnFNAOiNTRDi31wKQn06K0rm41Jv3RTvc=',
+  wasmNoSimdLoaderUrl:
+    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_nosimd_internal.js',
+  wasmNoSimdLoaderSri: 'sha256-kn3ve0ZcUbhuSzBg+TZGrKTicSH0uPwEg3huQH6pzx8=',
+  wasmNoSimdBinaryUrl:
+    'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm/vision_wasm_nosimd_internal.wasm',
+  wasmNoSimdBinarySri: 'sha256-OCHqmx9/uMVJ7yoGTvXIV1C/N1xUWkn9buoN9EqV8fQ=',
   modelAssetPath:
     'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task',
+  modelAssetSri: 'sha256-ZBhOIpsmMQe8K4BMZiXbE0H/K7cxh0sLzC/mVE4Lyf8=',
 } as const;
+
+export interface MediaPipeVisionModuleLike {
+  FilesetResolver: {
+    isSimdSupported?: () => Promise<boolean>;
+    forVisionTasks(wasmRoot: string): Promise<unknown>;
+  };
+  FaceLandmarker: {
+    createFromOptions<T = unknown>(fileset: unknown, options: Record<string, unknown>): Promise<T>;
+  };
+}
+
+export async function verifySha256Integrity(bytes: ArrayBuffer, expectedSri: string): Promise<void> {
+  if (!expectedSri.startsWith('sha256-')) {
+    throw new Error('Unsupported SRI algorithm');
+  }
+  if (typeof crypto === 'undefined' || !crypto.subtle) {
+    throw new Error('Web Crypto API unavailable for SRI verification');
+  }
+  const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  let binary = '';
+  for (let i = 0; i < digest.length; i++) {
+    binary += String.fromCharCode(digest[i]);
+  }
+  const actualSri = `sha256-${btoa(binary)}`;
+  if (actualSri !== expectedSri) {
+    throw new Error(`SRI mismatch: expected ${expectedSri}, got ${actualSri}`);
+  }
+}
+
+async function fetchVerifiedBuffer(url: string, integrity: string): Promise<ArrayBuffer> {
+  const response = await fetch(url, { integrity, mode: 'cors' });
+  if (!response.ok) {
+    throw new Error(`Failed to fetch verified MediaPipe asset (${response.status}): ${url}`);
+  }
+  const buffer = await response.arrayBuffer();
+  await verifySha256Integrity(buffer, integrity);
+  return buffer;
+}
+
+export async function loadVerifiedMediaPipeVision<
+  TModule extends MediaPipeVisionModuleLike = MediaPipeVisionModuleLike,
+>(): Promise<{
+  mp: TModule;
+  fileset: { wasmLoaderPath: string; wasmBinaryPath: string };
+  modelAssetBuffer: Uint8Array;
+  revoke: () => void;
+}> {
+  const esmBuffer = await fetchVerifiedBuffer(MEDIAPIPE_CONFIG.esmUrl, MEDIAPIPE_CONFIG.esmSri);
+  const esmBlobUrl = URL.createObjectURL(new Blob([esmBuffer], { type: 'text/javascript' }));
+  let mp: TModule;
+  try {
+    mp = (await import(/* @vite-ignore */ esmBlobUrl)) as TModule;
+  } finally {
+    URL.revokeObjectURL(esmBlobUrl);
+  }
+
+  const simdSupported =
+    typeof mp.FilesetResolver.isSimdSupported === 'function'
+      ? await mp.FilesetResolver.isSimdSupported()
+      : true;
+
+  const loaderUrl = simdSupported
+    ? MEDIAPIPE_CONFIG.wasmLoaderUrl
+    : MEDIAPIPE_CONFIG.wasmNoSimdLoaderUrl;
+  const loaderSri = simdSupported
+    ? MEDIAPIPE_CONFIG.wasmLoaderSri
+    : MEDIAPIPE_CONFIG.wasmNoSimdLoaderSri;
+  const binaryUrl = simdSupported
+    ? MEDIAPIPE_CONFIG.wasmBinaryUrl
+    : MEDIAPIPE_CONFIG.wasmNoSimdBinaryUrl;
+  const binarySri = simdSupported
+    ? MEDIAPIPE_CONFIG.wasmBinarySri
+    : MEDIAPIPE_CONFIG.wasmNoSimdBinarySri;
+
+  const [loaderBuffer, binaryBuffer, modelBuffer] = await Promise.all([
+    fetchVerifiedBuffer(loaderUrl, loaderSri),
+    fetchVerifiedBuffer(binaryUrl, binarySri),
+    fetchVerifiedBuffer(MEDIAPIPE_CONFIG.modelAssetPath, MEDIAPIPE_CONFIG.modelAssetSri),
+  ]);
+
+  const wasmLoaderPath = URL.createObjectURL(new Blob([loaderBuffer], { type: 'text/javascript' }));
+  const wasmBinaryPath = URL.createObjectURL(new Blob([binaryBuffer], { type: 'application/wasm' }));
+
+  return {
+    mp,
+    fileset: { wasmLoaderPath, wasmBinaryPath },
+    modelAssetBuffer: new Uint8Array(modelBuffer),
+    revoke: () => {
+      URL.revokeObjectURL(wasmLoaderPath);
+      URL.revokeObjectURL(wasmBinaryPath);
+    },
+  };
+}
 
 export interface VideoRect {
   ox: number;

@@ -100,4 +100,85 @@ export class ProfileComponent{
   line("small",cert.id);line("small",this.a.text("سجل إكمال ذاتي من المنصة، غير معتمد أو قابل للتحقق العام.","Self-recorded platform completion; not accredited or publicly verifiable."));
   doc.body.replaceChildren(main);const button=doc.createElement("button");button.textContent=this.a.text("طباعة / حفظ PDF","Print / save PDF");button.onclick=()=>popup.print();doc.body.append(button);popup.focus();
  }
+ downloadSvg(cert:CompletionCertificate){
+  if(!this.canView()||!this.records()?.some(x=>x.id===cert.id))return;
+  const svg=this.buildCertificateSvg(cert);
+  const blob=new Blob([svg],{type:"image/svg+xml;charset=utf-8"});
+  this.saveBlob(blob,`learnstep-certificate-${cert.track}.svg`);
+  this.notice.set(this.a.text("تم تحميل الشهادة بصيغة SVG.","Certificate downloaded as SVG."));
+ }
+ async downloadPng(cert:CompletionCertificate){
+  if(!this.canView()||!this.records()?.some(x=>x.id===cert.id))return;
+  try{
+   const svg=this.buildCertificateSvg(cert);
+   const img=new Image();
+   img.decoding="async";
+   const loaded=new Promise<void>((resolve,reject)=>{img.onload=()=>resolve();img.onerror=()=>reject(new Error("img"));});
+   img.src=`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+   await loaded;
+   const canvas=document.createElement("canvas");
+   canvas.width=2400;canvas.height=1695;
+   const ctx=canvas.getContext("2d");
+   if(!ctx)throw new Error("canvas");
+   ctx.fillStyle="#ffffff";
+   ctx.fillRect(0,0,canvas.width,canvas.height);
+   ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,"image/png"));
+   if(!blob)throw new Error("blob");
+   this.saveBlob(blob,`learnstep-certificate-${cert.track}.png`);
+   this.notice.set(this.a.text("تم تحميل الشهادة كصورة PNG عالية الدقة.","Certificate downloaded as high-resolution PNG."));
+  }catch{
+   this.notice.set(this.a.text("تعذر تصدير الشهادة بصيغة PNG. جرّب صيغة SVG.","Could not export PNG certificate. Try SVG instead."));
+  }
+ }
+ private saveBlob(blob:Blob,filename:string){
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;link.download=filename;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+ }
+ private buildCertificateSvg(cert:CompletionCertificate):string{
+  const en=this.a.locale()==="en";
+  const esc=(s:string)=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+  const dir=en?"ltr":"rtl";
+  const subtitle=esc(this.a.text("شهادة إكمال مسار","Track completion certificate"));
+  const name=esc(cert.name);
+  const completedLabel=esc(`${this.a.text("أكمل المسار التعليمي","Completed the learning track")}: ${this.names[cert.track]}`);
+  const meta=esc(`${this.n(cert.lessons)} ${this.a.text("درسًا · تاريخ الإصدار: ","lessons · Issued: ")}${this.date(cert.issuedAt)}`);
+  const id=esc(cert.id);
+  const note=esc(this.a.text("سجل إكمال ذاتي من المنصة، غير معتمد أو قابل للتحقق العام.","Self-recorded platform completion; not accredited or publicly verifiable."));
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130" direction="${dir}">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6fbfc"/>
+      <stop offset="100%" stop-color="#eef7f6"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#176c90"/>
+      <stop offset="100%" stop-color="#087b70"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1130" fill="url(#bg)"/>
+  <rect x="44" y="44" width="1512" height="1042" rx="18" fill="#ffffff" stroke="#176c90" stroke-width="8"/>
+  <rect x="64" y="64" width="1472" height="1002" rx="12" fill="none" stroke="#087b70" stroke-width="2.5"/>
+  <rect x="120" y="108" width="1360" height="6" rx="3" fill="url(#accent)"/>
+  <g transform="translate(800,220)">
+    <circle r="48" fill="#e6f4f6" stroke="#176c90" stroke-width="4"/>
+    <path d="M-20,30 L-32,82 L0,64 L32,82 L20,30" fill="#087b70" opacity="0.9"/>
+    <circle r="30" fill="#176c90"/>
+    <path d="M-12,0 L-3,10 L15,-10" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="800" y="365" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="60" font-weight="800" fill="#176c90">Learn Step</text>
+  <text x="800" y="432" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="34" font-weight="600" fill="#087b70">${subtitle}</text>
+  <line x1="560" y1="472" x2="1040" y2="472" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="800" y="575" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="56" font-weight="800" fill="#142537">${name}</text>
+  <text x="800" y="662" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="32" font-weight="600" fill="#1e3a4c">${completedLabel}</text>
+  <text x="800" y="732" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="26" fill="#475569">${meta}</text>
+  <rect x="460" y="810" width="680" height="58" rx="29" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="800" y="848" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="22" fill="#334155">${id}</text>
+  <text x="800" y="968" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="21" fill="#64748b">${note}</text>
+  <rect x="120" y="1016" width="1360" height="6" rx="3" fill="url(#accent)"/>
+</svg>`;
+ }
 }

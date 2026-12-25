@@ -137,7 +137,7 @@
           <button class="solution" (click)="solution.set(!solution())" [attr.aria-expanded]="solution()">
             {{solution()?a.text('إخفاء الحل','Hide solution'):a.text('عرض الحل','Show solution')}}
           </button>
-          @if(solution()){<pre dir="auto">{{example}}</pre>}
+          @if(solution()){<pre dir="ltr">{{example}}</pre>}
         }
       }
       @if(!busy() && !blocked()){

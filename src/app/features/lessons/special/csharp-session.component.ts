@@ -7,10 +7,11 @@ import { GhostTypingPadComponent } from "../focus/ghost-typing-pad.component";
 import { FocusAiService } from "../../../core/services/focus-ai.service";
 import { playHarmonicRewardChime } from "../../../core/focus-ai";
 import { LocalTutorService } from "../../../core/services/local-tutor.service";
-import { Component, OnDestroy, OnInit, effect, inject, input, signal } from "@angular/core";
+import { Component, ElementRef, OnDestroy, OnInit, effect, inject, input, signal } from "@angular/core";
 import { JsonPipe, KeyValuePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
+import { ConfirmationService } from "../../../core/services/confirmation.service";
 import { CurriculumLocaleService } from "../../../core/services/curriculum-locale.service";
 import { LearningFeedbackService } from "../../../core/services/learning-feedback.service";
 import { CourseDocument, CourseLesson } from "../../../shared/models/curriculum";
@@ -32,10 +33,19 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
   readonly course=input.required<CourseDocument>();
   readonly a=inject(AppearancePreferencesService);
   readonly locale=inject(CurriculumLocaleService);
+  private readonly host=inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly confirmation=inject(ConfirmationService);
   private readonly store=inject(SpecialStorage);
   private readonly rewards=inject(LearningFeedbackService);
   private readonly tutor=inject(LocalTutorService);
   readonly focusAi=inject(FocusAiService);
+  private readonly onCaptureKeydown=(event:KeyboardEvent)=>{
+    if((event.ctrlKey || event.metaKey) && event.key==="Enter" && !this.busy() && this.step && this.step.id!=="diagnose" && this.step.id!=="idea"){
+      event.preventDefault();
+      event.stopPropagation();
+      this.run();
+    }
+  };
   private previous:string|null=null;
   private data!:ReturnType<typeof openCsharp>;
   private runner?:DotnetRunner;
@@ -47,6 +57,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
   readonly output=signal("");
   readonly hints=signal(0);
   readonly solution=signal(false);
+  readonly activeStep=signal(0);
   code="";
   stdin="";
   trace?:Run;
@@ -55,8 +66,28 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
   get step(){return this.lesson().steps[this.r.step];}
   get nextLesson(){return this.course().lessons[this.course().lessons.indexOf(this.lesson())+1];}
   get canAdvance(){return this.step.id==="idea" || this.r.verified[this.step.id]===true;}
+  get needsStdin():boolean{
+    if(this.step.stdin!==undefined) return true;
+    const sources=[this.code,this.lesson().code,this.step.code,this.step.starterCode,this.step.solution];
+    return sources.some(src=>typeof src==="string" && /\b(?:ReadLine|ReadKey)\s*\(|\bConsole\.Read\s*\(/.test(src));
+  }
   get ghostTarget(): string {
     return (this.step?.solution || this.lesson().code || "").trim();
+  }
+  get outputDiff(): { actualLines: { text: string; same: boolean }[]; expectedLines: { text: string; same: boolean }[] } | null {
+    const rawExpected = this.step?.challenge?.output;
+    const rawActual = this.output();
+    if (!rawActual || typeof rawExpected !== "string") return null;
+    const norm = (s: string) => s.replace(/\r\n?/g, "\n").replace(/\n$/, "");
+    const actualNorm = norm(rawActual);
+    const expectedNorm = norm(rawExpected);
+    if (actualNorm.trim() === expectedNorm.trim()) return null;
+    const aArr = actualNorm.split("\n");
+    const eArr = expectedNorm.split("\n");
+    return {
+      actualLines: aArr.map((text, i) => ({ text, same: eArr[i]?.trimEnd() === text.trimEnd() })),
+      expectedLines: eArr.map((text, i) => ({ text, same: aArr[i]?.trimEnd() === text.trimEnd() }))
+    };
   }
   constructor() {
     effect(() => {
@@ -68,6 +99,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
   tr(text:string){return this.locale.translate("csharp",text);}
 
   ngOnInit(){
+    this.host.nativeElement.addEventListener("keydown",this.onCaptureKeydown,true);
     try {
       const keys=this.store.current();
       if (!keys || !this.store.storage) throw new Error();
@@ -81,6 +113,7 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     this.load();
   }
   load(){
+    this.activeStep.set(this.r.step);
     this.code=initialSource(this.lesson(),this.r.step,this.r.drafts);
     this.stdin=this.step.stdin===undefined ? this.r.stdin : this.r.stdinDrafts[this.step.id]??this.step.stdin;
     this.clear();
@@ -236,5 +269,20 @@ export class CsharpSessionComponent implements OnInit,OnDestroy {
     if(!this.save()){this.r.step=prior;this.r.furthest=furthest;return;}
     this.load();
   }
-  ngOnDestroy(){this.generation++;this.runner?.dispose();}
+  async resetStepCode():Promise<void>{
+    if(this.busy() || !this.step || this.step.id==="trace" || this.step.id==="diagnose" || this.step.id==="idea") return;
+    const confirmed=await this.confirmation.ask(
+      this.a.text("إعادة الكود الأصلي؟","Reset to original code?"),
+      this.a.text("سيتم استبدال تعديلاتك في هذه الخطوة بالكود الأصلي للخطوة.","Your edits in this step will be replaced with the step's original starter code."),
+      this.a.text("إعادة الكود الأصلي","Reset code")
+    );
+    if(!confirmed || this.busy()) return;
+    delete this.r.drafts[this.step.id];
+    delete this.r.stdinDrafts[this.step.id];
+    this.r.verified[this.step.id]=false;
+    this.load();
+    this.save();
+    this.message.set(this.a.text("تمت استعادة الكود الأصلي للخطوة","Original step code restored"));
+  }
+  ngOnDestroy(){this.host.nativeElement.removeEventListener("keydown",this.onCaptureKeydown,true);this.generation++;this.runner?.dispose();}
 }

@@ -53,6 +53,10 @@
     </details>
   }
   @if(exportError()){ <p role="alert">{{exportError()}}</p> }
+  <details class="project-disclosure" data-project-section="blocks" open>
+    <summary>{{a.text('لبنات المشروع (دمج وتحرير وتصدير ZIP)','Project blocks (merge, edit & export ZIP)')}}</summary>
+    <learnstep-saved-project-data />
+  </details>
   <details class="project-disclosure" data-project-section="other">
     <summary>{{a.text('مشروعات أخرى','Other projects')}}</summary>
     <nav [attr.aria-label]="a.text('مشروعات أخرى','Other projects')">

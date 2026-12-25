@@ -19,6 +19,7 @@ const PREFERENCES_KEY = "learnstep-preferences-v1";
 const ACTIVE_PROFILE_KEY = "khotwa-active-learner-v1";
 const STAR_KEY_PREFIX = "learnstep-stars-v1:";
 const MAX_STARS = 16_000;
+const LIGHT_THEMES: ReadonlySet<AppearanceTheme> = new Set(["studio", "paper", "amber"]);
 
 function browserStorage(): PreferenceStorage | null {
   try {
@@ -62,6 +63,17 @@ export class AppearancePreferencesService {
   readonly preferences = this.preferencesState.asReadonly();
   readonly stars = this.starsState.asReadonly();
   readonly locale = computed(() => this.preferencesState().language);
+  readonly isDark = computed(() => !LIGHT_THEMES.has(this.preferencesState().theme));
+  readonly celebrating = signal(false);
+  private celebrateTimer?: ReturnType<typeof setTimeout>;
+  private lastLightTheme: AppearanceTheme = "studio";
+  private lastDarkTheme: AppearanceTheme = "classic";
+
+  celebrate(): void {
+    clearTimeout(this.celebrateTimer);
+    this.celebrating.set(true);
+    this.celebrateTimer = setTimeout(() => this.celebrating.set(false), 1800);
+  }
 
   constructor(@Inject(APPEARANCE_STORAGE) private readonly storage: PreferenceStorage | null) {
     const storedPreferences = this.loadPreferences();
@@ -88,6 +100,16 @@ export class AppearancePreferencesService {
     const option = APPEARANCE_THEMES.find(item => item.id === theme);
     if (!option || option.stars > this.starsState()) return { ok: false, error: "locked-option" };
     return this.save({ theme });
+  }
+
+  toggleColorScheme(): AppearanceSaveResult {
+    const stars = this.starsState();
+    const isUnlocked = (id: AppearanceTheme) =>
+      (APPEARANCE_THEMES.find(item => item.id === id)?.stars ?? Infinity) <= stars;
+    const target: AppearanceTheme = this.isDark()
+      ? (isUnlocked(this.lastLightTheme) ? this.lastLightTheme : "studio")
+      : (isUnlocked(this.lastDarkTheme) ? this.lastDarkTheme : "classic");
+    return this.setTheme(target);
   }
 
   setFont(font: AppearanceFont): AppearanceSaveResult {
@@ -178,6 +200,8 @@ export class AppearancePreferencesService {
   private applyToDocument(): void {
     if (typeof document === "undefined") return;
     const preferences = this.preferencesState();
+    if (LIGHT_THEMES.has(preferences.theme)) this.lastLightTheme = preferences.theme;
+    else this.lastDarkTheme = preferences.theme;
     const root = document.documentElement;
     root.lang = preferences.language;
     root.dir = preferences.language === "en" ? "ltr" : "rtl";
@@ -187,5 +211,18 @@ export class AppearancePreferencesService {
     root.dataset["siteSpacing"] = preferences.spacing;
     document.querySelector('meta[name="theme-color"]')
       ?.setAttribute("content", APPEARANCE_THEMES.find(theme => theme.id === preferences.theme)?.color ?? "#14201a");
+    this.ensureFontStylesheet(preferences.font);
+  }
+
+  private ensureFontStylesheet(font: AppearanceFont): void {
+    if (font !== "noto" && font !== "plex" && font !== "editorial") return;
+    if (typeof document === "undefined" || !document.head) return;
+    const selector = `link[data-site-font-bundle="${font}"]`;
+    if (document.head.querySelector(selector)) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `/font-${font}.css`;
+    link.dataset["siteFontBundle"] = font;
+    document.head.appendChild(link);
   }
 }

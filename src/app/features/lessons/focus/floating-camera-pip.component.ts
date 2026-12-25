@@ -1,12 +1,13 @@
 import { Component, DestroyRef, ElementRef, ViewChild, effect, inject, signal } from "@angular/core";
 import {
   CameraSignalState,
-  MEDIAPIPE_CONFIG,
+  MediaPipeVisionModuleLike,
   NormalizedLandmark,
   computeVideoRect,
   createCameraSignalState,
   drawDenseFaceMesh,
   evaluateLiveCameraSignals,
+  loadVerifiedMediaPipeVision,
   stopMediaStreamSafely
 } from "../../../core/focus-ai";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
@@ -28,12 +29,9 @@ interface FaceLandmarkerLike {
   close(): void;
 }
 
-interface MediaPipeVisionModule {
-  FilesetResolver: {
-    forVisionTasks(wasmRoot: string): Promise<unknown>;
-  };
+interface MediaPipeVisionModule extends MediaPipeVisionModuleLike {
   FaceLandmarker: {
-    createFromOptions(fileset: unknown, options: Record<string, unknown>): Promise<FaceLandmarkerLike>;
+    createFromOptions<T = FaceLandmarkerLike>(fileset: unknown, options: Record<string, unknown>): Promise<T>;
   };
 }
 
@@ -152,30 +150,34 @@ export class FloatingCameraPipComponent {
       video.srcObject = stream;
       await video.play();
 
-      const mp = (await import(/* @vite-ignore */ MEDIAPIPE_CONFIG.esmUrl)) as MediaPipeVisionModule;
-      if (runId !== this.activeRun || !this.focusAi.cameraEnabled() || this.destroyRef.destroyed) {
-        this.stopCameraTracksOnly();
-        return;
-      }
-
-      const fileset = await mp.FilesetResolver.forVisionTasks(MEDIAPIPE_CONFIG.wasmRoot);
-      const commonOptions = {
-        runningMode: "VIDEO",
-        outputFaceBlendshapes: true,
-        outputFacialTransformationMatrixes: true,
-        numFaces: 1
-      };
+      const { mp, fileset, modelAssetBuffer, revoke } =
+        await loadVerifiedMediaPipeVision<MediaPipeVisionModule>();
       let landmarker: FaceLandmarkerLike;
       try {
-        landmarker = await mp.FaceLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: MEDIAPIPE_CONFIG.modelAssetPath, delegate: "GPU" },
-          ...commonOptions
-        });
-      } catch {
-        landmarker = await mp.FaceLandmarker.createFromOptions(fileset, {
-          baseOptions: { modelAssetPath: MEDIAPIPE_CONFIG.modelAssetPath, delegate: "CPU" },
-          ...commonOptions
-        });
+        if (runId !== this.activeRun || !this.focusAi.cameraEnabled() || this.destroyRef.destroyed) {
+          this.stopCameraTracksOnly();
+          return;
+        }
+
+        const commonOptions = {
+          runningMode: "VIDEO",
+          outputFaceBlendshapes: true,
+          outputFacialTransformationMatrixes: true,
+          numFaces: 1
+        };
+        try {
+          landmarker = await mp.FaceLandmarker.createFromOptions(fileset, {
+            baseOptions: { modelAssetBuffer, delegate: "GPU" },
+            ...commonOptions
+          });
+        } catch {
+          landmarker = await mp.FaceLandmarker.createFromOptions(fileset, {
+            baseOptions: { modelAssetBuffer, delegate: "CPU" },
+            ...commonOptions
+          });
+        }
+      } finally {
+        revoke();
       }
 
       if (runId !== this.activeRun || !this.focusAi.cameraEnabled() || this.destroyRef.destroyed) {

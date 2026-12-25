@@ -41,6 +41,7 @@ export interface CourseStep {
   title: string;
   objective: string;
   instruction: string;
+  benefit?: string;
   task?: string;
   from?: string;
   to?: string;
@@ -67,6 +68,10 @@ export interface CourseLesson {
   legacyId?: string;
   title: string;
   skill?: string;
+  module?: string;
+  phase?: string;
+  duration?: string;
+  chapter?: { id: string; titleAr: string; titleEn: string };
   concept?: string;
   summary?: string;
   whyUse?: string;
@@ -192,6 +197,7 @@ function parseStep(value: unknown): CourseStep {
     title: value["title"],
     objective: value["objective"],
     instruction: value["instruction"],
+    benefit: typeof value["benefit"] === "string" ? value["benefit"] : undefined,
     from: typeof value["from"] === "string" ? value["from"] : undefined,
     to: typeof value["to"] === "string" ? value["to"] : undefined,
     hints: Array.isArray(value["hints"]) ? value["hints"].filter(requiredText) : [],
@@ -242,6 +248,13 @@ export function parseCourseDocument(value: unknown, expectedTrack: CourseTrack):
       legacyId: optionalText(item["legacyId"], "lesson.legacyId"),
       title: item["title"],
       skill: optionalText(item["skill"], "lesson.skill"),
+      module: typeof item["module"] === "string" ? item["module"] : undefined,
+      phase: typeof item["phase"] === "string" ? item["phase"] : undefined,
+      duration: typeof item["duration"] === "string" ? item["duration"] : undefined,
+      chapter: isRecord(item["chapter"]) && requiredText(item["chapter"]["id"]) &&
+        requiredText(item["chapter"]["titleAr"]) && requiredText(item["chapter"]["titleEn"])
+        ? { id: item["chapter"]["id"], titleAr: item["chapter"]["titleAr"], titleEn: item["chapter"]["titleEn"] }
+        : undefined,
       concept: optionalText(item["concept"], "lesson.concept"),
       summary: optionalText(item["summary"], "lesson.summary"),
       whyUse: optionalText(item["whyUse"], "lesson.whyUse"),

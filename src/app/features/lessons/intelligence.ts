@@ -1,8 +1,25 @@
 // Concept retrieval & rich bilingual (Arabic/Egyptian + English) Q&A grounded
 // in all 624 lessons. The host owns grading; zero hallucination.
-import { catalog } from "./intelligence-catalog";
 import { BILINGUAL_CONCEPTS, formatConceptExample, type BilingualConcept } from "./bilingual-concepts";
 import { isReexplainRequest } from "../../core/services/reexplain";
+
+let catalogCache: readonly Lesson[] | undefined;
+
+export function setIntelligenceCatalog(items: readonly Lesson[]): void {
+  if (catalogCache === items) return;
+  catalogCache = items;
+  indexedCatalog = undefined;
+  index = undefined;
+  tracks = undefined;
+}
+
+export async function loadIntelligenceCatalog(): Promise<readonly Lesson[]> {
+  if (!catalogCache) {
+    const mod = await import("./intelligence-catalog");
+    setIntelligenceCatalog(mod.catalog);
+  }
+  return catalogCache!;
+}
 
 export type Lesson = {
   id: string;
@@ -36,7 +53,7 @@ export const labs: Record<string, string[]> = {
     "اكتب حلقة for تبدأ من صفر وتطبع 0 ثم 1 ثم 2 باستخدام console.log وزيادة بمقدار واحد وشرط < أو <=.",
     "for(let i=0;i<=3;i++){console.log(i)}",
     "for(let i=0;i<3;i++){console.log(i)}",
-    "يا كمبيوتر، اختبر الشرط قبل كل طباعة. أول مرة يفشل فيها الشرط تتوقف الحلقة.",
+    "يختبر البرنامج الشرط قبل كل طباعة. أول مرة يفشل فيها الشرط تتوقف الحلقة.",
     "for(let n=1;n<3;n++){console.log(n)}",
     "Check the loop condition before each iteration. As soon as the condition becomes false, the loop stops."
   ],
@@ -45,7 +62,7 @@ export const labs: Record<string, string[]> = {
     "أكمل شرط ON بمساواة DepartmentID في Students وفي Departments. استخدم اسمي الجدولين كاملين.",
     "Students.DepartmentID = Departments.ID",
     "Students.DepartmentID = Departments.DepartmentID",
-    "يا كمبيوتر، لكل طالب ابحث عن القسم الذي يحمل نفس رقم القسم. مع INNER JOIN يختفي الطالب إن لم يوجد تطابق.",
+    "لكل طالب، يُطابَق القسم الذي يحمل نفس رقم القسم. مع INNER JOIN لا يظهر الطالب إن لم يوجد تطابق.",
     "Employees.BranchID = Branches.BranchID",
     "For each row in Students, match the row in Departments with the same DepartmentID. INNER JOIN keeps only matched rows."
   ],
@@ -54,7 +71,7 @@ export const labs: Record<string, string[]> = {
     "اكتب رأس for فقط. استخدم int وعدّادًا يبدأ من صفر ويزيد بواحد مع ++ ويتوقف قبل 3.",
     "for(int i=1;i<3;i++)",
     "for(int i=0;i<3;i++)",
-    "يا كمبيوتر، عيّن قيمة البداية مرة واحدة. اختبر الشرط ثم نفّذ جسم الحلقة وزِد العدّاد.",
+    "تُعيَّن قيمة البداية مرة واحدة، ثم يُختبَر الشرط ويُنفَّذ جسم الحلقة ويُزاد العدّاد.",
     "for(int n=2;n<5;n++)",
     "Initialize the counter once, check the condition before each pass, run the loop body, then increment the counter."
   ],
@@ -78,6 +95,7 @@ export function norm(s: string) {
 }
 
 const tokenList = (s: string) => new Set(norm(s).split(/[^\p{L}\d#+]+/u));
+let indexedCatalog: readonly Lesson[] | undefined;
 let index: { x: Lesson; title: Set<string>; body: Set<string> }[] | undefined;
 let tracks: Set<string> | undefined;
 
@@ -95,7 +113,8 @@ export function teach(
   evidence: string,
   lang: "ar" | "en" = "ar",
   translate?: (track: string, text: string) => string,
-  reexplain?: () => string
+  reexplain?: () => string,
+  lessonCatalog?: readonly Lesson[]
 ) {
   const s = norm(q.trim());
   const example = /مثال|example/.test(s);
@@ -162,7 +181,8 @@ export function teach(
     return lang === "en" ? (example ? labs["html-25-id"][5] : labs["html-25-id"][6]) : labs["html-25-id"][example ? 5 : 4];
   }
 
-  const explainTopic = (id: string) => catalog.find(x => x.id === id)?.concept || (lang === "en" ? "Specify the concept or lesson you want explained." : "حدّد الدرس المطلوب.");
+  const activeCatalog = lessonCatalog ?? catalogCache ?? [];
+  const explainTopic = (id: string) => activeCatalog.find(x => x.id === id)?.concept || (lang === "en" ? "Specify the concept or lesson you want explained." : "حدّد الدرس المطلوب.");
 
   if (/\bleft\b/.test(s) && /join/.test(s)) {
     if (/inner|الفرق|مقارن|vs|difference/.test(s)) {
@@ -241,8 +261,11 @@ export function teach(
         ].includes(w)
     ))];
 
-  index ??= catalog.map(x => ({ x, title: tokenList(x.title + " " + (x.skill || "")), body: tokenList(x.concept) }));
-  tracks ??= new Set(catalog.map(x => x.track));
+  if (indexedCatalog !== activeCatalog || !index || !tracks) {
+    indexedCatalog = activeCatalog;
+    index = activeCatalog.map(x => ({ x, title: tokenList(x.title + " " + (x.skill || "")), body: tokenList(x.concept) }));
+    tracks = new Set(activeCatalog.map(x => x.track));
+  }
   const trackWords = new Set(["sql", "html", "css", "js", "javascript", "c#", "angular", "انجولار", "انجيولار", "جافاسكربت", "جافاسكريبت", "جافا", "سكربت", "سكريبت", "سي", "شارب"]);
   const conceptWords = track ? words.filter(w => !trackWords.has(w)) : words;
   const terms = conceptWords.length ? conceptWords : words;

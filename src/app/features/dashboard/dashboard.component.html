@@ -164,7 +164,7 @@
         </section>
       }
 
-      @if(a.locale()==="ar"){@for(user of [d.profile.id];track user){<learnstep-adaptive [profile]="user" [events]="d.journal?.events??[]" />}}
+      @for(user of [d.profile.id];track user){<learnstep-adaptive [profile]="user" [events]="d.journal?.events??[]" />}
 
       <learnstep-history-panel [data]="d" />
     </div>

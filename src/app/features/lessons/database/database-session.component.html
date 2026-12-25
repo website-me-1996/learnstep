@@ -63,63 +63,108 @@
 
         @if (scene.diagram; as diag) {
           <figure class="dbms-diagram" [attr.data-direction]="diag.direction" [attr.aria-label]="a.text('مخطط بصري للخطوة','Visual diagram for this step')">
-            <figcaption class="dbms-diagram-title">{{ a.text('الخريطة البصرية','Visual diagram') }}</figcaption>
-            @if (diag.groups.length) {
-              <div class="dbms-diagram-groups">
-                @for (group of diag.groups; track group.id) {
-                  <div class="dbms-diagram-group">
-                    <h5>{{ group.title }}</h5>
-                    <div class="dbms-diagram-nodes" [class.is-lr]="diag.direction === 'LR'" [class.is-td]="diag.direction === 'TD'">
-                      @for (node of diagramGroupNodes(diag, group.id); track node.id) {
-                        <div class="dbms-node" [attr.data-shape]="node.shape">
-                          @for (line of node.lines; track $index) {
-                            <span [class.node-primary]="$index === 0">{{ line }}</span>
+            <div class="dbms-diagram-head">
+              <div>
+                <figcaption class="dbms-diagram-title">{{ a.text('الخريطة البصرية التفاعلية','Interactive visual diagram') }}</figcaption>
+                <small class="dbms-diagram-hint">{{ a.text('انقر على أي عقدة لإبراز مسارها أو كبّر المخطط.','Click any node to highlight its path or zoom the diagram.') }}</small>
+              </div>
+              <div class="dbms-zoom-controls" role="group" [attr.aria-label]="a.text('أدوات تكبير المخطط','Diagram zoom controls')">
+                <button type="button" class="diag-btn" (click)="zoomDiagram(-0.15)" [disabled]="diagramZoom() <= 0.8" [attr.aria-label]="a.text('تصغير المخطط','Zoom out')">−</button>
+                <span class="diag-zoom-label">{{ zoomPercent() }}%</span>
+                <button type="button" class="diag-btn" (click)="zoomDiagram(0.15)" [disabled]="diagramZoom() >= 1.5" [attr.aria-label]="a.text('تكبير المخطط','Zoom in')">+</button>
+                @if (diagramZoom() !== 1 || selectedNodeId()) {
+                  <button type="button" class="diag-btn diag-reset" (click)="resetDiagramView()">{{ a.text('إعادة ضبط','Reset') }}</button>
+                }
+              </div>
+            </div>
+            @if (selectedNodeId()) {
+              <p class="dbms-path-banner" role="status">
+                <strong>{{ a.text('المسار المبرز:', 'Highlighted path:') }}</strong>
+                <span dir="auto">{{ selectedPathSummary(diag) }}</span>
+              </p>
+            }
+            <div class="dbms-diagram-viewport">
+              <div class="dbms-diagram-canvas" [style.zoom]="diagramZoom()">
+                @if (diag.groups.length) {
+                  <div class="dbms-diagram-groups">
+                    @for (group of diag.groups; track group.id) {
+                      <div class="dbms-diagram-group">
+                        <h5>{{ group.title }}</h5>
+                        <div class="dbms-diagram-nodes" [class.is-lr]="diag.direction === 'LR'" [class.is-td]="diag.direction === 'TD'">
+                          @for (node of diagramGroupNodes(diag, group.id); track node.id) {
+                            <div
+                              class="dbms-node"
+                              role="button"
+                              tabindex="0"
+                              [attr.data-shape]="node.shape"
+                              [attr.aria-pressed]="selectedNodeId() === node.id"
+                              [class.is-selected]="selectedNodeId() === node.id"
+                              [class.is-on-path]="isNodeOnPath(diag, node.id)"
+                              [class.is-dimmed]="!!selectedNodeId() && !isNodeOnPath(diag, node.id)"
+                              (click)="toggleDiagramNode(node.id)"
+                              (keydown.enter)="toggleDiagramNode(node.id)"
+                              (keydown.space)="$event.preventDefault(); toggleDiagramNode(node.id)">
+                              @for (line of node.lines; track $index) {
+                                <span [class.node-primary]="$index === 0">{{ line }}</span>
+                              }
+                            </div>
                           }
                         </div>
-                      }
-                    </div>
-                    @if (diagramGroupEdges(diag, group.id).length) {
-                      <div class="dbms-diagram-edges">
-                        @for (edge of diagramGroupEdges(diag, group.id); track $index) {
-                          <div class="dbms-edge">
-                            <span class="edge-node">{{ diagramNodeLabel(diag, edge.from) }}</span>
-                            <span class="edge-connector">
-                              <span class="edge-arrow" aria-hidden="true">{{ diagramArrowGlyph(edge.arrow, diag.direction) }}</span>
-                              @if (edge.label) { <small>{{ edge.label }}</small> }
-                            </span>
-                            <span class="edge-node">{{ diagramNodeLabel(diag, edge.to) }}</span>
+                        @if (diagramGroupEdges(diag, group.id).length) {
+                          <div class="dbms-diagram-edges">
+                            @for (edge of diagramGroupEdges(diag, group.id); track $index) {
+                              <div class="dbms-edge" [class.is-active-edge]="isEdgeOnPath(diag, edge)" [class.is-dimmed]="!!selectedNodeId() && !isEdgeOnPath(diag, edge)">
+                                <button type="button" class="edge-node" (click)="toggleDiagramNode(edge.from)">{{ diagramNodeLabel(diag, edge.from) }}</button>
+                                <span class="edge-connector">
+                                  <span class="edge-arrow" aria-hidden="true">{{ diagramArrowGlyph(edge.arrow, diag.direction) }}</span>
+                                  @if (edge.label) { <small>{{ edge.label }}</small> }
+                                </span>
+                                <button type="button" class="edge-node" (click)="toggleDiagramNode(edge.to)">{{ diagramNodeLabel(diag, edge.to) }}</button>
+                              </div>
+                            }
                           </div>
                         }
                       </div>
                     }
                   </div>
-                }
-              </div>
-            } @else {
-              <div class="dbms-diagram-nodes" [class.is-lr]="diag.direction === 'LR'" [class.is-td]="diag.direction === 'TD'">
-                @for (node of diag.nodes; track node.id; let idx = $index) {
-                  <div class="dbms-node" [attr.data-shape]="node.shape">
-                    @for (line of node.lines; track $index) {
-                      <span [class.node-primary]="$index === 0">{{ line }}</span>
+                } @else {
+                  <div class="dbms-diagram-nodes" [class.is-lr]="diag.direction === 'LR'" [class.is-td]="diag.direction === 'TD'">
+                    @for (node of diag.nodes; track node.id; let idx = $index) {
+                      <div
+                        class="dbms-node"
+                        role="button"
+                        tabindex="0"
+                        [attr.data-shape]="node.shape"
+                        [attr.aria-pressed]="selectedNodeId() === node.id"
+                        [class.is-selected]="selectedNodeId() === node.id"
+                        [class.is-on-path]="isNodeOnPath(diag, node.id)"
+                        [class.is-dimmed]="!!selectedNodeId() && !isNodeOnPath(diag, node.id)"
+                        (click)="toggleDiagramNode(node.id)"
+                        (keydown.enter)="toggleDiagramNode(node.id)"
+                        (keydown.space)="$event.preventDefault(); toggleDiagramNode(node.id)">
+                        @for (line of node.lines; track $index) {
+                          <span [class.node-primary]="$index === 0">{{ line }}</span>
+                        }
+                      </div>
                     }
                   </div>
-                }
-              </div>
-              @if (diag.edges.length) {
-                <div class="dbms-diagram-edges">
-                  @for (edge of diag.edges; track $index) {
-                    <div class="dbms-edge">
-                      <span class="edge-node">{{ diagramNodeLabel(diag, edge.from) }}</span>
-                      <span class="edge-connector">
-                        <span class="edge-arrow" aria-hidden="true">{{ diagramArrowGlyph(edge.arrow, diag.direction) }}</span>
-                        @if (edge.label) { <small>{{ edge.label }}</small> }
-                      </span>
-                      <span class="edge-node">{{ diagramNodeLabel(diag, edge.to) }}</span>
+                  @if (diag.edges.length) {
+                    <div class="dbms-diagram-edges">
+                      @for (edge of diag.edges; track $index) {
+                        <div class="dbms-edge" [class.is-active-edge]="isEdgeOnPath(diag, edge)" [class.is-dimmed]="!!selectedNodeId() && !isEdgeOnPath(diag, edge)">
+                          <button type="button" class="edge-node" (click)="toggleDiagramNode(edge.from)">{{ diagramNodeLabel(diag, edge.from) }}</button>
+                          <span class="edge-connector">
+                            <span class="edge-arrow" aria-hidden="true">{{ diagramArrowGlyph(edge.arrow, diag.direction) }}</span>
+                            @if (edge.label) { <small>{{ edge.label }}</small> }
+                          </span>
+                          <button type="button" class="edge-node" (click)="toggleDiagramNode(edge.to)">{{ diagramNodeLabel(diag, edge.to) }}</button>
+                        </div>
+                      }
                     </div>
                   }
-                </div>
-              }
-            }
+                }
+              </div>
+            </div>
           </figure>
         }
 
@@ -191,14 +236,25 @@
       @if (scene.kind !== 'choice' || scene.acceptText) {
         <form (submit)="$event.preventDefault(); check(answer.draft)">
           <label for="db-entry">{{ label(scene.field) || a.text('محاولتك','Your attempt') }}</label>
-          <textarea id="db-entry" #entry [dir]="scene.kind === 'sql' ? 'ltr':'auto'" required maxlength="1600" [readOnly]="busy()" [rows]="scene.kind === 'sql' ? 5:2" [value]="answer.draft" (input)="edit(entry.value)"></textarea>
+          @if (scene.kind === 'sql') {
+            @if (!busy()) {
+              <div class="sql-tokens" dir="ltr" role="toolbar" [attr.aria-label]="a.text('كلمات SQL سريعة', 'Quick SQL keywords')">
+                @for (kw of sqlQuickTokens; track kw) {
+                  <button type="button" class="sql-token-chip" (click)="insertSqlToken(kw)">{{ kw }}</button>
+                }
+              </div>
+            }
+            <div #sqlHost id="db-entry" class="sql-cm-host" dir="ltr" [class.is-busy]="busy()"></div>
+          } @else {
+            <textarea id="db-entry" #entry dir="auto" required maxlength="1600" [readOnly]="busy()" rows="2" [value]="answer.draft" (input)="edit(entry.value)"></textarea>
+          }
           @if (focusAi.ghostEnabled() && ghostTarget && scene.kind === 'sql') {
-            <learnstep-ghost-typing-pad [target]="ghostTarget" label="SQL" (applied)="edit($event)" />
+            <learnstep-ghost-typing-pad [target]="ghostTarget" label="SQL" (applied)="applySqlDraft($event)" />
           }
           <button class="submit" [disabled]="busy()">{{ scene.kind === 'sql' ? a.text('شغّل في SQLite','Run in SQLite') : a.text('تحقق','Check') }}</button>
           @if (busy()) { <button type="button" (click)="stop()">{{ a.text('إيقاف','Stop') }}</button> }
           @if (scene.starter && !answer.draft) {
-            <button type="button" (click)="edit(scene.starter)">{{ a.text('اعرض هيكل الاستعلام','Use scaffold') }}</button>
+            <button type="button" (click)="applySqlDraft(scene.starter)">{{ a.text('اعرض هيكل الاستعلام','Use scaffold') }}</button>
           }
         </form>
       }
@@ -218,7 +274,48 @@
       }
     }
     <p role="status">{{ feedback() || (done ? a.text('إجابة صحيحة','Correct') : '') }}</p>
-    @if (result(); as attempt) { <ng-container *ngTemplateOutlet="grid; context: {$implicit:attempt}" /> }
+    @if (sqlDiff; as diff) {
+      <div class="diff-panel" role="region" [attr.aria-label]="a.text('مقارنة الناتج الفعلي بالمتوقع', 'Diff between actual and expected output')">
+        <div class="diff-box diff-actual">
+          <h4>{{ a.text('الناتج الفعلي', 'Actual output') }}</h4>
+          <div class="scroll">
+            <table dir="ltr">
+              <thead><tr>@for (c of diff.columns; track $index) { <th scope="col" dir="auto">{{ label(c) }}</th> }</tr></thead>
+              <tbody>
+                @for (row of diff.actualRows; track $index) {
+                  <tr [class.diff-row-match]="row.status === 'match'" [class.diff-row-extra]="row.status === 'extra'">
+                    @for (cell of row.cells; track $index) {
+                      <td dir="auto" [class.diff-cell-changed]="cell.changed">{{ cell.text }}</td>
+                    }
+                  </tr>
+                } @empty {
+                  <tr class="diff-row-extra"><td [attr.colspan]="diff.columns.length || 1">{{ a.text('لا توجد صفوف مُعادة', 'No rows returned') }}</td></tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="diff-box diff-expected">
+          <h4>{{ a.text('الناتج المتوقع', 'Expected output') }}</h4>
+          <div class="scroll">
+            <table dir="ltr">
+              <thead><tr>@for (c of diff.expectedColumns; track $index) { <th scope="col" dir="auto">{{ label(c) }}</th> }</tr></thead>
+              <tbody>
+                @for (row of diff.expectedRows; track $index) {
+                  <tr [class.diff-row-match]="row.status === 'match'" [class.diff-row-missing]="row.status === 'missing'">
+                    @for (cell of row.cells; track $index) {
+                      <td dir="auto" [class.diff-cell-target]="cell.changed">{{ cell.text }}</td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    } @else if (result(); as attempt) {
+      <ng-container *ngTemplateOutlet="grid; context: {$implicit:attempt}" />
+    }
     @if (done) {
       @if (scene.after; as after) { <ng-container *ngTemplateOutlet="grid; context: {$implicit:after}" /> }
       <p>{{ label(scene.effect) }}</p>
@@ -229,9 +326,21 @@
   @if(runBenefit();as context){
     @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
   }
+    @if ((completed() || (session.cursor === p.scenes.length-1 && done && verification.verified)) && chapterAchievement(); as ach) {
+      <aside class="chapter-achievement-card" role="region" [attr.aria-label]="a.text('إنجاز إتمام الفصل', 'Chapter completion achievement')">
+        <span class="achievement-icon" aria-hidden="true">🏆</span>
+        <div class="achievement-copy">
+          <strong>{{ a.text('أحسنت! أنهيت الفصل', 'Chapter complete!') }}</strong>
+          <p>{{ ach.chapterTitle }} — {{ a.text('ثبّت المهارة الآن بتمرين عملي مطابق:', 'Lock in the skill now with a matching hands-on lab:') }} <bdi>{{ a.text(ach.labTitle[0], ach.labTitle[1]) }}</bdi></p>
+        </div>
+        <a class="achievement-cta" [href]="'/practice/sql/' + ach.labId" (click)="openPracticeLab($event, ach.route)">
+          {{ a.text('ابدأ التمرين العملي', 'Start practice lab') }} <span aria-hidden="true">{{ a.locale() === 'en' ? '→' : '←' }}</span>
+        </a>
+      </aside>
+    }
     @if (completed()) {
       <strong class="completion">{{ a.text('الدرس مكتمل','Lesson complete') }}</strong>
-      <a class="next next-lesson-link" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-inline-start:.6rem;padding:.55rem .95rem;border-radius:.65rem;text-decoration:none" [href]="nextLessonHref" (click)="goNext($event)">
+      <a class="next next-lesson-link" [href]="nextLessonHref" (click)="goNext($event)">
         @if (nextLesson(); as next) {
           {{ a.text('الدرس التالي','Next lesson') }}: <bdi>{{ translateTitle(next.title) }}</bdi> <span aria-hidden="true">{{ a.locale() === 'en' ? '→' : '←' }}</span>
         } @else {

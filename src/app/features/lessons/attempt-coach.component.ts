@@ -126,9 +126,9 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
       }
     }
 
-    @if (a.locale() === "ar" && skill(); as key) {
+    @if (skill(); as key) {
       <details class="adapt">
-        <summary>تدريب قصير على نفس الفكرة</summary>
+        <summary>{{ a.text("تدريب قصير على نفس الفكرة", "Quick drill on the same concept") }}</summary>
         @for (item of [attempt()]; track item) {
           <learnstep-adaptive [profile]="item.profile" [focus]="key" />
         }
@@ -144,7 +144,7 @@ export function attemptInput(attempt: Attempt, language: "ar" | "en" = "en") {
       <learnstep-syntax-rescue-panel [lessonMeta]="rescueLessonMeta()" />
     }
 
-    <details class="intelligence">
+    <details class="intelligence" (toggle)="onIntelligenceToggle($event)">
       <summary>{{ a.text("اسأل عن محاولتك", "Ask about your attempt") }}</summary>
       <input
         #question
@@ -252,6 +252,7 @@ export class AttemptCoachComponent {
   });
 
   private requestId = 0;
+  private catalogPromise?: Promise<readonly import("./intelligence").Lesson[]>;
   private readonly response = signal<{ attempt: Attempt; message: string } | null>(null);
   readonly localReply = computed(() => {
     const result = this.response();
@@ -308,6 +309,24 @@ export class AttemptCoachComponent {
     this.response.set(null);
   }
 
+  private ensureCatalog(): Promise<readonly import("./intelligence").Lesson[]> {
+    if (!this.catalogPromise) {
+      this.catalogPromise = import("./intelligence-catalog")
+        .then(m => m.catalog)
+        .catch(err => {
+          this.catalogPromise = undefined;
+          throw err;
+        });
+    }
+    return this.catalogPromise;
+  }
+
+  onIntelligenceToggle(event: Event): void {
+    if ((event.target as HTMLDetailsElement | null)?.open) {
+      void this.ensureCatalog().catch(() => { /* retried on explain() */ });
+    }
+  }
+
   async explain(question: string): Promise<void> {
     const request = ++this.requestId;
     const attempt = this.attempt();
@@ -317,7 +336,10 @@ export class AttemptCoachComponent {
     const evidence = lang === "en" ? diag.tier1[1] : diag.tier1[0];
     this.response.set({ attempt, message: this.a.text("جارٍ تحليل سؤالك محليًا…", "Analyzing your question locally…") });
     try {
-      const { teach } = await import("./intelligence");
+      const [{ teach }, lessonCatalog] = await Promise.all([
+        import("./intelligence"),
+        this.ensureCatalog()
+      ]);
       if (!current()) return;
       const message = teach(
         question.slice(0, 180),
@@ -325,7 +347,8 @@ export class AttemptCoachComponent {
         evidence,
         lang,
         lang === "en" ? (track, text) => this.locale.translate(track as never, text) : undefined,
-        () => this.nextQaReexplanation()
+        () => this.nextQaReexplanation(),
+        lessonCatalog
       );
       this.response.set({ attempt, message });
       if (this.builtIn() && this.stage() === 0) this.showHint();

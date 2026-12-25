@@ -12,7 +12,7 @@
   <div class="tracks">
   @for(track of tracks;track track){
    <article class="track"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="5"/><path d="m8 12-2 9 6-3 6 3-2-9"/></svg><h3>{{names[track]}}</h3>
-    @if(certificate(track);as cert){<p>{{a.text('شهادة محفوظة','Saved certificate')}} · {{date(cert.issuedAt)}}</p><small>{{cert.id}}</small><button type="button" (click)="print(cert)">{{a.text('عرض وطباعة / PDF','View and print / PDF')}}</button>}
+    @if(certificate(track);as cert){<p>{{a.text('شهادة محفوظة','Saved certificate')}} · {{date(cert.issuedAt)}}</p><small>{{cert.id}}</small><div class="cert-actions"><button type="button" (click)="print(cert)">{{a.text('عرض وطباعة / PDF','View and print / PDF')}}</button><button type="button" (click)="downloadPng(cert)">{{a.text('تحميل PNG عالي الدقة','Download HD PNG')}}</button><button type="button" (click)="downloadSvg(cert)">{{a.text('تحميل SVG','Download SVG')}}</button></div>}
     @else{<p>{{n(row(track)?.completed)}} / {{n(row(track)?.total)}} {{a.text('درس','lessons')}}</p>
     @if(eligible(row(track))){<button type="button" [disabled]="!canIssue()" (click)="issue(track)">{{a.text('إصدار الشهادة','Issue certificate')}}</button>}
     @else{<a [routerLink]="['/learning-paths',track]">{{a.text('تابع المسار','Continue track')}}</a>}}

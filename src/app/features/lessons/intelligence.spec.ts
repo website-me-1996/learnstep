@@ -1,8 +1,9 @@
 import {it,expect} from 'vitest';
-import {teach} from './intelligence';
+import {setIntelligenceCatalog,teach} from './intelligence';
 import {BILINGUAL_CONCEPTS} from './bilingual-concepts';
 import {catalog} from './intelligence-catalog';
 import {missingColumn} from '../practice/missing-column';
+setIntelligenceCatalog(catalog);
 it('keeps the checker authoritative',()=>{
   expect(teach('فين الغلط','database','Score')).toBe('Score');
   expect(teach('فين الغلط','html','id')).toBe('id');

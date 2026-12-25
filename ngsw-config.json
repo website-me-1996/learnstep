@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/@angular/service-worker/config/schema.json",
+  "index": "/index.html",
+  "navigationUrls": [
+    "/**",
+    "!/**/*.*",
+    "!/**/*__*",
+    "!/**/*__*/**",
+    "!/api/**"
+  ],
+  "assetGroups": [
+    {
+      "name": "app-shell",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/favicon.svg",
+          "/index.html",
+          "/manifest.json",
+          "/*.css",
+          "/*.js",
+          "/assets/course-catalog.json",
+          "/assets/completion-index.json"
+        ]
+      }
+    },
+    {
+      "name": "curriculum-and-sqlite-wasm",
+      "installMode": "prefetch",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/curriculum/*-lessons.json",
+          "/i18n/en/*.json",
+          "/assets/*.wasm"
+        ]
+      }
+    },
+    {
+      "name": "offline-runtimes-and-media",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": [
+          "/csharp-dotnet/**",
+          "/fonts/*.woff2",
+          "/illustrations/*.webp"
+        ]
+      }
+    }
+  ]
+}

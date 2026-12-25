@@ -32,21 +32,21 @@ const fixtureSource = ["بيانات من تطبيقات SQL، بأسماء ال
 const posSource = ["كميات المخزون 12 و30 من بيانات مشروع الكاشير.", "Stock quantities 12 and 30 from the POS project seed."];
 
 const nativeExamples = {
-  8: ["projection", productFixture, "products"],
-  50: ["projection", productFixture, "products"],
+  8: ["projection", productFixture, "products", undefined, "sql-titles-prices"],
+  50: ["projection", productFixture, "products", undefined, "sql-titles-prices"],
   53: ["filter", { tables: [
     { ...products, rows: products.rows.map(([id, name, category, price]) => [id, name, category, id === 3 ? 100 : price]) }
-  ] }, "products"],
-  62: ["aggregate", productFixture, "products"],
-  65: ["group", productFixture, "products"],
-  69: ["join-pilot", productFixture, "products"],
-  77: ["schema", { tables: [] }, "products", "SELECT name, type, pk FROM pragma_table_info('products') ORDER BY cid;"],
-  79: ["schema", { tables: [] }, "products", 'SELECT name, pk, "notnull" FROM pragma_table_info(\'products\') ORDER BY cid;'],
-  84: ["write", namesFixture([]), "products", "SELECT id, product_name FROM products ORDER BY id;"],
-  85: ["write", namesFixture([[1, "Notebook"], [2, "Pen"]]), "products", "SELECT id, product_name FROM products ORDER BY id;"],
-  93: ["window", salesFixture, "sales"],
-  100: ["transaction", stockFixture, "stock", "SELECT product_id, quantity FROM stock ORDER BY product_id;"],
-  101: ["transaction", stockFixture, "stock", "SELECT product_id, quantity FROM stock ORDER BY product_id;"]
+  ] }, "products", undefined, "student-filter"],
+  62: ["aggregate", productFixture, "products", undefined, "department-count"],
+  65: ["group", productFixture, "products", undefined, "department-count"],
+  69: ["join-pilot", productFixture, "products", undefined, "student-departments"],
+  77: ["schema", { tables: [] }, "products", "SELECT name, type, pk FROM pragma_table_info('products') ORDER BY cid;", "sql-category-table"],
+  79: ["schema", { tables: [] }, "products", 'SELECT name, pk, "notnull" FROM pragma_table_info(\'products\') ORDER BY cid;', "sql-required-name"],
+  84: ["write", namesFixture([]), "products", "SELECT id, product_name FROM products ORDER BY id;", "library-loans"],
+  85: ["write", namesFixture([[1, "Notebook"], [2, "Pen"]]), "products", "SELECT id, product_name FROM products ORDER BY id;", "stock-update"],
+  93: ["window", salesFixture, "sales", undefined, "sql-customer-row-number"],
+  100: ["transaction", stockFixture, "stock", "SELECT product_id, quantity FROM stock ORDER BY product_id;", "stock-update"],
+  101: ["transaction", stockFixture, "stock", "SELECT product_id, quantity FROM stock ORDER BY product_id;", "stock-update"]
 };
 
 const practiceExamples = {
@@ -171,12 +171,14 @@ export function databaseLessonBinding(lesson: { id: string; order: number; code?
   const foundation = foundationQuestions[number];
   if (foundation) return {
     operation: "foundation", lessonNumber: number, fixture: school, foundation, labId: "student-departments",
+    labTitle: labs.get("student-departments")?.title,
     source: ["لقطة من بيانات الطلاب والأقسام في التطبيق العملي.", "A scene from the students-and-departments exercise in Practice."]
   };
   const related = relatedExamples[number];
   if (related) return {
     ...related,
     lessonNumber: number,
+    ...(related.labId ? { labTitle: labs.get(related.labId)?.title } : {}),
     task: related.task || {
       61: ["اعرض Name وDepartmentName وScore. استخدم Unassigned لو اسم القسم مفقود، وحوّل Score إلى نص.",
         "Return Name, DepartmentName and Score. Use Unassigned for a missing department name and convert Score to text."],
@@ -190,7 +192,7 @@ export function databaseLessonBinding(lesson: { id: string; order: number; code?
   };
   const native = nativeExamples[number];
   if (native) {
-    const [operation, fixture, tableName, verify] = native;
+    const [operation, fixture, tableName, verify, labId] = native;
     const source = number === 53
       ? ["أسعار من التطبيق العملي. سعر Bag هنا 100 عشان نجرّب حد المقارنة في الدرس.", "Practice prices. Bag is set to 100 here to test the lesson's comparison boundary."]
       : operation === "transaction" ? posSource
@@ -198,6 +200,7 @@ export function databaseLessonBinding(lesson: { id: string; order: number; code?
           : operation === "schema" ? ["مخطط جدول التدريب من تعريف الدرس.", "A training table schema from the lesson."]
             : fixtureSource;
     return { operation, lessonNumber: number, fixture, tableName, sql: lesson.code, verify, task: nativeTasks[number], source, original: true,
+      ...(labId && labs.has(labId) ? { labId, labTitle: labs.get(labId)?.title } : {}),
       ordered: operation === "transaction" || operation === "write" || operation === "schema" };
   }
   const decision = databaseLessonCases[number];
@@ -218,4 +221,51 @@ export function databaseLessonBinding(lesson: { id: string; order: number; code?
     alternateCases: cases.slice(1), ordered: step.ordered, task: step.task,
     labId, labTitle: lab.title, source: ["مثال من تمرين مرتبط بالدرس.", "Example from a related Practice exercise."]
   };
+}
+
+const CHAPTER_PRACTICE_LABS: Record<string, string> = {
+  "dbms-ch01-fundamentals": "student-filter",
+  "dbms-ch02-concepts-architecture": "sql-category-table",
+  "dbms-ch03-erd-modeling": "library-loans",
+  "phase-0-foundations": "sql-titles-prices",
+  "phase-1-data-thinking": "sql-stock-value",
+  "phase-2-system-analysis": "student-departments",
+  "phase-3-database-design": "library-loans",
+  "phase-4-sql-basics": "student-filter",
+  "phase-5-reporting": "department-count",
+  "phase-6-relations": "student-departments",
+  "phase-7-schema-data": "stock-update",
+  "phase-8-advanced-sql": "sql-above-average",
+  "phase-9-normalization": "sql-composite-pk",
+  "phase-10-transactions": "stock-update",
+  "phase-11-production": "sql-price-index",
+  "phase-12-capstones": "library-loans"
+};
+
+export function databaseLessonPracticeLab(
+  lesson: { id: string; order?: number; code?: string; steps?: readonly unknown[]; labId?: string } | null | undefined
+): { labId: string; title: [string, string]; route: readonly string[] } | null {
+  if (!lesson) return null;
+  if (lesson.labId && labs.has(lesson.labId)) {
+    const lab = labs.get(lesson.labId)!;
+    return { labId: lesson.labId, title: lab.title, route: ["/practice", "sql", lesson.labId] };
+  }
+  const binding = databaseLessonBinding({ ...lesson, order: lesson.order ?? 0 });
+  const labId = typeof binding?.["labId"] === "string" ? binding["labId"] : null;
+  if (!labId || !labs.has(labId)) return null;
+  const lab = labs.get(labId)!;
+  return { labId, title: lab.title, route: ["/practice", "sql", labId] };
+}
+
+export function databaseChapterPracticeRecommendation(
+  chapterKey: string | undefined,
+  preferredLabId?: string
+): { labId: string; title: [string, string]; route: readonly string[] } {
+  const chosenId = (preferredLabId && labs.has(preferredLabId))
+    ? preferredLabId
+    : (chapterKey && CHAPTER_PRACTICE_LABS[chapterKey] && labs.has(CHAPTER_PRACTICE_LABS[chapterKey]))
+      ? CHAPTER_PRACTICE_LABS[chapterKey]
+      : "student-filter";
+  const lab = labs.get(chosenId)!;
+  return { labId: chosenId, title: lab.title, route: ["/practice", "sql", chosenId] };
 }

@@ -48,3 +48,17 @@
     <span>{{ focusAi.sensoryEnabled() ? a.text('صوت هادئ', 'Calm audio') : a.text('مكتوم', 'Muted') }}</span>
   </button>
 </div>
+@if (showOnboarding()) {
+  <aside class="ft-onboarding" role="note" [attr.aria-label]="a.text('تعريف بأدوات التركيز', 'Focus tools introduction')">
+    <p>
+      <strong>🫧 {{ a.text('ستارة التركيز:', 'Focus curtain:') }}</strong>
+      {{ a.text('تُخفي الشرح والمثال بضبابية لطيفة لتختبر تذكّرك النشط أثناء كتابة الكود، ويمكنك كشفها لمدة 2.5 ثانية عند الحاجة.', 'Gently blurs explanations and examples so you practice active recall while coding, with a 2.5s peek whenever needed.') }}
+      <br />
+      <strong>🛡️ {{ a.text('الدروع 3/3:', 'Shields 3/3:') }}</strong>
+      {{ a.text('تمنحك 3 مراجعات مجانية للمثال في كل درس أثناء تفعيل الستارة قبل تنبيهك للاعتماد على ذاكرتك.', 'Gives you 3 free example peeks per lesson while the curtain is active before nudging you to recall from memory.') }}
+    </p>
+    <button type="button" class="ft-onboarding-dismiss" (click)="dismissOnboarding()">
+      {{ a.text('فهمت', 'Got it') }}
+    </button>
+  </aside>
+}

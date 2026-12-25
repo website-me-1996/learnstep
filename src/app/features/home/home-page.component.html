@@ -4,7 +4,10 @@
       <span class="home-eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>{{ signedIn() ? appearance.text('مساحة تعلّمك', 'Your learning space') : appearance.text('منصة تفاعلية لتعلّم البرمجة', 'Interactive coding education') }}</span>
       @if (resumeLoading()) {
         <h1 id="homeGoal">{{ appearance.text('تعلّم البرمجة بالتجربة', 'Learn programming by doing') }}</h1>
-        <p role="status">{{ appearance.text('جارٍ العثور على خطوتك التالية…', 'Finding your next step…') }}</p>
+        <div class="home-hero-skeleton" role="status" [attr.aria-label]="appearance.text('جارٍ العثور على خطوتك التالية…', 'Finding your next step…')">
+          <span class="sk-block sk-desc" aria-hidden="true"></span>
+          <span class="sk-block sk-cta" aria-hidden="true"></span>
+        </div>
       } @else if (resumeError()) {
         <h1 id="homeGoal">{{ appearance.text('واصل تعلّم البرمجة', 'Continue learning programming') }}</h1>
         <p class="home-error" role="alert">{{ resumeErrorCopy() }}</p>
@@ -179,7 +182,17 @@
       </header>
 
       @if (loading()) {
-        <p class="home-message" role="status">{{ appearance.text('جارٍ تحميل المناهج…', 'Loading curricula…') }}</p>
+        <div class="home-course-grid home-skeleton-grid" role="status" [attr.aria-label]="appearance.text('جارٍ تحميل المناهج…', 'Loading curricula…')">
+          @for (slot of [0,1,2,3,4,5]; track slot) {
+            <article class="home-course-card skeleton-card" aria-hidden="true">
+              <span class="sk-block sk-mark"></span>
+              <span class="sk-block sk-title"></span>
+              <span class="sk-block sk-line"></span>
+              <span class="sk-block sk-line sk-short"></span>
+              <span class="sk-block sk-pill"></span>
+            </article>
+          }
+        </div>
       } @else if (loadError()) {
         <div class="home-message home-error" role="alert">
           <p>{{ appearance.text('تعذر تحميل ملفات المناهج.', 'Curriculum files could not be loaded.') }}</p>
@@ -463,7 +476,14 @@
           <button class="home-secondary" type="button" (click)="loadProgress()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
         } @else {
           <h2>{{ appearance.text('ملف المتعلم الحالي', 'Active learner') }}</h2>
-          <p role="status">{{ appearance.text('جارٍ قراءة تقدمك المحفوظ…', 'Reading your saved progress…') }}</p>
+          <div class="home-stats home-stats-skeleton" role="status" [attr.aria-label]="appearance.text('جارٍ قراءة تقدمك المحفوظ…', 'Reading your saved progress…')">
+            @for (slot of [0,1,2,3]; track slot) {
+              <div class="home-stat-tile" aria-hidden="true">
+                <span class="sk-block sk-line sk-short"></span>
+                <span class="sk-block sk-title"></span>
+              </div>
+            }
+          </div>
         }
       </div>
       @if (resume()) { <p class="home-resume-note">{{ resumeDescription() }}</p> }

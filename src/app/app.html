@@ -1,5 +1,5 @@
 <div class="preview-shell" [class.sidebar-layout]="sidebar()" [class.sidebar-collapsed]="sidebar() && sidebarCollapsed()">
-  @if(rewards.celebrating()){
+  @if(appearance.celebrating()){
     <div class="star-toast" role="status" aria-live="polite">★ {{appearance.text('نجمة جديدة','Star earned')}}</div>
   }
   <button type="button" class="skip" (click)="focusPage()">{{appearance.text('تخطَّ التنقّل إلى المحتوى','Skip to content')}}</button>
@@ -17,6 +17,18 @@
       <span class="brand-wordmark"><strong>Learn Step</strong></span>
     </a>
     <div class="header-account">
+      <button type="button" class="search-trigger" (click)="openSearch()" [attr.aria-label]="appearance.text('بحث شامل في الدروس والتمارين (Ctrl+K)', 'Search all lessons and exercises (Ctrl+K)')" [attr.title]="appearance.text('بحث شامل (Ctrl+K)', 'Global search (Ctrl+K)')">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span class="search-trigger-label">{{appearance.text('بحث','Search')}}</span>
+        <kbd aria-hidden="true">Ctrl+K</kbd>
+      </button>
+      <button type="button" class="header-icon-link theme-toggle" (click)="appearance.toggleColorScheme()" [attr.aria-pressed]="appearance.isDark()" [attr.aria-label]="appearance.isDark() ? appearance.text('التبديل إلى الوضع الفاتح', 'Switch to light mode') : appearance.text('التبديل إلى الوضع الداكن', 'Switch to dark mode')" [attr.title]="appearance.isDark() ? appearance.text('الوضع الفاتح', 'Light mode') : appearance.text('الوضع الداكن', 'Dark mode')">
+        @if(appearance.isDark()){
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-17.07 7.07 1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
+        } @else {
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        }
+      </button>
       <button type="button" class="lang-toggle" (click)="appearance.setLanguage(appearance.locale() === 'en' ? 'ar' : 'en')" [attr.aria-label]="appearance.locale() === 'en' ? 'التبديل إلى العربية' : 'Switch to English'">
         <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/></svg>
         <span>{{appearance.locale() === 'en' ? 'العربية' : 'EN'}}</span>
@@ -67,3 +79,4 @@
 </div>
 
 @for (question of confirmation.pending() ? [confirmation.pending()] : []; track question) { <learnstep-confirmation /> }
+<ng-container #searchHost />

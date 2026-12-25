@@ -1,4 +1,4 @@
-import {tutorModels} from "./tutor-models.js";
+const tutorModels = Object.freeze({});
 export const stagingModelOrigin="https://learnstep-staging.ahmed-esssam-ashour.workers.dev";
 export const productionModelOrigin="https://learn-step.dev";
 export function isPublishedModelOrigin(origin){return origin===stagingModelOrigin||origin===productionModelOrigin;}

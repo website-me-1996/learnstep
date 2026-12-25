@@ -22,8 +22,12 @@
 .header-account:empty{display:none}
 .lang-toggle,.header-icon-link{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;padding:.4rem .75rem;border:1px solid color-mix(in srgb,var(--app-line) 82%,transparent);border-radius:12px;background:var(--app-raised);color:var(--app-ink);font:inherit;font-size:.875rem;font-weight:650;cursor:pointer;white-space:nowrap;flex:none;box-sizing:border-box;text-decoration:none;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
 .header-icon-link{width:44px;padding:0;color:var(--app-muted)}
-.lang-toggle svg,.header-icon-link svg{flex:none}
-.lang-toggle:hover,.header-icon-link:hover,.header-icon-link.current{background:var(--app-soft);border-color:color-mix(in srgb,var(--app-accent) 28%,var(--app-line));color:var(--app-accent)}
+.lang-toggle svg,.header-icon-link svg,.search-trigger svg{flex:none}
+.lang-toggle:hover,.header-icon-link:hover,.header-icon-link.current,.search-trigger:hover{background:var(--app-soft);border-color:color-mix(in srgb,var(--app-accent) 28%,var(--app-line));color:var(--app-accent)}
+.search-trigger{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.4rem .7rem;border:1px solid color-mix(in srgb,var(--app-line) 82%,transparent);border-radius:12px;background:var(--app-raised);color:var(--app-muted);font:inherit;font-size:.86rem;font-weight:650;cursor:pointer;white-space:nowrap;flex:none;box-sizing:border-box;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.search-trigger kbd{padding:1px 6px;border:1px solid var(--app-line);border-radius:6px;background:var(--app-surface);color:var(--app-muted);font-family:ui-monospace,monospace;font-size:.72rem;direction:ltr}
+.search-trigger:focus-visible{outline:2px solid var(--app-focus);outline-offset:2px}
+@media(max-width:740px){.search-trigger kbd,.search-trigger-label{display:none}.search-trigger{width:44px;padding:0}}
 .account-control{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.4rem .8rem;border:1px solid color-mix(in srgb,var(--app-line) 82%,transparent);border-radius:12px;color:var(--app-accent);background:var(--app-raised);font:inherit;font-size:.875rem;font-weight:650;text-decoration:none;box-sizing:border-box;min-width:0;max-width:100%;overflow-wrap:anywhere;transition:background-color .16s ease,border-color .16s ease,filter .16s ease}
 .account-control svg{flex:none}.account-control span{min-width:0}.account-control:hover{background:var(--app-soft);border-color:color-mix(in srgb,var(--app-accent) 28%,var(--app-line))}
 .google-entry{color:#1f1f1f;background:#fff;border-color:#dadce0;border-radius:12px}

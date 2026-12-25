@@ -37,31 +37,63 @@
       </details>
     </header>
 
-    <label class="search">
-      {{ appearance.text('ابحث باسم الدرس أو المهارة', 'Search lessons or skills') }}
-      <input type="search" dir="auto" #search [value]="query()" (input)="query.set(search.value)" maxlength="100">
-    </label>
-    @if (query().trim()) {
-      <p role="status">{{ results().length ? appearance.text('عدد النتائج', 'Results') + ' · ' + formatCount(results().length) : appearance.text('لا توجد نتائج. جرّب كلمة أخرى.', 'No matches. Try another term.') }}</p>
+    <div class="lessons-toolbar">
+      <label class="search">
+        {{ appearance.text('ابحث باسم الدرس أو المهارة', 'Search lessons or skills') }}
+        <input type="search" dir="auto" #search [value]="query()" (input)="query.set(search.value)" maxlength="100">
+      </label>
+      <div class="status-filters" role="group" [attr.aria-label]="appearance.text('تصفية الدروس حسب الحالة', 'Filter lessons by status')">
+        <button type="button" class="filter-chip" [class.active]="statusFilter() === 'all'" [attr.aria-pressed]="statusFilter() === 'all'" (click)="setStatusFilter('all')">
+          {{ appearance.text('الكل', 'All') }}
+          <span class="chip-count">{{ formatCount(currentCourse.totalLessons) }}</span>
+        </button>
+        <button type="button" class="filter-chip" [class.active]="statusFilter() === 'incomplete'" [attr.aria-pressed]="statusFilter() === 'incomplete'" (click)="setStatusFilter('incomplete')">
+          {{ appearance.text('غير مكتمل', 'Incomplete') }}
+          <span class="chip-count">{{ formatCount(incompleteCount()) }}</span>
+        </button>
+        <button type="button" class="filter-chip" [class.active]="statusFilter() === 'completed'" [attr.aria-pressed]="statusFilter() === 'completed'" (click)="setStatusFilter('completed')">
+          {{ appearance.text('مكتمل', 'Completed') }}
+          <span class="chip-count">{{ formatCount(completedCount()) }}</span>
+        </button>
+      </div>
+    </div>
+    @if (query().trim() || statusFilter() !== 'all') {
+      <p role="status">{{ filteredResults().length ? appearance.text('عدد النتائج', 'Results') + ' · ' + formatCount(filteredResults().length) : appearance.text('لا توجد دروس مطابقة لهذا الاختيار.', 'No matching lessons for this filter.') }}</p>
     }
-    <ol class="lesson-list" [attr.aria-label]="appearance.text('دروس المسار', 'Course lessons')">
-      @for (item of results(); track item.lesson.id) {
-        @let lesson = item.lesson;
-        <li [value]="item.index + 1">
-          <a [routerLink]="[lesson.id]" [class.completed]="isCompleted(lesson.id)" [class.next-lesson]="isNext(lesson.id)">
-            <span class="lesson-order" [attr.aria-label]="isCompleted(lesson.id) ? appearance.text('مكتمل','Completed') : null">
-              @if (isCompleted(lesson.id)) { ✓ } @else { {{ formatCount(item.index + 1) }} }
+    <div class="lesson-groups" [attr.aria-label]="appearance.text('دروس المسار', 'Course lessons')">
+      @for (group of groups(); track group.key; let gi = $index) {
+        <details class="lesson-group" [open]="isGroupOpen(group, gi)" (toggle)="onGroupToggle(group.key, $event)">
+          <summary>
+            <span class="group-title-wrap">
+              <span class="group-order">{{ formatCount(gi + 1) }}</span>
+              <span class="group-title" [attr.dir]="direction(group.title)">{{ group.title }}</span>
             </span>
-            <span class="lesson-title-wrap">
-              <span class="lesson-title" [attr.dir]="direction(lesson.title)">{{ translate(lesson.title) }}</span>
-              @if (isNext(lesson.id)) {
-                <span class="lesson-next-badge">{{ appearance.text('الدرس التالي', 'Next lesson') }}</span>
-              }
+            <span class="group-badges">
+              <span class="group-time-badge" [class.done]="group.remainingMinutes === 0">{{ remainingTimeLabel(group.remainingMinutes) }}</span>
+              <span class="group-meta">{{ formatCount(group.completedCount) }} / {{ formatCount(group.totalInGroup) }}</span>
             </span>
-            <span class="lesson-arrow" aria-hidden="true">←</span>
-          </a>
-        </li>
+          </summary>
+          <ol class="lesson-list">
+            @for (item of group.items; track item.lesson.id) {
+              @let lesson = item.lesson;
+              <li [value]="item.index + 1">
+                <a [routerLink]="[lesson.id]" [class.completed]="isCompleted(lesson.id)" [class.next-lesson]="isNext(lesson.id)">
+                  <span class="lesson-order" [attr.aria-label]="isCompleted(lesson.id) ? appearance.text('مكتمل','Completed') : null">
+                    @if (isCompleted(lesson.id)) { ✓ } @else { {{ formatCount(item.index + 1) }} }
+                  </span>
+                  <span class="lesson-title-wrap">
+                    <span class="lesson-title" [attr.dir]="direction(lesson.title)">{{ translate(lesson.title) }}</span>
+                    @if (isNext(lesson.id)) {
+                      <span class="lesson-next-badge">{{ appearance.text('الدرس التالي', 'Next lesson') }}</span>
+                    }
+                  </span>
+                  <span class="lesson-arrow" aria-hidden="true">←</span>
+                </a>
+              </li>
+            }
+          </ol>
+        </details>
       }
-    </ol>
+    </div>
   }
 </main>

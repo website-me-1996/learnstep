@@ -27,12 +27,38 @@ export const topics={
   component:'المكونات والخدمات والتوجيه'
 };
 export type Topic=keyof typeof topics;
-export const topicGroups:readonly {label:string;keys:readonly Topic[]}[]=[
-  {label:'JavaScript و C#',keys:['loop','index','assign','branch','func','object','collection','algo']},
-  {label:'قواعد البيانات SQL',keys:['join','filter','aggregate','order','schema']},
-  {label:'HTML',keys:['html','structure','forms','media']},
-  {label:'CSS',keys:['css','selector','flexgrid','box']},
-  {label:'Angular',keys:['binding','signal','component']}
+export const topicsEn:Record<Topic,string>={
+  loop:'Loop bounds',
+  index:'Array indexing',
+  assign:'Value updates',
+  join:'Key matching',
+  filter:'Row filtering',
+  html:'Element ID',
+  css:'Padding spacing',
+  binding:'Template binding',
+  branch:'Conditionals & branching',
+  func:'Function calls & return',
+  object:'Objects & properties',
+  collection:'Stacks, queues & sets',
+  algo:'Search, sort & algorithms',
+  aggregate:'SQL aggregation & counts',
+  order:'Ordering & limits',
+  schema:'Keys, constraints & transactions',
+  structure:'Page structure & semantics',
+  forms:'Forms & input fields',
+  media:'Links, tables & media',
+  selector:'Selectors & specificity',
+  flexgrid:'Flexbox & Grid layout',
+  box:'Box dimensions & units',
+  signal:'Reactive state with Signals',
+  component:'Components, services & routing'
+};
+export const topicGroups:readonly {label:string;labelEn:string;keys:readonly Topic[]}[]=[
+  {label:'JavaScript و C#',labelEn:'JavaScript & C#',keys:['loop','index','assign','branch','func','object','collection','algo']},
+  {label:'قواعد البيانات SQL',labelEn:'SQL Databases',keys:['join','filter','aggregate','order','schema']},
+  {label:'HTML',labelEn:'HTML',keys:['html','structure','forms','media']},
+  {label:'CSS',labelEn:'CSS',keys:['css','selector','flexgrid','box']},
+  {label:'Angular',labelEn:'Angular',keys:['binding','signal','component']}
 ];
 export type Method='visual'|'steps'|'recall'|'solo';
 export interface Trial {topic:Topic;method:Method;ok:boolean;at:number;seed:number}

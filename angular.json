@@ -33,6 +33,11 @@
                 "output": "/"
               },
               {
+                "glob": "manifest.json",
+                "input": "public",
+                "output": "/"
+              },
+              {
                 "glob": "*.woff2",
                 "input": "public/fonts",
                 "output": "fonts"
@@ -109,7 +114,22 @@
               }
             ],
             "styles": [
-              "src/styles.css"
+              "src/styles.css",
+              {
+                "input": "src/styles/font-noto.css",
+                "bundleName": "font-noto",
+                "inject": false
+              },
+              {
+                "input": "src/styles/font-plex.css",
+                "bundleName": "font-plex",
+                "inject": false
+              },
+              {
+                "input": "src/styles/font-editorial.css",
+                "bundleName": "font-editorial",
+                "inject": false
+              }
             ]
           },
           "configurations": {
@@ -126,7 +146,8 @@
                   "maximumError": "16kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "serviceWorker": "ngsw-config.json"
             },
             "development": {
               "optimization": false,

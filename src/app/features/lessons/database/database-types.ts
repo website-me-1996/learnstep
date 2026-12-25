@@ -81,7 +81,7 @@ export type Scene = SceneBase & (
 export interface Plan {
   revision: number;
   scenes: Scene[];
-  binding: { sql?: string };
+  binding: { sql?: string; labId?: string; labTitle?: [string, string] };
   recap?: Label;
 }
 export interface Answer {

@@ -1,15 +1,7 @@
-import { TrackCompletionService, type TrackCompletion, completedIds } from "../../core/services/track-completion.service";
-import { LEARNER_STORAGE, LearnerStorageService } from "../../core/services/learner-storage.service";
-import { AngularWorkspaceStorageService } from "../../core/services/angular-workspace-storage.service";
+import { TrackCompletionService, type TrackCompletion } from "../../core/services/track-completion.service";
+import { LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { LearnerGrowthService } from "../../core/services/learner-growth.service";
-import {
-  FocusLessonMeta,
-  LessonMasteryRecord,
-  MasteryAnalysisResult,
-  TrackKey,
-  analyzeMasteryAndRecommend
-} from "../../core/focus-ai";
-import { firstValueFrom } from "rxjs";
+import { MasteryAnalysisResult } from "../../core/focus-ai";
 import { certificateKey, parseCertificates, type CompletionCertificate } from "../../shared/models/certificates";
 import { AccountCloudService } from "../../core/services/account-cloud.service";
 import { APPEARANCE_THEMES } from "../../shared/models/appearance-preferences";
@@ -113,8 +105,6 @@ export class HomePageComponent implements OnInit {
   private readonly resumeRefresh = new Subject<void>();
   private readonly completion = inject(TrackCompletionService);
   private readonly storage = inject(LEARNER_STORAGE);
-  private readonly learnerStorage = inject(LearnerStorageService, { optional: true });
-  private readonly workspace = inject(AngularWorkspaceStorageService, { optional: true });
   private readonly growthReader = inject(LearnerGrowthService, { optional: true });
   readonly trackRows = signal<TrackCompletion[]>([]);
   readonly mastery = signal<MasteryAnalysisResult | null>(null);
@@ -263,8 +253,8 @@ export class HomePageComponent implements OnInit {
       void this.completion.read(profile).then(rows => {
         if (!active || this.destroyRef.destroyed) return;
         this.trackRows.set(rows);
-        if (account) {
-          void this.computeMastery(profile, rows, this.progress()?.journal?.events ?? []).then(result => {
+        if (account && this.completion.computeMastery) {
+          void this.completion.computeMastery(profile, rows, this.progress()?.journal?.events ?? [], track => this.cardTitle(track), this.appearance.locale()).then(result => {
             if (active && !this.destroyRef.destroyed) this.mastery.set(result);
           });
         }
@@ -290,55 +280,6 @@ export class HomePageComponent implements OnInit {
       return this.appearance.text("ابدأ المسار", "Start path");
     }
     return `${this.formatCount(course.totalLessons)} ${this.appearance.text("درسًا", "lessons")}`;
-  }
-  private async computeMastery(
-    profileId: string,
-    rows: TrackCompletion[],
-    events: readonly { track: string; lessonId: string; kind: string; passed?: boolean; concept?: string }[]
-  ): Promise<MasteryAnalysisResult | null> {
-    if (!this.learnerStorage || !this.curriculum.loadCompletionIndex) return null;
-    try {
-      const index = await firstValueFrom(this.curriculum.loadCompletionIndex());
-      const growth = this.learnerStorage.read("growth", profileId);
-      const csharp = this.learnerStorage.read("csharp", profileId);
-      const angular = this.workspace ? await this.workspace.read(profileId).catch(() => null) : null;
-      const curriculumByTrack: Record<TrackKey, FocusLessonMeta[]> = {};
-      const historyMap: Record<string, LessonMasteryRecord> = {};
-      const lessonIdByLegacy = new Map<string, string>();
-      const conceptByLessonId = new Map<string, string>();
-      for (const ev of events) {
-        if (ev.concept && !conceptByLessonId.has(ev.lessonId)) conceptByLessonId.set(ev.lessonId, ev.concept);
-      }
-      for (const course of index) {
-        const saved = course.track === "angular" ? angular : course.track === "csharp" ? csharp : growth;
-        const solvedSet = saved?.ok ? completedIds(course, saved.value) : null;
-        curriculumByTrack[course.track] = course.lessons.map((lesson, idx) => {
-          if (lesson.legacyId) lessonIdByLegacy.set(lesson.legacyId, lesson.id);
-          if (solvedSet?.has(lesson.id)) {
-            historyMap[lesson.id] = { ...(historyMap[lesson.id] ?? {}), solved: true, opened: true };
-          }
-          const title = conceptByLessonId.get(lesson.id)
-            ?? (lesson.legacyId ? conceptByLessonId.get(lesson.legacyId) : undefined)
-            ?? `${this.cardTitle(course.track)} #${idx + 1}`;
-          return { id: lesson.id, trackKey: course.track, title, task: title };
-        });
-      }
-      for (const ev of events) {
-        const canonicalId = lessonIdByLegacy.get(ev.lessonId) ?? ev.lessonId;
-        const rec = historyMap[canonicalId] ?? {};
-        rec.opened = true;
-        if (ev.kind === "attempt" && ev.passed === false) rec.attempts = (rec.attempts ?? 0) + 1;
-        if (ev.kind === "hint") rec.scaffoldUsed = true;
-        historyMap[canonicalId] = rec;
-      }
-      const activeRow = rows.find(r => r.next !== null) ?? rows[0];
-      const currentTrack: TrackKey = activeRow?.track ?? "html";
-      const trackLessons = curriculumByTrack[currentTrack] ?? [];
-      const currentIdx = activeRow?.next ? Math.max(0, trackLessons.findIndex(l => l.id === activeRow.next)) : 0;
-      return analyzeMasteryAndRecommend(historyMap, curriculumByTrack, currentTrack, currentIdx);
-    } catch {
-      return null;
-    }
   }
   private refreshSavedProjectFlag(): void {
     try {

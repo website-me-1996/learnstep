@@ -4,10 +4,11 @@ import { RouterLink } from "@angular/router";
 import { AppearancePreferencesService } from "../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../core/services/learner-storage.service";
 import { ProjectToolsComponent } from "./project-tools.component";
+import { SavedProjectDataComponent } from "../home/components/saved-project-data.component";
 import { ProjectExport,projectArchive,cardPhoto,colors,openCard,complete,exportCard } from "./card";
 
 @Component({
-  imports:[RouterLink,ProjectToolsComponent],
+  imports:[RouterLink,ProjectToolsComponent,SavedProjectDataComponent],
   templateUrl:"./project.component.html",styleUrl:"./project.component.css"
 })
 export class ProjectComponent {

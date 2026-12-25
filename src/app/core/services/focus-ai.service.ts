@@ -95,13 +95,21 @@ export class FocusAiService {
     });
   }
 
+  markActivity(): void {
+    this.lastActivityMs = Date.now();
+    this.idleSec = 0;
+  }
+
+  private readonly onUserInteraction = (): void => {
+    this.markActivity();
+  };
+
   private readonly onVisibilityChange = (): void => {
     if (typeof document !== "undefined" && document.hidden) {
       this.tabSwitchCount += 1;
       this.recomputeCognitiveState();
     } else {
-      this.lastActivityMs = Date.now();
-      this.idleSec = 0;
+      this.markActivity();
     }
   };
 
@@ -129,6 +137,10 @@ export class FocusAiService {
     this.lastScrollMs = Date.now();
     document.addEventListener("visibilitychange", this.onVisibilityChange);
     window.addEventListener("scroll", this.onScroll, { passive: true });
+    window.addEventListener("pointerdown", this.onUserInteraction, { passive: true });
+    window.addEventListener("keydown", this.onUserInteraction, { passive: true });
+    window.addEventListener("change", this.onUserInteraction, { passive: true });
+    window.addEventListener("popstate", this.onUserInteraction, { passive: true });
     this.idleTimer = setInterval(() => {
       this.idleSec = Math.max(0, Math.round((Date.now() - this.lastActivityMs) / 1000));
       this.scrollRoamingScore = Math.max(0, this.scrollRoamingScore - 3);
@@ -142,6 +154,10 @@ export class FocusAiService {
     }
     if (typeof window !== "undefined") {
       window.removeEventListener("scroll", this.onScroll);
+      window.removeEventListener("pointerdown", this.onUserInteraction);
+      window.removeEventListener("keydown", this.onUserInteraction);
+      window.removeEventListener("change", this.onUserInteraction);
+      window.removeEventListener("popstate", this.onUserInteraction);
     }
     if (this.idleTimer !== null) {
       clearInterval(this.idleTimer);
@@ -242,6 +258,7 @@ export class FocusAiService {
   }
 
   toggleCurtain(): void {
+    this.markActivity();
     const next = !this.curtainActive();
     this.curtainActive.set(next);
     if (!next) {
@@ -251,6 +268,7 @@ export class FocusAiService {
   }
 
   triggerPeek(durationMs = 2500): void {
+    this.markActivity();
     this.clearPeekTimer();
     this.peeking.set(true);
     this.peekTimer = setTimeout(() => {
@@ -260,6 +278,7 @@ export class FocusAiService {
   }
 
   consumeShieldOnReferenceOpen(): void {
+    this.markActivity();
     if (!this.curtainActive() || this.peeking()) return;
     this.shieldsRemaining.update(v => Math.max(0, v - 1));
     this.reReadCount += 1;
@@ -268,6 +287,7 @@ export class FocusAiService {
   }
 
   noteHintUsed(): void {
+    this.markActivity();
     this.hintsUsed += 1;
     this.recomputeCognitiveState();
   }
@@ -326,6 +346,7 @@ export class FocusAiService {
   }
 
   updateGhostMatch(typed: string, target: string): void {
+    this.markActivity();
     const match = evaluateGhostMatch(typed, target);
     this.ghostMatchPct.set(match.pct);
     this.ghostComplete.set(match.isComplete);

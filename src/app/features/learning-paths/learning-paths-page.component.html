@@ -12,6 +12,50 @@
       <button type="button" class="secondary-button" (click)="loadCatalog()">{{ appearance.text('حاول مرة أخرى', 'Try again') }}</button>
     </div>
   } @else {
+    <section class="journey-map" [attr.aria-label]="appearance.text('خريطة رحلة التعلّم', 'Learning journey map')">
+      <article class="journey-lane frontend-lane">
+        <header class="journey-lane-head">
+          <span class="journey-badge">{{ appearance.text('مسار متسلسل', 'Sequential path') }}</span>
+          <h2>{{ appearance.text('مسار الواجهات المتسلسل', 'Frontend Web Journey') }}</h2>
+          <p>{{ appearance.text('تدرّج مترابط خطوة بخطوة لبناء تطبيقات الويب', 'Step-by-step progression for building web interfaces') }}</p>
+        </header>
+        <ol class="journey-chain">
+          @for (track of frontendJourney; track track; let i = $index; let last = $last) {
+            <li class="journey-step">
+              <a class="journey-node" [attr.data-track]="track" [routerLink]="[track]">
+                <span class="journey-step-num">{{ formatCount(i + 1) }}</span>
+                <strong dir="ltr">{{ track === 'js' ? 'JS' : shortTitle(track) }}</strong>
+                @if (courseFor(track); as c) {
+                  <small>{{ formatCount(c.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}</small>
+                }
+              </a>
+              @if (!last) {
+                <span class="journey-connector" aria-hidden="true">{{ appearance.locale() === 'en' ? '→' : '←' }}</span>
+              }
+            </li>
+          }
+        </ol>
+      </article>
+      <article class="journey-lane independent-lane">
+        <header class="journey-lane-head">
+          <span class="journey-badge independent-badge">{{ appearance.text('مسارات مستقلة', 'Independent tracks') }}</span>
+          <h2>{{ appearance.text('مساران مستقلان', 'Two Independent Tracks') }}</h2>
+          <p>{{ appearance.text('ابدأ أيًّا منهما مباشرة في أي وقت دون متطلب سابق', 'Start either directly anytime with no prerequisites') }}</p>
+        </header>
+        <div class="journey-independent-grid">
+          @for (track of independentTracks; track track) {
+            <a class="journey-node independent-node" [attr.data-track]="track" [routerLink]="[track]">
+              <strong dir="ltr">{{ track === 'database' ? 'SQL' : 'C#' }}</strong>
+              <span class="journey-node-desc">{{ shortDescription(track) }}</span>
+              @if (courseFor(track); as c) {
+                <small>{{ formatCount(c.totalLessons) }} {{ appearance.text('درسًا', 'lessons') }}</small>
+              }
+            </a>
+          }
+        </div>
+      </article>
+    </section>
+
     <label class="search">
       {{ appearance.text('ابحث عن مسار', 'Search learning paths') }}
       <input type="search" dir="auto" #search [value]="query()" (input)="query.set(search.value)" maxlength="100">

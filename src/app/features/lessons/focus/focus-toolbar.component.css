@@ -78,3 +78,42 @@
   color: var(--app-accent);
   font-variant-numeric: tabular-nums;
 }
+
+.ft-onboarding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-block-start: 8px;
+  padding: 10px 12px;
+  border: 1px dashed var(--app-accent);
+  border-radius: var(--ui-radius, 12px);
+  background: var(--app-soft);
+  color: var(--app-ink);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.ft-onboarding p {
+  margin: 0;
+  flex: 1 1 260px;
+}
+
+.ft-onboarding strong {
+  color: var(--app-accent);
+}
+
+.ft-onboarding-dismiss {
+  min-height: 36px;
+  padding: 4px 14px;
+  border: 1px solid var(--app-accent);
+  border-radius: 999px;
+  background: var(--app-accent);
+  color: var(--app-surface);
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex: none;
+}

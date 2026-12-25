@@ -4,6 +4,13 @@
   @let repair = lesson().bugRepair;
   @if (available() && repair) {
     <div class="task" aria-live="polite">
+      <ol class="phase-rail" [attr.aria-label]="a.text('مراحل الدرس','Lesson stages')">
+        <li [attr.data-state]="phaseState('edit')">{{ a.text('تعديل','Edit') }} ({{ phase === 'edit' ? position().index + 1 : tasks().length }}/{{ tasks().length }})</li>
+        <li [attr.data-state]="phaseState('experiment')">{{ a.text('تجربتك','Experiment') }}</li>
+        <li [attr.data-state]="phaseState('diagnose')">{{ a.text('تشخيص','Diagnose') }}</li>
+        <li [attr.data-state]="phaseState('repair')">{{ a.text('إصلاح','Repair') }}</li>
+        <li [attr.data-state]="phaseState('project')">{{ a.text('مشروع','Project') }}</li>
+      </ol>
       @switch (phase) {
         @case ('edit') {
           @if (task(); as current) {
@@ -29,7 +36,7 @@
         @case ('project') { <p>{{ a.text('تم الإصلاح. أضف تجربتك لمشروعك لتسجيل إكمال الدرس.','Repair verified. Add your experiment to finish the lesson.') }}</p> }
         @case ('complete') {
           <h3>{{ a.text('الدرس مكتمل','Lesson complete') }}</h3>
-          <a class="check next-lesson-link" style="display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-block-start:.6rem;padding:.5rem .9rem;border-radius:.6rem;text-decoration:none" [href]="nextLessonHref" (click)="goNext($event)">
+          <a class="check next-lesson-link" [href]="nextLessonHref" (click)="goNext($event)">
             @if (nextLesson(); as next) {
               {{ a.text('الدرس التالي','Next lesson') }}: <bdi>{{ translate(next.title) }}</bdi> <span aria-hidden="true">{{ a.locale() === 'en' ? '→' : '←' }}</span>
             } @else {
@@ -90,6 +97,9 @@
   }
   @if (phase!=='diagnose') {
   <button type="button" (click)="run()">{{ a.text('تشغيل','Run') }}</button>
+  @if (phase!=='complete' && phase!=='project') {
+    <button type="button" class="reset-code" [disabled]="checking() || saving()" (click)="resetStepCode()">{{ a.text('إعادة الكود الأصلي','Reset code') }}</button>
+  }
   <details class="more-tools">
     <summary>{{ a.text('أدوات إضافية','More tools') }}</summary>
     <button type="button" [disabled]="blocked() || saving() || checking()" (click)="save()">{{ a.text('حفظ المسودة','Save draft') }}</button>
@@ -102,15 +112,18 @@
         <learnstep-attempt-coach [attempt]="attempt" (hintShown)="hint()" />
       }
     }
-  @if (!failedAttempt()) {
   @if (task()?.step?.hints; as hints) {
     @for (tip of hints.slice(0,detail()); track $index) { <p dir="auto">{{ translate(tip) }}</p> }
     @if (detail()<hints.length) { <button class="coach" (click)="hint()">{{ detail() ? a.text('تلميح 2 — يشرح القاعدة','Hint 2 — explains the rule') : a.text('تلميح 1 — يوجّه انتباهك','Hint 1 — directs focus') }}</button> }
   }
-  }
   @if (solution && (phase==='edit' || phase==='repair')) {
     <button (click)="showSolution.set(!showSolution())">{{ showSolution() ? a.text('إخفاء الحل','Hide solution') : a.text('عرض الحل — مع تفسيره','Show solution — with explanation') }}</button>
-    @if (showSolution()) { <pre dir="ltr">{{ solution }}</pre> }
+    @if (showSolution()) {
+      <pre dir="ltr">{{ solution }}</pre>
+      @if (task()?.step?.benefit || repair?.explanation; as benefit) {
+        <p class="solution-benefit" dir="auto">{{ translate(benefit) }}</p>
+      }
+    }
   }
   @if (blocked()) { <p role="alert">{{ a.text('الحفظ متوقف لوجود اختلاف في النسخة أو تعذّر قراءة السجل.','Saving disabled due to a version mismatch or unreadable record.') }}</p> }
   <p role="status">{{ feedback() }}</p>

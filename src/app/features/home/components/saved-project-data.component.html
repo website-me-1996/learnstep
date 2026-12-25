@@ -4,7 +4,7 @@
       <p class="eyebrow">{{ appearance.text('من التخزين المحلي للملف الحالي', 'From this profile’s local storage') }}</p>
       <h2 id="savedProjectTitle">{{ appearance.text('بيانات مشروعاتك المحفوظة', 'Your saved project data') }}</h2>
     </div>
-    <p>{{ appearance.text('قراءة فقط حاليًا', 'Read-only for now') }}</p>
+    <p>{{ appearance.text('دمج وتحرير ومعاينة وتصدير ZIP', 'Merge, edit, preview & ZIP export') }}</p>
   </header>
 
   @if (loading()) {
@@ -46,36 +46,100 @@
           }
         </article>
 
-        <article class="project-card">
+        <article class="project-card workspace-card">
           <h3>{{ appearance.text('لبنات المشروع', 'Project pieces') }}</h3>
           @if (saved.projectParts.length) {
             <ul class="project-parts">
               @for (part of recentProjectParts(); track part.id) {
                 <li>
-                  <details>
-                    <summary>{{ part.label }} · {{ projectCourseLabel(part.course) }}</summary>
-                    @if (part.objective) {
-                      <p>{{ part.objective }}</p>
-                    }
+                  <div class="part-row">
                     @if (part.code) {
-                      <pre>{{ part.code }}</pre>
+                      <label class="part-check">
+                        <input
+                          type="checkbox"
+                          [checked]="isSelected(part.id)"
+                          (change)="togglePartSelection(part.id)"
+                          [attr.aria-label]="appearance.text('اختيار اللبنة للدمج: ', 'Select piece to merge: ') + part.label">
+                        <span>{{ appearance.text('دمج', 'Include') }}</span>
+                      </label>
                     }
-                    @if (part.note) {
-                      <p>{{ part.note }}</p>
-                    }
-                  </details>
+                    <details>
+                      <summary>{{ part.label }} · {{ projectCourseLabel(part.course) }}</summary>
+                      @if (part.objective) {
+                        <p>{{ part.objective }}</p>
+                      }
+                      @if (part.code) {
+                        <pre>{{ part.code }}</pre>
+                      }
+                      @if (part.note) {
+                        <p>{{ part.note }}</p>
+                      }
+                    </details>
+                  </div>
                 </li>
               }
             </ul>
-            @if (saved.projectParts.length > 6) {
-              <p class="muted">{{ appearance.text('نعرض أحدث ٦ لبنات فقط.', 'Showing the 6 most recent pieces only.') }}</p>
+
+            <div class="workspace-actions">
+              <button type="button" class="action-btn primary" (click)="mergeSelectedParts()">
+                {{ appearance.text('دمج اللبنات المحددة', 'Merge selected pieces') }} ({{ selectedCount() }})
+              </button>
+              <button type="button" class="action-btn" (click)="togglePreview()">
+                {{ previewVisible() ? appearance.text('إخفاء المعاينة', 'Hide preview') : appearance.text('معاينة', 'Preview') }}
+              </button>
+              <button type="button" class="action-btn" [disabled]="exportingZip()" (click)="exportZip()">
+                {{ exportingZip() ? appearance.text('جارٍ التجهيز…', 'Preparing…') : appearance.text('تصدير ZIP', 'Export ZIP') }}
+              </button>
+            </div>
+
+            <div class="workspace-editor">
+              <div class="tab-bar" role="tablist" [attr.aria-label]="appearance.text('ملفات المشروع المدمجة', 'Merged project files')">
+                @for (tab of tabs; track tab.id) {
+                  <button
+                    type="button"
+                    role="tab"
+                    class="tab-btn"
+                    [class.active]="activeTab() === tab.id"
+                    [attr.aria-selected]="activeTab() === tab.id"
+                    (click)="activeTab.set(tab.id)">
+                    {{ tab.label }}
+                  </button>
+                }
+              </div>
+              <textarea
+                class="code-editor"
+                dir="ltr"
+                rows="8"
+                maxlength="30000"
+                spellcheck="false"
+                [attr.aria-label]="appearance.text('محرر الكود المدمج: ', 'Merged code editor: ') + activeTab().toUpperCase()"
+                [value]="activeCode()"
+                (input)="updateActiveCode($any($event.target).value)"></textarea>
+            </div>
+
+            @if (previewVisible() && previewDoc()) {
+              <div class="preview-shell">
+                <div class="preview-bar">
+                  <span>{{ appearance.text('معاينة معزولة', 'Sandboxed preview') }}</span>
+                  <button type="button" class="tab-btn" (click)="refreshPreview()">{{ appearance.text('تحديث المعاينة', 'Refresh preview') }}</button>
+                </div>
+                <iframe
+                  class="preview-frame"
+                  sandbox="allow-scripts"
+                  referrerpolicy="no-referrer"
+                  [title]="appearance.text('معاينة مشروع اللبنات المدمجة', 'Merged project pieces preview')"
+                  [srcdoc]="previewDoc()"></iframe>
+              </div>
+            }
+
+            @if (workspaceNotice()) {
+              <p class="workspace-notice" role="status" aria-live="polite">{{ workspaceNotice() }}</p>
             }
           } @else {
             <p>{{ appearance.text('لا توجد لبنات مشروع محفوظة.', 'No saved project pieces.') }}</p>
           }
         </article>
       </div>
-      <p class="readonly-note">{{ appearance.text('هذه البيانات معروضة من ملفك الحالي دون تعديل. تحريرها وحفظها من Angular لم ينتقلا بعد.', 'This data is shown from your current profile without modification. Editing and saving it from Angular have not migrated yet.') }}</p>
     } @else {
       <p class="message">{{ appearance.text('لا توجد بيانات مشروع محفوظة لهذا الملف حتى الآن.', 'No project data is saved for this profile yet.') }}</p>
     }

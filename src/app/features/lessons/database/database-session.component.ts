@@ -1,3 +1,5 @@
+import type { Completion, CompletionContext, CompletionResult } from "@codemirror/autocomplete";
+import type { EditorView } from "@codemirror/view";
 import {RunBenefitComponent,RunBenefitContext} from "../run-benefit.component";
 import {LessonAgentGuideComponent} from "../lesson-agent-guide.component";
 import { Attempt, AttemptCoachComponent } from "../attempt-coach.component";
@@ -11,7 +13,7 @@ import { LearningFeedbackService } from "../../../core/services/learning-feedbac
 import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { CurriculumDataService } from "../../../core/services/curriculum-data.service";
-import { Component, Injector, OnDestroy, OnInit, effect, inject, input, signal } from "@angular/core";
+import { Component, ElementRef, Injector, OnDestroy, OnInit, effect, inject, input, signal, viewChild } from "@angular/core";
 import { NgTemplateOutlet } from "@angular/common";
 import { AppearancePreferencesService } from "../../../core/services/appearance-preferences.service";
 import { LearnerStorageService, LEARNER_STORAGE } from "../../../core/services/learner-storage.service";
@@ -19,8 +21,30 @@ import { CurriculumLocaleService } from "../../../core/services/curriculum-local
 import { CourseLesson } from "../../../shared/models/curriculum";
 import { createPracticeRunners } from "../../practice/engine/practice-runners";
 import { prepareDatabaseLesson, evaluateDatabaseSql } from "./engine/database-lesson-plan";
+import { databaseChapterPracticeRecommendation } from "./engine/database-lesson-catalog";
 import { databaseLessonVerification, databaseVisualRecord, databaseResultDraft, evaluateDatabaseAnswer, evaluateDatabaseQuiz, areAllSceneQuizzesSolved } from "./database-lesson-answer";
-import { FlowDiagramNode, Label, Outcome, Plan, SceneQuiz, Session, Table, VisualFlowDiagram } from "./database-types";
+import { FlowDiagramEdge, FlowDiagramNode, Label, Outcome, Plan, SceneQuiz, Session, Table, VisualFlowDiagram } from "./database-types";
+
+interface DiffRow {
+  cells: { text: string; changed: boolean }[];
+  status: "match" | "extra" | "missing";
+}
+
+interface SqlDiffView {
+  columns: Label[];
+  expectedColumns: Label[];
+  actualRows: DiffRow[];
+  expectedRows: DiffRow[];
+}
+
+const FALLBACK_CHAPTER_ENDS = new Set([
+  "dbms-ch01-l03", "dbms-ch02-l07", "dbms-ch03-l10",
+  "database-008-select", "database-015-lesson", "database-035-lesson",
+  "database-049-lesson", "database-061-coalesce-cast", "database-068-lesson",
+  "database-076-exists-anti-join", "database-086-delete-soft-delete-alter-table",
+  "database-094-lag-lead", "database-099-lesson", "database-104-deadlock",
+  "database-116-lesson", "database-124-lesson"
+]);
 
 @Component({
   selector:"learnstep-db-session",
@@ -43,6 +67,15 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
   private readonly router = inject(Router, { optional: true });
   private readonly injector = inject(Injector);
   readonly nextLesson = signal<{ id: string; title: string } | null>(null);
+  readonly chapterAchievement = signal<{ chapterTitle: string; labId: string; labTitle: readonly [string, string]; route: readonly string[] } | null>(null);
+  readonly sqlQuickTokens = ["SELECT", "FROM", "WHERE", "JOIN", "GROUP BY"] as const;
+  readonly sqlHost = viewChild<ElementRef<HTMLElement>>("sqlHost");
+  private sqlEditor?: EditorView;
+  private sqlEditorHost?: HTMLElement;
+  private cmMountToken = 0;
+  private suppressCmSync = false;
+  readonly selectedNodeId = signal<string | null>(null);
+  readonly diagramZoom = signal(1);
   readonly completed = signal(false);
   readonly rewardError = signal(false);
   private readonly profiles = inject(LearnerStorageService);
@@ -67,21 +100,55 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
 
   constructor() {
     effect(() => {
+      const host = this.sqlHost()?.nativeElement;
+      if (host) {
+        if (host !== this.sqlEditorHost) void this.mountSqlEditor(host);
+      } else {
+        this.destroySqlEditor();
+      }
+    });
+    effect(() => {
       if (this.focusAi.ghostEnabled() && this.plan()) {
         this.focusAi.updateGhostMatch(this.answer?.draft ?? "", this.ghostTarget);
       }
     });
     effect(onCleanup => {
-      const lessonId = this.lesson().id;
+      const lesson = this.lesson();
+      const lessonId = lesson.id;
       this.nextLesson.set(null);
-      if (!this.http) return;
+      this.chapterAchievement.set(null);
+      const chapterKey = (item: CourseLesson) => item.chapter?.id || item.module || item.skill || "other";
+      const currentChapterTitle = () =>
+        lesson.chapter
+          ? (this.a.locale() === "en" ? lesson.chapter.titleEn : lesson.chapter.titleAr)
+          : (lesson.phase?.split(" — ")[0] || lesson.skill || lesson.module || this.a.text("هذا الفصل", "this chapter"));
+      const setAchievement = (preferredLabId?: string) => {
+        const rec = databaseChapterPracticeRecommendation(chapterKey(lesson), preferredLabId);
+        this.chapterAchievement.set({
+          chapterTitle: currentChapterTitle(),
+          labId: rec.labId,
+          labTitle: rec.title,
+          route: rec.route
+        });
+      };
+      if (!this.http) {
+        if (FALLBACK_CHAPTER_ENDS.has(lessonId)) setAchievement(this.plan()?.binding?.labId);
+        return;
+      }
       const sub = this.injector.get(CurriculumDataService).loadCourse("database").subscribe({
         next: course => {
           const idx = course.lessons.findIndex(item => item.id === lessonId);
           const next = idx >= 0 ? course.lessons[idx + 1] : undefined;
           this.nextLesson.set(next ? { id: next.id, title: next.title } : null);
+          const current = idx >= 0 ? course.lessons[idx] : lesson;
+          if (!next || chapterKey(next) !== chapterKey(current)) {
+            setAchievement(this.plan()?.binding?.labId);
+          }
         },
-        error: () => this.nextLesson.set(null)
+        error: () => {
+          this.nextLesson.set(null);
+          if (FALLBACK_CHAPTER_ENDS.has(lessonId)) setAchievement(this.plan()?.binding?.labId);
+        }
       });
       onCleanup(() => sub.unsubscribe());
     });
@@ -101,6 +168,268 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
       event.preventDefault();
       void this.router.navigate(this.nextLessonRoute);
     }
+  }
+
+  openPracticeLab(event: Event, route: readonly string[]): void {
+    if (this.router) {
+      event.preventDefault();
+      void this.router.navigate(route);
+    }
+  }
+
+  insertSqlToken(token: string): void {
+    if (this.busy() || this.done) return;
+    if (this.sqlEditor) {
+      const state = this.sqlEditor.state;
+      const { from, to } = state.selection.main;
+      const before = state.doc.sliceString(0, from);
+      const after = state.doc.sliceString(to, state.doc.length);
+      const prefix = from > 0 && !/\s$/.test(before) ? " " : "";
+      const suffix = /^\s/.test(after) ? "" : " ";
+      const insertion = prefix + token + suffix;
+      if (state.doc.length - (to - from) + insertion.length > 1600) return;
+      this.sqlEditor.dispatch({
+        changes: { from, to, insert: insertion },
+        selection: { anchor: from + insertion.length }
+      });
+      this.sqlEditor.focus();
+      return;
+    }
+    const value = this.answer?.draft ?? "";
+    const prefix = value.length > 0 && !/\s$/.test(value) ? " " : "";
+    this.edit((value + prefix + token + " ").slice(0, 1600));
+  }
+
+  applySqlDraft(value: string): void {
+    const clipped = value.slice(0, 1600);
+    this.edit(clipped);
+    this.syncSqlEditorDoc(clipped);
+    this.sqlEditor?.focus();
+  }
+
+  private syncSqlEditorDoc(value: string): void {
+    if (!this.sqlEditor) return;
+    const current = this.sqlEditor.state.doc.toString();
+    if (current === value) return;
+    this.suppressCmSync = true;
+    try {
+      this.sqlEditor.dispatch({
+        changes: { from: 0, to: current.length, insert: value }
+      });
+    } finally {
+      this.suppressCmSync = false;
+    }
+  }
+
+  private destroySqlEditor(): void {
+    this.cmMountToken++;
+    this.sqlEditor?.destroy();
+    this.sqlEditor = undefined;
+    this.sqlEditorHost = undefined;
+  }
+
+  private async mountSqlEditor(host: HTMLElement): Promise<void> {
+    const token = ++this.cmMountToken;
+    this.sqlEditor?.destroy();
+    this.sqlEditor = undefined;
+    this.sqlEditorHost = host;
+    try {
+      const [
+        { basicSetup, EditorView },
+        { EditorState },
+        { StreamLanguage },
+        { sqlite },
+        { autocompletion }
+      ] = await Promise.all([
+        import("codemirror"),
+        import("@codemirror/state"),
+        import("@codemirror/language"),
+        import("@codemirror/legacy-modes/mode/sql"),
+        import("@codemirror/autocomplete")
+      ]);
+      if (this.disposed || token !== this.cmMountToken || this.sqlHost()?.nativeElement !== host) return;
+      host.replaceChildren();
+      const view = new EditorView({
+        parent: host,
+        doc: this.answer?.draft ?? "",
+        extensions: [
+          basicSetup,
+          EditorView.lineWrapping,
+          StreamLanguage.define(sqlite),
+          autocompletion({ override: [ctx => this.completeSql(ctx)], activateOnTyping: true }),
+          EditorState.changeFilter.of(tr => !this.busy() && tr.newDoc.length <= 1600),
+          EditorView.domEventHandlers({
+            keydown: event => {
+              if ((event.ctrlKey || event.metaKey) && event.key === "Enter") {
+                event.preventDefault();
+                void this.check(this.answer.draft);
+                return true;
+              }
+              return false;
+            }
+          }),
+          EditorView.contentAttributes.of({ "aria-label": this.a.text("محرر استعلام SQL", "SQL query editor"), dir: "ltr" }),
+          EditorView.theme({
+            "&": { maxHeight: "18rem", border: "1px solid var(--app-line)", borderRadius: "var(--ui-control-radius)", backgroundColor: "var(--ui-code-bg)", color: "var(--ui-code-ink)" },
+            "&.cm-focused": { outline: "2px solid var(--app-focus)", outlineOffset: "2px" },
+            ".cm-scroller": { overflow: "auto", fontFamily: "ui-monospace, SFMono-Regular, Consolas, monospace" },
+            ".cm-content": { minHeight: "7.5rem", fontSize: "max(15px, 0.95rem)", lineHeight: "1.6", caretColor: "var(--app-ink)" },
+            ".cm-gutters": { backgroundColor: "var(--app-soft)", color: "var(--app-muted)", borderRight: "1px solid var(--app-line)" },
+            ".cm-activeLine": { backgroundColor: "color-mix(in srgb, var(--app-soft) 70%, transparent)" },
+            ".cm-tooltip-autocomplete": { backgroundColor: "var(--app-surface)", border: "1px solid var(--app-line)", color: "var(--app-ink)" }
+          }),
+          EditorView.updateListener.of(update => {
+            if (update.docChanged && !this.suppressCmSync) {
+              this.edit(update.state.doc.toString());
+            }
+          })
+        ]
+      });
+      this.sqlEditor = view;
+    } catch {
+      if (this.sqlEditorHost === host) this.sqlEditorHost = undefined;
+    }
+  }
+
+  private collectSqlSchema(): { tables: Map<string, Set<string>>; allColumns: Map<string, string> } {
+    const tables = new Map<string, Set<string>>();
+    const allColumns = new Map<string, string>();
+    const addTable = (name: string) => {
+      const clean = name.trim();
+      if (!/^[A-Za-z_]\w*$/.test(clean)) return "";
+      if (!tables.has(clean)) tables.set(clean, new Set());
+      return clean;
+    };
+    const addCol = (table: string, col: string) => {
+      const clean = col.trim();
+      if (!/^[A-Za-z_]\w*$/.test(clean)) return;
+      if (table) tables.get(table)?.add(clean);
+      if (!allColumns.has(clean)) allColumns.set(clean, table);
+    };
+    const rawName = (label: Label | undefined): string =>
+      Array.isArray(label) ? (label[1] || label[0] || "") : typeof label === "string" ? label : "";
+    for (const t of this.scene?.tables ?? []) {
+      const tblMatch = /^[A-Za-z_]\w*/.exec(rawName(t.name).trim());
+      const tbl = tblMatch ? addTable(tblMatch[0]) : "";
+      for (const col of t.columns ?? []) {
+        const colName = rawName(col).trim();
+        if (/^[A-Za-z_]\w*$/.test(colName)) addCol(tbl, colName);
+      }
+    }
+    const expected = this.scene?.expected;
+    if (expected && typeof expected === "object" && !Array.isArray(expected) && "columns" in expected) {
+      for (const col of expected.columns ?? []) {
+        const colName = rawName(col).trim();
+        if (/^[A-Za-z_]\w*$/.test(colName)) addCol("", colName);
+      }
+    }
+    const sources = [this.plan()?.binding?.sql ?? "", typeof this.lesson().code === "string" ? this.lesson().code! : ""];
+    for (const src of sources) {
+      for (const match of src.matchAll(/CREATE\s+TABLE\s+(?:IF\s+NOT\s+EXISTS\s+)?([A-Za-z_]\w*)\s*\(([^;]+)\)/gi)) {
+        const tbl = addTable(match[1]);
+        for (const def of match[2].split(",")) {
+          const first = /^\s*([A-Za-z_]\w*)/.exec(def)?.[1];
+          if (first && !/^(PRIMARY|FOREIGN|UNIQUE|CHECK|CONSTRAINT)$/i.test(first)) addCol(tbl, first);
+        }
+      }
+      for (const match of src.matchAll(/(?:FROM|JOIN|INTO|UPDATE)\s+([A-Za-z_]\w*)/gi)) {
+        addTable(match[1]);
+      }
+    }
+    return { tables, allColumns };
+  }
+
+  private completeSql(context: CompletionContext): CompletionResult | null {
+    const word = context.matchBefore(/[A-Za-z_][\w.]*/);
+    if (!word || (word.from === word.to && !context.explicit)) return null;
+    const { tables, allColumns } = this.collectSqlSchema();
+    if (word.text.includes(".")) {
+      const [tblPrefix] = word.text.split(".", 2);
+      const exactKey = [...tables.keys()].find(k => k.toLowerCase() === tblPrefix.toLowerCase());
+      const cols = exactKey ? [...(tables.get(exactKey) ?? [])] : [...allColumns.keys()];
+      return {
+        from: word.from + tblPrefix.length + 1,
+        options: cols.map(label => ({ label, type: "property", detail: exactKey || tblPrefix, boost: 90 }))
+      };
+    }
+    const keywords = [
+      "SELECT", "FROM", "WHERE", "JOIN", "LEFT JOIN", "INNER JOIN", "ON", "GROUP BY", "HAVING",
+      "ORDER BY", "ASC", "DESC", "LIMIT", "DISTINCT", "AS", "AND", "OR", "NOT", "NULL", "IS NULL",
+      "IS NOT NULL", "IN", "BETWEEN", "LIKE", "COUNT", "SUM", "AVG", "MIN", "MAX", "COALESCE",
+      "CAST", "CASE", "WHEN", "THEN", "ELSE", "END", "INSERT INTO", "VALUES", "UPDATE", "SET",
+      "DELETE FROM", "CREATE TABLE"
+    ];
+    const options: Completion[] = [
+      ...[...tables.keys()].map(label => ({ label, type: "class", detail: "table", boost: 85 })),
+      ...[...allColumns.entries()].map(([label, owner]) => ({ label, type: "property", detail: owner || "column", boost: 80 })),
+      ...keywords.map(label => ({ label, type: "keyword", boost: 40 }))
+    ];
+    return { from: word.from, options };
+  }
+
+  get sqlDiff(): SqlDiffView | null {
+    const actual = this.result();
+    const scene = this.scene;
+    if (this.done || !actual || scene?.kind !== "sql" || !scene.expected) return null;
+    const expected: Table = scene.expected;
+    const cellText = (v: Label | undefined) => v === null || v === undefined ? "NULL" : String(v);
+    const rowSig = (row: Label[]) => JSON.stringify(row.map(v => cellText(v)));
+    const ordered = scene.ordered === true;
+    const expectedCounts = new Map<string, number>();
+    for (const row of expected.rows) {
+      const sig = rowSig(row);
+      expectedCounts.set(sig, (expectedCounts.get(sig) ?? 0) + 1);
+    }
+    const actualMatchedExpectedIdx = new Set<number>();
+    const actualRows: DiffRow[] = actual.rows.map((row, rIdx) => {
+      const sig = rowSig(row);
+      let isMatch = false;
+      if (ordered) {
+        isMatch = expected.rows[rIdx] !== undefined && rowSig(expected.rows[rIdx]) === sig;
+        if (isMatch) actualMatchedExpectedIdx.add(rIdx);
+      } else {
+        const left = expectedCounts.get(sig) ?? 0;
+        if (left > 0) {
+          isMatch = true;
+          expectedCounts.set(sig, left - 1);
+        }
+      }
+      const peer = expected.rows[rIdx];
+      return {
+        status: isMatch ? "match" : "extra",
+        cells: row.map((cell, cIdx) => ({
+          text: cellText(cell),
+          changed: !isMatch && (!peer || cellText(cell) !== cellText(peer[cIdx]))
+        }))
+      };
+    });
+    const actualCounts = new Map<string, number>();
+    for (const row of actual.rows) {
+      const sig = rowSig(row);
+      actualCounts.set(sig, (actualCounts.get(sig) ?? 0) + 1);
+    }
+    const expectedRows: DiffRow[] = expected.rows.map((row, rIdx) => {
+      const sig = rowSig(row);
+      let isMatch = false;
+      if (ordered) {
+        isMatch = actualMatchedExpectedIdx.has(rIdx);
+      } else {
+        const left = actualCounts.get(sig) ?? 0;
+        if (left > 0) {
+          isMatch = true;
+          actualCounts.set(sig, left - 1);
+        }
+      }
+      const peer = actual.rows[rIdx];
+      return {
+        status: isMatch ? "match" : "missing",
+        cells: row.map((cell, cIdx) => ({
+          text: cellText(cell),
+          changed: !isMatch && (!peer || cellText(cell) !== cellText(peer[cIdx]))
+        }))
+      };
+    });
+    return { columns: actual.columns, expectedColumns: expected.columns, actualRows, expectedRows };
   }
 
   translateTitle(title: string): string {
@@ -204,7 +533,10 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     this.feedback.set(""); this.failedAttempt.set(null);
     this.hint.set(0);
     this.result.set(null);
+    this.selectedNodeId.set(null);
+    this.diagramZoom.set(1);
     this.save();
+    this.syncSqlEditorDoc(this.answer?.draft ?? "");
     if (this.focusAi.ghostEnabled() && this.ghostTarget) {
       this.focusAi.updateGhostMatch(this.answer.draft ?? "", this.ghostTarget);
     }
@@ -249,6 +581,75 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     if (arrow === "---") return direction === "LR" ? "—" : "│";
     if (arrow === "<-->") return direction === "LR" ? "⇄" : "⇅";
     return direction === "LR" ? "→" : "↓";
+  }
+  toggleDiagramNode(nodeId: string): void {
+    this.selectedNodeId.update(cur => cur === nodeId ? null : nodeId);
+  }
+  zoomDiagram(delta: number): void {
+    this.diagramZoom.update(z => Math.round(Math.min(1.5, Math.max(0.8, z + delta)) * 100) / 100);
+  }
+  resetDiagramView(): void {
+    this.diagramZoom.set(1);
+    this.selectedNodeId.set(null);
+  }
+  private connectedPath(diag: VisualFlowDiagram): { nodes: Set<string>; edges: Set<FlowDiagramEdge> } {
+    const start = this.selectedNodeId();
+    const nodes = new Set<string>();
+    const edges = new Set<FlowDiagramEdge>();
+    if (!start) return { nodes, edges };
+    nodes.add(start);
+    // BFS upstream (sources reaching start)
+    const upQueue = [start];
+    const upSeen = new Set([start]);
+    while (upQueue.length) {
+      const cur = upQueue.shift()!;
+      for (const edge of diag.edges) {
+        const reaches = edge.to === cur || (edge.arrow !== "-->" && edge.from === cur);
+        if (!reaches) continue;
+        const other = edge.to === cur ? edge.from : edge.to;
+        edges.add(edge);
+        nodes.add(other);
+        if (!upSeen.has(other)) {
+          upSeen.add(other);
+          upQueue.push(other);
+        }
+      }
+    }
+    // BFS downstream (targets reachable from start)
+    const downQueue = [start];
+    const downSeen = new Set([start]);
+    while (downQueue.length) {
+      const cur = downQueue.shift()!;
+      for (const edge of diag.edges) {
+        const leaves = edge.from === cur || (edge.arrow !== "-->" && edge.to === cur);
+        if (!leaves) continue;
+        const other = edge.from === cur ? edge.to : edge.from;
+        edges.add(edge);
+        nodes.add(other);
+        if (!downSeen.has(other)) {
+          downSeen.add(other);
+          downQueue.push(other);
+        }
+      }
+    }
+    return { nodes, edges };
+  }
+  isNodeOnPath(diag: VisualFlowDiagram, nodeId: string): boolean {
+    if (!this.selectedNodeId()) return false;
+    return this.connectedPath(diag).nodes.has(nodeId);
+  }
+  isEdgeOnPath(diag: VisualFlowDiagram, edge: FlowDiagramEdge): boolean {
+    if (!this.selectedNodeId()) return false;
+    return this.connectedPath(diag).edges.has(edge);
+  }
+  zoomPercent(): number {
+    return Math.round(this.diagramZoom() * 100);
+  }
+  selectedPathSummary(diag: VisualFlowDiagram): string {
+    const start = this.selectedNodeId();
+    if (!start) return "";
+    const { nodes } = this.connectedPath(diag);
+    return [...nodes].map(id => this.diagramNodeLabel(diag, id)).join(" → ");
   }
   checkQuiz(quizIndex: number, optionIndex: number): void {
     const quiz = this.scene.quizzes?.[quizIndex];
@@ -367,5 +768,5 @@ export class DatabaseSessionComponent implements OnInit, OnDestroy {
     this.busy.set(false);
     this.feedback.set(this.a.text("توقف التنفيذ","Execution stopped"));
   }
-  ngOnDestroy() { this.disposed = true; this.stop(); }
+  ngOnDestroy() { this.disposed = true; this.destroySqlEditor(); this.stop(); }
 }

@@ -23,8 +23,7 @@ export class LearningFeedbackService {
   private readonly agents=inject(LessonAgentsService);
   private readonly history=inject(LearningHistoryService);
   private audio?: AudioContext;
-  private timeout?:ReturnType<typeof setTimeout>;
-  readonly celebrating=signal(false);
+  readonly celebrating = this.appearance.celebrating;
   constructor(){
     // Prime audio during a real user gesture; asynchronous validators can finish later.
     const prime=(event:Event)=>{
@@ -39,14 +38,11 @@ export class LearningFeedbackService {
     inject(DestroyRef).onDestroy(()=>{
       document.removeEventListener("pointerdown",prime,true);
       document.removeEventListener("keydown",prime,true);
-      clearTimeout(this.timeout);
       if(this.audio && this.audio.state!=="closed") void this.audio.close();
     });
   }
   private celebrate(){
-    clearTimeout(this.timeout);
-    this.celebrating.set(true);
-    this.timeout=setTimeout(()=>this.celebrating.set(false),1800);
+    this.appearance.celebrate();
   }
 
   async chime(): Promise<boolean> {

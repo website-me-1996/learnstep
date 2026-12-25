@@ -22,10 +22,16 @@ export class LearningPathsPageComponent implements OnInit {
   readonly courses = signal<readonly CourseCatalogEntry[]>([]);
   readonly loading = signal(true);
   readonly loadError = signal(false);
+  readonly frontendJourney: readonly CourseTrack[] = ["html", "css", "js", "angular"];
+  readonly independentTracks: readonly CourseTrack[] = ["database", "csharp"];
 
   private readonly memory = inject(CatalogMemory);
   readonly query = this.memory.courses;
   readonly results = computed(() => filterTracks(this.courses(), this.query()));
+
+  courseFor(track: CourseTrack): CourseCatalogEntry | undefined {
+    return this.courses().find(c => c.track === track);
+  }
 
   ngOnInit(): void {
     this.loadCatalog();

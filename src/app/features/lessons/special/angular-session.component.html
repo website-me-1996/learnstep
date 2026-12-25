@@ -75,11 +75,9 @@ npm run build -- --configuration production</pre>
     @for(run of [context];track run){<learnstep-run-benefit [context]="run" />}
   }
 
-      @if(!failedAttempt()){
       @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
       @if(hints() < (step.hints?.length||0)){
-        <button (click)="showHint(hints()+1)">{{a.text('تلميح','Hint')}}</button>
-      }
+        <button [disabled]="busy() || building()" (click)="showHint(hints()+1)">{{ hints() === 0 ? a.text('تلميح 1 — يوجّه انتباهك','Hint 1 — directs focus') : hints() === 1 ? a.text('تلميح 2 — يشرح القاعدة','Hint 2 — explains the rule') : a.text('تلميح ' + (hints() + 1) + ' — تفصيل إضافي','Hint ' + (hints() + 1) + ' — more detail') }}</button>
       }
       <button [disabled]="busy() || building() || !index" (click)="save(index-1)">{{a.text('السابق','Back')}}</button>
       @if(step.id!=='quiz'){

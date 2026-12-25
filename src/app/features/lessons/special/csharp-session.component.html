@@ -32,14 +32,19 @@
     @if (focusAi.ghostEnabled() && ghostTarget && step.id !== 'diagnose' && step.id !== 'idea') {
       <learnstep-ghost-typing-pad [target]="ghostTarget" label="Program.cs" (applied)="applyGhostCode($event)" />
     }
-    <label>{{a.text('المدخلات، قيمة في كل سطر','Input, one value per line')}}
-      <textarea #inputText maxlength="16000" dir="ltr" rows="2" [readOnly]="busy()" [value]="stdin" (input)="edit(inputText.value,true)"></textarea>
-    </label>
+    @if (needsStdin) {
+      <label>{{a.text('المدخلات، قيمة في كل سطر','Input, one value per line')}}
+        <textarea #inputText maxlength="16000" dir="ltr" rows="2" [readOnly]="busy()" [value]="stdin" (input)="edit(inputText.value,true)"></textarea>
+      </label>
+    }
     @if(step.challenge?.output;as expected){
       {{a.text('الناتج المطلوب','Expected output')}}<pre dir="ltr">{{expected}}</pre>
     }
     <button class="primary check" [disabled]="busy()" (click)="run()">{{a.text('تشغيل وتحقق','Run and check')}}</button>
     <button [disabled]="busy()" (click)="run(true)">{{a.text('نفّذ خطوة','Step through')}}</button>
+    @if(step.id!=='trace'){
+      <button type="button" class="reset-code" [disabled]="busy()" (click)="resetStepCode()">{{a.text('إعادة الكود الأصلي','Reset code')}}</button>
+    }
     @if(busy()){
       <button (click)="stop()">{{a.text('إيقاف','Stop')}}</button>
     }
@@ -72,7 +77,20 @@
         }
       </div>
     }
-    @if(output()){<pre class="result" dir="ltr">{{output()}}</pre>}
+    @if(outputDiff; as diff){
+      <div class="csharp-diff" role="region" [attr.aria-label]="a.text('مقارنة الناتج الفعلي بالمطلوب', 'Actual vs expected output diff')">
+        <div class="diff-pane">
+          <strong>{{a.text('الناتج الفعلي','Actual output')}}</strong>
+          <pre dir="ltr">@for(line of diff.actualLines; track $index){<span class="diff-line" [class.diff-removed]="!line.same" [class.diff-same]="line.same">{{line.same ? '  ' : '- '}}{{line.text}}
+</span>}</pre>
+        </div>
+        <div class="diff-pane">
+          <strong>{{a.text('الناتج المتوقع','Expected output')}}</strong>
+          <pre dir="ltr">@for(line of diff.expectedLines; track $index){<span class="diff-line" [class.diff-added]="!line.same" [class.diff-same]="line.same">{{line.same ? '  ' : '+ '}}{{line.text}}
+</span>}</pre>
+        </div>
+      </div>
+    } @else if(output()){<pre class="result" dir="ltr">{{output()}}</pre>}
   }
   <p role="status">{{message()}}</p>
   @if(runBenefit();as context){
@@ -85,15 +103,16 @@
       }
     }
   @if(warning()){<p role="alert">{{warning()}}</p>}
-  @if(!failedAttempt()){
   @for(tip of step.hints?.slice(0,hints());track $index){<p>{{tr(tip)}}</p>}
   @if(hints() < (step.hints?.length||0)){
-    <button [disabled]="busy()" (click)="hint()">{{a.text('تلميح','Hint')}}</button>
-  }
+    <button [disabled]="busy()" (click)="hint()">{{ hints() === 0 ? a.text('تلميح 1 — يوجّه انتباهك','Hint 1 — directs focus') : hints() === 1 ? a.text('تلميح 2 — يشرح القاعدة','Hint 2 — explains the rule') : a.text('تلميح ' + (hints() + 1) + ' — تفصيل إضافي','Hint ' + (hints() + 1) + ' — more detail') }}</button>
   }
   @if(step.solution){
-    <button (click)="solution.set(!solution())">{{a.text('عرض أو إخفاء الحل','Toggle solution')}}</button>
-    @if(solution()){<pre dir="ltr">{{step.solution}}</pre>}
+    <button (click)="solution.set(!solution())">{{ solution() ? a.text('إخفاء الحل','Hide solution') : (step.benefit ? a.text('عرض الحل — مع تفسيره','Show solution — with explanation') : a.text('عرض الحل','Show solution')) }}</button>
+    @if(solution()){
+      <pre dir="ltr">{{step.solution}}</pre>
+      @if(step.benefit){<p dir="auto">{{tr(step.benefit)}}</p>}
+    }
   }
   <div>
     <button [disabled]="!r.step || busy() || blocked()" (click)="move(-1)">{{a.text('السابق','Back')}}</button>

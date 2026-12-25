@@ -18,6 +18,21 @@
     <section class="settings-group" id="settings-account" aria-labelledby="account-title">
       <h2 id="account-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></span>{{preferences.text('الحساب والبيانات','Account and data')}}</h2>
       <learnstep-account-cloud class="settings-panel account-panel" />
+      <fieldset class="settings-panel account-panel" data-settings-section="local-backup">
+        <legend>{{ preferences.text('نسخة احتياطية محلية (JSON)', 'Local JSON backup') }}</legend>
+        <p class="settings-note">{{ preferences.text('صدّر تقدّمك بالكامل إلى ملف JSON محلي أو استعده بعد التحقق من صحة البنية (schema).', 'Export all your progress to a local JSON file or restore it after schema validation.') }}</p>
+        <div class="backup-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-block:8px">
+          <button type="button" class="secondary-button" [disabled]="backupBusy()" (click)="exportLocalBackup()">
+            {{ preferences.text('تصدير نسخة احتياطية JSON', 'Export JSON backup') }}
+          </button>
+          <input #backupFile type="file" accept="application/json,.json" hidden (change)="importLocalBackup(backupFile)">
+          <button type="button" class="secondary-button" [disabled]="backupBusy()" (click)="backupFile.click()">
+            {{ preferences.text('استيراد نسخة احتياطية JSON', 'Import JSON backup') }}
+          </button>
+        </div>
+        @if (backupNotice()) { <p role="status" aria-live="polite">{{ backupNotice() }}</p> }
+        @if (backupError()) { <p role="alert">{{ backupError() }}</p> }
+      </fieldset>
       <details class="settings-disclosure" data-settings-section="profiles">
         <summary>{{preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device')}}</summary>
     <fieldset class="settings-panel theme-panel">

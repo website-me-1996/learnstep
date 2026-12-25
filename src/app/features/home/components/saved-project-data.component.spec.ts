@@ -25,7 +25,7 @@ async function createComponent(result: LearnerGrowthReadResult) {
 }
 
 describe("saved project data component", () => {
-  it("displays actual local project content without enabling writes", async () => {
+  it("displays actual local project content with merge, edit, preview, and ZIP export controls", async () => {
     const raw = { privateExtension: "preserved" };
     const fixture = await createComponent({
       ok: true,
@@ -62,8 +62,11 @@ describe("saved project data component", () => {
     expect(section.textContent).toContain("Profile card");
     expect(section.textContent).toContain("<section>Saved</section>");
     expect(section.querySelector("img")?.getAttribute("alt")).toBe("A project screenshot");
-    expect(section.querySelectorAll("button,input,textarea")).toHaveLength(0);
-    expect(section.textContent).toContain("Editing and saving it from Angular have not migrated yet.");
+    expect(section.querySelector("input[type='checkbox']")).not.toBeNull();
+    expect(section.querySelector("textarea.code-editor")).not.toBeNull();
+    expect(section.textContent).toContain("Merge selected pieces");
+    expect(section.textContent).toContain("Preview");
+    expect(section.textContent).toContain("Export ZIP");
   });
 
   it("reports storage errors instead of hiding malformed project records", async () => {

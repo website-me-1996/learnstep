@@ -1,7 +1,8 @@
 import {Component,computed,inject,input,signal,HostListener} from '@angular/core';
+import {AppearancePreferencesService} from '../../core/services/appearance-preferences.service';
 import {LearnerStorageService,LEARNER_STORAGE} from '../../core/services/learner-storage.service';
 import type {LearnerWeeklyEvent} from '../../shared/models/learner-progress';
-import {topics,topicGroups,preferred,recommend,readTrials,day,type Topic,type Trial,type Method} from './adaptive';
+import {topics,topicsEn,topicGroups,preferred,recommend,readTrials,day,type Topic,type Trial,type Method} from './adaptive';
 import {drill} from './drills';
 
 @Component({
@@ -14,9 +15,12 @@ export class AdaptiveComponent{
  readonly events=input<readonly LearnerWeeklyEvent[]>([]);
  readonly focus=input<Topic|null>(null);
  readonly topics=topics;
+ readonly topicsEn=topicsEn;
  readonly groups=topicGroups;
  readonly keys=Object.keys(topics) as Topic[];
  readonly methodNames={solo:'اختبار مستقل',visual:'جدول بصري',steps:'يا كمبيوتر',recall:'مراجعة مؤجّلة'};
+ readonly methodNamesEn={solo:'Solo check',visual:'Visual table',steps:'Step trace',recall:'Delayed recall'};
+ readonly a=inject(AppearancePreferencesService);
  private reader=inject(LearnerStorageService);
  private storage=inject(LEARNER_STORAGE);
  readonly log=signal<Trial[]>([]);
@@ -31,11 +35,13 @@ export class AdaptiveComponent{
  readonly index=signal(0);
  readonly seed=signal(0);
  readonly method=signal<Method>('visual');
- readonly demo=computed(()=>drill(this.topic(),(this.seed()+53)%306));
- readonly quiz=computed(()=>drill(this.topic(),this.seed()));
+ readonly demo=computed(()=>drill(this.topic(),(this.seed()+53)%306,this.a.locale()==='en'));
+ readonly quiz=computed(()=>drill(this.topic(),this.seed(),this.a.locale()==='en'));
  readonly answer=signal<number|null>(null);
  readonly invalid=signal(false);
  readonly owner=signal('');
+ topicLabel(key:Topic){return this.a.text(topics[key],topicsEn[key]);}
+ methodLabel(method:Method){return this.a.text(this.methodNames[method],this.methodNamesEn[method]);}
  private key(){return 'learnstep-adaptive-v1:'+this.profile()}
  private valid(){
    const active=this.reader.activeProfile();
@@ -53,7 +59,7 @@ export class AdaptiveComponent{
     const data=readTrials(this.storage.getItem(this.key()),this.now())
     if(JSON.stringify(data)!==JSON.stringify(this.log()))this.phase.set('plan')
     this.log.set(data);this.warning.set('')
-   }catch{this.warning.set('تعذّر قراءة سجل التدريب على هذا الجهاز. لن تُحفظ المحاولة.')}
+   }catch{this.warning.set(this.a.text('تعذّر قراءة سجل التدريب على هذا الجهاز. لن تُحفظ المحاولة.','Could not read practice history on this device. This attempt will not be saved.'))}
  }
  select(value:string){if(Object.hasOwn(topics,value)){this.chosen.set(value as Topic);this.phase.set('plan')}}
  start(){
@@ -84,6 +90,6 @@ export class AdaptiveComponent{
    if(!('setItem' in this.storage)||typeof this.storage.setItem!=='function')throw Error()
    this.storage.setItem(this.key(),JSON.stringify(next));this.log.set(next)
    if(typeof window!=='undefined')window.dispatchEvent(new Event('steplearn:progress-saved'))
-  }catch{this.warning.set('تعذّر الحفظ. لن تدخل النتيجة في التوصية.')}
+  }catch{this.warning.set(this.a.text('تعذّر الحفظ. لن تدخل النتيجة في التوصية.','Save failed. This result will not affect recommendations.'))}
  }
 }

@@ -1,35 +1,35 @@
 @if(owner()===profile()){
-<section dir="rtl" class="training">
- <small>تدريب شخصي · من غير درجات</small>
- <h2>{{topics[topic()]}}</h2>
+<section [attr.dir]="a.locale()==='en'?'ltr':'rtl'" class="training">
+ <small>{{a.text('تدريب شخصي · من غير درجات','Personal drill · ungraded')}}</small>
+ <h2>{{topicLabel(topic())}}</h2>
  @if(warning()){<p role="alert">{{warning()}}</p>}
  @switch(phase()){
  @case('plan'){
   @if(!focus()){
-   <select aria-label="المفهوم" [value]="topic()" (change)="select(menu.value)" #menu>
+   <select [attr.aria-label]="a.text('المفهوم','Concept')" [value]="topic()" (change)="select(menu.value)" #menu>
     @for(group of groups;track group.label){
-     <optgroup [label]="group.label">
-      @for(k of group.keys;track k){<option [selected]="topic()===k" [value]="k">{{topics[k]}}</option>}
+     <optgroup [label]="a.text(group.label,group.labelEn)">
+      @for(k of group.keys;track k){<option [selected]="topic()===k" [value]="k">{{topicLabel(k)}}</option>}
      </optgroup>
     }
    </select>
   }
   @if(row().total){
-   <p>آخر ١٤ يومًا · {{row().first}} من {{row().total}} خطوات من أول محاولة دون تلميح مسجّل. ظهر خطأ في {{row().missed}}، وبقيت {{row().pending}} دون تصحيح.</p>
+   <p>{{a.text('آخر ١٤ يومًا · '+row().first+' من '+row().total+' خطوات من أول محاولة دون تلميح مسجّل. ظهر خطأ في '+row().missed+'، وبقيت '+row().pending+' دون تصحيح.', 'Last 14 days · '+row().first+' of '+row().total+' steps passed on first try without a recorded hint. Errors appeared in '+row().missed+', and '+row().pending+' remain unresolved.')}}</p>
   }
-  @if(plan().due){<p>حان وقت المراجعة. جرّب سؤالًا جديدًا من الذاكرة قبل أي شرح.</p>}
-  @else if(plan().last?.ok===false){<p>نجرّب شرحًا آخر قبل السؤال التالي.</p>}
-  @else if(plan().streak){<p>نجحت مرتين متتاليتين. جرّب تمرينًا من المسار الآن، وراجع هنا بعد {{plan().delay===86400000?'يوم':'أسبوع'}} من آخر نجاح.</p>}
-  @else if(!row().total&&!plan().last){<p>جرّب مثالًا قصيرًا ثم حلّ سؤالًا مختلفًا بنفسك.</p>}
-  @if(plan().winner;as best){<p>ظهر نجاح أكثر بعد «{{methodNames[best]}}» في هذا المفهوم. سنواصل المقارنة.</p>}
-  @else{<p>لسه مفيش دليل كافٍ لترجيح طريقة شرح.</p>}
-  <button class="primary begin" (click)="start()">ابدأ · {{methodNames[plan().next]}}</button>
-  <details><summary>كيف اتحددت الخطوة؟</summary>
-  <p>نقدّم المراجعة المستحقة، ثم الأسئلة التي تحتاج إعادة المحاولة. يمكنك تغيير المفهوم من لوحة المتعلم.</p>
-  <p>نجاحات الأسئلة الجديدة بعد الشرح خلال ٢٨ يومًا، حتى آخر ١٢ محاولة لكل طريقة، وتُحفظ وتُزامن مع حسابك عند تفعيل المزامنة.</p>
-  <p>جدول بصري · {{plan().visual.wins}} / {{plan().visual.n}}<br>يا كمبيوتر · {{plan().steps.wins}} / {{plan().steps.n}}<br>مراجعة دون شرح · {{plan().recall.wins}} / {{plan().recall.n}}</p>
-  <p>نحتاج ٣ أسئلة على الأقل في يومين مختلفين لكل طريقة، ونسبة نجاح ٦٥٪ على الأقل للأفضل، وفارق ٢٥ نقطة مئوية. النتيجة مؤشر مؤقت يخص هذا المفهوم.</p>
-  @if(!focus()){@for(r of rows();track r.topic){@if(r.total){<p>{{topics[r.topic]}} · {{r.help}} خطوات بتلميح من {{r.total}} <button (click)="select(r.topic)">راجع</button></p>}}}
+  @if(plan().due){<p>{{a.text('حان وقت المراجعة. جرّب سؤالًا جديدًا من الذاكرة قبل أي شرح.','Time to review. Try a new question from memory before any explanation.')}}</p>}
+  @else if(plan().last?.ok===false){<p>{{a.text('نجرّب شرحًا آخر قبل السؤال التالي.','Let us try another explanation before the next question.')}}</p>}
+  @else if(plan().streak){<p>{{a.text('نجحت مرتين متتاليتين. جرّب تمرينًا من المسار الآن، وراجع هنا بعد '+(plan().delay===86400000?'يوم':'أسبوع')+' من آخر نجاح.','Two passes in a row. Try a track exercise now and review again in '+(plan().delay===86400000?'a day':'a week')+'.')}}</p>}
+  @else if(!row().total&&!plan().last){<p>{{a.text('جرّب مثالًا قصيرًا ثم حلّ سؤالًا مختلفًا بنفسك.','Try a short example, then solve a new question on your own.')}}</p>}
+  @if(plan().winner;as best){<p>{{a.text('ظهر نجاح أكثر بعد «'+methodLabel(best)+'» في هذا المفهوم. سنواصل المقارنة.','Higher success appeared after “'+methodLabel(best)+'” on this concept. Comparison continues.')}}</p>}
+  @else{<p>{{a.text('لسه مفيش دليل كافٍ لترجيح طريقة شرح.','Not enough evidence yet to prefer one explanation style.')}}</p>}
+  <button class="primary begin" (click)="start()">{{a.text('ابدأ · ','Start · ')}}{{methodLabel(plan().next)}}</button>
+  <details><summary>{{a.text('كيف اتحددت الخطوة؟','How was this step chosen?')}}</summary>
+  <p>{{a.text('نقدّم المراجعة المستحقة، ثم الأسئلة التي تحتاج إعادة المحاولة. يمكنك تغيير المفهوم من لوحة المتعلم.','Due reviews come first, then items needing retry. You can switch concepts from the learner dashboard.')}}</p>
+  <p>{{a.text('نجاحات الأسئلة الجديدة بعد الشرح خلال ٢٨ يومًا، حتى آخر ١٢ محاولة لكل طريقة، وتُحفظ وتُزامن مع حسابك عند تفعيل المزامنة.','New question results after explanations over 28 days (up to the last 12 attempts per method), saved and synced when sync is enabled.')}}</p>
+  <p>{{methodLabel('visual')}} · {{plan().visual.wins}} / {{plan().visual.n}}<br>{{methodLabel('steps')}} · {{plan().steps.wins}} / {{plan().steps.n}}<br>{{methodLabel('recall')}} · {{plan().recall.wins}} / {{plan().recall.n}}</p>
+  <p>{{a.text('نحتاج ٣ أسئلة على الأقل في يومين مختلفين لكل طريقة، ونسبة نجاح ٦٥٪ على الأقل للأفضل، وفارق ٢٥ نقطة مئوية. النتيجة مؤشر مؤقت يخص هذا المفهوم.','Requires at least 3 questions across 2 different days per method, 65%+ success for the leader, and a 25-point gap. This is a temporary concept-level signal.')}}</p>
+  @if(!focus()){@for(r of rows();track r.topic){@if(r.total){<p>{{topicLabel(r.topic)}} · {{a.text(r.help+' خطوات بتلميح من '+r.total,r.help+' hinted of '+r.total)}} <button (click)="select(r.topic)">{{a.text('راجع','Review')}}</button></p>}}}
   </details>
  }
  @case('demo'){
@@ -38,21 +38,21 @@
  <table><tbody>@for(pair of demo().pairs;track $index){<tr [class.current]="$index===index()"><th>{{pair[0]}}</th><td>{{ $index<=index()?pair[1]:'…' }}</td></tr>}</tbody></table>
  }@else{<p class="current">{{demo().steps[index()]}}</p>}
  @if(index()+1 < (method()==='visual'?demo().pairs.length:demo().steps.length)){
- <button class="primary advance-demo" (click)="index.set(index()+1)">الخطوة التالية</button>
- }@else{<p>ناتج المثال {{demo().answer}}</p><button class="primary try" (click)="phase.set('question')">جرّب بنفسك</button>}
+ <button class="primary advance-demo" (click)="index.set(index()+1)">{{a.text('الخطوة التالية','Next step')}}</button>
+ }@else{<p>{{a.text('ناتج المثال','Example result')}} {{demo().answer}}</p><button class="primary try" (click)="phase.set('question')">{{a.text('جرّب بنفسك','Try it yourself')}}</button>}
  }
  @case('question'){
- <p>سؤال جديد · تُحسب إجابتك الأولى فقط</p><pre dir="ltr">{{quiz().code}}</pre>
+ <p>{{a.text('سؤال جديد · تُحسب إجابتك الأولى فقط','New question · only your first answer counts')}}</p><pre dir="ltr">{{quiz().code}}</pre>
  <label>{{quiz().question}}<input #value dir="ltr" inputmode="numeric" maxlength="4" (keydown.enter)="submit(value.value)" /></label>
- @if(invalid()){<p role="alert">اكتب رقمًا أولًا.</p>}
- <button class="primary verify" (click)="submit(value.value)">تحقق من إجابتي</button>
+ @if(invalid()){<p role="alert">{{a.text('اكتب رقمًا أولًا.','Enter a number first.')}}</p>}
+ <button class="primary verify" (click)="submit(value.value)">{{a.text('تحقق من إجابتي','Check my answer')}}</button>
  }
  @case('result'){
- <p role="status">@if(answer()===quiz().answer){صحيح، الناتج {{quiz().answer}}.}@else{كتبت {{answer()}}، والناتج {{quiz().answer}}.}</p>
+ <p role="status">@if(answer()===quiz().answer){{{a.text('صحيح، الناتج '+quiz().answer+'.','Correct, the result is '+quiz().answer+'.')}}}@else{{{a.text('كتبت '+answer()+'، والناتج '+quiz().answer+'.','You entered '+answer()+', and the result is '+quiz().answer+'.')}}}</p>
  <pre dir="ltr">{{quiz().code}}</pre>
  @if(answer()!==quiz().answer){<p>{{quiz().steps.join(' ')}}</p>}
- @if(answer()===quiz().answer){<p>ارجع لتمرينك وجرّب من غير مساعدة. المراجعة التالية بعد {{method()==='recall'?'أسبوع':'يوم'}}.</p>}
- <button (click)="phase.set('plan')">راجع خطتي</button>
+ @if(answer()===quiz().answer){<p>{{a.text('ارجع لتمرينك وجرّب من غير مساعدة. المراجعة التالية بعد '+(method()==='recall'?'أسبوع':'يوم')+'.','Return to your exercise and try without help. Next review in '+(method()==='recall'?'a week':'a day')+'.')}}</p>}
+ <button (click)="phase.set('plan')">{{a.text('راجع خطتي','Review my plan')}}</button>
  }
  }
 </section>}
