@@ -68,6 +68,11 @@
                 "output": "assets"
               },
               {
+                "glob": "*.jpg",
+                "input": "public/assets/themes",
+                "output": "assets/themes"
+              },
+              {
                 "glob": "agent-manifest.json",
                 "input": "public",
                 "output": "/"

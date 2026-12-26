@@ -195,7 +195,7 @@ body {
 :root[data-theme="paper"] body { background-size:16px 16px,auto; }
 
 /* Theme-specific surface textures & micro-interactions (no layout changes). */
-:root:is([data-theme="frosted-light"],[data-theme="midnight-aurora"]) :is(.preview-header,.site-footer,.home-hero,.home-course-card,.home-visitor-benefits article,.home-dashboard-stats article,.settings-panel,.settings-index){
+:root:is([data-theme="frosted-light"],[data-theme="midnight-aurora"]) :is(.site-footer,.home-hero,.home-course-card,.home-visitor-benefits article,.home-dashboard-stats article,.settings-panel,.settings-index){
  backdrop-filter:var(--app-backdrop);-webkit-backdrop-filter:var(--app-backdrop);
 }
 :root[data-theme="paper"] :is(.preview-header,.site-footer,.home-hero,.home-course-card,.home-visitor-benefits article,.home-dashboard-stats article,.settings-panel,.settings-index){
