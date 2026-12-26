@@ -26,6 +26,19 @@ export class App {
   readonly sidebarCollapsed = signal(false);
   readonly sidebar = computed(() => this.wide() && !!this.cloud.account() &&
     ["/home", "/dashboard", "/profile", "/learning-paths", "/project", "/practice", "/progress", "/settings"].includes(this.routePath()));
+  readonly showFooter = computed(() => {
+    const p = this.routePath();
+    return ["", "/", "/home", "/dashboard", "/learning-paths", "/practice", "/project", "/progress", "/settings", "/profile"].includes(p) ||
+      /^\/learning-paths\/[^/]+$/.test(p);
+  });
+  readonly footerTracks = [
+    { route: "/learning-paths/html", label: "HTML" },
+    { route: "/learning-paths/css", label: "CSS" },
+    { route: "/learning-paths/js", label: "JavaScript" },
+    { route: "/learning-paths/database", label: "SQL" },
+    { route: "/learning-paths/angular", label: "Angular" },
+    { route: "/learning-paths/csharp", label: "C#" }
+  ] as const;
   readonly menuExpanded = computed(() => this.wide() ? !this.sidebarCollapsed() : this.mobileMenuOpen());
   readonly menuToggle = viewChild<ElementRef<HTMLButtonElement>>("menuToggle");
   readonly searchHost = viewChild("searchHost", { read: ViewContainerRef });

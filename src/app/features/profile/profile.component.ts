@@ -91,13 +91,14 @@ export class ProfileComponent{
   const doc=popup.document;
   doc.documentElement.lang=this.a.locale()==="en"?"en":"ar";doc.documentElement.dir=this.a.locale()==="en"?"ltr":"rtl";
   doc.title="Learn Step · "+this.names[cert.track];
-  const style=doc.createElement("style");style.textContent="@page{size:A4 landscape;margin:12mm}body{font:18px system-ui,sans-serif;color:#142537;margin:0;background:#fff}main{box-sizing:border-box;border:5px double #176c90;padding:35px;text-align:center;min-height:155mm;display:grid;align-content:center;gap:14px}h1,h2,p{margin:0}h1{color:#176c90;font-size:38px}h2{font-size:32px}small{color:#475569}button{margin:12px;padding:10px}@media print{button{display:none}}";doc.head.append(style);
+  const style=doc.createElement("style");style.textContent="@page{size:A4 landscape;margin:12mm}body{font:18px system-ui,sans-serif;color:#142537;margin:0;background:#fff}main{box-sizing:border-box;border:5px double #176c90;padding:35px;text-align:center;min-height:155mm;display:grid;align-content:center;gap:14px}h1,h2,p{margin:0}h1{color:#176c90;font-size:38px}h2{font-size:32px}small{color:#475569}.cert-domain{margin-top:8px;color:#176c90;font-size:17px;font-weight:700;letter-spacing:.08em;direction:ltr}button{margin:12px;padding:10px}@media print{button{display:none}}";doc.head.append(style);
   const main=doc.createElement("main");
-  const line=(tag:string,value:string)=>{const el=doc.createElement(tag);el.textContent=value;main.append(el);};
+  const line=(tag:string,value:string,cls?:string)=>{const el=doc.createElement(tag);el.textContent=value;if(cls)el.className=cls;main.append(el);};
   line("h1","Learn Step");line("p",this.a.text("شهادة إكمال مسار","Track completion certificate"));line("h2",cert.name);
   line("p",this.a.text("أكمل المسار التعليمي","Completed the learning track")+": "+this.names[cert.track]);
   line("p",this.n(cert.lessons)+" "+this.a.text("درسًا · تاريخ الإصدار: ","lessons · Issued: ")+this.date(cert.issuedAt));
   line("small",cert.id);line("small",this.a.text("سجل إكمال ذاتي من المنصة، غير معتمد أو قابل للتحقق العام.","Self-recorded platform completion; not accredited or publicly verifiable."));
+  line("p","learn-step.dev","cert-domain");
   doc.body.replaceChildren(main);const button=doc.createElement("button");button.textContent=this.a.text("طباعة / حفظ PDF","Print / save PDF");button.onclick=()=>popup.print();doc.body.append(button);popup.focus();
  }
  downloadSvg(cert:CompletionCertificate){
@@ -177,7 +178,8 @@ export class ProfileComponent{
   <text x="800" y="732" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="26" fill="#475569">${meta}</text>
   <rect x="460" y="810" width="680" height="58" rx="29" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5"/>
   <text x="800" y="848" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Consolas,monospace" font-size="22" fill="#334155">${id}</text>
-  <text x="800" y="968" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="21" fill="#64748b">${note}</text>
+  <text x="800" y="928" text-anchor="middle" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="21" fill="#64748b">${note}</text>
+  <text x="800" y="982" text-anchor="middle" direction="ltr" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-size="25" font-weight="700" letter-spacing="2.5" fill="#176c90">learn-step.dev</text>
   <rect x="120" y="1016" width="1360" height="6" rx="3" fill="url(#accent)"/>
 </svg>`;
  }

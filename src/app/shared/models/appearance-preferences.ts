@@ -1,12 +1,10 @@
 export const APPEARANCE_THEMES = [
-  { id: "studio", ar: "ستوديو سماوي", en: "Sky Studio", color: "#F1F7FC", stars: 0 },
-  { id: "classic", ar: "الأخضر الأصلي", en: "Classic green", color: "#14201a", stars: 0 },
-  { id: "emerald", ar: "أخضر زجاجي", en: "Emerald glass", color: "#061b14", stars: 0 },
-  { id: "ocean", ar: "أزرق ليلي", en: "Midnight blue", color: "#0b1422", stars: 0 },
-  { id: "violet", ar: "بنفسجي هادئ", en: "Soft violet", color: "#161121", stars: 5 },
-  { id: "paper", ar: "ستوديو دافئ", en: "Warm Studio", color: "#F7F5F0", stars: 12 },
-  { id: "graphite", ar: "جرافيت عالي التباين", en: "High-contrast graphite", color: "#101113", stars: 20 },
-  { id: "amber", ar: "كهرماني إبداعي", en: "Amber Creative", color: "#FFF7E9", stars: 30 }
+  { id: "frosted-light", ar: "الضوء الزجاجي الحديث", en: "Frosted Light", color: "#EAF5F8", preview: "/assets/themes/frosted-light.jpg", stars: 0 },
+  { id: "paper", ar: "الورق التحريري", en: "Editorial Paper", color: "#F7F3EA", preview: "/assets/themes/paper.jpg", stars: 0 },
+  { id: "amber", ar: "العنبر الهندسي الهادئ", en: "Calm Amber", color: "#FDF6E9", preview: "/assets/themes/amber.jpg", stars: 0 },
+  { id: "emerald-night", ar: "الزمرد الليلي الهادئ", en: "Emerald Night", color: "#0A1412", preview: "/assets/themes/emerald-night.jpg", stars: 3 },
+  { id: "midnight-aurora", ar: "الشفق البنفسجي الليلي", en: "Midnight Aurora", color: "#0E0D1B", preview: "/assets/themes/midnight-aurora.jpg", stars: 8 },
+  { id: "blueprint", ar: "المخطط الهندسي السماوي", en: "Sky Blueprint", color: "#F2F6FA", preview: "/assets/themes/blueprint.jpg", stars: 15 }
 ] as const;
 
 export const APPEARANCE_FONTS = [
@@ -34,7 +32,7 @@ export interface AppearancePreferences {
 
 export const DEFAULT_APPEARANCE_PREFERENCES: Readonly<AppearancePreferences> = Object.freeze({
   language: "ar",
-  theme: "studio",
+  theme: "frosted-light",
   font: "cairo",
   size: "normal",
   spacing: "normal",

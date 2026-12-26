@@ -2,7 +2,7 @@
   <header class="section-heading">
     <p class="settings-kicker" aria-hidden="true"><span class="kicker-chevron">›</span> {{ preferences.text('الإعدادات', 'Settings') }}</p>
     <h1>{{ preferences.text('الإعدادات', 'Settings') }}</h1>
-    <p>{{ preferences.text('خصّص تجربتك وأدِر حسابك وأدوات التعلّم.', 'Personalize learning and manage your account and tools.') }}</p>
+    <p>{{ preferences.text('خصّص مظهر التعلّم ومدرّبك الذكي وأدِر حسابك ونسخك الاحتياطية.', 'Personalize your appearance, AI coach, account, and backups.') }}</p>
   </header>
 
   @if (preferences.loadError()) {
@@ -10,18 +10,218 @@
   }
 
   <nav class="settings-index" [attr.aria-label]="preferences.text('أقسام الإعدادات','Settings sections')">
-    <a href="#settings-account"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{preferences.text('الحساب والبيانات','Account and data')}}</span></a>
     <a href="#settings-appearance"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-5-6-9-6zM7 8h.1M12 6h.1M5 13h.1" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{preferences.text('المظهر والقراءة','Appearance and reading')}}</span></a>
     <a href="#settings-ai"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 2v3M7 8h10a4 4 0 0 1 4 4v5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-5a4 4 0 0 1 4-4zm1 5h.1m7.9 0h.1M9 17h6M1 13h2m18 0h2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{preferences.text('المدرب الذكي','AI tutor')}}</span></a>
+    <a href="#settings-account"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>{{preferences.text('الحساب والبيانات','Account and data')}}</span></a>
   </nav>
+
   <section class="settings-grid" [attr.aria-label]="preferences.text('خيارات الإعدادات','Settings options')">
+    <section class="settings-group" id="settings-appearance" aria-labelledby="appearance-title">
+      <h2 id="appearance-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-5-6-9-6z"/><path stroke-linecap="round" d="M7 8h.1M12 6h.1M5 13h.1"/></svg></span>{{preferences.text('المظهر والقراءة','Appearance and reading')}}</h2>
+      <div class="appearance-grid">
+        <fieldset class="settings-panel theme-panel">
+          <legend>{{ preferences.text('الألوان والثيمات', 'Themes') }}</legend>
+          <div class="theme-options">
+            @for (theme of themes; track theme.id) {
+              @let locked = theme.stars > preferences.stars();
+              @let active = preferences.preferences().theme === theme.id;
+              <label class="theme-option" [attr.data-locked]="locked ? 'true' : null" [attr.data-active]="active ? 'true' : null" [attr.data-theme-option]="theme.id">
+                <input
+                  type="radio"
+                  name="theme"
+                  [value]="theme.id"
+                  [checked]="active"
+                  [disabled]="locked"
+                  (change)="setTheme(theme.id)">
+                <span class="theme-preview-frame">
+                  <img
+                    class="theme-preview-img"
+                    [src]="theme.preview"
+                    [alt]="preferences.themeLabel(theme)"
+                    loading="lazy"
+                    width="320"
+                    height="180">
+                  @if (active) {
+                    <span class="theme-active-badge">{{ preferences.text('مفعّل', 'Active') }}</span>
+                  } @else if (locked) {
+                    <span class="theme-lock-overlay" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12v11H6zM8 10V6a4 4 0 0 1 8 0v4"/></svg>
+                    </span>
+                  }
+                </span>
+                <span class="theme-card-meta">
+                  <b>{{ preferences.themeLabel(theme) }}</b>
+                  @if (locked) {
+                    <small class="theme-status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10h12v11H6zM8 10V6a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ lockedLabel(theme.stars) }}</small>
+                  } @else {
+                    <small class="theme-status">{{ active ? preferences.text('مفعّل الآن', 'Active now') : preferences.text('متاح', 'Available') }}</small>
+                  }
+                </span>
+              </label>
+            }
+          </div>
+          <p class="settings-note">{{ preferences.text('ثلاثة ثيمات مفتوحة تلقائيًا للجميع، وتُفتح الثيمات الإضافية مع جمع النجوم.', 'Three themes are unlocked by default; additional themes unlock as you earn stars.') }}</p>
+        </fieldset>
+
+        <fieldset class="settings-panel">
+          <legend>{{ preferences.text('الخط والقراءة', 'Typography and reading') }}</legend>
+          <div class="settings-fields">
+            <label>
+              <span>{{ preferences.text('نوع الخط', 'Font') }}</span>
+              <select [attr.aria-label]="preferences.text('نوع الخط', 'Font')" (change)="setFont($event)">
+                @for (font of fonts; track font.id) {
+                  <option [value]="font.id" [selected]="preferences.preferences().font === font.id" [disabled]="font.stars > preferences.stars()">
+                    {{ preferences.fontLabel(font) }}{{ font.stars > preferences.stars() ? ' · ' + lockedLabel(font.stars) : '' }}
+                  </option>
+                }
+              </select>
+            </label>
+            <label>
+              <span>{{ preferences.text('حجم النص', 'Text size') }}</span>
+              <select [attr.aria-label]="preferences.text('حجم النص', 'Text size')" (change)="setSize($event)">
+                <option value="small" [selected]="preferences.preferences().size === 'small'">{{ preferences.text('صغير', 'Small') }}</option>
+                <option value="normal" [selected]="preferences.preferences().size === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
+                <option value="large" [selected]="preferences.preferences().size === 'large'">{{ preferences.text('كبير', 'Large') }}</option>
+                <option value="extra-large" [selected]="preferences.preferences().size === 'extra-large'">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
+              </select>
+            </label>
+            <label>
+              <span>{{ preferences.text('تباعد السطور', 'Line spacing') }}</span>
+              <select [attr.aria-label]="preferences.text('تباعد السطور', 'Line spacing')" (change)="setSpacing($event)">
+                <option value="normal" [selected]="preferences.preferences().spacing === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
+                <option value="roomy" [selected]="preferences.preferences().spacing === 'roomy'">{{ preferences.text('مريح', 'Comfortable') }}</option>
+              </select>
+            </label>
+          </div>
+          <p class="type-preview">{{ preferences.text('فكرة واحدة. جرّبها وشاهد أثرها.', 'One idea. Try it and see the effect.') }}</p>
+        </fieldset>
+
+        <fieldset class="settings-panel language-sound">
+          <legend>{{ preferences.text('اللغة والصوت', 'Language and sound') }}</legend>
+          <label class="field-label">
+            <span>{{ preferences.text('لغة الواجهة', 'Interface language') }}</span>
+            <select [attr.aria-label]="preferences.text('لغة الواجهة', 'Interface language')" (change)="setLanguage($event)">
+              <option value="ar" [selected]="preferences.preferences().language === 'ar'">العربية</option>
+              <option value="en" [selected]="preferences.preferences().language === 'en'">English</option>
+            </select>
+          </label>
+          <p class="settings-note">{{ preferences.text('تُعرض الدروس باللغة الإنجليزية عند توفر ترجمتها؛ وتبقى الشيفرة باتجاهها الأصلي.', 'Lessons use their published English translation when available; code keeps its original direction.') }}</p>
+          <div class="settings-separator"></div>
+          <h3>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</h3>
+          <label class="sound-switch">
+            <span>{{ preferences.text('تشغيل النغمة عند الإجابة الصحيحة', 'Play a chime after a correct answer') }}</span>
+            <input type="checkbox" [checked]="preferences.preferences().sound" (change)="setSound($event)">
+          </label>
+          <button type="button" class="secondary-button" [disabled]="!preferences.preferences().sound" (click)="sampleSound()">{{ preferences.text("جرّب النغمة", "Test chime") }}</button>
+          <p role="status">{{ soundNotice() }}</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="settings-group" id="settings-ai" aria-labelledby="ai-title">
+      <h2 id="ai-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 2v5M9 16h6M1 12h2m18 0h2"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/></svg></span>{{preferences.text('المدرّب الذكي','AI tutor')}}</h2>
+      <fieldset class="settings-panel tutor-panel" data-native-tutor-panel>
+        <legend>{{ preferences.text('مدرّب Learn Step الذكي', 'Learn Step Coach') }}</legend>
+        @let model = tutor.status();
+        @let coachProfile = tutor.learnerProfile();
+        <div class="native-tutor-header">
+          <div>
+            <strong>{{ preferences.text(model.nameAr, model.nameEn) }}</strong>
+            <div class="native-tutor-badges">
+              <span>{{ preferences.text('0 MB · بدون تنزيل', '0 MB · Zero download') }}</span>
+              <span>{{ preferences.text('عربي وإنجليزي', 'AR & EN') }}</span>
+              <span>{{ preferences.text('يعمل دون إنترنت', 'Instant offline') }}</span>
+            </div>
+          </div>
+          <span class="native-tutor-state" [attr.data-state]="model.state">
+            {{ model.enabled ? preferences.text('جاهز ومفعّل', 'Ready & active') : preferences.text('متوقف', 'Paused') }}
+          </span>
+        </div>
+        <p class="settings-note">{{ preferences.text('المحرّك الأساسي للتلميح والتلميح الذكي وتشخيص أخطاء الكود سطرًا بسطر، ويحلّل أدائك على مدار 14 يومًا لتخصيص التدريب بأسلوب الفهم الأنسب لك.', 'Primary engine for hints, smart hints, and line-targeted code diagnostics. Analyzes 14 days of real study to tailor coaching to your proven comprehension style.') }}</p>
+
+        <label class="sound-switch">
+          <span>{{ preferences.text('تفعيل التلميحات الذكية والتدريب المخصّص', 'Enable smart hints and personalized coaching') }}</span>
+          <input type="checkbox" data-native-tutor-toggle [checked]="model.enabled" (change)="setTutorEnabled($event)">
+        </label>
+
+        <label class="field-label">
+          <span>{{ preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style') }}</span>
+          <select data-native-tutor-style [attr.aria-label]="preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style')" (change)="setTutorStyle($event)">
+            <option value="auto" [selected]="model.styleMode === 'auto'">{{ preferences.text('تلقائي — يتكيّف مبكرًا بعد 4 مهام ويكتمل بعد 14 يومًا', 'Auto — adapts early after 4 tasks, full calibration at 14 days') }}</option>
+            <option value="visual" [selected]="model.styleMode === 'visual'">{{ preferences.text('بصري — خرائط وجداول تغيّر القيم', 'Visual — diagrams and value maps') }}</option>
+            <option value="steps" [selected]="model.styleMode === 'steps'">{{ preferences.text('تدريجي — خطوة بخطوة («يا كمبيوتر»)', 'Step-by-step — mental execution trace') }}</option>
+            <option value="example" [selected]="model.styleMode === 'example'">{{ preferences.text('مثال مصغّر — مقارنة سطر بسطر', 'Mini-example — line-by-line comparison') }}</option>
+          </select>
+        </label>
+
+        <section class="native-calibration-card" data-tutor-calibration [attr.data-phase]="coachProfile.phase">
+          <div class="calibration-head">
+            <strong>{{ preferences.text('تخصيص أسلوبك الدراسي (خطة 14 يومًا)', '14-day study personalization') }}</strong>
+            <span class="calibration-badge">
+              @if (coachProfile.phase === 'personalized') {
+                {{ preferences.text('مخصّص بأسلوبك', 'Personalized') }}
+              } @else {
+                {{ preferences.text('مرحلة التعرّف · ', 'Calibrating · ') }}{{ formatCount(coachProfile.calibration.readinessPercent) }}%
+              }
+            </span>
+          </div>
+          <progress max="100" [value]="coachProfile.calibration.readinessPercent" [attr.aria-label]="preferences.text('تقدّم جمع بيانات أسبوعين', '14-day calibration progress')"></progress>
+          <div class="calibration-metrics">
+            <div>
+              <span>{{ preferences.text('المدة الدراسية', 'Study span') }}</span>
+              <strong>{{ formatCount(coachProfile.calibration.spanDays) }} / {{ formatCount(coachProfile.calibration.targetDays) }} {{ preferences.text('يومًا', 'days') }}</strong>
+            </div>
+            <div>
+              <span>{{ preferences.text('أيام الدراسة الفعلية', 'Active study days') }}</span>
+              <strong>{{ formatCount(coachProfile.calibration.activeDays) }} / {{ formatCount(coachProfile.calibration.targetActiveDays) }}</strong>
+            </div>
+            <div>
+              <span>{{ preferences.text('مهام مُقيّمة', 'Evaluated tasks') }}</span>
+              <strong>{{ formatCount(coachProfile.calibration.evaluatedTasks) }} / {{ formatCount(coachProfile.calibration.targetTasks) }}</strong>
+            </div>
+          </div>
+          <div class="calibration-summary">
+            <span>{{ preferences.text('الأسلوب النشط الآن:', 'Active coaching style:') }} <strong>{{ styleName(coachProfile.activeStyle) }}</strong></span>
+            @if (coachProfile.dominantWeakness; as weak) {
+              <span>{{ preferences.text('أبرز نمط أخطاء متكرر:', 'Top recurring mistake:') }} <strong>{{ weaknessName(weak.family) }}</strong></span>
+            }
+          </div>
+          @if (coachProfile.weakSkills.length) {
+            <div class="calibration-skills">
+              <span>{{ preferences.text('أولويات التمرين:', 'Practice priorities:') }}</span>
+              @for (skill of coachProfile.weakSkills; track skill.topic) {
+                <span class="skill-chip">{{ skillLabel(skill.topic, skill.label) }}</span>
+              }
+            </div>
+          }
+        </section>
+
+        <details class="settings-disclosure tutor-info">
+          <summary>{{ preferences.text('الخصوصية وكيف يعمل المدرّب', 'Privacy and how the tutor works') }}</summary>
+          <p class="settings-note">{{ preferences.text('يعمل مدرّب Learn Step الذكي بالكامل على جهازك بدون تنزيل نماذج ضخمة أو إرسال كودك لأي طرف خارجي. يحلّل محاولاتك الحقيقية لكل ملف متعلم على حدة لتحديد مكان الخطأ بدقة واختيار أسلوب الشرح الأنسب لك.', 'Learn Step Coach runs 100% locally on your device with zero model downloads and never sends your code externally. It analyzes each learner profile separately to pinpoint code mistakes and adapt explanations to how you learn best.') }}</p>
+        </details>
+
+        @if (tutor.unsaved()) {
+          <p role="alert">{{ preferences.text('تعذّر حفظ الإعداد على الجهاز.', 'Could not persist this preference.') }}</p>
+        }
+      </fieldset>
+
+      <details class="settings-disclosure" data-settings-section="byok">
+        <summary>{{ preferences.text('إعدادات متقدمة: مزوّد خارجي اختياري (BYOK) وشبكة الوكلاء', 'Advanced: Optional BYOK Provider & Agent Network') }}</summary>
+        <div class="settings-panel">
+          <p class="settings-note">{{ preferences.text('إعداد اختياري للمستخدمين المتقدمين وللتوافق مع OAW. بدون مفتاح خارجي، يعمل مدرّب Learn Step الذكي تلقائيًا بالكامل دون الحاجة لأي ضبط إضافي.', 'Optional for advanced users and OAW interoperability. Without an external key, Learn Step Coach runs automatically with no extra setup.') }}</p>
+          <learnstep-model-panel />
+        </div>
+      </details>
+    </section>
+
     <section class="settings-group" id="settings-account" aria-labelledby="account-title">
       <h2 id="account-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="7" r="4"/><path d="M4 22v-2a8 8 0 0 1 16 0v2"/></svg></span>{{preferences.text('الحساب والبيانات','Account and data')}}</h2>
       <learnstep-account-cloud class="settings-panel account-panel" />
       <fieldset class="settings-panel account-panel" data-settings-section="local-backup">
         <legend>{{ preferences.text('نسخة احتياطية محلية (JSON)', 'Local JSON backup') }}</legend>
         <p class="settings-note">{{ preferences.text('صدّر تقدّمك بالكامل إلى ملف JSON محلي أو استعده بعد التحقق من صحة البنية (schema).', 'Export all your progress to a local JSON file or restore it after schema validation.') }}</p>
-        <div class="backup-actions" style="display:flex;flex-wrap:wrap;gap:8px;margin-block:8px">
+        <div class="backup-actions">
           <button type="button" class="secondary-button" [disabled]="backupBusy()" (click)="exportLocalBackup()">
             {{ preferences.text('تصدير نسخة احتياطية JSON', 'Export JSON backup') }}
           </button>
@@ -35,212 +235,35 @@
       </fieldset>
       <details class="settings-disclosure" data-settings-section="profiles">
         <summary>{{preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device')}}</summary>
-    <fieldset class="settings-panel theme-panel">
-      <legend>{{ preferences.text('ملفات المتعلمين على الجهاز','Learner profiles on this device') }}</legend>
-      @if (profiles.ok) {
-        <div class="profile-controls-grid">
-          <div class="profile-control-col">
-            <label class="field-label">{{ preferences.text('اختر ملفًا','Choose a profile') }}
-              <select #profile>
-                @for (item of profiles.value; track item.id) {
-                  <option [value]="item.id" [selected]="active.ok && active.value.profile.id === item.id">{{ item.id === 'default' ? preferences.text('المتعلم الأساسي','Default learner') : item.name }}</option>
-                }
-              </select>
-            </label>
-            <button class="secondary-button" type="button" (click)="applyProfile(manager.select(profile.value))">{{ preferences.text('فتح الملف','Open profile') }}</button>
-          </div>
-          <form class="profile-control-col" (submit)="$event.preventDefault(); applyProfile(manager.create(name.value))">
-            <label class="field-label">{{ preferences.text('اسم متعلم جديد','New learner name') }}
-              <input #name dir="auto" required maxlength="32" autocomplete="off">
-            </label>
-            <button class="secondary-button">{{ preferences.text('إنشاء وفتح','Create and open') }}</button>
-          </form>
+        <div class="settings-panel">
+          @if (profiles.ok) {
+            <div class="profile-controls-grid">
+              <div class="profile-control-col">
+                <label class="field-label">{{ preferences.text('اختر ملفًا','Choose a profile') }}
+                  <select #profile>
+                    @for (item of profiles.value; track item.id) {
+                      <option [value]="item.id" [selected]="active.ok && active.value.profile.id === item.id">{{ item.id === 'default' ? preferences.text('المتعلم الأساسي','Default learner') : item.name }}</option>
+                    }
+                  </select>
+                </label>
+                <button class="secondary-button" type="button" (click)="applyProfile(manager.select(profile.value))">{{ preferences.text('فتح الملف','Open profile') }}</button>
+              </div>
+              <form class="profile-control-col" (submit)="$event.preventDefault(); applyProfile(manager.create(name.value))">
+                <label class="field-label">{{ preferences.text('اسم متعلم جديد','New learner name') }}
+                  <input #name dir="auto" required maxlength="32" autocomplete="off">
+                </label>
+                <button class="secondary-button">{{ preferences.text('إنشاء وفتح','Create and open') }}</button>
+              </form>
+            </div>
+            <p role="status">{{ profileNotice() }}</p>
+          } @else { <p role="alert">{{ preferences.text('تعذّر قراءة الملفات','Unable to read profiles') }}</p> }
         </div>
-        <p role="status">{{ profileNotice() }}</p>
-      } @else { <p role="alert">{{ preferences.text('تعذّر قراءة الملفات','Unable to read profiles') }}</p> }
-    </fieldset>
-
       </details>
       @if(!cloud.account()&&!cloud.isBound()) {
         <details class="settings-disclosure" data-settings-section="sync"><summary>{{preferences.text('الربط برمز (اختياري)','Link by code (optional)')}}</summary>
           <learnstep-sync-panel class="settings-panel" />
         </details>
       }
-    </section>
-    <section class="settings-group" id="settings-appearance" aria-labelledby="appearance-title">
-      <h2 id="appearance-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4a4 4 0 0 0 4-4c0-4-5-6-9-6z"/><path stroke-linecap="round" d="M7 8h.1M12 6h.1M5 13h.1"/></svg></span>{{preferences.text('المظهر والقراءة','Appearance and reading')}}</h2>
-      <div class="appearance-grid">
-    <fieldset class="settings-panel theme-panel">
-      <legend>{{ preferences.text('الألوان والثيمات', 'Themes') }}</legend>
-      <div class="theme-options">
-        @for (theme of themes; track theme.id) {
-          <label class="theme-option" [attr.data-locked]="theme.stars > preferences.stars() ? 'true' : null" [attr.data-theme-option]="theme.id">
-            <input
-              type="radio"
-              name="theme"
-              [value]="theme.id"
-              [checked]="preferences.preferences().theme === theme.id"
-              [disabled]="theme.stars > preferences.stars()"
-              (change)="setTheme(theme.id)">
-            <span class="theme-swatch" aria-hidden="true"><span class="swatch-rail"><i></i><i></i><i></i></span><span class="swatch-body"><span class="swatch-header"><span></span><span></span></span><span class="swatch-hero"><span></span><span></span></span><span class="swatch-cards"><i></i><i></i><i></i></span><span class="swatch-footer"><span></span><span></span><span></span><span></span></span></span></span>
-            <b>{{ preferences.themeLabel(theme) }}</b>
-            @if (theme.stars > preferences.stars()) {
-              <small class="theme-status"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 10h12v11H6zM8 10V6a4 4 0 0 1 8 0v4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ lockedLabel(theme.stars) }}</small>} @else {<small class="theme-status">{{ preferences.text('متاح', 'Available') }}</small>
-            }
-          </label>
-        }
-      </div>
-      <p class="settings-note">{{ preferences.text("الثيمات المقفلة تُفتح بالنجوم.", "Earn stars to unlock themes.") }}</p>
-    </fieldset>
-
-    <fieldset class="settings-panel">
-      <legend>{{ preferences.text('الخط والقراءة', 'Typography and reading') }}</legend>
-      <div class="settings-fields">
-        <label>
-          <span>{{ preferences.text('نوع الخط', 'Font') }}</span>
-          <select [attr.aria-label]="preferences.text('نوع الخط', 'Font')" (change)="setFont($event)">
-            @for (font of fonts; track font.id) {
-              <option [value]="font.id" [selected]="preferences.preferences().font === font.id" [disabled]="font.stars > preferences.stars()">
-                {{ preferences.fontLabel(font) }}{{ font.stars > preferences.stars() ? ' · ' + lockedLabel(font.stars) : '' }}
-              </option>
-            }
-          </select>
-        </label>
-        <label>
-          <span>{{ preferences.text('حجم النص', 'Text size') }}</span>
-          <select [attr.aria-label]="preferences.text('حجم النص', 'Text size')" (change)="setSize($event)">
-            <option value="small" [selected]="preferences.preferences().size === 'small'">{{ preferences.text('صغير', 'Small') }}</option>
-            <option value="normal" [selected]="preferences.preferences().size === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
-            <option value="large" [selected]="preferences.preferences().size === 'large'">{{ preferences.text('كبير', 'Large') }}</option>
-            <option value="extra-large" [selected]="preferences.preferences().size === 'extra-large'">{{ preferences.text('كبير جدًا', 'Extra large') }}</option>
-          </select>
-        </label>
-        <label>
-          <span>{{ preferences.text('تباعد السطور', 'Line spacing') }}</span>
-          <select [attr.aria-label]="preferences.text('تباعد السطور', 'Line spacing')" (change)="setSpacing($event)">
-            <option value="normal" [selected]="preferences.preferences().spacing === 'normal'">{{ preferences.text('عادي', 'Normal') }}</option>
-            <option value="roomy" [selected]="preferences.preferences().spacing === 'roomy'">{{ preferences.text('مريح', 'Comfortable') }}</option>
-          </select>
-        </label>
-      </div>
-      <p class="type-preview">{{ preferences.text('فكرة واحدة. جرّبها وشاهد أثرها.', 'One idea. Try it and see the effect.') }}</p>
-    </fieldset>
-
-    <fieldset class="settings-panel language-sound">
-      <legend>{{ preferences.text('اللغة والصوت', 'Language and sound') }}</legend>
-      <label class="field-label">
-        <span>{{ preferences.text('لغة الواجهة', 'Interface language') }}</span>
-        <select [attr.aria-label]="preferences.text('لغة الواجهة', 'Interface language')" (change)="setLanguage($event)">
-          <option value="ar" [selected]="preferences.preferences().language === 'ar'">العربية</option>
-          <option value="en" [selected]="preferences.preferences().language === 'en'">English</option>
-        </select>
-      </label>
-      <p class="settings-note">{{ preferences.text('تُعرض الدروس باللغة الإنجليزية عند توفر ترجمتها؛ وتبقى الشيفرة باتجاهها الأصلي.', 'Lessons use their published English translation when available; code keeps its original direction.') }}</p>
-      <div class="settings-separator"></div>
-      <h3>{{ preferences.text('صوت التشجيع', 'Encouragement sound') }}</h3>
-      <label class="sound-switch">
-        <span>{{ preferences.text('تشغيل النغمة عند الإجابة الصحيحة', 'Play a chime after a correct answer') }}</span>
-        <input type="checkbox" [checked]="preferences.preferences().sound" (change)="setSound($event)">
-      </label>
-      <button type="button" class="secondary-button" [disabled]="!preferences.preferences().sound" (click)="sampleSound()">{{ preferences.text("جرّب النغمة", "Test chime") }}</button>
-      <p role="status">{{ soundNotice() }}</p>
-    </fieldset>
-
-      </div>
-    </section>
-    <section class="settings-group" id="settings-ai" aria-labelledby="ai-title">
-      <h2 id="ai-title"><span aria-hidden="true" class="settings-heading-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 2v5M9 16h6M1 12h2m18 0h2"/><circle cx="8" cy="12" r="1"/><circle cx="16" cy="12" r="1"/></svg></span>{{preferences.text('المدرّب الذكي','AI tutor')}}</h2>
-    <fieldset class="settings-panel tutor-panel" data-native-tutor-panel>
-      <legend>{{ preferences.text('مدرّب Learn Step الذكي', 'Learn Step Coach') }}</legend>
-      @let model = tutor.status();
-      @let coachProfile = tutor.learnerProfile();
-      <div class="native-tutor-header">
-        <div>
-          <strong>{{ preferences.text(model.nameAr, model.nameEn) }}</strong>
-          <div class="native-tutor-badges">
-            <span>{{ preferences.text('0 MB · بدون تنزيل', '0 MB · Zero download') }}</span>
-            <span>{{ preferences.text('عربي وإنجليزي', 'AR & EN') }}</span>
-            <span>{{ preferences.text('يعمل دون إنترنت', 'Instant offline') }}</span>
-          </div>
-        </div>
-        <span class="native-tutor-state" [attr.data-state]="model.state">
-          {{ model.enabled ? preferences.text('جاهز ومفعّل', 'Ready & active') : preferences.text('متوقف', 'Paused') }}
-        </span>
-      </div>
-      <p class="settings-note">{{ preferences.text('المحرّك الأساسي للتلميح والتلميح الذكي وتشخيص أخطاء الكود سطرًا بسطر، ويحلّل أدائك على مدار 14 يومًا لتخصيص التدريب بأسلوب الفهم الأنسب لك.', 'Primary engine for hints, smart hints, and line-targeted code diagnostics. Analyzes 14 days of real study to tailor coaching to your proven comprehension style.') }}</p>
-
-      <label class="sound-switch">
-        <span>{{ preferences.text('تفعيل التلميحات الذكية والتدريب المخصّص', 'Enable smart hints and personalized coaching') }}</span>
-        <input type="checkbox" data-native-tutor-toggle [checked]="model.enabled" (change)="setTutorEnabled($event)">
-      </label>
-
-      <label class="field-label">
-        <span>{{ preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style') }}</span>
-        <select data-native-tutor-style [attr.aria-label]="preferences.text('أسلوب الشرح والتدريب', 'Coaching & explanation style')" (change)="setTutorStyle($event)">
-          <option value="auto" [selected]="model.styleMode === 'auto'">{{ preferences.text('تلقائي — يتكيّف مبكرًا بعد 4 مهام ويكتمل بعد 14 يومًا', 'Auto — adapts early after 4 tasks, full calibration at 14 days') }}</option>
-          <option value="visual" [selected]="model.styleMode === 'visual'">{{ preferences.text('بصري — خرائط وجداول تغيّر القيم', 'Visual — diagrams and value maps') }}</option>
-          <option value="steps" [selected]="model.styleMode === 'steps'">{{ preferences.text('تدريجي — خطوة بخطوة («يا كمبيوتر»)', 'Step-by-step — mental execution trace') }}</option>
-          <option value="example" [selected]="model.styleMode === 'example'">{{ preferences.text('مثال مصغّر — مقارنة سطر بسطر', 'Mini-example — line-by-line comparison') }}</option>
-        </select>
-      </label>
-
-      <section class="native-calibration-card" data-tutor-calibration [attr.data-phase]="coachProfile.phase">
-        <div class="calibration-head">
-          <strong>{{ preferences.text('تخصيص أسلوبك الدراسي (خطة 14 يومًا)', '14-day study personalization') }}</strong>
-          <span class="calibration-badge">
-            @if (coachProfile.phase === 'personalized') {
-              {{ preferences.text('مخصّص بأسلوبك', 'Personalized') }}
-            } @else {
-              {{ preferences.text('مرحلة التعرّف · ', 'Calibrating · ') }}{{ formatCount(coachProfile.calibration.readinessPercent) }}%
-            }
-          </span>
-        </div>
-        <progress max="100" [value]="coachProfile.calibration.readinessPercent" [attr.aria-label]="preferences.text('تقدّم جمع بيانات أسبوعين', '14-day calibration progress')"></progress>
-        <div class="calibration-metrics">
-          <div>
-            <span>{{ preferences.text('المدة الدراسية', 'Study span') }}</span>
-            <strong>{{ formatCount(coachProfile.calibration.spanDays) }} / {{ formatCount(coachProfile.calibration.targetDays) }} {{ preferences.text('يومًا', 'days') }}</strong>
-          </div>
-          <div>
-            <span>{{ preferences.text('أيام الدراسة الفعلية', 'Active study days') }}</span>
-            <strong>{{ formatCount(coachProfile.calibration.activeDays) }} / {{ formatCount(coachProfile.calibration.targetActiveDays) }}</strong>
-          </div>
-          <div>
-            <span>{{ preferences.text('مهام مُقيّمة', 'Evaluated tasks') }}</span>
-            <strong>{{ formatCount(coachProfile.calibration.evaluatedTasks) }} / {{ formatCount(coachProfile.calibration.targetTasks) }}</strong>
-          </div>
-        </div>
-        <div class="calibration-summary">
-          <span>{{ preferences.text('الأسلوب النشط الآن:', 'Active coaching style:') }} <strong>{{ styleName(coachProfile.activeStyle) }}</strong></span>
-          @if (coachProfile.dominantWeakness; as weak) {
-            <span>{{ preferences.text('أبرز نمط أخطاء متكرر:', 'Top recurring mistake:') }} <strong>{{ weaknessName(weak.family) }}</strong></span>
-          }
-        </div>
-        @if (coachProfile.weakSkills.length) {
-          <div class="calibration-skills">
-            <span>{{ preferences.text('أولويات التمرين:', 'Practice priorities:') }}</span>
-            @for (skill of coachProfile.weakSkills; track skill.topic) {
-              <span class="skill-chip">{{ skillLabel(skill.topic, skill.label) }}</span>
-            }
-          </div>
-        }
-      </section>
-
-      <details class="settings-disclosure tutor-info">
-        <summary>{{ preferences.text('الخصوصية وكيف يعمل المدرّب', 'Privacy and how the tutor works') }}</summary>
-        <p class="settings-note">{{ preferences.text('يعمل مدرّب Learn Step الذكي بالكامل على جهازك بدون تنزيل نماذج ضخمة أو إرسال كودك لأي طرف خارجي. يحلّل محاولاتك الحقيقية لكل ملف متعلم على حدة لتحديد مكان الخطأ بدقة واختيار أسلوب الشرح الأنسب لك.', 'Learn Step Coach runs 100% locally on your device with zero model downloads and never sends your code externally. It analyzes each learner profile separately to pinpoint code mistakes and adapt explanations to how you learn best.') }}</p>
-      </details>
-
-      @if (tutor.unsaved()) {
-        <p role="alert">{{ preferences.text('تعذّر حفظ الإعداد على الجهاز.', 'Could not persist this preference.') }}</p>
-      }
-    </fieldset>
-
-      <fieldset class="settings-panel">
-        <legend>{{ preferences.text('مزوّد خارجي اختياري (BYOK) وشبكة الوكلاء', 'Optional BYOK Provider & Agent Network') }}</legend>
-        <p class="settings-note">{{ preferences.text('إعداد اختياري للمستخدمين المتقدمين وللتوافق مع OAW. بدون مفتاح خارجي، يعمل مدرّب Learn Step الذكي تلقائيًا بالكامل دون الحاجة لأي ضبط إضافي.', 'Optional for advanced users and OAW interoperability. Without an external key, Learn Step Coach runs automatically with no extra setup.') }}</p>
-        <learnstep-model-panel />
-      </fieldset>
     </section>
   </section>
 

@@ -62,6 +62,13 @@ interface TrackProgressBar {
   hasData: boolean;
 }
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt(): Promise<void>;
+  readonly userChoice: Promise<{ outcome: "accepted" | "dismissed" }>;
+}
+
+const PWA_BANNER_DISMISSED_KEY = "learnstep:pwa-install-dismissed";
+
 const TRACK_COLORS: Record<CourseTrack, string> = {
   html: "#ea580c",
   css: "#2563eb",
@@ -101,6 +108,15 @@ export class HomePageComponent implements OnInit {
   readonly resume = signal<ResumeCard | null>(null);
   readonly resumeLoading = signal(true);
   readonly resumeError = signal<LearnerResumeError | null>(null);
+  readonly heroPreviewHeading = signal("Hello!");
+  readonly startGuideOpen = signal(false);
+  readonly startGuideOptions = [
+    { track: "html" as const, labelAr: "واجهات ويب", labelEn: "Web interfaces", badge: "HTML", route: ["/learning-paths", "html", "html-01-introduction"] as const },
+    { track: "database" as const, labelAr: "قواعد بيانات", labelEn: "Databases", badge: "SQL", route: ["/learning-paths", "database", "dbms-ch01-l01"] as const },
+    { track: "csharp" as const, labelAr: "برمجة تطبيقات", labelEn: "App programming", badge: "C#", route: ["/learning-paths", "csharp", "csharp-01-first-output"] as const }
+  ] as const;
+  private deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+  readonly showPwaBanner = signal(false);
 
   private readonly resumeRefresh = new Subject<void>();
   private readonly completion = inject(TrackCompletionService);
@@ -315,6 +331,65 @@ export class HomePageComponent implements OnInit {
     this.loadProgress();
     this.loadResume();
     this.refreshSavedProjectFlag();
+  }
+
+  onHeroPreviewInput(event: Event): void {
+    this.heroPreviewHeading.set((event.target as HTMLInputElement).value);
+  }
+
+  toggleStartGuide(): void {
+    this.startGuideOpen.update(open => !open);
+  }
+
+  private isPwaBannerDismissed(): boolean {
+    try {
+      return typeof localStorage !== "undefined" && localStorage.getItem(PWA_BANNER_DISMISSED_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  @HostListener("window:beforeinstallprompt", ["$event"])
+  onBeforeInstallPrompt(event: Event): void {
+    event.preventDefault();
+    this.deferredInstallPrompt = event as BeforeInstallPromptEvent;
+    if (!this.isPwaBannerDismissed()) {
+      this.showPwaBanner.set(true);
+    }
+  }
+
+  @HostListener("window:appinstalled")
+  onAppInstalled(): void {
+    this.deferredInstallPrompt = null;
+    this.showPwaBanner.set(false);
+  }
+
+  async installPwa(): Promise<void> {
+    const promptEvent = this.deferredInstallPrompt;
+    if (!promptEvent) {
+      this.showPwaBanner.set(false);
+      return;
+    }
+    this.deferredInstallPrompt = null;
+    this.showPwaBanner.set(false);
+    try {
+      await promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice.outcome === "dismissed") {
+        this.dismissPwaBanner();
+      }
+    } catch {
+      this.showPwaBanner.set(false);
+    }
+  }
+
+  dismissPwaBanner(): void {
+    this.showPwaBanner.set(false);
+    try {
+      if (typeof localStorage !== "undefined") {
+        localStorage.setItem(PWA_BANNER_DISMISSED_KEY, "1");
+      }
+    } catch {}
   }
 
   loadCatalog(): void {

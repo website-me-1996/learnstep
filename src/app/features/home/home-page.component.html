@@ -1,4 +1,18 @@
 <main class="home-main" [attr.data-home-mode]="signedIn() ? 'learner' : 'visitor'" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
+  @if (showPwaBanner()) {
+    <aside class="home-pwa-banner" role="region" [attr.aria-label]="appearance.text('تثبيت التطبيق', 'Install app')">
+      <div class="home-pwa-copy">
+        <span class="home-pwa-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        </span>
+        <p>{{ appearance.text('ثبّت Learn Step على جهازك لتتعلّم بسلاسة حتى دون اتصال بالإنترنت.', 'Install Learn Step on your device to learn smoothly even offline.') }}</p>
+      </div>
+      <div class="home-pwa-actions">
+        <button class="home-pwa-install" type="button" (click)="installPwa()">{{ appearance.text('تثبيت التطبيق', 'Install app') }}</button>
+        <button class="home-pwa-dismiss" type="button" (click)="dismissPwaBanner()" [attr.aria-label]="appearance.text('إغلاق', 'Dismiss')">✕</button>
+      </div>
+    </aside>
+  }
   <section class="home-hero" aria-labelledby="homeGoal" [attr.data-home-ready]="!resumeLoading()">
     <div class="home-intro">
       <span class="home-eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>{{ signedIn() ? appearance.text('مساحة تعلّمك', 'Your learning space') : appearance.text('منصة تفاعلية لتعلّم البرمجة', 'Interactive coding education') }}</span>
@@ -25,19 +39,41 @@
         <p class="home-goal-description">{{ appearance.text('تعلّم فكرة واحدة، واكتب الكود بنفسك. ابدأ مجانًا دون حساب.', 'Learn one concept, write real code. Start free without an account.') }}</p>
         <a class="home-primary" data-home-primary routerLink="/learning-paths/html/html-01-introduction">{{ appearance.text('ابدأ أول درس', 'Start first lesson') }} <span class="cta-arrow" aria-hidden="true">{{ appearance.locale() === 'en' ? '→' : '←' }}</span></a>
       }
+      @if (!signedIn()) {
+        <div class="home-start-guide">
+          <button class="home-guide-trigger" type="button" [attr.aria-expanded]="startGuideOpen()" aria-controls="homeStartGuidePanel" (click)="toggleStartGuide()">
+            {{ appearance.text('لا أعرف من أين أبدأ؟', 'Not sure where to start?') }}
+          </button>
+          @if (startGuideOpen()) {
+            <div class="home-guide-panel" id="homeStartGuidePanel" role="region" [attr.aria-label]="appearance.text('موجّه اختيار المسار', 'Path picker')">
+              <p class="home-guide-question">{{ appearance.text('ماذا تريد أن تبني أولًا؟', 'What do you want to build first?') }}</p>
+              <div class="home-guide-options">
+                @for (opt of startGuideOptions; track opt.track) {
+                  <a class="home-guide-option" [routerLink]="opt.route">
+                    <span>{{ appearance.text(opt.labelAr, opt.labelEn) }}</span>
+                    <bdi class="home-guide-badge">{{ opt.badge }}</bdi>
+                  </a>
+                }
+              </div>
+            </div>
+          }
+        </div>
+      }
       @if (!signedIn() && !loading() && !loadError()) {
         <p class="home-trust-strip">{{ appearance.locale() === 'en' ? formatCount(totalLessons()) + ' lessons · ' + formatCount(courses().length) + ' tracks · 100% free · In-browser coding' : formatCount(totalLessons()) + ' درسًا · ' + formatCount(courses().length) + ' مسارات · مجاني بالكامل · تطبيق داخل المتصفح' }}</p>
       }
     </div>
-    <div class="home-visual" aria-hidden="true">
-      <div class="home-hero-art"><svg class="hero-decoration" viewBox="0 0 320 215" fill="none"><path class="hero-orbit" d="M7 174C18 60 124 13 222 36S331 133 302 192"/><path class="hero-swoosh" d="M17 175C66 184 84 100 152 92S249 139 309 76"/><path class="hero-rays" d="M245 44l7-20m6 32 16-12m-8 25 18-2" stroke-linecap="round"/><path class="hero-spark" d="M43 61l3-10 3 10 10 3-10 3-3 10-3-10-10-3zM285 124l2-7 2 7 7 2-7 2-2 7-2-7-7-2z"/><path class="hero-leaves" d="M31 183Q22 139 13 108m18 57Q53 149 56 128Q32 130 31 165zm-9-18Q1 141 2 119Q22 122 22 147zm-7-27Q33 103 31 84Q13 88 15 120z"/></svg><img src="/illustrations/learner-hero-hq.webp" alt="" width="270" height="186" fetchpriority="high"></div>
+    <div class="home-visual">
+      <div class="home-hero-art" aria-hidden="true"><svg class="hero-decoration" viewBox="0 0 320 215" fill="none"><path class="hero-orbit" d="M7 174C18 60 124 13 222 36S331 133 302 192"/><path class="hero-swoosh" d="M17 175C66 184 84 100 152 92S249 139 309 76"/><path class="hero-rays" d="M245 44l7-20m6 32 16-12m-8 25 18-2" stroke-linecap="round"/><path class="hero-spark" d="M43 61l3-10 3 10 10 3-10 3-3 10-3-10-10-3zM285 124l2-7 2 7 7 2-7 2-2 7-2-7-7-2z"/><path class="hero-leaves" d="M31 183Q22 139 13 108m18 57Q53 149 56 128Q32 130 31 165zm-9-18Q1 141 2 119Q22 122 22 147zm-7-27Q33 103 31 84Q13 88 15 120z"/></svg><img src="/illustrations/learner-hero-hq.webp" alt="" width="270" height="186" fetchpriority="high"></div>
       @if(!signedIn()){<div class="home-demo"><div class="home-visual-window">
         <div class="home-visual-toolbar"><i></i><i></i><i></i><span>HTML</span></div>
-        <pre dir="ltr"><span>&lt;h1&gt;</span>Hello!<span>&lt;/h1&gt;</span>
-<span>&lt;p&gt;</span>Learn by doing<span>&lt;/p&gt;</span></pre>
-        <div class="home-visual-result"><strong>Hello!</strong><small>Learn by doing</small></div>
+        <div class="home-visual-code" dir="ltr">
+          <div class="hero-code-line"><span>&lt;h1&gt;</span><input class="hero-preview-input" type="text" maxlength="28" [value]="heroPreviewHeading()" (input)="onHeroPreviewInput($event)" [attr.aria-label]="appearance.text('عدّل النص داخل وسم h1', 'Edit text inside h1 tag')" /><span>&lt;/h1&gt;</span></div>
+          <div class="hero-code-line"><span>&lt;p&gt;</span>Learn by doing<span>&lt;/p&gt;</span></div>
+        </div>
+        <div class="home-visual-result"><strong>{{ heroPreviewHeading().trim() || 'Hello!' }}</strong><small>Learn by doing</small></div>
       </div>
-      <div class="home-visual-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m5 12 4 4 10-10"/></svg>{{appearance.text('جرّب وشاهد النتيجة','Try and see the result')}}</div></div>}
+      <a class="home-visual-cta" routerLink="/learning-paths/html/html-01-introduction">{{ appearance.text('ابدأ الدرس الأول', 'Start first lesson') }} <span aria-hidden="true">{{ appearance.locale() === 'en' ? '→' : '←' }}</span></a></div>}
     </div>
   </section>
   @if (!signedIn()) {
@@ -538,17 +574,20 @@
       }
     </section>
   }
-  <footer class="home-footer">
-    <div class="home-footer-brand">
-      <strong>Learn Step</strong>
-      <p>{{ appearance.text('تعلّم البرمجة خطوة بخطوة بالتطبيق العملي داخل المتصفح.', 'Learn programming step by step with hands-on practice in your browser.') }}</p>
+  <section class="home-community-contact" aria-labelledby="homeCommunityTitle">
+    <div class="home-community-copy">
+      <h2 id="homeCommunityTitle">{{ appearance.text('شاركنا تجربتك أو تواصل معنا', 'Share your experience or reach out') }}</h2>
+      <p>{{ appearance.text('بنيت أول صفحة أو عندك اقتراح يسهّل التعلّم؟ يسعدنا نسمع رأيك أو نشوف أول مشروع طبّقته بنفسك.', 'Built your first page or have a suggestion to make learning smoother? We would love to hear your thoughts or see your first project.') }}</p>
     </div>
-    <nav class="home-footer-links" [attr.aria-label]="appearance.text('روابط سريعة', 'Quick links')">
-      <a routerLink="/learning-paths">{{ appearance.text('مسارات التعلم', 'Learning paths') }}</a>
-      <a routerLink="/practice">{{ appearance.text('التمارين', 'Practice') }}</a>
-      <a routerLink="/dashboard">{{ appearance.text('لوحة المتعلم', 'Dashboard') }}</a>
-      <a routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a>
-      <a href="/agent-manifest.json">{{ appearance.text('دليل الوكلاء', 'Agent manifest') }}</a>
-    </nav>
-  </footer>
+    <div class="home-community-actions">
+      <a class="home-contact-btn home-contact-wa" href="https://wa.me/201098802830" target="_blank" rel="noopener">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+        <span>{{ appearance.text('واتساب مباشر', 'WhatsApp') }}</span>
+      </a>
+      <a class="home-contact-btn home-contact-mail" href="mailto:ahmed.esssam.ashour@gmail.com">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+        <span>{{ appearance.text('بريد إلكتروني', 'Email us') }}</span>
+      </a>
+    </div>
+  </section>
 </main>

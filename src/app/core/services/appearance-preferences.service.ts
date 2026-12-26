@@ -19,7 +19,15 @@ const PREFERENCES_KEY = "learnstep-preferences-v1";
 const ACTIVE_PROFILE_KEY = "khotwa-active-learner-v1";
 const STAR_KEY_PREFIX = "learnstep-stars-v1:";
 const MAX_STARS = 16_000;
-const LIGHT_THEMES: ReadonlySet<AppearanceTheme> = new Set(["studio", "paper", "amber"]);
+const LIGHT_THEMES: ReadonlySet<AppearanceTheme> = new Set(["frosted-light", "paper", "amber", "blueprint"]);
+const LEGACY_THEME_MAP: Readonly<Record<string, AppearanceTheme>> = {
+  studio: "frosted-light",
+  classic: "emerald-night",
+  emerald: "emerald-night",
+  graphite: "emerald-night",
+  ocean: "midnight-aurora",
+  violet: "midnight-aurora"
+};
 
 function browserStorage(): PreferenceStorage | null {
   try {
@@ -40,7 +48,9 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 
 export function normalizeAppearancePreferences(value: unknown): AppearancePreferences {
   const source = isRecord(value) ? value : {};
-  const theme = APPEARANCE_THEMES.find(option => option.id === source["theme"])?.id
+  const rawTheme = typeof source["theme"] === "string" ? source["theme"] : "";
+  const mappedTheme = LEGACY_THEME_MAP[rawTheme] ?? rawTheme;
+  const theme = APPEARANCE_THEMES.find(option => option.id === mappedTheme)?.id
     ?? DEFAULT_APPEARANCE_PREFERENCES.theme;
   const font = APPEARANCE_FONTS.find(option => option.id === source["font"])?.id
     ?? DEFAULT_APPEARANCE_PREFERENCES.font;
@@ -66,8 +76,9 @@ export class AppearancePreferencesService {
   readonly isDark = computed(() => !LIGHT_THEMES.has(this.preferencesState().theme));
   readonly celebrating = signal(false);
   private celebrateTimer?: ReturnType<typeof setTimeout>;
-  private lastLightTheme: AppearanceTheme = "studio";
-  private lastDarkTheme: AppearanceTheme = "classic";
+  private transitionTimer?: ReturnType<typeof setTimeout>;
+  private lastLightTheme: AppearanceTheme = "frosted-light";
+  private lastDarkTheme: AppearanceTheme = "emerald-night";
 
   celebrate(): void {
     clearTimeout(this.celebrateTimer);
@@ -81,7 +92,7 @@ export class AppearancePreferencesService {
     this.storedPreferencesState.set(storedPreferences);
     this.starsState.set(stars);
     this.preferencesState.set(this.effectivePreferences(storedPreferences, stars));
-    this.applyToDocument();
+    this.applyToDocument(false);
   }
 
   text(arabic: string, english: string): string {
@@ -99,7 +110,7 @@ export class AppearancePreferencesService {
   setTheme(theme: AppearanceTheme): AppearanceSaveResult {
     const option = APPEARANCE_THEMES.find(item => item.id === theme);
     if (!option || option.stars > this.starsState()) return { ok: false, error: "locked-option" };
-    return this.save({ theme });
+    return this.save({ theme }, true);
   }
 
   toggleColorScheme(): AppearanceSaveResult {
@@ -107,8 +118,11 @@ export class AppearancePreferencesService {
     const isUnlocked = (id: AppearanceTheme) =>
       (APPEARANCE_THEMES.find(item => item.id === id)?.stars ?? Infinity) <= stars;
     const target: AppearanceTheme = this.isDark()
-      ? (isUnlocked(this.lastLightTheme) ? this.lastLightTheme : "studio")
-      : (isUnlocked(this.lastDarkTheme) ? this.lastDarkTheme : "classic");
+      ? (isUnlocked(this.lastLightTheme) ? this.lastLightTheme : "frosted-light")
+      : (isUnlocked(this.lastDarkTheme) ? this.lastDarkTheme : "emerald-night");
+    if (!isUnlocked(target)) {
+      return this.save({ theme: target }, true, true);
+    }
     return this.setTheme(target);
   }
 
@@ -135,14 +149,14 @@ export class AppearancePreferencesService {
   }
 
   reset(): AppearanceSaveResult {
-    return this.save({ ...DEFAULT_APPEARANCE_PREFERENCES });
+    return this.save({ ...DEFAULT_APPEARANCE_PREFERENCES }, true);
   }
 
   refreshStars(): void {
     const stars = this.readEarnedStars();
     this.starsState.set(stars);
     this.preferencesState.set(this.effectivePreferences(this.storedPreferencesState(), stars));
-    this.applyToDocument();
+    this.applyToDocument(false);
   }
 
   private loadPreferences(): AppearancePreferences {
@@ -167,17 +181,20 @@ export class AppearancePreferencesService {
       const profileId = this.storage.getItem(ACTIVE_PROFILE_KEY) || "default";
       const saved = JSON.parse(this.storage.getItem(STAR_KEY_PREFIX + profileId) || "[]") as unknown;
       if (!Array.isArray(saved)) return 0;
-      return Math.min(MAX_STARS,distinctStars(saved).length);
+      return Math.min(MAX_STARS, distinctStars(saved).length);
     } catch {
       return 0;
     }
   }
 
-  private save(patch: Partial<AppearancePreferences>): AppearanceSaveResult {
+  private save(patch: Partial<AppearancePreferences>, animateTheme = false, allowQuickDark = false): AppearanceSaveResult {
     const next = normalizeAppearancePreferences({ ...this.storedPreferencesState(), ...patch });
     this.storedPreferencesState.set(next);
-    this.preferencesState.set(this.effectivePreferences(next, this.starsState()));
-    this.applyToDocument();
+    const effective = allowQuickDark
+      ? { ...this.effectivePreferences(next, this.starsState()), theme: next.theme }
+      : this.effectivePreferences(next, this.starsState());
+    this.preferencesState.set(effective);
+    this.applyToDocument(animateTheme);
     if (!this.storage) return { ok: false, error: "storage-unavailable" };
     try {
       this.storage.setItem(PREFERENCES_KEY, JSON.stringify(next));
@@ -192,26 +209,54 @@ export class AppearancePreferencesService {
     const font = APPEARANCE_FONTS.find(option => option.id === preferences.font);
     return {
       ...preferences,
-      theme: theme && theme.stars <= stars ? preferences.theme : DEFAULT_APPEARANCE_PREFERENCES.theme,
+      theme: theme && (theme.stars <= stars || theme.id === "emerald-night" && preferences.theme === "emerald-night")
+        ? preferences.theme
+        : DEFAULT_APPEARANCE_PREFERENCES.theme,
       font: font && font.stars <= stars ? preferences.font : DEFAULT_APPEARANCE_PREFERENCES.font
     };
   }
 
-  private applyToDocument(): void {
+  private applyToDocument(animateTheme = false): void {
     if (typeof document === "undefined") return;
     const preferences = this.preferencesState();
     if (LIGHT_THEMES.has(preferences.theme)) this.lastLightTheme = preferences.theme;
     else this.lastDarkTheme = preferences.theme;
+
+    const applyDom = () => {
+      const root = document.documentElement;
+      root.lang = preferences.language;
+      root.dir = preferences.language === "en" ? "ltr" : "rtl";
+      root.dataset["theme"] = preferences.theme;
+      root.dataset["siteFont"] = preferences.font;
+      root.dataset["siteSize"] = preferences.size;
+      root.dataset["siteSpacing"] = preferences.spacing;
+      document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", APPEARANCE_THEMES.find(theme => theme.id === preferences.theme)?.color ?? "#EAF5F8");
+      this.ensureFontStylesheet(preferences.font);
+    };
+
+    if (!animateTheme) {
+      applyDom();
+      return;
+    }
+
+    const prefersReduced = typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const docWithTransition = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (!prefersReduced && typeof docWithTransition.startViewTransition === "function") {
+      try {
+        docWithTransition.startViewTransition(applyDom);
+        return;
+      } catch {}
+    }
+
     const root = document.documentElement;
-    root.lang = preferences.language;
-    root.dir = preferences.language === "en" ? "ltr" : "rtl";
-    root.dataset["theme"] = preferences.theme;
-    root.dataset["siteFont"] = preferences.font;
-    root.dataset["siteSize"] = preferences.size;
-    root.dataset["siteSpacing"] = preferences.spacing;
-    document.querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", APPEARANCE_THEMES.find(theme => theme.id === preferences.theme)?.color ?? "#14201a");
-    this.ensureFontStylesheet(preferences.font);
+    if (!prefersReduced) {
+      root.classList.add("theme-transitioning");
+      clearTimeout(this.transitionTimer);
+      this.transitionTimer = setTimeout(() => root.classList.remove("theme-transitioning"), 260);
+    }
+    applyDom();
   }
 
   private ensureFontStylesheet(font: AppearanceFont): void {

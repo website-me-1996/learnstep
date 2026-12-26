@@ -1,7 +1,36 @@
 <main class="learning-main" [attr.aria-busy]="loading()" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'">
   <header class="section-heading">
-    <h1>{{ appearance.text('مسارات التعلّم', 'Learning paths') }}</h1>
-    <p>{{ appearance.text('جديد في البرمجة؟ ابدأ بـ HTML، أو اختر المهارة التي تريد تعلمها.', 'New to coding? Start with HTML, or choose a skill.') }}</p>
+    <div class="heading-top">
+      <div>
+        <h1>{{ appearance.text('مسارات التعلّم', 'Learning paths') }}</h1>
+        <p>{{ appearance.text('جديد في البرمجة؟ ابدأ بـ HTML، أو اختر المهارة التي تريد تعلمها.', 'New to coding? Start with HTML, or choose a skill.') }}</p>
+      </div>
+      <button
+        type="button"
+        class="guide-trigger"
+        [attr.aria-expanded]="startGuideOpen()"
+        aria-controls="pathsStartGuide"
+        (click)="toggleStartGuide()">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.6-2.5 2-2.5 3.4M12 17h.01"/></svg>
+        <span>{{ appearance.text('لا أعرف من أين أبدأ؟', 'Not sure where to start?') }}</span>
+      </button>
+    </div>
+    @if (startGuideOpen()) {
+      <section class="guide-panel" id="pathsStartGuide" [attr.aria-label]="appearance.text('موجّه اختيار أول درس', 'Quick start guide')">
+        <p class="guide-question">{{ appearance.text('ما الذي يهمّك بناؤه أولًا؟ اختر إجابة واحدة للانتقال مباشرة لأول درس:', 'What do you want to build first? Pick one to jump straight into lesson 1:') }}</p>
+        <div class="guide-options">
+          @for (opt of startGuideOptions; track opt.track) {
+            <a class="guide-option" [routerLink]="opt.route">
+              <span class="guide-option-head">
+                <strong>{{ appearance.text(opt.labelAr, opt.labelEn) }}</strong>
+                <bdi class="guide-badge">{{ opt.badge }}</bdi>
+              </span>
+              <small>{{ appearance.text(opt.hintAr, opt.hintEn) }} <span aria-hidden="true">{{ appearance.locale() === 'en' ? '→' : '←' }}</span></small>
+            </a>
+          }
+        </div>
+      </section>
+    }
   </header>
 
   @if (loading()) {

@@ -24,6 +24,40 @@ export class LearningPathsPageComponent implements OnInit {
   readonly loadError = signal(false);
   readonly frontendJourney: readonly CourseTrack[] = ["html", "css", "js", "angular"];
   readonly independentTracks: readonly CourseTrack[] = ["database", "csharp"];
+  readonly startGuideOpen = signal(false);
+  readonly startGuideOptions = [
+    {
+      track: "html" as const,
+      labelAr: "واجهات ويب؟",
+      labelEn: "Web interfaces?",
+      hintAr: "ابدأ بالدرس الأول في HTML",
+      hintEn: "Start lesson 1 in HTML",
+      badge: "HTML",
+      route: ["/learning-paths", "html", "html-01-introduction"] as const
+    },
+    {
+      track: "database" as const,
+      labelAr: "بيانات؟",
+      labelEn: "Databases & data?",
+      hintAr: "ابدأ بالدرس الأول في SQL",
+      hintEn: "Start lesson 1 in SQL",
+      badge: "SQL",
+      route: ["/learning-paths", "database", "dbms-ch01-l01"] as const
+    },
+    {
+      track: "csharp" as const,
+      labelAr: "برمجة تطبيقات؟",
+      labelEn: "App programming?",
+      hintAr: "ابدأ بالدرس الأول في C#",
+      hintEn: "Start lesson 1 in C#",
+      badge: "C#",
+      route: ["/learning-paths", "csharp", "csharp-01-first-output"] as const
+    }
+  ] as const;
+
+  toggleStartGuide(): void {
+    this.startGuideOpen.update(open => !open);
+  }
 
   private readonly memory = inject(CatalogMemory);
   readonly query = this.memory.courses;

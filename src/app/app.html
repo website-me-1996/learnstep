@@ -9,10 +9,11 @@
     </button>
     <a class="brand" routerLink="/home" [attr.aria-label]="appearance.text('Learn Step — الرئيسية', 'Learn Step — Home')">
       <svg class="brand-mark" aria-hidden="true" viewBox="0 0 64 64" width="38" height="38" fill="none">
-        <rect class="brand-tile" x="2" y="2" width="60" height="60" rx="16"/>
-        <rect class="brand-bars" x="13" y="35" width="15" height="7" rx="3.5"/>
-        <rect class="brand-bars" x="13" y="22" width="20" height="7" rx="3.5"/>
-        <path class="brand-chevron" d="M41 21l10 11-10 11" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <rect class="brand-tile" x="2" y="2" width="60" height="60" rx="18"/>
+        <rect class="brand-step brand-step-1" x="13" y="41" width="16" height="8" rx="4"/>
+        <rect class="brand-step brand-step-2" x="21" y="28" width="21" height="8" rx="4"/>
+        <rect class="brand-step brand-step-3" x="29" y="15" width="22" height="8" rx="4"/>
+        <circle class="brand-spark" cx="19" cy="19" r="4.5"/>
       </svg>
       <span class="brand-wordmark"><strong>Learn Step</strong></span>
     </a>
@@ -76,6 +77,68 @@
   </header>
   <router-outlet></router-outlet>
   <learnstep-practice-host></learnstep-practice-host>
+  @if(showFooter()){
+    <footer class="site-footer" [attr.dir]="appearance.locale() === 'en' ? 'ltr' : 'rtl'" [attr.aria-label]="appearance.text('تذييل الموقع', 'Site footer')">
+      <div class="site-footer-grid">
+        <div class="site-footer-col site-footer-brand">
+          <a class="footer-brand-link" routerLink="/home">
+            <svg class="brand-mark" aria-hidden="true" viewBox="0 0 64 64" width="32" height="32" fill="none">
+              <rect class="brand-tile" x="2" y="2" width="60" height="60" rx="18"/>
+              <rect class="brand-step brand-step-1" x="13" y="41" width="16" height="8" rx="4"/>
+              <rect class="brand-step brand-step-2" x="21" y="28" width="21" height="8" rx="4"/>
+              <rect class="brand-step brand-step-3" x="29" y="15" width="22" height="8" rx="4"/>
+              <circle class="brand-spark" cx="19" cy="19" r="4.5"/>
+            </svg>
+            <strong>Learn Step</strong>
+          </a>
+          <p>{{ appearance.text('منصة عربية تفاعلية لتعلّم البرمجة بالخطوات الصغيرة والخرائط البصرية والتطبيق الفوري.', 'An interactive platform to learn programming through small steps, visual maps, and hands-on practice.') }}</p>
+        </div>
+
+        <nav class="site-footer-col" [attr.aria-label]="appearance.text('المسارات التعليمية', 'Learning paths')">
+          <h3>{{ appearance.text('المسارات', 'Tracks') }}</h3>
+          <ul>
+            @for(track of footerTracks; track track.route){
+              <li><a [routerLink]="track.route"><bdi>{{ track.label }}</bdi></a></li>
+            }
+          </ul>
+        </nav>
+
+        <nav class="site-footer-col" [attr.aria-label]="appearance.text('روابط سريعة', 'Quick links')">
+          <h3>{{ appearance.text('روابط سريعة', 'Quick links') }}</h3>
+          <ul>
+            <li><a routerLink="/home">{{ appearance.text('الرئيسية', 'Home') }}</a></li>
+            <li><a routerLink="/learning-paths">{{ appearance.text('المسارات', 'Learning paths') }}</a></li>
+            <li><a routerLink="/practice">{{ appearance.text('التمارين', 'Practice') }}</a></li>
+            <li><a routerLink="/project">{{ appearance.text('مشروعاتي', 'My projects') }}</a></li>
+            <li><a routerLink="/settings">{{ appearance.text('الإعدادات', 'Settings') }}</a></li>
+          </ul>
+        </nav>
+
+        <div class="site-footer-col site-footer-contact">
+          <h3>{{ appearance.text('تواصل مباشر', 'Direct contact') }}</h3>
+          <ul>
+            <li>
+              <a href="mailto:ahmed.esssam.ashour@gmail.com">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+                <span dir="ltr">ahmed.esssam.ashour@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://wa.me/201098802830" target="_blank" rel="noopener">
+                <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+                <span>{{ appearance.text('واتساب:', 'WhatsApp:') }} <bdi dir="ltr">01098802830</bdi></span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer-bottom">
+        <span>© Learn Step</span>
+        <a href="mailto:ahmed.esssam.ashour@gmail.com?subject=Learn%20Step%20Feedback">{{ appearance.text('تواصل أو أبلغ عن مشكلة', 'Contact or report an issue') }}</a>
+      </div>
+    </footer>
+  }
 </div>
 
 @for (question of confirmation.pending() ? [confirmation.pending()] : []; track question) { <learnstep-confirmation /> }

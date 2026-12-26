@@ -4,8 +4,8 @@
   "description": "منصة تعلّم البرمجة خطوة بخطوة بالتجربة العملية",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#14201a",
-  "theme_color": "#14201a",
+  "background_color": "#F1F7FC",
+  "theme_color": "#086A96",
   "icons": [
     {
       "src": "/favicon.svg",
