@@ -27,8 +27,8 @@
     },
     {
       "name": "curriculum-and-sqlite-wasm",
-      "installMode": "prefetch",
-      "updateMode": "prefetch",
+      "installMode": "lazy",
+      "updateMode": "lazy",
       "resources": {
         "files": [
           "/curriculum/*-lessons.json",
@@ -45,7 +45,8 @@
         "files": [
           "/csharp-dotnet/**",
           "/fonts/*.woff2",
-          "/illustrations/*.webp"
+          "/illustrations/*.webp",
+          "/assets/themes/*.jpg"
         ]
       }
     }

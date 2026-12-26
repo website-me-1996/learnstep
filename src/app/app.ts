@@ -5,6 +5,7 @@ import { ConfirmationService } from "./core/services/confirmation.service";
 import { afterEveryRender, Component, ComponentRef, computed, DestroyRef, ElementRef, inject, Injector, signal, viewChild, ViewContainerRef } from "@angular/core";
 import { NavigationEnd, NavigationSkipped, NavigationStart, Router, RouterLink, RouterLinkActive, RouterOutlet } from "@angular/router";
 import { takeUntilDestroyed } from "@angular/core/rxjs-interop";
+import { SwUpdate } from "@angular/service-worker";
 import { AppearancePreferencesService } from "./core/services/appearance-preferences.service";
 import { returnToList } from "./core/services/navigation";
 import { PracticeHostComponent } from "./features/practice/practice-host.component";
@@ -91,6 +92,15 @@ export class App {
       if (document.title !== title) document.title = title;
     });
     const ref=inject(DestroyRef);
+    const swUpdate = inject(SwUpdate, { optional: true });
+    if (swUpdate?.isEnabled) {
+      swUpdate.versionUpdates.pipe(takeUntilDestroyed(ref)).subscribe(event => {
+        if (event.type === "VERSION_READY") {
+          void swUpdate.activateUpdate().then(() => window.location.reload());
+        }
+      });
+      void swUpdate.checkForUpdate().catch(() => {});
+    }
     const media=window.matchMedia("(min-width: 1100px)");
     this.wide.set(media.matches);
     const resize=()=>{this.wide.set(media.matches);this.mobileMenuOpen.set(false);};
